@@ -21,6 +21,11 @@ public class OutputView {
         System.out.println();
     }
 
+    public void showRacingWinner(List<String> winnerList) {
+        String winners = String.join(", ", winnerList);
+        System.out.println("최종 우승자 : " + winners);
+    }
+
     private String convertCountToDash(Integer forwardCount) {
         return "-".repeat(forwardCount);
     }
