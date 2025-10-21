@@ -19,6 +19,7 @@ public class Application {
                 .toList();
         final Racing racing = new Racing(new Cars(cars), inputRacingRound);
 
+        OutputView.printResultTitle();
         racing.printRoundResult();
         OutputView.printWinners(racing.getWinners());
     }
