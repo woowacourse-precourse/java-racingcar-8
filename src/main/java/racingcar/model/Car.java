@@ -5,7 +5,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 public class Car {
 
     private final String name;
-    private int forwardCount;
+    private Integer forwardCount;
 
     public Car(String name) {
         this.name = name;
@@ -16,7 +16,7 @@ public class Car {
         return name;
     }
 
-    public int getForwardCount() {
+    public Integer getForwardCount() {
         return forwardCount;
     }
 

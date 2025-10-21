@@ -35,7 +35,7 @@ public class Application {
 
         // 여러 명의 우승자 판별
         List<String> winnerList = carList.stream()
-                .filter(car -> car.getForwardCount() == maxForwardCount)
+                .filter(car -> car.getForwardCount().equals(maxForwardCount))
                 .map(Car::getName)
                 .toList();
 

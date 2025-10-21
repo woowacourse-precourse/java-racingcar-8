@@ -13,7 +13,7 @@ public class OutputView {
     public void showRacingResult(List<Car> carList) {
         carList.forEach(car -> {
             String name = car.getName();
-            int forwardCount = car.getForwardCount();
+            Integer forwardCount = car.getForwardCount();
             System.out.println(name + " : " + convertCountToDash(forwardCount));
         });
 
