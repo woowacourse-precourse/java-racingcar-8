@@ -10,6 +10,8 @@ public class InputParser {
     private InputParser() {}
 
     public static List<String> parseNames(String raw) {
+        if (raw == null || raw.trim().isEmpty())
+            throw new IllegalArgumentException("names empty");
         return Arrays.stream(raw.split(DELIMITER))
                 .map(String::trim)
                 .toList();
