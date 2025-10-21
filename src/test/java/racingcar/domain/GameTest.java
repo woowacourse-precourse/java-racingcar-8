@@ -12,8 +12,8 @@ import racingcar.policy.impl.RandomNumberGenerator;
 class GameTest {
 
     public static final int CAN_MOVE = 5;
-    public static final List<Car> CARS = List.of(new Car("car1"), new Car("car2"));
     public static final int CANNOT_MOVE = 2;
+    public static final List<Car> CARS = List.of(new Car("car1"), new Car("car2"));
 
     @Test
     @DisplayName("게임을 올바르게 생성할 수 있다.")
