@@ -17,6 +17,9 @@ public class Game {
         if (numberGenerator == null) {
             throw new IllegalArgumentException("NumberGenerator는 null일 수 없습니다.");
         }
+        if (movePolicy == null) {
+            throw new IllegalArgumentException("MovePolicy는 null일 수 없습니다.");
+        }
         this.cars = cars;
         this.numberGenerator = numberGenerator;
         this.movePolicy = movePolicy;
