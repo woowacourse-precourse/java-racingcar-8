@@ -14,6 +14,9 @@ public class Game {
         if (cars == null || cars.isEmpty()) {
             throw new IllegalArgumentException("자동차 리스트는 비어있을 수 없습니다.");
         }
+        if (numberGenerator == null) {
+            throw new IllegalArgumentException("NumberGenerator는 null일 수 없습니다.");
+        }
         this.cars = cars;
         this.numberGenerator = numberGenerator;
         this.movePolicy = movePolicy;

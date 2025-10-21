@@ -26,4 +26,12 @@ class GameTest {
         });
     }
 
+    @Test
+    @DisplayName("게임 생성 시, NumberGenerator가 null이면 예외가 발생한다.")
+    void should_throw_exception_for_null_number_generator() {
+        List<Car> cars = List.of(new Car("car1"), new Car("car2"));
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Game(cars, null, new DefaultMovePolicy());
+        });
+    }
 }
