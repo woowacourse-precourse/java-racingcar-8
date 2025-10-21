@@ -18,6 +18,9 @@ public class Game {
     }
 
     public void repeat(int times) {
+        if (times <= 0) {
+            throw new IllegalArgumentException("반복 횟수는 1 이상이어야 합니다.");
+        }
         for (int i = 0; i < times; i++) {
             play();
         }

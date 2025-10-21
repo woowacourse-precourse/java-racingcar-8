@@ -77,4 +77,16 @@ class GameTest {
             assertEquals(REPEAT_TIMES, car.position());
         }
     }
+
+    @Test
+    @DisplayName("게임 진행 횟수는 1 이상의 정수여야 한다.")
+    void should_throw_exception_for_invalid_repeat_times() {
+        Game game = new Game(CARS, new FixNumberGenerator(CAN_MOVE), new DefaultMovePolicy());
+        assertThrows(IllegalArgumentException.class, () -> {
+            game.repeat(0);
+        });
+        assertThrows(IllegalArgumentException.class, () -> {
+            game.repeat(-1);
+        });
+    }
 }
