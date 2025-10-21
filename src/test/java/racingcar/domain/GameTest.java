@@ -13,6 +13,7 @@ class GameTest {
 
     public static final int CAN_MOVE = 5;
     public static final int CANNOT_MOVE = 2;
+    public static final int REPEAT_TIMES = 3;
     public static final List<Car> CARS = List.of(new Car("car1"), new Car("car2"));
 
     @Test
@@ -64,6 +65,16 @@ class GameTest {
         game.play();
         for (Car car : CARS) {
             assertEquals(0, car.position());
+        }
+    }
+
+    @Test
+    @DisplayName("게임을 여러 번 반복할 수 있다.")
+    void should_repeat_game_multiple_times() {
+        Game game = new Game(CARS, new FixNumberGenerator(CAN_MOVE), new DefaultMovePolicy());
+        game.repeat(REPEAT_TIMES);
+        for (Car car : CARS) {
+            assertEquals(REPEAT_TIMES, car.position());
         }
     }
 }

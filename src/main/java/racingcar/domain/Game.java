@@ -17,6 +17,12 @@ public class Game {
         this.movePolicy = movePolicy;
     }
 
+    public void repeat(int times) {
+        for (int i = 0; i < times; i++) {
+            play();
+        }
+    }
+
     public void play() {
         for (Car car : cars) {
             int randomValue = numberGenerator.next();
