@@ -1,5 +1,33 @@
 package racingcar;
 
+import java.util.List;
+
 public class InputValidator {
+    private static final int MAX_NAME_LENGTH = 5;
+    private static final String DELIMITER = ",";
     
+    public static List<String> validateAndParseCarNames(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름은 비어있을 수 없습니다.");
+        }
+        
+        List<String> carNames = List.of(input.split(DELIMITER));
+        validateCarNames(carNames);
+        return carNames;
+    }
+    
+    private static void validateCarNames(List<String> carNames) {
+        for (String name : carNames) {
+            validateSingleCarName(name.trim());
+        }
+    }
+    
+    private static void validateSingleCarName(String name) {
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름은 비어있을 수 없습니다.");
+        }
+        if (name.length() > MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+        }
+    }
 }
