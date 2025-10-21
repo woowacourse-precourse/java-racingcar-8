@@ -14,4 +14,7 @@ public class Car {
         this.carName = carName;
         this.moveStatus = 0;
     }
+    public void move() {
+        this.moveStatus += 1;
+    }
 }
