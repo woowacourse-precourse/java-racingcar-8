@@ -18,4 +18,12 @@ class GameTest {
         assertNotNull(game);
     }
 
+    @Test
+    @DisplayName("게임 생성 시 자동차 리스트가 비어있으면 예외가 발생한다.")
+    void should_throw_exception_for_empty_car_list() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Game(List.of(), new RandomNumberGenerator(), new DefaultMovePolicy());
+        });
+    }
+
 }
