@@ -1,6 +1,6 @@
 package racingcar.domain.car;
 
-import racingcar.interfaces.adapter.oubound.ErrorMessages;
+import racingcar.interfaces.adapter.outbound.ErrorMessages;
 
 public class Name {
     private final String name;
