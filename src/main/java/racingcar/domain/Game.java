@@ -17,6 +17,13 @@ public class Game {
         this.movePolicy = movePolicy;
     }
 
+    public void play() {
+        for (Car car : cars) {
+            int randomValue = numberGenerator.next();
+            car.move(movePolicy.canMove(randomValue));
+        }
+    }
+
     private void validateInputs(List<Car> cars, NumberGenerator numberGenerator, MovePolicy movePolicy) {
         validateCarsIsNullOrEmpty(cars);
         validateNumberGeneratorIsNull(numberGenerator);

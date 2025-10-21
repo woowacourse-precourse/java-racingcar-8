@@ -5,10 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.policy.fake.FixNumberGenerator;
 import racingcar.policy.impl.DefaultMovePolicy;
 import racingcar.policy.impl.RandomNumberGenerator;
 
 class GameTest {
+
+    public static final int CAN_MOVE = 5;
 
     @Test
     @DisplayName("게임을 올바르게 생성할 수 있다.")
@@ -43,5 +46,16 @@ class GameTest {
         assertThrows(IllegalArgumentException.class, () -> {
             new Game(cars, new RandomNumberGenerator(), null);
         });
+    }
+
+    @Test
+    @DisplayName("게임 진행 시 자동차들이 이동 규칙에 따라 움직인다.")
+    void should_move_cars_according_to_move_policy() {
+        List<Car> cars = List.of(new Car("car1"), new Car("car2"));
+        Game game = new Game(cars, new FixNumberGenerator(CAN_MOVE), new DefaultMovePolicy());
+        game.play();
+        for (Car car : cars) {
+            assertEquals(1, car.position());
+        }
     }
 }
