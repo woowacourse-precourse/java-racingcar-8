@@ -102,6 +102,12 @@ IllegalArgumentException 발생 후 애플리케이션 종료 (이름은 5자 �
 
 ```
 경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)
+pobi,pobi
+IllegalArgumentException 발생 후 애플리케이션 종료 (자동차 이름 중복 불가)
+```
+
+```
+경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)
 pobi,woni,jun
 시도할 횟수는 몇 회인가요?
 0
