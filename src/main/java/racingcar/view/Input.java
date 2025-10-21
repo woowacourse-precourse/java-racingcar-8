@@ -14,4 +14,6 @@ public class Input
         String input = Console.readLine();
         return Integer.parseInt(input);
     }
+
+
 }
