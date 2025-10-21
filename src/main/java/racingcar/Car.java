@@ -40,4 +40,8 @@ public class Car {
     public int getPosition() {
         return position;
     }
+    
+    public String getPositionDisplay() {
+        return "-".repeat(position);
+    }
 }
