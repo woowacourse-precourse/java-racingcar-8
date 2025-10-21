@@ -1,6 +1,8 @@
 package racingcar.domain;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import racingcar.policy.MovePolicy;
 import racingcar.policy.NumberGenerator;
 
@@ -30,6 +32,16 @@ public class Game {
             int randomValue = numberGenerator.next();
             car.move(movePolicy.canMove(randomValue));
         }
+    }
+
+    public Map<String, Integer> snapshot() {
+        return cars.stream()
+                .collect(
+                        Collectors.toMap(
+                                Car::name,
+                                Car::position
+                        )
+                );
     }
 
     private void validateRepeatTimesIsBiggerThanZero(int times) {

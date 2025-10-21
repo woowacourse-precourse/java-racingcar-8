@@ -14,7 +14,9 @@ class GameTest {
     public static final int CAN_MOVE = 5;
     public static final int CANNOT_MOVE = 2;
     public static final int REPEAT_TIMES = 3;
-    public static final List<Car> CARS = List.of(new Car("car1"), new Car("car2"));
+    public static final String CAR_1 = "car1";
+    public static final String CAR_2 = "car2";
+    public static final List<Car> CARS = List.of(new Car(CAR_1), new Car(CAR_2));
 
     @Test
     @DisplayName("게임을 올바르게 생성할 수 있다.")
@@ -88,5 +90,17 @@ class GameTest {
         assertThrows(IllegalArgumentException.class, () -> {
             game.repeat(-1);
         });
+    }
+
+
+    @Test
+    @DisplayName("게임 스냅샷은 자동차 이름과 위치를 올바르게 반환한다.")
+    void should_return_correct_snapshot() {
+        Game game = new Game(CARS, new FixNumberGenerator(CAN_MOVE), new DefaultMovePolicy());
+        game.play();
+        var snapshot = game.snapshot();
+        for (Car car : CARS) {
+            assertEquals(car.position(), snapshot.get(car.name()));
+        }
     }
 }
