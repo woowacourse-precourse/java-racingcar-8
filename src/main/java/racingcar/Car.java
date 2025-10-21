@@ -14,7 +14,17 @@ public class Car {
     }
   }
 
+  //테스트 전용 생성자
+  public Car(String name, int forwardCount) {
+    this.name = name;
+    this.forwardCount = forwardCount;
+  }
+
   public int getForwardCount() {
     return forwardCount;
+  }
+
+  public String getName() {
+    return name;
   }
 }

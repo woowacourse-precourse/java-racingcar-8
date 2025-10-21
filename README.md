@@ -11,11 +11,10 @@
 - **자동차 객체 (`Car`):**
     - `String name` (자동차 이름)과 `int forwardCount` (전진 횟수)를 멤버 변수로 갖는다.
     - `run(int number)` 메서드를 갖는다.  **값이 4 이상일 경우** `forwardCount`를 1 증가시킨다.
-    - `getForwardCount` : getter 메서드
-- **출력 객체 (`ResultView`):**
-    - 경주할 자동차 목록 (`List<Car>`)을 관리한다.
-    - **실행 결과 출력:** 각 자동차의 현재 상태를 `자동차이름 : ---` 형식으로 출력한다. (하이픈 의 개수는 `forwardCount`와 일치)
-    - **최종 우승자 선정:** 모든 경주가 끝난 후, `forwardCount`가 가장 높은 자동차를 찾아 "최종 우승자"로 선언한다. (공동 우승 가능)
+    - `getName` `getForwardCount` : getter 메서드
+- **출력물 포메터 객체 (**`ResultFormatter`**):**
+    - **실행 결과 반환:** 각 자동차의 현재 상태를 `자동차이름 : ---` 형식으로 반환한다. (하이픈 의 개수는 `forwardCount`와 일치)
+    - **최종 우승자 선정:** 모든 경주가 끝난 후, `forwardCount`가 가장 높은 자동차를 찾아 "최종 우승자"로 반환한다. (공동 우승 가능)
 
 ## **실행 흐름**
 
@@ -32,9 +31,9 @@
     - 입력받은 횟수 `n`만큼 다음 과정을 반복한다. (`while (n-- > 0)`)
     - 메인 실행 객체에서 랜덤값 `int number` 을 생성한다
     - `List<Car>`에 포함된 모든 `Car` 객체의 `run(int number)` 메서드를 각각 호출한다.
-    - `ResultView`의 '현재 상태 출력' 기능을 호출하여 각 라운드의 실행 결과를 출력한다.
-5. **최종 결과 (ResultView):**
-    - 반복문이 모두 종료된 후, `ResultView`의 최종 우승자 판별 메서드를 호출하여 우승자를 출력한다.
+    - `ResultFormatter`의 '현재 상태 출력' 기능을 호출하여 각 라운드의 실행 결과를 반환한다.
+5. **최종 결과 (Main):**
+    - 반복문이 모두 종료된 후 `ResultFormatter`에서 받은 최종 우승자를 출력한다.
 
 ## **객체별 책임 (Responsibilities)**
 
@@ -59,12 +58,13 @@
     - `int forwardCount`
 - **기능 (Behavior):**
     - `run(int number)`: 파라미터가  **4 이상**이면 `forwardCount`를 1 증가시킨다.
+    - `getter`  : getter 메서드 (name, count)
 
-### **4. `ResultView` (출력 객체)**
+### **4.** `ResultFormatter`**(출력물 포메터 객체)**
 
-- **책임:** 자동차 경주의 현재 상태와 최종 결과를 형식에 맞게 출력한다.
-- **상태 (State):**
-    - `List<Car>` (출력할 자동차 목록)
+- **책임:** 자동차 경주의 현재 상태와 최종 결과를 형식에 맞게 리턴한다.
 - **기능 (Behavior):**
-    - `printCurrentState()`: `List<Car>`를 순회하며 각 자동차의 `name`과 `forwardCount`만큼의 를 출력한다.
-    - `printWinners()`: 경주가 종료된 후, `List<Car>`를 순회하여 가장 큰 `forwardCount` 값을 찾고, 해당 값을 가진 모든 자동차의 이름을 "최종 우승자"로 출력한다.
+    - `printCurrentState(Car)`: 자동차 객체를 받아서 이름과  `forwardCount`  만큼 ‘-’ 를 출력한다.
+    - `finalWinnerNameReturn(List<Car>)`: `maxCountCar` 를 통해 제일 높은 값의 이름들을 각각 담아서 List<String> 을 return한다.
+    - `maxCountCar` : 자동차 `forwardCount` 의 가장 큰 값을 리턴한다.
+    - `getFinalWinner` : 최종 우승자를 return한다. 2명 이상일 경우 , 로 구분한다.
