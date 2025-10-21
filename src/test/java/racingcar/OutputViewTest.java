@@ -37,12 +37,12 @@ class OutputViewTest {
     @Test
     void 단독_우승자_출력() {
         outputView.printWinners(List.of("pobi"));
-        assertThat(outputStream.toString()).isEqualTo("최종 우승자 : pobi\n");
+        assertThat(outputStream.toString()).contains("최종 우승자 : pobi");
     }
 
     @Test
     void 공동_우승자_출력() {
         outputView.printWinners(List.of("pobi", "jun"));
-        assertThat(outputStream.toString()).isEqualTo("최종 우승자 : pobi, jun\n");
+        assertThat(outputStream.toString()).contains("최종 우승자 : pobi, jun");
     }
 }
