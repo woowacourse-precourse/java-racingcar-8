@@ -12,12 +12,12 @@ import racingcar.policy.impl.RandomNumberGenerator;
 class GameTest {
 
     public static final int CAN_MOVE = 5;
+    public static final List<Car> CARS = List.of(new Car("car1"), new Car("car2"));
 
     @Test
     @DisplayName("게임을 올바르게 생성할 수 있다.")
     void should_create_game_correctly() {
-        List<Car> cars = List.of(new Car("car1"), new Car("car2"));
-        Game game = new Game(cars, new RandomNumberGenerator(), new DefaultMovePolicy());
+        Game game = new Game(CARS, new RandomNumberGenerator(), new DefaultMovePolicy());
         assertNotNull(game);
     }
 
@@ -32,9 +32,8 @@ class GameTest {
     @Test
     @DisplayName("게임 생성 시, NumberGenerator가 null이면 예외가 발생한다.")
     void should_throw_exception_for_null_number_generator() {
-        List<Car> cars = List.of(new Car("car1"), new Car("car2"));
         assertThrows(IllegalArgumentException.class, () -> {
-            new Game(cars, null, new DefaultMovePolicy());
+            new Game(CARS, null, new DefaultMovePolicy());
         });
     }
 
@@ -42,19 +41,17 @@ class GameTest {
     @Test
     @DisplayName("게임 생성 시, MovePolicy가 null이면 예외가 발생한다.")
     void should_throw_exception_for_null_move_policy() {
-        List<Car> cars = List.of(new Car("car1"), new Car("car2"));
         assertThrows(IllegalArgumentException.class, () -> {
-            new Game(cars, new RandomNumberGenerator(), null);
+            new Game(CARS, new RandomNumberGenerator(), null);
         });
     }
 
     @Test
     @DisplayName("게임 진행 시 자동차들이 이동 규칙에 따라 움직인다.")
     void should_move_cars_according_to_move_policy() {
-        List<Car> cars = List.of(new Car("car1"), new Car("car2"));
-        Game game = new Game(cars, new FixNumberGenerator(CAN_MOVE), new DefaultMovePolicy());
+        Game game = new Game(CARS, new FixNumberGenerator(CAN_MOVE), new DefaultMovePolicy());
         game.play();
-        for (Car car : cars) {
+        for (Car car : CARS) {
             assertEquals(1, car.position());
         }
     }
