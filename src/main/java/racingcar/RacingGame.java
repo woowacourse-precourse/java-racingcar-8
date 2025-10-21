@@ -33,4 +33,29 @@ public class RacingGame {
             playRound();
         }
     }
+    
+    public List<String> findWinners() {
+        int maxPosition = findMaxPosition();
+        return getWinnerNames(maxPosition);
+    }
+    
+    private int findMaxPosition() {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
+    }
+    
+    private List<String> getWinnerNames(int maxPosition) {
+        List<String> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+        return winners;
+    }
 }
