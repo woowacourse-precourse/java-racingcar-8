@@ -32,4 +32,26 @@ public class InputView {
 
         return carNames;
     }
+
+    public static int inputTryCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = Console.readLine();
+
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("시도 횟수 입력이 비어 있습니다.");
+        }
+
+        int tryCount;
+        try {
+            tryCount = Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자만 입력해야 합니다.");
+        }
+
+        if (tryCount <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+        }
+
+        return tryCount;
+    }
 }
