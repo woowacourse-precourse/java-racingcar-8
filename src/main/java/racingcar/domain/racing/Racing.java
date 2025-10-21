@@ -38,7 +38,7 @@ public class Racing {
         return cars.getValue().stream()
                 .mapToInt(Car::getDistance)
                 .max()
-                .orElse(0);
+                .orElseThrow(() -> new IllegalArgumentException("자동차 거리 최대 값을 찾을 수 없습니다."));
     }
 
     public Cars getCars() {
