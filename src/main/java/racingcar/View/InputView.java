@@ -12,5 +12,9 @@ public class InputView {
                 .toList();
         return carNameList;
     }
-
+    public static int readTrialNumber() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        int trialCount = Integer.parseInt(Console.readLine());
+        return trialCount;
+    }
 }
