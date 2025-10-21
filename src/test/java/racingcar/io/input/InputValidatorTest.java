@@ -34,4 +34,40 @@ class InputValidatorTest {
             InputValidator.validateNames(input);
         });
     }
+
+    @Test
+    @DisplayName("시도 횟수에 숫자로 구성된 문자열을 입력한 경우 해당 숫자를 반환한다.")
+    void should_validate_numeric_attempts() {
+        String input = "5";
+        int result = InputValidator.validateTries(input);
+        assertEquals(5, result);
+    }
+
+    @Test
+    @DisplayName("시도 횟수에 null을 입력한 경우 예외가 발생한다.")
+    void should_throw_exception_for_null_attempts() {
+        String input = null;
+        assertThrows(IllegalArgumentException.class, () -> {
+            InputValidator.validateTries(input);
+        });
+    }
+
+    @Test
+    @DisplayName("시도 횟수에 빈 문자열을 입력한 경우 예외가 발생한다.")
+    void should_throw_exception_for_empty_attempts() {
+        String input = "   ";
+        assertThrows(IllegalArgumentException.class, () -> {
+            InputValidator.validateTries(input);
+        });
+    }
+
+
+    @Test
+    @DisplayName("시도 횟수에 숫자가 아닌 문자열을 입력한 경우 예외가 발생한다.")
+    void should_throw_exception_for_non_numeric_attempts() {
+        String input = "five";
+        assertThrows(IllegalArgumentException.class, () -> {
+            InputValidator.validateTries(input);
+        });
+    }
 }
