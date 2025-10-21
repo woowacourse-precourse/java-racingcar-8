@@ -13,6 +13,7 @@ class GameTest {
 
     public static final int CAN_MOVE = 5;
     public static final List<Car> CARS = List.of(new Car("car1"), new Car("car2"));
+    public static final int CANNOT_MOVE = 2;
 
     @Test
     @DisplayName("게임을 올바르게 생성할 수 있다.")
@@ -53,6 +54,16 @@ class GameTest {
         game.play();
         for (Car car : CARS) {
             assertEquals(1, car.position());
+        }
+    }
+
+    @Test
+    @DisplayName("게임 진행 시 자동차들이 이동 규칙에 따라 움직이지 않는다.")
+    void should_not_move_cars_when_move_policy_not_met() {
+        Game game = new Game(CARS, new FixNumberGenerator(CANNOT_MOVE), new DefaultMovePolicy());
+        game.play();
+        for (Car car : CARS) {
+            assertEquals(0, car.position());
         }
     }
 }
