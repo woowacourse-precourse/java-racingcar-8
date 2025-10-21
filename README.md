@@ -120,3 +120,7 @@ pobi,woni,jun
 
 IllegalArgumentException 발생 후 애플리케이션 종료 (시도 횟수는 1 이상만 가능)
 ```
+
+## 테스트 커버리지
+
+![test.png](docs/test.png)
