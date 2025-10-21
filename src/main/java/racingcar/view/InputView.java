@@ -9,8 +9,9 @@ public class InputView {
         return Console.readLine();
     }
 
-    public String readAttempts() {
+    public Integer readAttempts() {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        return Console.readLine();
+        String attempts = Console.readLine();
+        return Integer.parseInt(attempts);
     }
 }

@@ -11,16 +11,14 @@ public class Application {
         InputView inputView = new InputView();
 
         String carNames = inputView.readCarNames();
-        String attempts = inputView.readAttempts();
+        Integer attempts = inputView.readAttempts();
 
         List<String> carNameList = CarNameParser.parse(carNames);
         List<Car> carList = carNameList.stream()
                 .map(Car::new)
                 .toList();
 
-
-        int attemptCount = Integer.parseInt(attempts);
-        for (int i = 0; i < attemptCount; i++) {
+        for (int i = 0; i < attempts; i++) {
             carList.forEach(Car::forward);
         }
         
