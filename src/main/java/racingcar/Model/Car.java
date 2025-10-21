@@ -7,7 +7,11 @@ public class Car {
     public String getName() {
         return this.carName;
     }
-        public int getMoveStatus() {
-            return this.moveStatus;
-        }
+    public int getMoveStatus() {
+        return this.moveStatus;
+    }
+    public Car(String carName) {
+        this.carName = carName;
+        this.moveStatus = 0;
+    }
 }
