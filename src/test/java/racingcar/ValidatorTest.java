@@ -16,7 +16,7 @@ class ValidatorTest {
     List<String> nameCollections = List.of("str", "str");
 
     Validator validator = new Validator();
-    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateDuplicates(nameCollections));
+    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateCarNames(nameCollections));
   }
 
   @Test
@@ -26,7 +26,7 @@ class ValidatorTest {
     List<String> nameCollections = List.of("", "str");
 
     Validator validator = new Validator();
-    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateLength(nameCollections));
+    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateCarNames(nameCollections));
   }
 
   @Test
@@ -35,6 +35,6 @@ class ValidatorTest {
     List<String> nameCollections = List.of("abcdefg", "str");
 
     Validator validator = new Validator();
-    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateLength(nameCollections));
+    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateCarNames(nameCollections));
   }
 }

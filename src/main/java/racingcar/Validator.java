@@ -10,7 +10,7 @@ public class Validator {
       "자동차 이름은 " + MAX_NAME_LENGTH + "글자를 넘을 수 없습니다.";
   public static final String ERROR_DUPLICATES = "자동차 이름은 중복될 수 없습니다.";
 
-  public void validateDuplicates(List<String> nameCollections) {
+  private void validateDuplicates(List<String> nameCollections) {
     Set<String> duplicationCheck = new HashSet<>();
     //1. Set 자료구조에서 중복이 발생하면 add 가 false 로 반환한다
     for (String name : nameCollections) {
@@ -20,7 +20,7 @@ public class Validator {
     }
   }
 
-  public void validateLength(List<String> nameCollections) {
+  private void validateLength(List<String> nameCollections) {
     for (String name : nameCollections) {
       if (name.length() > MAX_NAME_LENGTH) {
         throw new IllegalArgumentException(ERROR_INVALID_NAME_LENGTH);
@@ -29,6 +29,11 @@ public class Validator {
         throw new IllegalArgumentException(ERROR_EMPTY_NAME);
       }
     }
+  }
+
+  public void validateCarNames(List<String> nameCollections){
+    validateDuplicates(nameCollections);
+    validateLength(nameCollections);
   }
 
 }
