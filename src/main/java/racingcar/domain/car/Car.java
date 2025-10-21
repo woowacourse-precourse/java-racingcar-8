@@ -19,12 +19,8 @@ public class Car {
 
     public void randomMove(final Integer randomNumber) {
         if (randomNumber >= RANDOM_FORWARD_NUMBER) {
-            forward();
+            distance.forward();
         }
-    }
-
-    private void forward() {
-        distance.forward();
     }
 
     public String getName() {
