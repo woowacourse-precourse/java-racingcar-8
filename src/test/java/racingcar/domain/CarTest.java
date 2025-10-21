@@ -12,6 +12,14 @@ class CarTest {
     void should_set_car_name_correctly() {
         String carName = "msk";
         Car car = new Car(carName);
+        assertEquals(carName, car.name());
+    }
+
+    @Test
+    @DisplayName("자동차 생성 시 초기 위치는 0이다.")
+    void should_initialize_car_position_to_zero() {
+        Car car = new Car("msk");
+        assertEquals(0, car.position());
     }
 
     @Test
