@@ -67,7 +67,7 @@ jun : -----
 1. README에 기능 목록 추가 
 2. Car 엔티티 구현 
 3. InputView/OutputView 구현
-4. Service 클래스 구현
+4. Service 클래스 구현 및 숫자 생성 추가, 예외처리 추가
 5. 메인 플로우 구성 
 6. 단위 테스트 추가 
 7. 리팩토링
