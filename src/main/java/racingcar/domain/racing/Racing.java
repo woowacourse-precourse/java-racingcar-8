@@ -1,0 +1,51 @@
+package racingcar.domain.racing;
+
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.List;
+import racingcar.domain.car.Car;
+import racingcar.domain.car.Cars;
+
+public class Racing {
+
+    private final Cars cars;
+    private final RacingRound racingRound;
+
+    public Racing(final Cars cars, final Integer racingRound) {
+        this.cars = cars;
+        this.racingRound = new RacingRound(racingRound);
+    }
+
+    public void printRoundResult() {
+        for (int i = 0; i < racingRound.getValue(); i++) {
+            for (final Car car : cars.getValue()) {
+                car.randomMove(Randoms.pickNumberInRange(0, 9));
+            }
+
+            cars.print();
+            System.out.println();
+        }
+    }
+
+    public List<Car> getWinners() {
+        final int maxDistance = getMaxDistance();
+
+        return cars.getValue().stream()
+                .filter(car -> car.getDistance() == maxDistance)
+                .toList();
+    }
+
+    private int getMaxDistance() {
+        return cars.getValue().stream()
+                .mapToInt(Car::getDistance)
+                .max()
+                .orElse(0);
+    }
+
+    public Cars getCars() {
+        return cars;
+    }
+
+    public Integer getRacingRound() {
+        return racingRound.getValue();
+    }
+}
