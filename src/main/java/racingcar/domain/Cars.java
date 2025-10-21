@@ -25,17 +25,30 @@ public class Cars {
 
     public List<String> getRoundStatus() {
         return cars.stream()
-                .map(Car::getName)
-                .map(this::formatStatus)
+                .map(Car::printStatus)
                 .collect(Collectors.toList());
     }
 
-    private String formatStatus(String name) {
-        Car car = cars.stream()
-                .filter(c -> c.getName().equals(name))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("자동차 정보를 찾을 수 없습니다."));
-        return name + " : " + "-".repeat(car.getPosition());
+    public List<String> getWinners() {
+        if (cars.isEmpty()) {
+            throw new IllegalArgumentException("우승자를 판별할 자동차 데이터가 없습니다.");
+        }
+
+        int maxPosition = cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElseThrow(() -> new IllegalArgumentException("자동차 위치 데이터가 없습니다."));
+
+        List<String> winners = cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .collect(Collectors.toList());
+
+        if (winners.isEmpty()) {
+            throw new IllegalArgumentException("우승자를 판별할 수 없습니다.");
+        }
+
+        return winners;
     }
 
     public List<Car> getCars() {

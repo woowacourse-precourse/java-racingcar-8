@@ -20,9 +20,8 @@ public class RacingGame {
             cars.moveAll();
             OutputView.printRoundResult(cars.getRoundStatus());
         }
-    }
 
-    public Cars getCars() {
-        return cars;
+        List<String> winners = cars.getWinners();
+        OutputView.printWinners(winners);
     }
 }
