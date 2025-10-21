@@ -10,7 +10,8 @@
     - 이름이 중복됐으면 예외 발생
 - **자동차 객체 (`Car`):**
     - `String name` (자동차 이름)과 `int forwardCount` (전진 횟수)를 멤버 변수로 갖는다.
-    - `run()` 메서드를 갖는다. 이 메서드는 0에서 9 사이의 무작위 값을 생성하여, **값이 4 이상일 경우** `forwardCount`를 1 증가시킨다.
+    - `run(int number)` 메서드를 갖는다.  **값이 4 이상일 경우** `forwardCount`를 1 증가시킨다.
+    - `getForwardCount` : getter 메서드
 - **출력 객체 (`ResultView`):**
     - 경주할 자동차 목록 (`List<Car>`)을 관리한다.
     - **실행 결과 출력:** 각 자동차의 현재 상태를 `자동차이름 : ---` 형식으로 출력한다. (하이픈 의 개수는 `forwardCount`와 일치)
@@ -29,7 +30,8 @@
     - 생성된 `List<Car>`를 `ResultView` (출력 객체)에 전달한다.
 4. **경주 시작 (Loop):**
     - 입력받은 횟수 `n`만큼 다음 과정을 반복한다. (`while (n-- > 0)`)
-    - `List<Car>`에 포함된 모든 `Car` 객체의 `run()` 메서드를 각각 호출한다.
+    - 메인 실행 객체에서 랜덤값 `int number` 을 생성한다
+    - `List<Car>`에 포함된 모든 `Car` 객체의 `run(int number)` 메서드를 각각 호출한다.
     - `ResultView`의 '현재 상태 출력' 기능을 호출하여 각 라운드의 실행 결과를 출력한다.
 5. **최종 결과 (ResultView):**
     - 반복문이 모두 종료된 후, `ResultView`의 최종 우승자 판별 메서드를 호출하여 우승자를 출력한다.
@@ -56,7 +58,7 @@
     - `String name`
     - `int forwardCount`
 - **기능 (Behavior):**
-    - `run()`: 무작위 값(주사위)을 생성하여, **4 이상**이면 `forwardCount`를 1 증가시킨다.
+    - `run(int number)`: 파라미터가  **4 이상**이면 `forwardCount`를 1 증가시킨다.
 
 ### **4. `ResultView` (출력 객체)**
 
