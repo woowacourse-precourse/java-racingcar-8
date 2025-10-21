@@ -7,6 +7,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class ApplicationTest extends NsTest {
 
@@ -38,6 +40,16 @@ class ApplicationTest extends NsTest {
                 assertThatThrownBy(() -> runException("pobi,pobi,woni", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
                         .hasMessage("중복된 자동차 이름이 존재합니다.")
+        );
+    }
+
+    @ValueSource(strings = {"pobi,,woni", "pobi,woni,", ",pobi,woni", "pobi, ,woni"})
+    @ParameterizedTest(name = "입력: {0}")
+    void 예외_자동차_이름이_빈_값일_경우(final String input) {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(input, "5"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessage("자동차 이름이 빈 값일 수 없습니다.")
         );
     }
 
