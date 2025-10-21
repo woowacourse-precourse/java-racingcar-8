@@ -1,5 +1,6 @@
 package racingcar.domain;
 
+import racingcar.view.OutputView;
 import java.util.List;
 
 public class RacingGame {
@@ -17,6 +18,7 @@ public class RacingGame {
     public void start() {
         for (int i = 0; i < tryCount; i++) {
             cars.moveAll();
+            OutputView.printRoundResult(cars.getRoundStatus());
         }
     }
 

@@ -2,6 +2,7 @@ package racingcar.controller;
 
 import racingcar.domain.RacingGame;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 import java.util.List;
 
 public class RacingController {
@@ -12,6 +13,7 @@ public class RacingController {
             int tryCount = InputView.inputTryCount();
 
             RacingGame game = new RacingGame(carNames, tryCount);
+            OutputView.printHeader();
             game.start();
 
         } catch (IllegalArgumentException e) {

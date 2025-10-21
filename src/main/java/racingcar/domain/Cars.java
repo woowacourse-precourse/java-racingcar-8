@@ -23,6 +23,21 @@ public class Cars {
         }
     }
 
+    public List<String> getRoundStatus() {
+        return cars.stream()
+                .map(Car::getName)
+                .map(this::formatStatus)
+                .collect(Collectors.toList());
+    }
+
+    private String formatStatus(String name) {
+        Car car = cars.stream()
+                .filter(c -> c.getName().equals(name))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("자동차 정보를 찾을 수 없습니다."));
+        return name + " : " + "-".repeat(car.getPosition());
+    }
+
     public List<Car> getCars() {
         return cars;
     }
