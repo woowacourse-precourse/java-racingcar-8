@@ -44,6 +44,25 @@ public class Game {
                 );
     }
 
+    public List<String> winners() {
+        int max = getMaxPosition();
+        return getWinnersList(max);
+    }
+
+    private List<String> getWinnersList(int max) {
+        return cars.stream()
+                .filter(c -> c.position() == max)
+                .map(Car::name)
+                .toList();
+    }
+
+    private int getMaxPosition() {
+        return cars.stream()
+                .mapToInt(Car::position)
+                .max()
+                .orElse(0);
+    }
+
     private void validateRepeatTimesIsBiggerThanZero(int times) {
         if (times <= INVALID_REPEAT_TIME) {
             throw new IllegalArgumentException("반복 횟수는 1 이상이어야 합니다.");

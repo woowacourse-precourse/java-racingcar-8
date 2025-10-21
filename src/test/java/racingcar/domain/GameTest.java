@@ -103,4 +103,26 @@ class GameTest {
             assertEquals(car.position(), snapshot.get(car.name()));
         }
     }
+
+    @Test
+    @DisplayName("우승자는 가장 멀리 간 자동차이다.")
+    void should_return_correct_winners() {
+        Game game = new Game(CARS, new FixNumberGenerator(CAN_MOVE), new DefaultMovePolicy());
+        game.play();
+        var winners = game.winners();
+        for (Car car : CARS) {
+            if (car.position() == 1) {
+                assertTrue(winners.contains(car.name()));
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("우승자가 여러 명일 경우 모두 반환한다.")
+    void should_return_all_winners_in_case_of_tie() {
+        Game game = new Game(CARS, new FixNumberGenerator(CAN_MOVE), new DefaultMovePolicy());
+        game.play();
+        var winners = game.winners();
+        assertEquals(CARS.size(), winners.size());
+    }
 }
