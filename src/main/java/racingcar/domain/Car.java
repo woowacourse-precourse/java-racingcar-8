@@ -31,4 +31,8 @@ public class Car {
         return position;
     }
 
+    public void resetPosition() {
+        this.position = 0;
+    }
+
 }

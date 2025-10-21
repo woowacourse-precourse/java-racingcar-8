@@ -3,6 +3,7 @@ package racingcar.domain;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.policy.fake.FixNumberGenerator;
@@ -17,6 +18,14 @@ class GameTest {
     public static final String CAR_1 = "car1";
     public static final String CAR_2 = "car2";
     public static final List<Car> CARS = List.of(new Car(CAR_1), new Car(CAR_2));
+
+
+    @BeforeEach
+    void setUp() {
+        for (Car car : CARS) {
+            car.resetPosition();
+        }
+    }
 
     @Test
     @DisplayName("게임을 올바르게 생성할 수 있다.")
