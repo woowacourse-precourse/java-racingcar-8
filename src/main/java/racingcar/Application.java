@@ -18,7 +18,16 @@ public class Application {
                 .map(Car::new)
                 .toList();
 
-        carList.forEach(car -> System.out.println("car = " + car.getName()));
+
+        int attemptCount = Integer.parseInt(attempts);
+        for (int i = 0; i < attemptCount; i++) {
+            carList.forEach(Car::forward);
+        }
+        
+        carList.forEach(car -> {
+            System.out.println("car.getName() = " + car.getName());
+            System.out.println("car.getForwardCount() = " + car.getForwardCount());
+        });
 
         System.out.println("attempts = " + attempts);
     }
