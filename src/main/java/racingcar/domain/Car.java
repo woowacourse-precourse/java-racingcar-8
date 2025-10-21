@@ -3,7 +3,7 @@ package racingcar.domain;
 public class Car {
 
     private final String name;
-    private Integer position;
+    private int position;
 
     public Car(String name) {
         if (name.isEmpty() || name.length() > 5) {
@@ -13,11 +13,17 @@ public class Car {
         this.position = 0;
     }
 
+    public void move(boolean canMove) {
+        if (canMove) {
+            position++;
+        }
+    }
+
     public String name() {
         return name;
     }
 
-    public Integer position() {
+    public int position() {
         return position;
     }
 

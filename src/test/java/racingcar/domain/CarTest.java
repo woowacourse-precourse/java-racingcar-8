@@ -38,4 +38,20 @@ class CarTest {
         });
     }
 
+    @Test
+    @DisplayName("자동차가 이동 조건을 만족할 때 위치가 증가한다.")
+    void should_move_car_when_condition_met() {
+        Car car = new Car("msk");
+        car.move(true);
+        assertEquals(1, car.position());
+    }
+
+    @Test
+    @DisplayName("자동차가 이동 조건을 만족하지 않을 때 위치가 증가하지 않는다.")
+    void should_not_move_car_when_condition_not_met() {
+        Car car = new Car("msk");
+        car.move(false);
+        assertEquals(0, car.position());
+    }
+
 }
