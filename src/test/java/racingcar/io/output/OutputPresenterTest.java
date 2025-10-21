@@ -1,0 +1,28 @@
+package racingcar.io.output;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+class OutputPresenterTest {
+
+    @Test
+    @DisplayName("게임 결과를 정상적으로 출력한다.")
+    void should_present_game_result() {
+        String expectedOutput =
+                "car1 : ---\n" +
+                "car2 : --\n" +
+                "car3 : ----\n";
+
+        Map<String, Integer> carPositions = new LinkedHashMap<>();
+        carPositions.put("car1", 3);
+        carPositions.put("car2", 2);
+        carPositions.put("car3", 4);
+
+        String actualOutput = OutputPresenter.round(carPositions);
+        assertEquals(expectedOutput, actualOutput);
+    }
+}
