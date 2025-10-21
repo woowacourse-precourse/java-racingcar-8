@@ -21,4 +21,16 @@ public class RacingGame {
     public List<Car> getCars() {
         return cars;
     }
+    
+    public void playRound() {
+        for (Car car : cars) {
+            car.move();
+        }
+    }
+    
+    public void playGame(int raceCount) {
+        for (int round = 0; round < raceCount; round++) {
+            playRound();
+        }
+    }
 }
