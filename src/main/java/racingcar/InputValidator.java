@@ -30,4 +30,28 @@ public class InputValidator {
             throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
         }
     }
+    
+    public static int validateRaceCount(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수는 비어있을 수 없습니다.");
+        }
+        
+        int raceCount = parseToInteger(input.trim());
+        validatePositiveNumber(raceCount);
+        return raceCount;
+    }
+    
+    private static int parseToInteger(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+    }
+    
+    private static void validatePositiveNumber(int number) {
+        if (number <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다.");
+        }
+    }
 }
