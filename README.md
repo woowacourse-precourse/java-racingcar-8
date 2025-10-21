@@ -1,1 +1,4 @@
-# java-racingcar-precourse
+# 자동차 경주
+## 프로젝트 목표
+
+## 구현 기능 목록
