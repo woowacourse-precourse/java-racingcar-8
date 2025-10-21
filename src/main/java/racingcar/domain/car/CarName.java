@@ -12,7 +12,7 @@ public class CarName {
         validateBlank(value);
         validateLength(value);
 
-        this.value = value.trim();
+        this.value = value;
     }
 
     private void validateBlank(final String value) {

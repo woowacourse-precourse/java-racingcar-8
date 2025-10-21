@@ -1,6 +1,5 @@
 package racingcar;
 
-import java.util.Arrays;
 import java.util.List;
 import racingcar.common.InputSplitter;
 import racingcar.domain.car.Car;
@@ -15,7 +14,7 @@ public class Application {
         final String inputCarNames = InputView.readCarNames();
         final Integer inputRacingRound = InputView.readRacingRound();
 
-        final List<Car> cars = Arrays.stream(InputSplitter.split(inputCarNames))
+        final List<Car> cars = InputSplitter.split(inputCarNames).stream()
                 .map(Car::new)
                 .toList();
         final Racing racing = new Racing(new Cars(cars), inputRacingRound);
