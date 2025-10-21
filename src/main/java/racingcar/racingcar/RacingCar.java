@@ -1,5 +1,7 @@
 package racingcar.racingcar;
 
+import racingcar.movestrategy.MoveStrategy;
+
 /**
  * 이름을 가짐
  * 이동을 함. (다만, 어떤 방식으로 이동하는지는 모름)
@@ -19,7 +21,7 @@ public class RacingCar {
     }
 
     public void move() {
-        if (moveStrategy.movable())
+        if (moveStrategy.isMovable())
             this.move_cnt += 1;
     }
 
