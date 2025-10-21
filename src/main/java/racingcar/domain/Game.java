@@ -6,6 +6,7 @@ import racingcar.policy.NumberGenerator;
 
 public class Game {
 
+    public static final int INVALID_REPEAT_TIME = 0;
     private final List<Car> cars;
     private final NumberGenerator numberGenerator;
     private final MovePolicy movePolicy;
@@ -18,9 +19,7 @@ public class Game {
     }
 
     public void repeat(int times) {
-        if (times <= 0) {
-            throw new IllegalArgumentException("반복 횟수는 1 이상이어야 합니다.");
-        }
+        validateRepeatTimesIsBiggerThanZero(times);
         for (int i = 0; i < times; i++) {
             play();
         }
@@ -30,6 +29,12 @@ public class Game {
         for (Car car : cars) {
             int randomValue = numberGenerator.next();
             car.move(movePolicy.canMove(randomValue));
+        }
+    }
+
+    private void validateRepeatTimesIsBiggerThanZero(int times) {
+        if (times <= INVALID_REPEAT_TIME) {
+            throw new IllegalArgumentException("반복 횟수는 1 이상이어야 합니다.");
         }
     }
 
