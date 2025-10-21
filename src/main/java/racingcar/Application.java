@@ -1,5 +1,6 @@
 package racingcar;
 
+import racingcar.model.Car;
 import racingcar.parser.CarNameParser;
 import racingcar.view.InputView;
 
@@ -13,7 +14,11 @@ public class Application {
         String attempts = inputView.readAttempts();
 
         List<String> carNameList = CarNameParser.parse(carNames);
-        carNameList.forEach(car -> System.out.println("car = " + car));
+        List<Car> carList = carNameList.stream()
+                .map(Car::new)
+                .toList();
+
+        carList.forEach(car -> System.out.println("car = " + car.getName()));
 
         System.out.println("attempts = " + attempts);
     }
