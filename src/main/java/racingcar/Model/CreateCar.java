@@ -3,7 +3,7 @@ package racingcar.Model;
 import java.util.List;
 import java.util.ArrayList;
 
-public class createCar {
+public class CreateCar {
     public static List<Car> createCar(List<String> carNames) {
         List<Car> cars = new ArrayList<Car>();
 
