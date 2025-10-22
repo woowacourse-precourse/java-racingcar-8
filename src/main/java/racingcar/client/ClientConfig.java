@@ -2,6 +2,7 @@ package racingcar.client;
 
 import java.util.List;
 import racingcar.client.task.CustomConsole;
+import racingcar.client.task.NPlayTask;
 import racingcar.client.task.PlayTask;
 import racingcar.client.task.SaveTask;
 import racingcar.client.task.TaskRunnable;
@@ -12,11 +13,12 @@ public class ClientConfig {
         return new CustomConsole();
     }
     private PlayTask getPlayTask(CommonConfig commonConfig) {
-        return new PlayTask(getConsole(),commonConfig.getClientRouter());
+        return new PlayTask(commonConfig.getClientRouter());
     }
     private List<TaskRunnable> getTaskRunnable(CustomConsole customConsole,CommonConfig config) {
        return List.of(
                new SaveTask(customConsole,config.getClientRouter())
+               ,new NPlayTask(customConsole, getPlayTask(config))
        );
     }
 
