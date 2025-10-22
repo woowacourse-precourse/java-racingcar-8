@@ -1,0 +1,26 @@
+{
+  "name": "java-racingcar-8",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
+
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/U-NarD/java-racingcar-8.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/U-NarD/java-racingcar-8/issues"
+  },
+  "homepage": "https://github.com/U-NarD/java-racingcar-8#readme",
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}
