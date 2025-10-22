@@ -1,6 +1,6 @@
 package racingcar.io.output;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -15,8 +15,8 @@ class OutputPresenterTest {
     void should_present_game_result() {
         String expectedOutput =
                 "car1 : ---\n" +
-                "car2 : --\n" +
-                "car3 : ----\n";
+                        "car2 : --\n" +
+                        "car3 : ----\n";
 
         Map<String, Integer> carPositions = new LinkedHashMap<>();
         carPositions.put("car1", 3);

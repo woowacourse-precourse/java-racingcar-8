@@ -2,6 +2,8 @@ package racingcar.app;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static racingcar.exception.ExceptionMessage.INPUT_ROUND_COUNT_IS_INVALID;
+import static racingcar.exception.ExceptionMessage.INVALID_CAR_NAME;
 
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -62,7 +64,7 @@ class RacingProcessorTest {
         // when & then
         assertThatThrownBy(() -> RacingProcessor.run(fakeConsoleIO, new FixNumberGenerator(4), new DefaultMovePolicy()))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("유효하지 않은 이름입니다.");
+                .hasMessageContaining(INVALID_CAR_NAME);
     }
 
     @Test
@@ -75,7 +77,7 @@ class RacingProcessorTest {
         // when & then
         assertThatThrownBy(() -> RacingProcessor.run(fakeConsoleIO, new FixNumberGenerator(4), new DefaultMovePolicy()))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("시도 횟수는 숫자여야 합니다.");
+                .hasMessageContaining(INPUT_ROUND_COUNT_IS_INVALID);
     }
 
     @Test
