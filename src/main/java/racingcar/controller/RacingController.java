@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import java.util.List;
+import racingcar.domain.Car;
 import racingcar.domain.GameRule;
 import racingcar.domain.RacingGame;
 import racingcar.view.InputView;
@@ -26,6 +27,8 @@ public class RacingController {
                 outputView.printRoundResult(racingGame.getCars());
             }
 
+            List<Car> winners = racingGame.findWinners();
+            outputView.printWinners(winners);
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException();
         }
