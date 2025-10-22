@@ -35,19 +35,20 @@ class OutputViewTest {
     @Test
     void racing_middle_result() {
         // given
-        CarDto carDto1 = new CarDto("car1", 10, true);
-        CarDto carDto2 = new CarDto("car2", 5, false);
-        CarDto carDto3 = new CarDto("car3", 10, false);
+        CarDto carDto1 = new CarDto("car1", 10);
+        CarDto carDto2 = new CarDto("car2", 5);
+        CarDto carDto3 = new CarDto("car3", 10);
         List<CarDto> carDtos = List.of(carDto1, carDto2, carDto3);
 
         // when
         outputView.moveResult(carDtos);
         String result =
                 """
-                car1 : ----------
-                car2 : -----
-                car3 : ----------
-                """;
+                        car1 : ----------
+                        car2 : -----
+                        car3 : ----------
+                        
+                        """;
 
         // then
         assertThat(outputStreamCaptor.toString()).isEqualTo(result);
@@ -57,17 +58,17 @@ class OutputViewTest {
     @Test
     void winner_2_or_more_success() {
         // given
-        CarDto carDto1 = new CarDto("car1", 10, true);
-        CarDto carDto2 = new CarDto("car2", 10, true);
-        CarDto carDto3 = new CarDto("car3", 10, true);
+        CarDto carDto1 = new CarDto("car1", 10);
+        CarDto carDto2 = new CarDto("car2", 10);
+        CarDto carDto3 = new CarDto("car3", 10);
         List<CarDto> carDtos = List.of(carDto1, carDto2, carDto3);
 
         // when
         outputView.winner(carDtos);
         String result =
                 """
-                최종 우승자 : car1,car2,car3
-                """;
+                        최종 우승자 : car1,car2,car3
+                        """;
 
         // then
         assertThat(outputStreamCaptor.toString()).isEqualTo(result);
@@ -77,17 +78,15 @@ class OutputViewTest {
     @Test
     void winner_one_success() {
         // given
-        CarDto carDto1 = new CarDto("car1", 10, true);
-        CarDto carDto2 = new CarDto("car2", 9, false);
-        CarDto carDto3 = new CarDto("car3", 8, false);
-        List<CarDto> carDtos = List.of(carDto1, carDto2, carDto3);
+        CarDto carDto1 = new CarDto("car1", 10);
+        List<CarDto> carDtos = List.of(carDto1);
 
         // when
         outputView.winner(carDtos);
         String result =
                 """
-                최종 우승자 : car1
-                """;
+                        최종 우승자 : car1
+                        """;
 
         // then
         assertThat(outputStreamCaptor.toString()).isEqualTo(result);

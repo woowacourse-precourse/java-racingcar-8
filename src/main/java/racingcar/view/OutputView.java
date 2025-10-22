@@ -13,11 +13,12 @@ public class OutputView {
             String moveLine = getMoveLine(car.getCarMoveCount());
             System.out.println(car.getCarName() + " : " + moveLine);
         }
+        System.out.println();
     }
 
     public void winner(List<CarDto> cars) {
 
-        List<String> winners = cars.stream().filter(CarDto::getWinnerFleg).map(CarDto::getCarName).toList();
+        List<String> winners = cars.stream().map(CarDto::getCarName).toList();
 
         System.out.println("최종 우승자 : " + String.join(",", winners));
     }
