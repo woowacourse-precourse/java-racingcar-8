@@ -1,5 +1,6 @@
 package racingcar.model;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.Arrays;
 import java.util.List;
 
@@ -20,6 +21,20 @@ public class Racing {
 
     public int getRoundCount() {
         return roundCount;
+    }
+
+    public Racing playRound() {
+        List<Car> movedCars = cars.stream()
+                .map(this::moveCar)
+                .toList();
+        return new Racing(movedCars, roundCount);
+    }
+
+    private Car moveCar(Car car) {
+        if (Randoms.pickNumberInRange(0, 9) >= 4) {
+            return car.increaseMoveCount();
+        }
+        return car;
     }
 
     public static Racing fromInput(String names, String round) {
