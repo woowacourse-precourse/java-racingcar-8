@@ -1,0 +1,29 @@
+package racingcar.model;
+
+public class Car {
+    private final static int CAR_NAME_MAX_LENGTH = 5;
+    private final String name;
+    private int dashStatus = 0;
+
+    public Car(String name) {
+        validateName(name);
+        this.name = name;
+    }
+
+    private void validateName(String name) {
+        if (name.length() > CAR_NAME_MAX_LENGTH)
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
+    }
+
+    public void dash() {
+        dashStatus++;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getDashStatus() {
+        return dashStatus;
+    }
+}
