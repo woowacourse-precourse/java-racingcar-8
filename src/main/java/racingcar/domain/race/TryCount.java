@@ -15,7 +15,7 @@ public class TryCount {
             return new TryCount(parseInt);
         }
         catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorMessages.CAR_COUNT_INTEGER_ERROR.formatObject());
+            throw new IllegalArgumentException(ErrorMessages.TRY_COUNT_INTEGER_ERROR.formatObject());
         }
     }
 
@@ -27,7 +27,7 @@ public class TryCount {
 
     private void naturalNumberValidate(int count) {
         if (count <= 0) {
-            throw new IllegalArgumentException(ErrorMessages.CAR_COUNT_INTEGER_ERROR.formatObject());
+            throw new IllegalArgumentException(ErrorMessages.TRY_COUNT_INTEGER_ERROR.formatObject());
         }
     }
 }
