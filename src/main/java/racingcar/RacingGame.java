@@ -21,6 +21,13 @@ public class RacingGame {
         List<RacingCar> cars = carService.createCarList();
 
         consoleService.printInputGameRound();
-        Integer gameRound = Integer.valueOf(Console.readLine());
+        int gameRound = Integer.parseInt(Console.readLine());
+
+        consoleService.printGameResult();
+        while (gameRound > 0) {
+            carService.moveCars(cars);
+            consoleService.printStatusOfCars(cars);
+            gameRound -= 1;
+        }
     }
 }
