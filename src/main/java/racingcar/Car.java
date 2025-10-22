@@ -1,16 +1,23 @@
 package racingcar;
 
 public class Car implements Comparable<Car>{
-    private String name;
+    private final String name;
     private int position;
 
     private Car(String name, int position) {
+        validateCarName(name);
         this.name = name;
         this.position = position;
     }
 
     public static Car create(String name) {
         return new Car(name, 0);
+    }
+
+    private void validateCarName(String name) {
+        if (name.isBlank() || name.length() > 5) {
+            throw new IllegalArgumentException();
+        }
     }
 
     public String getName() {
