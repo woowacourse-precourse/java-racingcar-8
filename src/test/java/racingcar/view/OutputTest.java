@@ -47,6 +47,15 @@ public class OutputTest
         assertThat(result).isEqualTo(Message.FREQUNENCY.getMessage());
     }
 
+    @Test
+    @DisplayName("실행 결과 출력")
+    void 실행_결과_입력()
+    {
+        output.runResult();
+        String result = outputStream.toString().trim();
+        assertThat(result).isEqualTo(Message.RUNRESULT.getMessage());
+    }
+
     @Nested
     @DisplayName("우승자 출력")
     class 우승자_출력
