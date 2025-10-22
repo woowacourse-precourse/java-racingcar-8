@@ -1,23 +1,19 @@
 package racingcar;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.DisabledIfSystemProperties;
 
-class ValidatorTest {
+class InputValidatorTest {
 
   @Test
   @DisplayName("이름에 중복값이 있을 때 테스트")
   void validateDuplicates(){
     List<String> nameCollections = List.of("str", "str");
 
-    Validator validator = new Validator();
-    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateCarNames(nameCollections));
+    InputValidator inputValidator = new InputValidator();
+    Assertions.assertThrows(IllegalArgumentException.class, () -> inputValidator.validateCarNames(nameCollections));
   }
 
   @Test
@@ -26,8 +22,8 @@ class ValidatorTest {
     //trim 을 거치기 때문에 공백만 있으면 "" 이렇게 됨
     List<String> nameCollections = List.of("", "str");
 
-    Validator validator = new Validator();
-    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateCarNames(nameCollections));
+    InputValidator inputValidator = new InputValidator();
+    Assertions.assertThrows(IllegalArgumentException.class, () -> inputValidator.validateCarNames(nameCollections));
   }
 
   @Test
@@ -35,15 +31,15 @@ class ValidatorTest {
   void validateMaxLength(){
     List<String> nameCollections = List.of("abcdefg", "str");
 
-    Validator validator = new Validator();
-    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateCarNames(nameCollections));
+    InputValidator inputValidator = new InputValidator();
+    Assertions.assertThrows(IllegalArgumentException.class, () -> inputValidator.validateCarNames(nameCollections));
   }
 
   @Test
   @DisplayName("사용자가 입력하는 횟수가 숫자가 맞는지 테스트")
   void convertToInt(){
     String input = "0";
-    Validator validator = new Validator();
-    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.convertToInt(input));
+    InputValidator inputValidator = new InputValidator();
+    Assertions.assertThrows(IllegalArgumentException.class, () -> inputValidator.convertToInt(input));
   }
 }

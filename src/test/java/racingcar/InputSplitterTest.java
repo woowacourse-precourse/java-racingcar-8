@@ -1,21 +1,19 @@
 package racingcar;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.List;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class InputViewTest {
+class InputSplitterTest {
 
   @Test
   @DisplayName("문자열 파싱 확인")
   void readCarNames(){
     String input = "pobi,woni,jun";
-    InputView inputView = new InputView();
+    InputSplitter inputSplitter = new InputSplitter();
 
-    List<String> strings = inputView.readCarNames(input);
+    List<String> strings = inputSplitter.readCarNames(input);
     Assertions.assertThat(strings).containsExactly("pobi", "woni", "jun");
   }
 }

@@ -2,7 +2,7 @@ package racingcar;
 
 import java.util.*;
 
-public class Validator {
+public class InputValidator {
 
   public static final int MAX_NAME_LENGTH = 5;
   public static final String ERROR_EMPTY_NAME = "자동차 이름은 공백일 수 없습니다.";

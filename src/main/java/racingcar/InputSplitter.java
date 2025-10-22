@@ -3,7 +3,7 @@ package racingcar;
 import java.util.ArrayList;
 import java.util.List;
 
-public class InputView {
+public class InputSplitter {
 
 
   public List<String> readCarNames(String input){

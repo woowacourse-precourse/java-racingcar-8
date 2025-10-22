@@ -15,12 +15,12 @@ public class RacingCarTest {
     int tryCnt = 2;
 
     //1.입력값을 파싱한다.
-    InputView inputView = new InputView();
-    List<String> carNames = inputView.readCarNames(input);
+    InputSplitter inputSplitter = new InputSplitter();
+    List<String> carNames = inputSplitter.readCarNames(input);
 
     //2.입력값을 검증한다.
-    Validator validator = new Validator();
-    validator.validateCarNames(carNames);
+    InputValidator inputValidator = new InputValidator();
+    inputValidator.validateCarNames(carNames);
 
     //3.자동차 객체를 생성한다.
     List<Car> carList = new ArrayList<>();
