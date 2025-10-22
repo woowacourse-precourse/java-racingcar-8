@@ -5,20 +5,30 @@ import java.util.function.Predicate;
 import racingcar.common.ClientRouter;
 import racingcar.common.RouterName;
 
-public class SaveTask extends TaskTemplate{
+public class SaveTask implements TaskRunnable{
+    private final CustomConsole reader;
+    private final ClientRouter router;
+
     private final static String START_MESSAGE = "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)";
 
     public SaveTask(CustomConsole reader, ClientRouter router) {
-        super(reader, router);
+        this.reader = reader;
+        this.router = router;
+    }
+    @Override
+    public void run() {
+        printStartStatement();
+        String readLine = reader.readLine();
+        validate(readLine);
+
+        printResult(readLine);
     }
 
-    @Override
-    protected void printStartStatement() {
+    private void printStartStatement() {
         System.out.println(START_MESSAGE);
     }
 
-    @Override
-    protected void validate(String readLine) {
+    private void validate(String readLine) {
         if(readLine==null||readLine.isBlank()) {
             throw new IllegalArgumentException("read line is null or blank");
         }
@@ -35,9 +45,7 @@ public class SaveTask extends TaskTemplate{
         if(carNames.length!= Arrays.stream(carNames).distinct().count())
             throw new IllegalArgumentException("차이름이 중복되었습니다.");
     }
-
-    @Override
-    protected void printResult(String readLine) {
-        getRouter().getResponse(RouterName.SAVE,readLine, Void.class);
+    private void printResult(String readLine) {
+        this.router.getResponse(RouterName.SAVE,readLine, Void.class);
     }
 }

@@ -56,7 +56,7 @@ class SaveTaskSpyTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    TaskTemplate getTask(String readLine) {
+    TaskRunnable getTask(String readLine) {
         return new SaveTask(new CustomConsole(){
             @Override
             public String readLine() {
