@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import racingcar.util.RandomNumberGenerator;
+
 public class Car {
     private final String name;
     private int position;
@@ -11,7 +13,9 @@ public class Car {
     }
 
     public void move() {
-        this.position++;
+        if (RandomNumberGenerator.generate() >= 4) {
+            this.position++;
+        }
     }
 
     public String getName() {
