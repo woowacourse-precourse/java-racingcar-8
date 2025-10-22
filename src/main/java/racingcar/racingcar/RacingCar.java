@@ -8,21 +8,29 @@ import racingcar.movestrategy.MoveStrategy;
  */
 public class RacingCar {
 
-    private String name;
+    private final String name;
 
-    private MoveStrategy moveStrategy;
+    private final MoveStrategy moveStrategy;
 
-    private int move_cnt;
+    private int moveCnt;
 
     public RacingCar(String name, MoveStrategy moveStrategy) {
         this.name = name;
         this.moveStrategy = moveStrategy;
-        this.move_cnt = 0;
+        this.moveCnt = 0;
     }
 
     public void move() {
         if (moveStrategy.isMovable())
-            this.move_cnt += 1;
+            this.moveCnt += 1;
+    }
+
+    public void printMoveCnt(){
+        System.out.print(name + ": ");
+        for(int i = 0; i< moveCnt; i++){
+            System.out.print('-');
+        }
+        System.out.println();
     }
 
 }
