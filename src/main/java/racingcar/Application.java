@@ -11,7 +11,7 @@ public class Application {
         String input = Console.readLine();
         List<String> carNames = Arrays.stream(input.split(","))
                 .map(String::trim)
-                .peek(Application::validateCarName)
+                .peek(Application::validateCarNameLength)
                 .toList();
 
         System.out.println("시도할 횟수는 몇 회인가요?");
@@ -24,7 +24,7 @@ public class Application {
         System.out.println(attemptCount);
     }
 
-    private static void validateCarName(String name) {
+    private static void validateCarNameLength(String name) {
         if (name.isEmpty() || name.length() > 5) {
             throw new IllegalArgumentException("[ERROR] 자동차 이름은 1~5자여야 합니다. (입력한 자동차 이름: " + name + ")");
         }
