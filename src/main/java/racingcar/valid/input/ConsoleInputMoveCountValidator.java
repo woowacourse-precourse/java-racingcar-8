@@ -1,6 +1,9 @@
 package racingcar.valid.input;
 
-public class ConsoleInputMoveCountValidator {
+public class ConsoleInputMoveCountValidator implements ConsoleValider{
+
+    private static final int MAX_RANGE = 1001;
+    private static final int MIN_RANGE = 0;
 
     public void valid(String consoleInput) {
 
@@ -10,11 +13,11 @@ public class ConsoleInputMoveCountValidator {
     }
 
     private void moveRangeValid(int moveCount) {
-        if (moveCount <= 0) {
+        if (moveCount <= MIN_RANGE) {
             throw new IllegalArgumentException("움직일 범위는 1 이상이여야 합니다.");
         }
 
-        if (moveCount >= 1001) {
+        if (moveCount >= MAX_RANGE) {
             throw new IllegalArgumentException("움직일 범위는 1000 이하이여야 합니다.");
         }
     }
