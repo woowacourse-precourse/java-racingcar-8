@@ -5,11 +5,13 @@ import java.util.List;
 
 public class CarNameParser {
 
+    private static final String delimiter = ",";
+
     private CarNameParser() {}
 
-    public static List<String> parse(String carNames) {
-        String[] tokens = carNames.split(",");
-        return Arrays.stream(tokens)
+    public static List<String> parse(String input) {
+        String[] carNames = input.split(delimiter);
+        return Arrays.stream(carNames)
                 .toList();
     }
 }
