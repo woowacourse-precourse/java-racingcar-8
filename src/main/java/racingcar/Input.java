@@ -11,9 +11,9 @@ public class Input {
         return cars;
     }
 
-    public static int inputTimes() {
+    public static String inputTimes() {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int n = Integer.parseInt(Console.readLine());
+        String n = Console.readLine();
         return n;
     }
 }
