@@ -4,7 +4,7 @@ import java.util.List;
 import racingcar.dto.CarDto;
 import racingcar.model.Cars;
 import racingcar.model.ForwardDecider;
-import racingcar.model.InputParser;
+import racingcar.model.InputSplitter;
 import racingcar.model.Racing;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -12,18 +12,18 @@ import racingcar.view.OutputView;
 public class RaceController {
     private final InputView inputView;
     private final OutputView outputView;
-    private final InputParser inputParser;
+    private final InputSplitter inputSplitter;
     private final ForwardDecider forwardDecider;
 
     public RaceController(
             InputView inputView,
             OutputView outputView,
-            InputParser inputParser,
+            InputSplitter inputSplitter,
             ForwardDecider forwardDecider
     ) {
         this.inputView = inputView;
         this.outputView = outputView;
-        this.inputParser = inputParser;
+        this.inputSplitter = inputSplitter;
         this.forwardDecider = forwardDecider;
     }
 
@@ -58,7 +58,7 @@ public class RaceController {
         outputView.printCarNameGuide();
         String carNamesInput = inputView.readCarNames();
 
-        return inputParser.parseCarNames(carNamesInput);
+        return inputSplitter.splitCarNames(carNamesInput);
     }
 
     private int getForwardCount() {

@@ -4,8 +4,8 @@ import racingcar.controller.RaceController;
 import racingcar.model.DelimiterProvider;
 import racingcar.model.DelimiterProviderImpl;
 import racingcar.model.ForwardDecider;
-import racingcar.model.InputParser;
-import racingcar.model.InputParserImpl;
+import racingcar.model.InputSplitter;
+import racingcar.model.InputSplitterImpl;
 import racingcar.model.RandomForwardDecider;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -18,7 +18,7 @@ public class RaceConfig {
     private static final int FORWARD_DECIDE_LEAST_TO_FORWARD = 4;
 
     private final DelimiterProvider delimiterProvider = new DelimiterProviderImpl();
-    private final InputParser inputParser = new InputParserImpl(delimiterProvider);
+    private final InputSplitter inputSplitter = new InputSplitterImpl(delimiterProvider);
     private final ForwardDecider forwardDecider = new RandomForwardDecider(
             FORWARD_DECIDE_LOWER_BOUND,
             FORWARD_DECIDE_UPPER_BOUND,
@@ -30,7 +30,7 @@ public class RaceConfig {
     private final RaceController raceController = new RaceController(
             inputView,
             outputView,
-            inputParser,
+            inputSplitter,
             forwardDecider
     );
 

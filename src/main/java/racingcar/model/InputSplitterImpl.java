@@ -3,17 +3,17 @@ package racingcar.model;
 import java.util.Arrays;
 import java.util.List;
 
-public class InputParserImpl implements InputParser {
+public class InputSplitterImpl implements InputSplitter {
     private final DelimiterProvider delimiterProvider;
 
-    public InputParserImpl(
+    public InputSplitterImpl(
             DelimiterProvider delimiterProvider
     ) {
         this.delimiterProvider = delimiterProvider;
     }
 
     @Override
-    public List<String> parseCarNames(String rawInput) {
+    public List<String> splitCarNames(String rawInput) {
         Delimiter delimiter = delimiterProvider.nameDelimiter();
 
         String[] splitInput = rawInput.split(delimiter.getValue());
