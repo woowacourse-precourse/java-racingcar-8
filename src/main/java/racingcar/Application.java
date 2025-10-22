@@ -35,5 +35,15 @@ public class Application {
 
             System.out.println(result.toString());
         }
+        Collections.sort(cars);
+        int maxPosition = cars.getFirst().getPosition();
+        List<String> winners = new ArrayList<>();
+        for(Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            } else {
+                break;
+            }
+        }
     }
 }
