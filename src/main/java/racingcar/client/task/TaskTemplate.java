@@ -19,9 +19,9 @@ public abstract class TaskTemplate implements TaskRunnable {
 
         printResult(readLine);
     }
-    protected abstract void printStartStatement();
-    protected abstract void validate(String readLine);
-    protected abstract void printResult(String readLine);
+    protected void printStartStatement(){}
+    protected void validate(String readLine){}
+    protected void printResult(String readLine){}
 
     protected String readLine(){
         return reader.readLine();
