@@ -8,7 +8,7 @@ public class RacingCarTest {
     @Test
     public void 움직이면_위치가_변해야_한다() {
         // give
-        MoveStrategy strategy = new FixedMoveStrategy();
+        MoveStrategy strategy = new FixedMoveStrategy(true);
         RacingCar rc = RacingCar.from("car1", strategy);
 
         // when
