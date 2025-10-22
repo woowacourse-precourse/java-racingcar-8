@@ -27,6 +27,7 @@ public class Cars {
                 .map(car -> new Snapshot(car.name(), car.moveCount()))
                 .toList();
     }
+
     public List<String> winners() {
         int maxCount = cars.stream().mapToInt(Car::moveCount).max().orElse(0);
         return cars.stream()
@@ -35,7 +36,7 @@ public class Cars {
                 .toList();
     }
 
-    public void duplicateValidate(List<Car> cars) {
+    private void duplicateValidate(List<Car> cars) {
         Set<Car> duplicateExceptedCars = new HashSet<>(cars);
         if (duplicateExceptedCars.size() != cars.size()) {
             throw new IllegalArgumentException(ErrorMessages.CAR_NAME_DUPLICATE_ERROR.formatObject());

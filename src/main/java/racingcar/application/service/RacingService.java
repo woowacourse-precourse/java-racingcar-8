@@ -20,6 +20,6 @@ public class RacingService implements RacingUseCase {
 
     @Override
     public RaceResult process(Cars cars, TryCount tryCount) {
-        return racingProcess.process(cars, tryCount.getCount(), movePolicy, moveGenerator::generate);
+        return racingProcess.process(cars, tryCount, movePolicy, moveGenerator::generate);
     }
 }

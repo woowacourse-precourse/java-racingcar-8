@@ -19,8 +19,10 @@ public class TryCount {
         }
     }
 
-    public int getCount() {
-        return count;
+    public void repeat(Runnable task) {
+        for (int i = 0; i < count; i++) {
+            task.run();
+        }
     }
 
     private void naturalNumberValidate(int count) {
