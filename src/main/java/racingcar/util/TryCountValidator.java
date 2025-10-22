@@ -1,4 +1,4 @@
-package racingcar.domain;
+package racingcar.util;
 
 public final class TryCountValidator {
 
@@ -14,13 +14,14 @@ public final class TryCountValidator {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("시도 횟수는 숫자로만 입력해야 합니다.");
+            Error.TRY_COUNT_NOT_A_NUMBER.throwException();
+            return 0;
         }
     }
 
     private static void validateIsPositive(int count) {
         if (count <= 0) {
-            throw new IllegalArgumentException("시도 횟수는 0보다 커야 합니다.");
+            Error.TRY_COUNT_NOT_POSITIVE.throwException();
         }
     }
 }
