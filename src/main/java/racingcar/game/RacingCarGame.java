@@ -1,7 +1,9 @@
-package racingcar;
+package racingcar.game;
 
 import java.util.ArrayList;
 import java.util.List;
+import racingcar.car.Car;
+import racingcar.util.RandomNumberGenerator;
 import racingcar.view.OutputView;
 
 public class RacingCarGame {

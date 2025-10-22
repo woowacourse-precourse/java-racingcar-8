@@ -1,6 +1,10 @@
-package racingcar;
+package racingcar.application;
 
 import java.util.List;
+import racingcar.car.Car;
+import racingcar.game.RacingCarGame;
+import racingcar.service.CarNameParser;
+import racingcar.service.RacingCarFactory;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
