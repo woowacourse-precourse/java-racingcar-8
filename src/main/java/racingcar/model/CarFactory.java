@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class CarFactory {
-    public static List<Car> create(UserRequest request) {
+    public static List<Car> create(RacingRequest request) {
         String carNames = request.carNames();
         String[] carNameArray = carNames.split(",");
 
