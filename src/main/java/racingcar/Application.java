@@ -10,7 +10,9 @@ public class Application {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String input = Console.readLine();
         List<String> carNames = Arrays.stream(input.split(","))
-                .map(String::trim).toList();
+                .map(String::trim)
+                .peek(Application::validateCarName)
+                .toList();
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         int attemptCount = Integer.parseInt(Console.readLine());
@@ -20,5 +22,11 @@ public class Application {
 
         System.out.println(carNames);
         System.out.println(attemptCount);
+    }
+
+    private static void validateCarName(String name) {
+        if (name.isEmpty() || name.length() > 5) {
+            throw new IllegalArgumentException("[ERROR] 자동차 이름은 1~5자여야 합니다. (입력한 자동차 이름: " + name + ")");
+        }
     }
 }
