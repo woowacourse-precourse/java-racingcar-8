@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class GameRule {
     private static final int MAX_NAME_LENGTH = 5;
 
@@ -23,5 +25,9 @@ public class GameRule {
         }
 
         return rounds;
+    }
+
+    public boolean canMove() {
+        return Randoms.pickNumberInRange(0, 9) >= 4;
     }
 }
