@@ -3,7 +3,7 @@ package racingcar.app;
 import java.util.List;
 import racingcar.domain.Car;
 import racingcar.domain.Game;
-import racingcar.io.ConsoleIO;
+import racingcar.io.IOAdaptor;
 import racingcar.io.input.InputParser;
 import racingcar.io.input.InputValidator;
 import racingcar.io.output.OutputPresenter;
@@ -16,7 +16,7 @@ public class RacingProcessor {
     public static final String TRIES_INPUT_PROMPT = "시도할 회수는 몇 회인가요?";
 
     public static void run(
-            ConsoleIO io,
+            IOAdaptor io,
             NumberGenerator numberGenerator,
             MovePolicy movePolicy
     ) {

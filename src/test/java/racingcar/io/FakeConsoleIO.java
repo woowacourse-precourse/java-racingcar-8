@@ -3,7 +3,8 @@ package racingcar.io;
 import java.util.LinkedList;
 import java.util.Queue;
 
-public class FakeConsoleIO extends ConsoleIO {
+public class FakeConsoleIO implements IOAdaptor {
+
     private final Queue<String> inputs = new LinkedList<>();
     private final StringBuilder output = new StringBuilder();
 
