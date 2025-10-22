@@ -1,0 +1,51 @@
+package racingcar.domain;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class TryCountValidatorTest {
+
+    @Test
+    @DisplayName("유효한 숫자(1 이상)를 입력하면 예외가 발생하지 않는다.")
+    void validateTryCount_success() {
+        // when & then
+        assertThatCode(() -> TryCountValidator.validateTryCount("5"))
+                .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("유효한 숫자(1 이상)를 입력하면 해당 숫자를 반환한다.")
+    void validateTryCount_return_value() {
+        // when
+        int count = TryCountValidator.validateTryCount("3");
+
+        // then
+        assertThat(count).isEqualTo(3);
+    }
+
+    @ParameterizedTest
+    @DisplayName("숫자 외의 문자를 입력하면 IllegalArgumentException을 던진다.")
+    @ValueSource(strings = {"a", " ", "1a", ""})
+    void validateTryCount_not_a_number(String input) {
+        // when & then
+        assertThatThrownBy(() -> TryCountValidator.validateTryCount(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("숫자로만 입력해야 합니다.");
+    }
+
+    @ParameterizedTest
+    @DisplayName("0 이하의 숫자를 입력하면 IllegalArgumentException을 던진다.")
+    @ValueSource(strings = {"0", "-1", "-100"})
+    void validateTryCount_zero_or_negative(String input) {
+        // when & then
+        assertThatThrownBy(() -> TryCountValidator.validateTryCount(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("0보다 커야 합니다.");
+    }
+}
