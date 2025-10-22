@@ -9,7 +9,7 @@ public class Car {
     this.name = name;
   }
 
-  public void run(int number) {
+  public void move(int number) {
     if (number >= 4) {
       forwardCount++;
     }
