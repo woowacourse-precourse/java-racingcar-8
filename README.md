@@ -143,3 +143,324 @@ jun : -----
     - Visual Studio Code : Shift+Alt+F
 17. Java에서 제공하는 API를 적극 활용한다
 18. 배열 대신 컬렉션을 사용한다
+
+## 프로젝트 구조
+```text
+    java-racingcar-8/
+    ├── src/main/java/racingcar/
+    │   ├── Application.java
+    │   ├── controller/
+    │   │   └── RacingController.java
+    │   ├── model/
+    │   │   ├── Racer.java
+    │   │   └── RandomGenerator.java
+    │   └── view/
+    │       ├── Input.java
+    │       ├── Output.java
+    │       ├── Validator.java
+    │       ├── Message.java
+    │       └── ErrorMessage.java
+```
+## 함수 기능 소개
+### Application 클래스
+
+|메서드|기능|접근제어자|반환타입|매개변수|
+|---|---|---|---|---|
+|main()|프로그램 진입점, RacingController 실행|public static|void|String[]|
+
+---
+
+### RacingController 클래스
+
+|메서드|기능|접근제어자|반환타입|매개변수|
+|---|---|---|---|---|
+|run()|게임 전체 흐름 제어 (입력→실행→출력)|public|void|-|
+|makeArray()|이름 문자열 배열을 Racer 객체 배열로 변환|private|Racer[]|String[]|
+|situation()|게임 진행 (n회 반복, 랜덤 생성, 이동, 출력)|private|void|Racer[], int|
+|moveRacer()|랜덤값 4 이상인 경주차들 전진|private|void|Racer[], int[]|
+|findMaxPosition()|경주차 중 최대 위치값 찾기|private|int|Racer[]|
+|findWinner()|최대 위치의 경주차 이름들 반환|private|String[]|Racer[]|
+
+---
+
+### Racer 클래스 (Model)
+
+|메서드|기능|접근제어자|반환타입|매개변수|
+|---|---|---|---|---|
+|Racer()|생성자, 이름 설정 및 위치 0 초기화|public|-|String|
+|move()|현재 위치 1 증가|public|void|-|
+|getName()|경주차 이름 반환|public|String|-|
+|getStatus()|경주차 현재 위치 반환|public|int|-|
+
+---
+
+### RandomGenerator 클래스 (Model)
+
+|메서드|기능|접근제어자|반환타입|매개변수|
+|---|---|---|---|---|
+|returnArray()|0~9 사이 랜덤 숫자 배열 생성|public|int[]|int|
+
+---
+
+### Input 클래스 (View)
+
+|메서드|기능|접근제어자|반환타입|매개변수|
+|---|---|---|---|---|
+|readLine()|Console에서 입력 받기, 예외 처리|private|String|-|
+|Number()|시도 횟수 입력 및 검증 (숫자, 음수)|public|int|-|
+|UserName()|경주차 이름 입력 및 검증 (빈 문자열, 길이, 중복)|public|String[]|-|
+
+---
+
+### Output 클래스 (View)
+
+|메서드|기능|접근제어자|반환타입|매개변수|
+|---|---|---|---|---|
+|init()|경주차 이름 입력 안내 메시지 출력|public|void|-|
+|askFrequency()|시도 횟수 입력 안내 메시지 출력|public|void|-|
+|runResult()|"실행 결과" 메시지 출력|public|void|-|
+|situation()|각 경주차의 현재 위치 출력|public|void|Racer[]|
+|printWinner()|최종 우승자 출력|public|void|String[]|
+
+---
+
+### Validator 클래스 (View)
+
+|메서드|기능|접근제어자|반환타입|매개변수|
+|---|---|---|---|---|
+|parseNumber()|문자열을 정수로 변환, 예외 처리|public|int|String|
+|hasEmptyString()|배열 내 빈 문자열 검증|public|boolean|String[]|
+|EmptyString()|단일 문자열이 비어있는지 검증|private|boolean|String|
+|underFive()|배열 내 모든 문자열 길이 5 이하 검증|public|boolean|String[]|
+|checkUnderFive()|단일 문자열 길이 5 이하 검증|private|boolean|String|
+|isNegative()|숫자가 음수인지 검증|public|boolean|int|
+|duplicationName()|이름 중복 검증 (HashSet 사용)|public|boolean|String[]|
+
+---
+
+### Message 클래스 (Enum)
+
+|상수|값|용도|
+|---|---|---|
+|COLON|" : "|출력 포맷용 구분자|
+|HYPHEN|"-"|경주차 위치 표시|
+|WINNER|"최종 우승자"|우승자 출력 레이블|
+|INIT|"경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)"|이름 입력 안내|
+|FREQUNENCY|"시도할 횟수는 몇 회인가요?"|횟수 입력 안내|
+|RUNRESULT|"실행 결과"|실행 결과 헤더|
+
+---
+
+### ErrorMessage 클래스 (Enum)
+
+|상수|값|용도|
+|---|---|---|
+|ERROR|"[ERROR]"|에러 메시지 접두사|
+|NOINPUT|"입력을 받지 못했습니다."|입력 없음 에러|
+|EMPTYSTRING|"이름이 빈 문자열 일 수 없습니다."|빈 문자열 에러|
+|NEGATIVE|"입력이 음수 입니다."|음수 입력 에러|
+|DUPLICATION|"경주차의 이름이 중복되었습니다."|이름 중복 에러|
+|UNDERFIVE|"이름은 다섯 글자 이하여야 합니다."|길이 초과 에러|
+|NOTNUMBER|"숫자가 아닙니다."|숫자 형식 에러|
+
+## 다이어그램
+### 플로우 차트
+```mermaid
+flowchart TD
+    Start([프로그램 시작]) --> Init[경주차 이름 입력]
+    Init --> emptyString{빈 문자열 검증}
+
+    emptyString -->|성공| underFive{5글자 이하인지 검증}
+    emptyString -->|실패| Error
+
+    underFive-->|성공| duplication{중복 이름 검사}
+    underFive-->|실패| Error
+
+    duplication-->|성공| frequnency[횟수 입력]
+    duplication-->|실패| Error
+
+
+    frequnency --> Parse{입력이 숫자인지 검증}
+
+    Parse -->|성공| Negative{음수인지 검증}
+    Parse -->|실패| Error
+
+    Negative -->|성공| makeArray[배열 생성]
+    Negative -->|실패| Error[에러 처리]
+    
+    makeArray --> situation[게임 진행]
+    situation --> chosseWinner[우승자 선별]
+    chosseWinner--> Winner[우승자 출력]
+    Winner --> End([종료])
+```
+### 클래스 다이어그램
+```mermaid
+classDiagram
+    Application --> RacingController
+    RacingController --> Input
+    RacingController --> Output
+    RacingController --> RandomGenerator
+    RacingController --> Racer
+    Input --> Validator
+    
+    class Application {
+        +void main()
+    }
+    
+    class RacingController {
+        -Input input
+        -Output output
+        -RandomGenerator randomGenerator
+        +void run()
+        -Racer[] makeArray(String[])
+        -void situation(Racer[], int)
+        -void moveRacer(Racer[], int[])
+        -int findMaxPosition(Racer[])
+        -String[] findWinner(Racer[])
+    }
+
+    class Input{
+        -Validator validator
+        -String readLine()
+        +int Number()
+        +String[] UserName()
+    }
+
+    class Validator{
+        +int parseNumber(String)
+        +boolean hasEmptyString(String[])
+        -boolean EmptyString(String)
+        +boolean underFive(String[])
+        -boolean checkUnderFive(String)
+        +boolean isNegative(int)
+        +boolean duplicationName(String[])
+    }
+
+    class Output{
+        +void init()
+        +void askFrequnency()
+        +void runResult()
+        +void situation(Racer[])
+        +void printWinner(String[])
+    }
+
+    class RandomGenerator{
+        +int[] returnArray(int)
+    }
+
+    class Racer{
+        -String name
+        -int status
+        +Racer(String)
+        +void move()
+        +String getName()
+        +int getStatus()
+    }
+```
+
+## 시퀀스 다이어그램
+```mermaid
+sequenceDiagram
+    actor User
+    participant Application
+    participant RacingController
+    participant Input
+    participant Validator
+    participant Output
+    participant RandomGenerator
+    participant Racer
+
+    User->>Application: 프로그램 실행
+    Application->>RacingController: run()
+    
+    Note over RacingController,Output: 경주차 이름 입력 단계
+    RacingController->>Output: init()
+    Output->>User: "경주할 자동차 이름을 입력하세요"
+    User->>Input: "pobi,woni,jun"
+    Input->>Input: readLine()
+    Input->>Validator: hasEmptyString(String[])
+    alt 빈 문자열 존재
+        Validator-->>Input: IllegalArgumentException
+        Input-->>User: [ERROR] 이름이 빈 문자열
+    end
+    Input->>Validator: underFive(String[])
+    alt 5자 초과
+        Validator-->>Input: IllegalArgumentException
+        Input-->>User: [ERROR] 5자 초과
+    end
+    Input->>Validator: duplicationName(String[])
+    alt 중복 존재
+        Validator-->>Input: IllegalArgumentException
+        Input-->>User: [ERROR] 중복
+    end
+    Input-->>RacingController: String[] names
+    
+    Note over RacingController,Output: 시도 횟수 입력 단계
+    RacingController->>Output: askFrequency()
+    Output->>User: "시도할 횟수는 몇 회인가요?"
+    User->>Input: "5"
+    Input->>Input: readLine()
+    Input->>Validator: parseNumber(String)
+    alt 숫자가 아님
+        Validator-->>Input: IllegalArgumentException
+        Input-->>User: [ERROR] 숫자가 아님
+    end
+    Input->>Validator: isNegative(int)
+    alt 음수
+        Validator-->>Input: IllegalArgumentException
+        Input-->>User: [ERROR] 음수
+    end
+    Input-->>RacingController: int frequency
+    
+    Note over RacingController,Racer: 게임 준비
+    RacingController->>Output: runResult()
+    Output->>User: "실행 결과"
+    RacingController->>RacingController: makeArray(String[])
+    loop 각 이름마다
+        RacingController->>Racer: new Racer(name)
+        Racer-->>RacingController: Racer 객체
+    end
+    
+    Note over RacingController,Racer: 게임 진행
+    RacingController->>RacingController: situation(Racer[], int)
+    loop frequency 횟수만큼
+        RacingController->>RandomGenerator: returnArray(length)
+        RandomGenerator-->>RacingController: int[] randomValues
+        RacingController->>RacingController: moveRacer(Racer[], int[])
+        loop 각 경주차마다
+            alt randomValue >= 4
+                RacingController->>Racer: move()
+                Racer->>Racer: status++
+            end
+        end
+        RacingController->>Output: situation(Racer[])
+        loop 각 경주차마다
+            Output->>Racer: getName()
+            Racer-->>Output: String name
+            Output->>Racer: getStatus()
+            Racer-->>Output: int status
+            Output->>User: "name : ---"
+        end
+        Output->>User: (빈 줄)
+    end
+    
+    Note over RacingController,Output: 우승자 결정
+    RacingController->>RacingController: findWinner(Racer[])
+    RacingController->>RacingController: findMaxPosition(Racer[])
+    loop 각 경주차마다
+        RacingController->>Racer: getStatus()
+        Racer-->>RacingController: int status
+    end
+    RacingController->>RacingController: 최댓값과 같은 경주차 수집
+    loop 각 경주차마다
+        alt status == maxPosition
+            RacingController->>Racer: getName()
+            Racer-->>RacingController: String name
+        end
+    end
+    RacingController->>Output: printWinner(String[])
+    Output->>User: "최종 우승자 : pobi, jun"
+    
+    RacingController-->>Application: 종료
+    Application-->>User: 프로그램 종료
+```
