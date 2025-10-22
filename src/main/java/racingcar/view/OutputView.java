@@ -13,4 +13,6 @@ public interface OutputView {
     void printRaceProgress(List<CarDto> cars);
 
     void printRaceResult(List<String> winnerNames);
+
+    void printEmptyLine();
 }

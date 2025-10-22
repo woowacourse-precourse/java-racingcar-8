@@ -53,6 +53,11 @@ public class RacingOutputView implements OutputView {
         System.out.println(output);
     }
 
+    @Override
+    public void printEmptyLine() {
+        System.out.println();
+    }
+
     private String convertToProgressOutput(CarDto car) {
         return car.name()
                 + PROGRESS_SEPARATOR
