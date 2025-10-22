@@ -1,6 +1,4 @@
-package racingcar.domain.car;
-
-import racingcar.domain.move.MoveStrategy;
+package racingcar.domain;
 
 public class Car {
 
