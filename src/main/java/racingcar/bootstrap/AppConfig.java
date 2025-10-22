@@ -7,7 +7,7 @@ import racingcar.application.service.CreateCarService;
 import racingcar.application.service.RacingService;
 import racingcar.domain.car.MovePolicy;
 import racingcar.domain.car.ThresholdMovePolicy;
-import racingcar.domain.parser.DelimiterParser;
+import racingcar.interfaces.adapter.inbound.DelimiterParser;
 import racingcar.domain.race.service.RacingProcess;
 import racingcar.infrastructure.RandomMoveGenerator;
 import racingcar.interfaces.adapter.inbound.ConsoleRequestReader;

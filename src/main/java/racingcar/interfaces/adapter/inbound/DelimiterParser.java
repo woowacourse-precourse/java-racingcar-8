@@ -1,4 +1,4 @@
-package racingcar.domain.parser;
+package racingcar.interfaces.adapter.inbound;
 
 import java.util.Arrays;
 import java.util.List;

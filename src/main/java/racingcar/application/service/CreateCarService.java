@@ -3,7 +3,7 @@ package racingcar.application.service;
 import racingcar.application.port.inbound.CreateCarUseCase;
 import racingcar.domain.car.Car;
 import racingcar.domain.car.Cars;
-import racingcar.domain.parser.DelimiterParser;
+import racingcar.interfaces.adapter.inbound.DelimiterParser;
 
 import java.util.stream.Collectors;
 
