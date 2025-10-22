@@ -37,6 +37,21 @@ public class Racing {
         return car;
     }
 
+    public List<Car> getWinners() {
+        int maxCount = getMaxMoveCount();
+
+        return cars.stream()
+                .filter(car -> car.getMoveCount() == maxCount)
+                .toList();
+    }
+
+    private int getMaxMoveCount() {
+        return cars.stream()
+                .mapToInt(Car::getMoveCount)
+                .max()
+                .orElse(0);
+    }
+
     public static Racing fromInput(String names, String round) {
         List<Car> cars = Arrays.stream(names.split(NAME_DELIMITER))
                 .map(name -> new Car(name, 0))
