@@ -40,7 +40,7 @@ public class Game {
     }
 
     // Actual game play
-    private void play(){
+    public void play(){
         //TODO:
         // Actual gameplay
         // save to history hash map
@@ -66,7 +66,7 @@ public class Game {
         int max = Collections.max(winningCounts.entrySet(), Map.Entry.comparingByValue()).getValue();
 
         for(String car: entry) {
-            if (winningCounts.get(car).equals(max)) { //update winners here
+            if (winningCounts.get(car)>=max) { //update winners here
                 winners.add(car);
             }
         }
