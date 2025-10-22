@@ -60,9 +60,13 @@
 - `String getName()`
 - `int getDashStatus()`
 ### class Racing
+- `int nowTurn`
 - `int lastTurn`
+- `List<Car> cars`
 - `void validateLastTurn()`
+- `int getNowTurn()`
 - `int getLastTurn()`
+- `List<Car> getCars()`
 
 ## MVC 패턴
 
