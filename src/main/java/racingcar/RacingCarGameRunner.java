@@ -15,6 +15,7 @@ public class RacingCarGameRunner {
         Integer trialCount = InputView.getTrialCount();
         List<Car> cars = racingCarFactory.initializeCars(carNames);
         RacingCarGame racingCarGame = new RacingCarGame(cars);
+        OutputView.printRacingStartMessage();
         racingCarGame.executeRace(trialCount);
 
         List<String> winners = racingCarGame.findWinners();
