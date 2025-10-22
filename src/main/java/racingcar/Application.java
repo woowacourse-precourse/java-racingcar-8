@@ -1,5 +1,10 @@
 package racingcar;
 
+import racingcar.controller.RacingCar;
+import racingcar.util.InputValidator;
+import racingcar.view.InputSplitter;
+import racingcar.view.ResultFormatter;
+
 public class Application {
 
   public static void main(String[] args) {

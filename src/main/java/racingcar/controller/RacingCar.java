@@ -1,9 +1,13 @@
-package racingcar;
+package racingcar.controller;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
+import racingcar.model.Car;
+import racingcar.util.InputValidator;
+import racingcar.view.InputSplitter;
+import racingcar.view.ResultFormatter;
 
 public class RacingCar {
 

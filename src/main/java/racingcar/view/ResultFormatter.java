@@ -1,7 +1,8 @@
-package racingcar;
+package racingcar.view;
 
 import java.util.ArrayList;
 import java.util.List;
+import racingcar.model.Car;
 
 public class ResultFormatter {
 

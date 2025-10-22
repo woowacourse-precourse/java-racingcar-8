@@ -1,6 +1,4 @@
-package racingcar;
-
-import camp.nextstep.edu.missionutils.Randoms;
+package racingcar.model;
 
 public class Car {
 
