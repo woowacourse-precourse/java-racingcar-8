@@ -3,20 +3,20 @@ package racingcar.controller;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import racingcar.domain.car.Car;
-import racingcar.domain.car.Cars;
-import racingcar.domain.move.Drive;
-import racingcar.domain.validate.CarDriverNameValidator;
-import racingcar.domain.validate.TryCountValidator;
+import racingcar.domain.Car;
+import racingcar.domain.Cars;
+import racingcar.domain.Drive;
+import racingcar.util.CarDriverNameValidator;
+import racingcar.util.TryCountValidator;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
-public class RacingCarController {
+public class RacingController {
 
     private final InputView inputView;
     private final OutputView outputView;
 
-    public RacingCarController() {
+    public RacingController() {
         this.inputView = new InputView();
         this.outputView = new OutputView();
     }
