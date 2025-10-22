@@ -4,6 +4,7 @@ import racingcar.Model.Car;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 public class OutputView {
     public static void printMoveStatus(Car car) {
@@ -26,6 +27,11 @@ public class OutputView {
         }
         return winners;
     }
-    public static void printWinners(List<Car> winners) {}
+    public static void printWinners(List<Car> winners) {
+        String names = winners.stream()
+                .map(Car::getName)
+                .collect(Collectors.joining(", "));
+        System.out.println("최종 우승자 : " + names);
+    }
 
 }
