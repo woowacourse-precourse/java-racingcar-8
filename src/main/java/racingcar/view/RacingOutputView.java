@@ -42,6 +42,8 @@ public class RacingOutputView implements OutputView {
             String output = convertToProgressOutput(car);
             System.out.println(output);
         }
+
+        System.out.println();
     }
 
     @Override
