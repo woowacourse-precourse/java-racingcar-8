@@ -2,14 +2,28 @@ package racingcar.view;
 
 import java.util.List;
 import racingcar.dto.CarDto;
+import racingcar.model.Delimiter;
+import racingcar.model.DelimiterProvider;
 
 public class RacingOutputView implements OutputView {
     private static final String PROGRESS_SEPARATOR = " : ";
     private static final String FORWARD_INDICATOR = "-";
 
+    private final DelimiterProvider delimiterProvider;
+
+    public RacingOutputView(DelimiterProvider delimiterProvider) {
+        this.delimiterProvider = delimiterProvider;
+    }
+
     @Override
     public void printCarNameGuide() {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        Delimiter delimiter = delimiterProvider.nameDelimiter();
+
+        System.out.printf(
+                "경주할 자동차 이름을 입력하세요.(이름은 %s(%s) 기준으로 구분)\n",
+                delimiter.getName(),
+                delimiter.getValue()
+        );
     }
 
     @Override
