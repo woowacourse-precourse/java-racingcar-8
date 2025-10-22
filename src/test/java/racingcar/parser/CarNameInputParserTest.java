@@ -12,8 +12,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CarNameInputParserTest {
 
-    private final CarNameInputParser carNameInputParser = new CarNameInputParser();
-
     private List<String> names = new ArrayList<>();
 
     @BeforeEach
@@ -28,7 +26,7 @@ class CarNameInputParserTest {
         String input = "car1,car2,car3,car4";
 
         // when
-        names = carNameInputParser.defaultParser(input);
+        names = CarNameInputParser.defaultParser(input);
 
         // then
         Assertions.assertThat(names)
@@ -43,7 +41,7 @@ class CarNameInputParserTest {
         String input = "   car1   ,   car2   ,   car3   , car 4";
 
         // when
-        names = carNameInputParser.defaultParser(input);
+        names = CarNameInputParser.defaultParser(input);
 
         // then
         Assertions.assertThat(names)
