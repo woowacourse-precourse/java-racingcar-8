@@ -22,30 +22,46 @@ public class RacingController {
         String carNames = inputView.readCarNames();
         Integer attempts = inputView.readAttempts();
 
-        List<String> carNameList = CarNameParser.parse(carNames);
-
-        List<Car> carList = carNameList.stream()
-                .map(Car::new)
-                .toList();
+        List<Car> carList = createCarList(carNames);
 
         outputView.showRacingResultTitle();
+        playRacing(carList, attempts);
+
+        Integer maxForwardCount = findMaxForwardCount(carList);
+        List<String> winnerList = findWinners(carList, maxForwardCount);
+
+        outputView.showRacingWinner(winnerList);
+    }
+
+    private List<Car> createCarList(String carNames) {
+        List<String> carNameList = CarNameParser.parse(carNames);
+        return carNameList.stream()
+                .map(Car::new)
+                .toList();
+    }
+
+    private void playRacing(List<Car> carList, Integer attempts) {
         for (int i = 0; i < attempts; i++) {
             carList.forEach(Car::forward);
             outputView.showRacingResult(carList);
         }
+    }
 
-        // 우승자 전진 횟수 구하기
-        Car winner = carList.stream()
-                .max(Comparator.comparing(Car::getForwardCount))
+    private Integer findMaxForwardCount(List<Car> carList) {
+        Car firstWinner = carList.stream()
+                .max(compareByForwardCount())
                 .orElseThrow(() -> new IllegalArgumentException("우승자가 존재하지 않습니다."));
-        int maxForwardCount = winner.getForwardCount();
+        return firstWinner.getForwardCount();
+    }
 
-        // 여러 명의 우승자 판별
-        List<String> winnerList = carList.stream()
+    private List<String> findWinners(List<Car> carList, Integer maxForwardCount) {
+        return carList.stream()
                 .filter(car -> car.getForwardCount().equals(maxForwardCount))
                 .map(Car::getName)
                 .toList();
+    }
 
-        outputView.showRacingWinner(winnerList);
+    private static Comparator<Car> compareByForwardCount() {
+        return Comparator.comparing(Car::getForwardCount);
     }
 }
