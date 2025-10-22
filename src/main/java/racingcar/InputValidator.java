@@ -51,8 +51,10 @@ public class InputValidator {
     }
     
     private static void validatePositiveNumber(int number) {
-        if (number <= 0) {
-            throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다.");
+        // Java 21 Switch Expression 활용
+        switch (Integer.signum(number)) {
+            case -1, 0 -> throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다.");
+            case 1 -> { /* 정상적인 양수 */ }
         }
     }
 }
