@@ -6,7 +6,7 @@ import java.util.Objects;
 
 public class Cars {
 
-    public static final String INVALID_SIZE = "자동차가 한 대 이상 필요합니다";
+    private static final String INVALID_SIZE = "자동차가 한 대 이상 필요합니다";
 
     private final List<Car> cars;
 
@@ -15,9 +15,9 @@ public class Cars {
         this.cars = Collections.unmodifiableList(cars);
     }
 
-    public void moveAll(RandomNumber number) {
+    public void moveAll(RandomNumber randomNumber) {
         for (Car car : cars) {
-            car.move(number);
+            car.move(randomNumber);
         }
     }
 
@@ -26,15 +26,14 @@ public class Cars {
             return Collections.emptyList();
         }
 
-        int maxPosition = cars.stream()
-                .mapToInt(Car::getPosition)
-                .max()
-                .orElse(0);
-
         return cars.stream()
-                .filter(car -> car.getPosition() == maxPosition)
+                .filter(car -> car.getPosition() == getMaxPosition())
                 .map(Car::getName)
                 .toList();
+    }
+
+    public List<Car> toList() {
+        return cars;
     }
 
     @Override
@@ -48,6 +47,13 @@ public class Cars {
     @Override
     public int hashCode() {
         return Objects.hashCode(cars);
+    }
+
+    private int getMaxPosition() {
+        return cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
     }
 
     private static void validateSize(List<Car> cars) {
