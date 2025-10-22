@@ -35,11 +35,13 @@ public class RacingGame {
     }
     
     public List<String> findWinners() {
+        // 가장 멀리 간 자동차들을 우승자로 선정
         int maxPosition = findMaxPosition();
         return getWinnerNames(maxPosition);
     }
     
     private int findMaxPosition() {
+        // 모든 자동차 중 최대 이동 거리 찾기
         int maxPosition = 0;
         for (Car car : cars) {
             if (car.getPosition() > maxPosition) {

@@ -18,6 +18,7 @@ public class Car {
     }
     
     private void validateName(String name) {
+        // 자동차 이름은 null, 공백, 5자 초과 불가
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("자동차 이름은 비어있을 수 없습니다.");
         }
@@ -27,6 +28,7 @@ public class Car {
     }
     
     public void move() {
+        // 0~9 랜덤값 중 4 이상이면 전진하는 게임 규칙
         int randomValue = Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
         if (randomValue >= MOVE_THRESHOLD) {
             position++;

@@ -29,6 +29,7 @@ public class Application {
     
     private static void playGameWithOutput(RacingGame game, int raceCount) {
         OutputView.printResultHeader();
+        // 지정된 횟수만큼 라운드를 진행하며 각 라운드 결과 출력
         for (int round = 0; round < raceCount; round++) {
             game.playRound();
             OutputView.printRoundResult(game.getCars());

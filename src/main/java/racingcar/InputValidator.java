@@ -11,6 +11,7 @@ public class InputValidator {
             throw new IllegalArgumentException("자동차 이름은 비어있을 수 없습니다.");
         }
         
+        // 쉼표로 구분된 자동차 이름들을 파싱하고 검증
         List<String> carNames = List.of(input.split(DELIMITER));
         validateCarNames(carNames);
         return carNames;
