@@ -1,6 +1,5 @@
 package racingcar;
 
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -26,5 +25,13 @@ public class CarTest {
     void 자동차_이름의_길이가_6인_경우_예외를_발생시킨다() {
         assertThatThrownBy(() -> new Car("jinjin"))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 자동차는_1만큼_전진한다() {
+        Car car = new Car("test");
+
+        car.addMove();
+        assertThat(car.getMove()).isEqualTo(1);
     }
 }
