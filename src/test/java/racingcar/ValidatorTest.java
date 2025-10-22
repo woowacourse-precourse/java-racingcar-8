@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledIfSystemProperties;
 
 class ValidatorTest {
 
@@ -36,5 +37,13 @@ class ValidatorTest {
 
     Validator validator = new Validator();
     Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateCarNames(nameCollections));
+  }
+
+  @Test
+  @DisplayName("사용자가 입력하는 횟수가 숫자가 맞는지 테스트")
+  void validateNumberFormat(){
+    String input = "eqw";
+    Validator validator = new Validator();
+    Assertions.assertThrows(IllegalArgumentException.class, () -> validator.validateNumberFormat(input));
   }
 }

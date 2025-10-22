@@ -9,6 +9,7 @@ public class Validator {
   public static final String ERROR_INVALID_NAME_LENGTH =
       "자동차 이름은 " + MAX_NAME_LENGTH + "글자를 넘을 수 없습니다.";
   public static final String ERROR_DUPLICATES = "자동차 이름은 중복될 수 없습니다.";
+  public static final String ERROR_NUMBER_FORMAT = "숫자만 입력 가능합니다.";
 
   private void validateDuplicates(List<String> nameCollections) {
     Set<String> duplicationCheck = new HashSet<>();
@@ -36,4 +37,11 @@ public class Validator {
     validateLength(nameCollections);
   }
 
+  public void validateNumberFormat(String input){
+    try {
+      Integer.parseInt(input);
+    }catch (NumberFormatException e){
+      throw new IllegalArgumentException(ERROR_NUMBER_FORMAT);
+    }
+  }
 }
