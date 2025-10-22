@@ -5,20 +5,20 @@ import camp.nextstep.edu.missionutils.Randoms;
 public class Car {
 
     private final String name;
-    // 전진 횟수를 "---" 형식으로 기록하기 위함.
-    private String count;
+    // 전진 횟수
+    private int count;
 
-    // 생성자 - 자동차 이름을 전달받음, 전진 횟수를 빈 문자열로 초기화
+    // 생성자 - 자동차 이름을 전달받음, 전진 횟수를 초기화
     public Car(String name) {
         this.name = name;
-        this.count = "";
+        this.count = 0;
     }
 
     public String getName() {
         return name;
     }
 
-    public String getCount() {
+    public int getCount() {
         return count;
     }
 
@@ -27,9 +27,9 @@ public class Car {
         // 무작위 값을 구하기 위한 Randoms 객체 사용
         int randomNum = Randoms.pickNumberInRange(0, 10);
 
-        // 4 이상 나오면 전진 횟수에 "-" 추가
+        // 4 이상 나오면 전진 횟수 증가
         if (randomNum >= 4) {
-            count += "-";
+            count++;
         }
     }
 }
