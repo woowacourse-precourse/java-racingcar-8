@@ -37,9 +37,9 @@ public class Validator {
     validateLength(nameCollections);
   }
 
-  public void validateNumberFormat(String input){
+  public int convertToInt(String input){
     try {
-      Integer.parseInt(input);
+      return Integer.parseInt(input);
     }catch (NumberFormatException e){
       throw new IllegalArgumentException(ERROR_NUMBER_FORMAT);
     }
