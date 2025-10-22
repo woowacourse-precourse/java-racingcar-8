@@ -1,4 +1,4 @@
-package racingcar.domain;
+package racingcar.util;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -47,5 +47,46 @@ class TryCountValidatorTest {
         assertThatThrownBy(() -> TryCountValidator.validateTryCount(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("0보다 커야 합니다.");
+    }
+
+    @Test
+    @DisplayName("입력이 null이면 IllegalArgumentException을 던진다.")
+    void validateTryCount_null_input() {
+        // when & then
+        assertThatThrownBy(() -> TryCountValidator.validateTryCount(null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("숫자로만 입력해야 합니다.");
+    }
+
+    @ParameterizedTest
+    @DisplayName("숫자 앞뒤에 공백이 포함되면 IllegalArgumentException을 던진다.")
+    @ValueSource(strings = {" 5", "5 ", " 5 "})
+    void validateTryCount_with_spaces(String input) {
+        // when & then
+        assertThatThrownBy(() -> TryCountValidator.validateTryCount(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("숫자로만 입력해야 합니다.");
+    }
+
+    @Test
+    @DisplayName("Integer 범위를 벗어난 숫자는 IllegalArgumentException을 던진다.")
+    void validateTryCount_out_of_integer_range() {
+        // given
+        String largerThanMaxInt = "2147483648"; // Integer.MAX_VALUE + 1
+
+        // when & then
+        assertThatThrownBy(() -> TryCountValidator.validateTryCount(largerThanMaxInt))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("숫자로만 입력해야 합니다.");
+    }
+
+    @Test
+    @DisplayName("유효한 경계값인 1을 입력하면 성공한다.")
+    void validateTryCount_boundary_one_success() {
+        // when & then
+        assertThatCode(() -> TryCountValidator.validateTryCount("1"))
+                .doesNotThrowAnyException();
+
+        assertThat(TryCountValidator.validateTryCount("1")).isEqualTo(1);
     }
 }

@@ -1,4 +1,4 @@
-package racingcar.domain;
+package racingcar.util;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -44,5 +44,35 @@ class CarDriverNameValidatorTest {
         assertThatThrownBy(() -> CarDriverNameValidator.validateCarNames(""))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("자동차 이름이 입력되지 않았습니다.");
+    }
+
+    @Test
+    @DisplayName("입력이 null이면 IllegalArgumentException을 던진다.")
+    void validateCarNames_null_input() {
+        // when & then
+        assertThatThrownBy(() -> CarDriverNameValidator.validateCarNames(null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("자동차 이름이 입력되지 않았습니다.");
+    }
+
+    @Test
+    @DisplayName("입력이 쉼표(,) 하나이면 예외를 던진다.")
+    void validateCarNames_only_delimiter() {
+        // when & then
+        assertThatThrownBy(() -> CarDriverNameValidator.validateCarNames(","))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("이름 앞뒤에 공백이 있어도 5자를 넘지 않으면 유효성 검사를 통과한다.")
+    void validateCarNames_with_spaces() {
+        // " pobi "의 길이는 6이므로 실패해야 합니다.
+        assertThatThrownBy(() -> CarDriverNameValidator.validateCarNames(" pobi "))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("5자 이하");
+
+        // " p "의 길이는 3이므로 통과해야 합니다.
+        assertThatCode(() -> CarDriverNameValidator.validateCarNames(" p , woni"))
+                .doesNotThrowAnyException();
     }
 }
