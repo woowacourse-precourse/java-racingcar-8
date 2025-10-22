@@ -12,4 +12,14 @@ public class CarEntity implements CarDao{
         this.name = name;
         this.goCount = goCount;
     }
+
+    @Override
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public int getPosition() {
+        return goCount;
+    }
 }

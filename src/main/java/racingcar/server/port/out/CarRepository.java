@@ -3,5 +3,5 @@ package racingcar.server.port.out;
 import java.util.List;
 
 public interface CarRepository {
-    void save(List<String> names);
+    void save(List<CarDao> names);
 }

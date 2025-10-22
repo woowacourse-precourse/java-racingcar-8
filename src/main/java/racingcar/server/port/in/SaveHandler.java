@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
 import racingcar.common.Response;
+import racingcar.server.domain.Car;
+import racingcar.server.domain.Position;
 import racingcar.server.service.CarService;
 
 public class SaveHandler {
@@ -16,8 +18,11 @@ public class SaveHandler {
 
     public Response<Void> saveCarNames(String readLine) {
         validate(readLine, name -> name.isBlank()||name.length() > 5);
-        List<String> names = Arrays.asList(readLine.split(SPILITOR));
-        service.save(names);
+        List<Car> car = Arrays.stream(readLine.split(SPILITOR))
+                .map(name->new Car(name,new Position()))
+                .toList();
+
+        service.save(car);
         return ()->null;
     }
     private void validate(String readLine, Predicate<String> condition) {
