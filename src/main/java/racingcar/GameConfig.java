@@ -10,7 +10,7 @@ public record GameConfig(
         int randomMax
 ) {
     public static final GameConfig DEFAULT = new GameConfig(5, 4, 0, 9);
-    
+
     public GameConfig {
         // Compact constructor로 검증 로직
         if (maxNameLength <= 0) {
