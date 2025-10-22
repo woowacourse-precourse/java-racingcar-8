@@ -12,7 +12,10 @@ public class InputValidator {
   public static final String ERROR_NUMBER_FORMAT = "숫자만 입력 가능합니다.";
   public static final String ERROR_MIN_NUMBER = "시도 횟수는 최소 1회 이상이어야 합니다.";
 
-  private void validateDuplicates(List<String> nameCollections) {
+  private InputValidator() {
+  }
+
+  private static void validateDuplicates(List<String> nameCollections) {
     Set<String> duplicationCheck = new HashSet<>();
     //1. Set 자료구조에서 중복이 발생하면 add 가 false 로 반환한다
     for (String name : nameCollections) {
@@ -22,7 +25,7 @@ public class InputValidator {
     }
   }
 
-  private void validateLength(List<String> nameCollections) {
+  private static void validateLength(List<String> nameCollections) {
     for (String name : nameCollections) {
       if (name.length() > MAX_NAME_LENGTH) {
         throw new IllegalArgumentException(ERROR_INVALID_NAME_LENGTH);
@@ -33,12 +36,12 @@ public class InputValidator {
     }
   }
 
-  public void validateCarNames(List<String> nameCollections) {
+  public static void validateCarNames(List<String> nameCollections) {
     validateDuplicates(nameCollections);
     validateLength(nameCollections);
   }
 
-  public int convertToInt(String input) {
+  public static int convertToInt(String input) {
     try {
       int result = Integer.parseInt(input);
       if (result < 1) {
