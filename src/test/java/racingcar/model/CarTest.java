@@ -38,7 +38,7 @@ class CarTest {
         //expect
         assertThatThrownBy(() -> new Car("zzzzzzzzzz"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("자동차 이름은 5자 이하만 가능합니다");
+                .hasMessage("자동차 이름은 1~5자여야 합니다.");
 
     }
 
