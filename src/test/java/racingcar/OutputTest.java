@@ -29,8 +29,13 @@ public class OutputTest {
 
     @Test
     public void printWinnersTest() {
-        String[] winners = {"pobi", "jun"};
-        String[] oneWinners = {"pobi"};
+        List<String> winners = new ArrayList<>();
+        winners.add("pobi");
+        winners.add("jun");
+
+        List<String> oneWinners = new ArrayList<>();
+        oneWinners.add("pobi");
+
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
 

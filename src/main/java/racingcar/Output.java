@@ -15,16 +15,16 @@ public class Output {
         }
     }
 
-    public static void printWinners(String[] winners) {
+    public static void printWinners(List<String> winners) {
         System.out.print("최종 우승자 : ");
-        if (winners.length == 1) {
-            System.out.print(winners[0]);
+        if (winners.size() == 1) {
+            System.out.print(winners.get(0));
         }
         else {
-            for (int i = 0; i<winners.length - 1; i++) {
-                System.out.print(winners[i] + ", ");
+            for (int i = 0; i<winners.size() - 1; i++) {
+                System.out.print(winners.get(i) + ", ");
             }
-            System.out.print(winners[winners.length-1]);
+            System.out.print(winners.get(winners.size() - 1));
         }
 
     }
