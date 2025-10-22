@@ -2,8 +2,8 @@ package racingcar.view;
 
 import java.util.List;
 import racingcar.dto.CarDto;
-import racingcar.model.Delimiter;
-import racingcar.model.DelimiterProvider;
+import racingcar.model.input.Delimiter;
+import racingcar.model.input.DelimiterProvider;
 
 public class RacingOutputView implements OutputView {
     private static final String PROGRESS_SEPARATOR = " : ";

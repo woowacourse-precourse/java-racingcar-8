@@ -1,6 +1,8 @@
-package racingcar.model;
+package racingcar.model.race;
 
 import java.util.List;
+import racingcar.model.car.Car;
+import racingcar.model.car.Cars;
 
 public class RaceAnalyzerImpl implements RaceAnalyzer {
     @Override

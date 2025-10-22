@@ -1,4 +1,4 @@
-package racingcar.model;
+package racingcar.model.input;
 
 public class DelimiterProviderImpl implements DelimiterProvider {
     @Override

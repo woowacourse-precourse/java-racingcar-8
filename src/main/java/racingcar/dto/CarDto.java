@@ -1,6 +1,6 @@
 package racingcar.dto;
 
-import racingcar.model.Car;
+import racingcar.model.car.Car;
 
 public record CarDto(
         String name,

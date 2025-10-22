@@ -1,9 +1,8 @@
-package racingcar.model;
+package racingcar.model.car;
 
 import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;
-import racingcar.dto.CarDto;
 
 public class Cars implements Iterable<Car> {
     private final List<Car> cars;

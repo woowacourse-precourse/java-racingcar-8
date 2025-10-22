@@ -1,4 +1,4 @@
-package racingcar.model;
+package racingcar.model.input;
 
 import java.util.Arrays;
 import java.util.List;

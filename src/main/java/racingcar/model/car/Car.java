@@ -1,4 +1,4 @@
-package racingcar.model;
+package racingcar.model.car;
 
 import org.junit.platform.commons.util.StringUtils;
 

@@ -1,4 +1,7 @@
-package racingcar.model;
+package racingcar.model.race;
+
+import racingcar.model.car.Car;
+import racingcar.model.car.Cars;
 
 public class RaceProgressManagerImpl implements RaceProgressManager {
     private final ForwardDecider forwardDecider;

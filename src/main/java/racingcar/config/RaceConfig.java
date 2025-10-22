@@ -1,16 +1,16 @@
 package racingcar.config;
 
 import racingcar.controller.RaceController;
-import racingcar.model.DelimiterProvider;
-import racingcar.model.DelimiterProviderImpl;
-import racingcar.model.ForwardDecider;
-import racingcar.model.InputSplitter;
-import racingcar.model.InputSplitterImpl;
-import racingcar.model.RaceAnalyzer;
-import racingcar.model.RaceAnalyzerImpl;
-import racingcar.model.RaceProgressManager;
-import racingcar.model.RaceProgressManagerImpl;
-import racingcar.model.RandomForwardDecider;
+import racingcar.model.input.DelimiterProvider;
+import racingcar.model.input.DelimiterProviderImpl;
+import racingcar.model.race.ForwardDecider;
+import racingcar.model.input.InputSplitter;
+import racingcar.model.input.InputSplitterImpl;
+import racingcar.model.race.RaceAnalyzer;
+import racingcar.model.race.RaceAnalyzerImpl;
+import racingcar.model.race.RaceProgressManager;
+import racingcar.model.race.RaceProgressManagerImpl;
+import racingcar.model.race.RandomForwardDecider;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 import racingcar.view.RacingInputView;

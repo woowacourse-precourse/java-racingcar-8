@@ -2,10 +2,10 @@ package racingcar.controller;
 
 import java.util.List;
 import racingcar.dto.CarDto;
-import racingcar.model.Cars;
-import racingcar.model.InputSplitter;
-import racingcar.model.RaceAnalyzer;
-import racingcar.model.RaceProgressManager;
+import racingcar.model.car.Cars;
+import racingcar.model.input.InputSplitter;
+import racingcar.model.race.RaceAnalyzer;
+import racingcar.model.race.RaceProgressManager;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 

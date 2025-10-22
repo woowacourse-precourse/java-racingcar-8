@@ -1,4 +1,4 @@
-package racingcar.model;
+package racingcar.model.race;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static org.assertj.core.api.Assertions.assertThat;

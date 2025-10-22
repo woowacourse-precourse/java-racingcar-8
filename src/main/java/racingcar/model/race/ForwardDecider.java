@@ -1,4 +1,4 @@
-package racingcar.model;
+package racingcar.model.race;
 
 public interface ForwardDecider {
     boolean shouldForward();
