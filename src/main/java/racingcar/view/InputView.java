@@ -3,14 +3,17 @@ import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 import racingcar.common.CarNameSplitter;
 import racingcar.validation.CarNameValidator;
+import racingcar.validation.TryNumberValidator;
 
 public class InputView {
   private final CarNameSplitter carNameSplitter;
   private final CarNameValidator carNameValidator;
+  private final TryNumberValidator tryNumberValidator;
 
   public InputView() {
     this.carNameSplitter = new CarNameSplitter();
     this.carNameValidator = new CarNameValidator();
+    this.tryNumberValidator = new TryNumberValidator();
   }
 
   public List<String> inputCarNames() {
@@ -24,5 +27,13 @@ public class InputView {
     carNameValidator.validateAll(carNames);
 
     return carNames;
+  }
+
+  public int inputTryNum() {
+    System.out.println("시도할 횟수는 몇 회인가요?");
+    String tryNum = Console.readLine();
+
+    // 숫자 및 횟수 검증
+    return tryNumberValidator.validateAll(tryNum);
   }
 }
