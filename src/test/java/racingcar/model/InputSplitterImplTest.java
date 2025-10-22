@@ -1,0 +1,33 @@
+package racingcar.model;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class InputSplitterImplTest {
+    final DelimiterProvider delimiterProvider = new MockDelimiterProvider();
+    final InputSplitter inputSplitter = new InputSplitterImpl(delimiterProvider);
+
+    @Test
+    void 구분자로_이어진_입력을_분리한다() {
+        // given
+        Delimiter delimiter = delimiterProvider.nameDelimiter();
+        List<String> names = List.of("a", "b", "c", "d", "e");
+
+        String joinedInput = String.join(delimiter.getValue(), names);
+
+        // when
+        List<String> splitNames = inputSplitter.splitCarNames(joinedInput);
+
+        // then
+        assertThat(splitNames).containsExactlyElementsOf(names);
+    }
+
+    static class MockDelimiterProvider implements DelimiterProvider {
+        @Override
+        public Delimiter nameDelimiter() {
+            return Delimiter.COMMA;
+        }
+    }
+}
