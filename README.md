@@ -1,1 +1,4 @@
 # java-racingcar-precourse
+
+## 구현 기능 목록
+ - 자동차 이름 입력
