@@ -14,4 +14,9 @@ public class RacingInputView implements InputView {
 
         return Integer.parseInt(forwardCount);
     }
+
+    @Override
+    public void close() {
+        Console.close();
+    }
 }

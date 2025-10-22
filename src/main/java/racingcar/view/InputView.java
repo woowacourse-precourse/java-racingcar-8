@@ -4,4 +4,6 @@ public interface InputView {
     String readCarNames();
 
     int readForwardCount();
+
+    void close();
 }
