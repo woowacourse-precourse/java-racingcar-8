@@ -2,7 +2,9 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import racingcar.domain.RacingCarGame;
 
 public class Application {
@@ -13,6 +15,7 @@ public class Application {
                 .map(String::trim)
                 .peek(Application::validateCarNameLength)
                 .toList();
+        validateDuplicateNames(carNames);
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         int attemptCount = Integer.parseInt(Console.readLine());
@@ -27,6 +30,13 @@ public class Application {
     private static void validateCarNameLength(String name) {
         if (name.isEmpty() || name.length() > 5) {
             throw new IllegalArgumentException("[ERROR] 자동차 이름은 1~5자여야 합니다. (입력한 자동차 이름: " + name + ")");
+        }
+    }
+
+    private static void validateDuplicateNames(List<String> carNames) {
+        Set<String> checkedNames = new HashSet<>(carNames);
+        if (checkedNames.size() != carNames.size()) {
+            throw new IllegalArgumentException("[ERROR] 중복된 자동차 이름이 존재합니다.");
         }
     }
 }
