@@ -3,6 +3,7 @@ package racingcar.view;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import camp.nextstep.edu.missionutils.Console;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -16,16 +17,24 @@ import racingcar.model.Cars;
 
 class ConsoleInputTest {
 
-    private final InputStream in = System.in;
-    private final PrintStream out = System.out;
+    private InputStream in;
+    private PrintStream out;
+    private ByteArrayOutputStream mockOut;
 
     @BeforeEach
     void setUp() {
-        System.setOut(new PrintStream(new ByteArrayOutputStream()));
+        in = System.in;
+        out = System.out;
+
+        mockOut = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(mockOut));
+
+        Console.close();
     }
 
     @AfterEach
     void tearDown() {
+        Console.close();
         System.setIn(in);
         System.setOut(out);
     }
