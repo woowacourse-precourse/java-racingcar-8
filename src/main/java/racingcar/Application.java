@@ -4,10 +4,9 @@ import java.util.ArrayList;
 
 public class Application {
     public static void main(String[] args) {
-    ArrayList<String> names = Input.getCarNames();
-    int attempts = Input.getAttempts();
-    Game game = new Game(names,attempts);
-    //TODO: output
+        //TODO: 실제 게임과 출력 구현
+        Game game = new Game(Input.getCarNames(), Input.getAttempts());
+        Output.printResult(game.getEntry(),game.getHistory(), game.getWinners());
     }
 }
 

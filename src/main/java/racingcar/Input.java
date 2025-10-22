@@ -1,23 +1,37 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.HashSet;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.regex.Pattern;
 
 public class Input {
 
-    private final String INPUT_REGEX = " ";
-    private static boolean isValidRegex(String in){
-        //TODO: check if the given string has valid regex
+    private static final String INPUT_REGEX = "(^[a-zA-Z0-9]{1,5})(,[a-zA-Z0-9]{1,5})*$";
+
+    private static boolean isValidRegex(String in) {
+        return Pattern.matches(INPUT_REGEX, in);
     }
-    private static ArrayList<String> parser(String in){
-        //TODO: do parsing and save to an arraylist
+
+    private static ArrayList<String> nameParser(String in) {
+        List<String> input = Arrays.asList(in.split(","));
+        HashSet<String> names = new HashSet<>((input));
+        if (names.size() != input.size()) { // 중복된 이름이 있을 경우 예외 처리
+            throw new IllegalArgumentException();
+        }
+        return new ArrayList<>(input);// 순서 유지하기 위해서 리스트를 기준으로 만듦
     }
 
     public static ArrayList<String> getCarNames() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String in = Console.readLine();
-        if(!isValidRegex(in)) throw new IllegalArgumentException();
-        return parser(in);
+        in = in.replaceAll("\\s", "");  //공백 있을시 삭제해줌
+        if (!isValidRegex(in)) {
+            throw new IllegalArgumentException();
+        }
+        return nameParser(in);
     }
 
     public static int getAttempts() {
