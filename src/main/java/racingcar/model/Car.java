@@ -20,4 +20,8 @@ public class Car {
             throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_LENGTH.getMessage());
         }
     }
+
+    public void increasePosition() {
+        this.position += 1;
+    }
 }

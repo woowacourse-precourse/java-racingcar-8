@@ -4,7 +4,7 @@ import java.util.List;
 import racingcar.dto.CarNames;
 import racingcar.dto.Cars;
 import racingcar.model.Car;
-import racingcar.service.RacingGame;
+import racingcar.service.RacingGameService;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -12,12 +12,12 @@ public class RacingGameController {
 
     private final InputView inputView;
     private final OutputView outputView;
-    private final RacingGame racingGame;
+    private final RacingGameService racingGameService;
 
-    public RacingGameController(InputView inputView, OutputView outputView, RacingGame racingGame) {
+    public RacingGameController(InputView inputView, OutputView outputView, RacingGameService racingGameService) {
         this.inputView = inputView;
         this.outputView = outputView;
-        this.racingGame = racingGame;
+        this.racingGameService = racingGameService;
     }
 
     public void run() {
@@ -52,7 +52,7 @@ public class RacingGameController {
 
     private void executeRounds(Cars cars, int attempt) {
         for (int i = 0; i < attempt; i++) {
-            racingGame.executeRound();
+            racingGameService.executeRound(cars);
             outputView.printRoundResult();
         }
     }
