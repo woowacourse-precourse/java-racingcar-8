@@ -1,13 +1,16 @@
 package racingcar.io.output;
 
+import java.util.List;
 import java.util.Map;
 
 public class OutputPresenter {
 
-    public static final String HEADER = "실행 결과\n";
+    private static final String HEADER = "실행 결과\n";
     private static final String CAR_POSITION_SEPARATOR = " : ";
     private static final String POSITION_MARK = "-";
     private static final String NEWLINE = "\n";
+    private static final String WINNER = "최종 우승자 : ";
+    private static final String DELIMITER = ", ";
 
     private OutputPresenter() {}
 
@@ -24,5 +27,9 @@ public class OutputPresenter {
                     .append(NEWLINE);
         });
         return sb.toString();
+    }
+
+    public static String winners(List<String> names) {
+        return WINNER + String.join(DELIMITER, names) + NEWLINE;
     }
 }
