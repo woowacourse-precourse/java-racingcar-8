@@ -1,5 +1,6 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Console;
 import domain.RacingCar;
 import java.util.List;
 import service.CarService;
@@ -18,5 +19,8 @@ public class RacingGame {
     public void run() {
         consoleService.printInputCarNames();
         List<RacingCar> cars = carService.createCarList();
+
+        consoleService.printInputGameRound();
+        Integer gameRound = Integer.valueOf(Console.readLine());
     }
 }
