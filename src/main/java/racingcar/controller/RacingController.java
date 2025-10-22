@@ -28,7 +28,8 @@ public class RacingController {
             List<Car> cars = racing.getCars();
             printCars(cars);
         }
-        // TODO - 우승자 출력
+
+        printWinners(racing.getWinners());
     }
 
     private void printCars(List<Car> cars) {
@@ -36,5 +37,12 @@ public class RacingController {
             outputView.printCarState(car.getName(), car.getMoveCount());
         }
         outputView.printBlankLine();
+    }
+
+    private void printWinners(List<Car> winners) {
+        List<String> winnersNames = winners.stream()
+                .map(Car::getName)
+                .toList();
+        outputView.printWinners(winnersNames);
     }
 }
