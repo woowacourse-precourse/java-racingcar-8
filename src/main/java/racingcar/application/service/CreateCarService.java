@@ -17,6 +17,7 @@ public class CreateCarService implements CreateCarUseCase {
     @Override
     public Cars process(String data) {
         return delimiterParser.splitToList(data).stream()
+                .map(String::trim)
                 .map(Car::new)
                 .collect(Collectors.collectingAndThen(Collectors.toList(), Cars::new));
     }
