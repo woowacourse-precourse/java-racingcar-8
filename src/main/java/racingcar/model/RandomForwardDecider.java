@@ -3,14 +3,24 @@ package racingcar.model;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class RandomForwardDecider implements ForwardDecider {
-    private static final int LOWER_BOUND = 0;
-    private static final int UPPER_BOUND = 9;
-    private static final int LEAST_TO_FORWARD = 4;
+    private final int lowerBound;
+    private final int upperBound;
+    private final int leastToForward;
+
+    public RandomForwardDecider(
+            int lowerBound,
+            int upperBound,
+            int leastToForward
+    ) {
+        this.lowerBound = lowerBound;
+        this.upperBound = upperBound;
+        this.leastToForward = leastToForward;
+    }
 
     @Override
     public boolean shouldForward() {
-        int randomValue = Randoms.pickNumberInRange(LOWER_BOUND, UPPER_BOUND);
+        int randomValue = Randoms.pickNumberInRange(lowerBound, upperBound);
 
-        return randomValue >= LEAST_TO_FORWARD;
+        return randomValue >= leastToForward;
     }
 }
