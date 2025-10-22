@@ -13,6 +13,7 @@ public class RacingGame {
 
         for (int i = 0; i < t; i++) {
             playRound(carsArray);
+            Output.printRoundResult(carsArray);
         }
 
 

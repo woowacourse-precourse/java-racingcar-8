@@ -14,4 +14,18 @@ public class Output {
             System.out.println();
         }
     }
+
+    public static void printWinners(String[] winners) {
+        System.out.print("최종 우승자 : ");
+        if (winners.length == 1) {
+            System.out.print(winners[0]);
+        }
+        else {
+            for (int i = 0; i<winners.length - 1; i++) {
+                System.out.print(winners[i] + ", ");
+            }
+            System.out.print(winners[winners.length-1]);
+        }
+
+    }
 }
