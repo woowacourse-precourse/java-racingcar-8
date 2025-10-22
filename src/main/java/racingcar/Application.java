@@ -18,19 +18,38 @@ public class Application {
         MoveStrategy moveStrategy = new RandomSixtyPercentMoveStrategy();
 
         for (String name : names) {
-            racingCars.add(new RacingCar(name,moveStrategy));
+            racingCars.add(new RacingCar(name, moveStrategy));
         }
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         int raceCnt = Integer.parseInt(Console.readLine());
 
-        for(int i=0;i<raceCnt;i++){
+        for (int i = 0; i < raceCnt; i++) {
             for (RacingCar racingCar : racingCars) {
                 racingCar.move();
                 racingCar.printMoveCnt();
             }
             System.out.println();
         }
+
+        int maxMoveCnt = Integer.MIN_VALUE;
+        for (RacingCar racingCar : racingCars) {
+            if (racingCar.getMoveCnt() > maxMoveCnt) {
+                maxMoveCnt = racingCar.getMoveCnt();
+            }
+        }
+        List<String> winnerNames = new ArrayList<>();
+        for (RacingCar racingCar : racingCars) {
+            if (racingCar.getMoveCnt() == maxMoveCnt)
+                winnerNames.add(racingCar.getName());
+        }
+
+        System.out.print("최종 우승자 : ");
+        for (String winnerName : winnerNames.subList(0, winnerNames.size() - 1)) {
+            System.out.print(winnerName+", ");
+        }
+        System.out.println(winnerNames.get(winnerNames.size()-1));
+
     }
 
 }

@@ -25,6 +25,14 @@ public class RacingCar {
             this.moveCnt += 1;
     }
 
+    public int getMoveCnt() {
+        return moveCnt;
+    }
+
+    public String getName() {
+        return name;
+    }
+
     public void printMoveCnt(){
         System.out.print(name + ": ");
         for(int i = 0; i< moveCnt; i++){
