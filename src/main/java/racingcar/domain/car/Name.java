@@ -9,7 +9,7 @@ public class Name {
     private final String name;
 
     public Name(String name) {
-        hasNameEmptyValidate(name);
+        hasNameBlankValidate(name);
         nameLengthValidate(name);
         this.name = name;
     }
@@ -33,8 +33,8 @@ public class Name {
             throw new IllegalArgumentException(ErrorMessages.CAR_NAME_LENGTH_ERROR.formatObject(name));
         }
     }
-    private void hasNameEmptyValidate(String name) {
-        if (name.isEmpty()) {
+    private void hasNameBlankValidate(String name) {
+        if (name.isBlank()) {
             throw new IllegalArgumentException(ErrorMessages.CAR_NAME_EMPTY_ERROR.formatObject());
         }
     }
