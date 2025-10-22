@@ -16,6 +16,7 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         int iterationCount = Integer.parseInt(sc2.nextLine());
 
+        racingGame.start(carNameList,iterationCount);
     }
 
     //입력값을 ,로 나누는 메서드
