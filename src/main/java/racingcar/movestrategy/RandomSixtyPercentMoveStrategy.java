@@ -1,11 +1,11 @@
 package racingcar.movestrategy;
 
-import java.util.Random;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class RandomSixtyPercentMoveStrategy implements MoveStrategy{
     @Override
     public boolean isMovable() {
-        Random random = new Random();
-        return random.nextInt(10) >= 4;
+        int randomValue = Randoms.pickNumberInRange(0, 9);
+        return randomValue >= 4;
     }
 }
