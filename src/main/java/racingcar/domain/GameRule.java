@@ -8,4 +8,20 @@ public class GameRule {
             throw new IllegalArgumentException();
         }
     }
+
+    public int parseAndValidateRounds(String roundsString) {
+        int rounds;
+
+        try {
+            rounds = Integer.parseInt(roundsString);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
+
+        if (rounds < 0) {
+            throw new IllegalArgumentException();
+        }
+
+        return rounds;
+    }
 }

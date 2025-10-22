@@ -68,11 +68,11 @@ classDiagram
     class GameRule {
         +canMove() boolean
         +validateCarName(String name) void
-        +validateRounds(int rounds) void
+        +validateRounds(String roundsString) int
     }
     class InputView {
         +readCarNames() List~String~
-        +readRounds() int
+        +readRounds() String
     }
     class OutputView {
         +printExecutionResult() void

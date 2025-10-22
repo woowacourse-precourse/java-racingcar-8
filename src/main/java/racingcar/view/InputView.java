@@ -6,10 +6,16 @@ import java.util.List;
 
 public class InputView {
     private static final String CAR_NAME_INPUT_MESSAGE = "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)";
+    private static final String ROUNDS_INPUT_MESSAGE = "시도할 횟수는 몇 회인가요?";
 
     public List<String> readCarNames() {
         System.out.println(CAR_NAME_INPUT_MESSAGE);
         String input = Console.readLine();
         return Arrays.asList(input.split(",", -1));
+    }
+
+    public String readRounds() {
+        System.out.println(ROUNDS_INPUT_MESSAGE);
+        return Console.readLine();
     }
 }

@@ -10,8 +10,14 @@ public class RacingController {
         InputView inputView = new InputView();
         GameRule gameRule = new GameRule();
 
-        List<String> carNames = inputView.readCarNames();
+        try {
+            List<String> carNames = inputView.readCarNames();
+            RacingGame racingGame = new RacingGame(carNames, gameRule);
 
-        RacingGame racingGame = new RacingGame(carNames, gameRule);
+            String roundsString = inputView.readRounds();
+            int rounds = gameRule.parseAndValidateRounds(roundsString);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException();
+        }
     }
 }
