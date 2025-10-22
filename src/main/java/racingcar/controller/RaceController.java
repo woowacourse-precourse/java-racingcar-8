@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import java.util.List;
+import racingcar.dto.CarDto;
 import racingcar.model.Cars;
 import racingcar.model.InputSplitter;
 import racingcar.model.RaceAnalyzer;
@@ -60,7 +61,13 @@ public class RaceController {
 
         for (int i = 0; i < forwardCount; i++) {
             raceProgressManager.progress(cars);
-            outputView.printRaceProgress(cars.get());
+            outputView.printRaceProgress(convertToDto(cars));
         }
+    }
+
+    private List<CarDto> convertToDto(Cars cars) {
+        return cars.stream()
+                .map(CarDto::from)
+                .toList();
     }
 }

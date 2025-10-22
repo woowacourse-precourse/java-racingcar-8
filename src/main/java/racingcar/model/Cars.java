@@ -22,12 +22,6 @@ public class Cars implements Iterable<Car> {
         }
     }
 
-    public List<CarDto> get() {
-        return cars.stream()
-                .map(CarDto::from)
-                .toList();
-    }
-
     public Stream<Car> stream() {
         return cars.stream();
     }
