@@ -5,18 +5,14 @@ import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
-        try {
-            List<String> carNames = getCarNames();
-            int raceCount = getRaceCount();
-            
-            RacingGame game = new RacingGame(carNames);
-            playGameWithOutput(game, raceCount);
-            
-            List<String> winners = game.findWinners();
-            OutputView.printWinners(winners);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        List<String> carNames = getCarNames();
+        int raceCount = getRaceCount();
+        
+        RacingGame game = new RacingGame(carNames);
+        playGameWithOutput(game, raceCount);
+        
+        List<String> winners = game.findWinners();
+        OutputView.printWinners(winners);
     }
     
     private static List<String> getCarNames() {
