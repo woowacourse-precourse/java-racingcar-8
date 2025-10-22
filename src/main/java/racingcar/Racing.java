@@ -11,4 +11,10 @@ public class Racing {
             throw new IllegalArgumentException("하나의 레이싱에 같은 이름의 자동차가 2개 이상 있으면 안됩니다.");
         }
     }
+
+    private static void validateMoveTimes(int moveTimes) {
+        if (moveTimes < 0) {
+            throw new IllegalArgumentException("레이싱 이동 횟수는 음이 아닌 정수여야합니다.");
+        }
+    }
 }
