@@ -16,7 +16,7 @@ class CarNameDuplicateValidatorTest {
     @Test
     void duplicate_car_names_ThrownException() {
         // given
-        List<String> names = List.of("car1", "car1", "car1");
+        String names = "car1,car1,car1";
 
         // when - then
         Assertions.assertThatThrownBy(() -> carNameDuplicateValidator.valid(names))
@@ -27,7 +27,7 @@ class CarNameDuplicateValidatorTest {
     @Test
     void duplicate_car_names_success() {
         // given
-        List<String> names = List.of("car1", "car2", "car3");
+        String names = "car1,car2,car3";
 
         // when - then
         carNameDuplicateValidator.valid(names);

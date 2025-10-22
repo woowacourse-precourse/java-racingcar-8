@@ -1,6 +1,8 @@
 package racingcar.valid.input;
 
-public class ConsoleInputIsBlankValidator implements ConsoleValider {
+import racingcar.valid.Validator;
+
+public class ConsoleInputIsBlankValidator implements Validator {
 
     public void valid(String consoleInput) {
         isBlank(consoleInput);

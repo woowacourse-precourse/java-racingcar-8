@@ -1,17 +1,22 @@
 package racingcar.valid;
 
+import racingcar.parser.CarNameInputParser;
+
 import java.util.List;
 
-public class CarNameDuplicateValidator {
+public class CarNameDuplicateValidator implements Validator{
 
-    public void valid(List<String> names) {
-        duplicateCheck(names);
+    @Override
+    public void valid(String consoleInput) {
+        duplicateCheck(consoleInput);
     }
 
-    private void duplicateCheck(List<String> datas) {
-        List<String> distinctNames = getDistinctNames(datas);
+    private void duplicateCheck(String data) {
+        List<String> names = CarNameInputParser.defaultParser(data);
 
-        if (datas.size() != distinctNames.size()) {
+        List<String> distinctNames = getDistinctNames(names);
+
+        if (names.size() != distinctNames.size()) {
             throw new IllegalArgumentException("자동차 이름 중 중복된 이름이 있습니다.");
         }
     }
