@@ -1,0 +1,30 @@
+package racingcar.model;
+
+public class Validator {
+    private final static int CAR_NAME_MAX_LENGTH = 5;
+    private final static int TOTAL_TURN_MINIMUM = 0;
+
+    public static void validateCarNames(RacingRequest request) {
+        String carNames = request.carNames();
+        String[] carNameArray = carNames.split(",");
+
+        for (String carName : carNameArray) {
+            if (carName.length() > CAR_NAME_MAX_LENGTH) throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
+        }
+    }
+
+    public static void validateTotalTurn(RacingRequest request) {
+        String totalTurn = request.totalTurn();
+        int parseTotalTurn;
+
+        try {
+            parseTotalTurn = Integer.parseInt(totalTurn);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ExceptionMessage.NOT_NUMBER_TOTAL_TURN.getMessage());
+        }
+
+        if (parseTotalTurn < TOTAL_TURN_MINIMUM) {
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_TOTAL_TURN.getMessage());
+        }
+    }
+}
