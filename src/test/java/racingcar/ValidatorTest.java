@@ -42,7 +42,7 @@ class ValidatorTest {
   @Test
   @DisplayName("사용자가 입력하는 횟수가 숫자가 맞는지 테스트")
   void convertToInt(){
-    String input = "eqw";
+    String input = "0";
     Validator validator = new Validator();
     Assertions.assertThrows(IllegalArgumentException.class, () -> validator.convertToInt(input));
   }
