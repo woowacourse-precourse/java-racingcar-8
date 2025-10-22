@@ -1,4 +1,4 @@
-package racingcar.domain;
+package racingcar.util;
 
 import java.util.Arrays;
 
@@ -18,7 +18,7 @@ public final class CarDriverNameValidator {
 
     private static void validateInputNotEmpty(String input) {
         if (input == null || input.isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름이 입력되지 않았습니다.");
+            Error.NAME_INPUT_EMPTY.throwException();
         }
     }
 
@@ -33,7 +33,7 @@ public final class CarDriverNameValidator {
 
     private static void validateNamesNotEmpty(String[] names) {
         if (names.length == 0) {
-            throw new IllegalArgumentException("자동차 이름이 입력되지 않았습니다.");
+            Error.NAME_INPUT_EMPTY.throwException();
         }
     }
 
@@ -43,7 +43,7 @@ public final class CarDriverNameValidator {
 
     private static void validateSingleCarName(String name) {
         if (name == null || name.isBlank() || name.length() > MAX_NAME_LENGTH) {
-            throw new IllegalArgumentException("자동차 이름은 1자 이상 " + MAX_NAME_LENGTH + "자 이하만 가능합니다.");
+            Error.NAME_LENGTH_INVALID.throwException();
         }
     }
 }
