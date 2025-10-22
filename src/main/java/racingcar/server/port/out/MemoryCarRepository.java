@@ -5,11 +5,11 @@ import java.util.List;
 import java.util.Map;
 
 public class MemoryCarRepository implements CarRepository {
-    private Map<String,CarDao> database=new HashMap();
+    private static Map<String,CarDao> database=new HashMap();
     @Override
-    public void save(List<String> names) {
-        for (String name : names) {
-            database.put(name,new CarEntity(name));
+    public void save(List<CarDao> cars) {
+        for (CarDao car : cars) {
+            database.put(car.getName(),new CarEntity(car.getName(),car.getPosition()));
         }
     }
 }
