@@ -33,4 +33,19 @@ public class CarService {
         }
         return 0;
     }
+
+    public List<String> getWinners(List<RacingCar> cars) {
+        int maxDistance = getMaxDistance(cars);
+        return cars.stream()
+                .filter(car -> car.getForwardDistance() == maxDistance)
+                .map(RacingCar::getName)
+                .toList();
+    }
+
+    private int getMaxDistance(List<RacingCar> cars) {
+        return cars.stream()
+                .mapToInt(RacingCar::getForwardDistance)
+                .max()
+                .orElse(0);
+    }
 }

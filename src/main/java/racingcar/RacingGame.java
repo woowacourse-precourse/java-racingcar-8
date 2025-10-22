@@ -29,5 +29,7 @@ public class RacingGame {
             consoleService.printStatusOfCars(cars);
             gameRound -= 1;
         }
+
+        List<String> winners = carService.getWinners(cars);
     }
 }
