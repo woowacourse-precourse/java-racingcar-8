@@ -9,34 +9,26 @@ import java.util.Map;
 
 public class Game {
     private ArrayList<String> winners;
-    private ArrayList<String> entry;
+    private ArrayList<Car> entry;
     private int attempts;
-    private HashMap<String,ArrayList<Boolean>> history;
-    private final int condition = 4;
+    private final int CONDITION = 4;
 
     //constructor
-    public Game(ArrayList<String> names, int trial ){
+    public Game(ArrayList<Car> names, int trial ){
         winners = new ArrayList<>();
         entry = names;
         attempts = trial;
-        history = new HashMap<>();
-        historySetter();
-    }
-    private void historySetter(){
-        for(String car : entry){ // 더 좋은방법이 있나?
-            history.put(car,new ArrayList<Boolean>());
-        }
     }
 
-    //getters
-    public HashMap<String,ArrayList<Boolean>> getHistory(){
-        return history;
-    }
+
     public ArrayList<String> getWinners(){
         return winners;
     }
-    public ArrayList<String> getEntry(){
+    public ArrayList<Car> getEntry(){
         return entry;
+    }
+    public int getAttempts(){
+        return attempts;
     }
 
     // Actual game play
@@ -45,10 +37,14 @@ public class Game {
         // Actual gameplay
         // save to history hash map
         for(int i = 0 ; i < attempts ; i++){
-            for(String car : entry){
-                ArrayList<Boolean> prevHistory = history.get(car);
-                prevHistory.add(random()>=condition); // add true to history if the car proceeded
-                history.put(car,prevHistory); // update the history
+            for(Car car : entry){
+                ArrayList<Boolean> prevHistory = car.getHistory();
+                boolean isProceed = random()>=CONDITION;
+                prevHistory.add(isProceed); // add boolean to history whether it proceeded or not
+                if(isProceed){
+                    car.setNumOfProceed(car.getNumOfProceed()+1); // 진행했을 경우 진행도 업데이트
+                }
+                car.setHistory(prevHistory); // update the history
             }
         }
 
@@ -59,15 +55,14 @@ public class Game {
     private void findWinner(){
         HashMap<String,Integer> winningCounts = new HashMap<>();
 
-        for(String car: entry) { //find the maximum driving
-            int num = (int) history.get(car).stream().filter(a -> a).count();
-            winningCounts.put(car,num);
+        for(Car car: entry) { //find the maximum driving
+            winningCounts.put(car.getName(),car.getNumOfProceed());
         }
         int max = Collections.max(winningCounts.entrySet(), Map.Entry.comparingByValue()).getValue();
 
-        for(String car: entry) {
-            if (winningCounts.get(car)>=max) { //update winners here
-                winners.add(car);
+        for(Car car: entry) {
+            if (winningCounts.get(car.getName())>=max) { //update winners here
+                winners.add(car.getName());
             }
         }
     }
@@ -75,7 +70,5 @@ public class Game {
     private int random() {
         return Randoms.pickNumberInRange(0,9);
     }
-
-
 }
 

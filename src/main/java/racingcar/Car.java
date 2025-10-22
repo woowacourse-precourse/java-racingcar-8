@@ -34,4 +34,7 @@ public class Car {
     public void setNumOfProceed(int newVal){
         numOfProceed = newVal;
     }
+    public void setHistory(ArrayList<Boolean> newList){
+        history = newList;
+    }
 }

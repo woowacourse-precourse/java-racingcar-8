@@ -5,7 +5,7 @@ public class Application {
         //TODO: 실제 게임과 출력 구현
         Game game = new Game(GameInput.getCarNames(), GameInput.getAttempts());
         game.play();
-        GameOutput.printResult(game.getEntry(),game.getHistory(), game.getWinners());
+        GameOutput.printResult(game.getEntry(),game.getWinners(),game.getAttempts());
     }
 }
 

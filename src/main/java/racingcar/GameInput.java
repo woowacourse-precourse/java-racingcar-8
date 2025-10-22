@@ -18,16 +18,22 @@ public class GameInput {
         return Pattern.matches(INPUT_REGEX, in);
     }
 
-    private static ArrayList<String> nameParser(String in) {
+    private static ArrayList<Car> nameParser(String in) {
         List<String> input = Arrays.asList(in.split(","));
         HashSet<String> names = new HashSet<>((input));
         if (input.size() > MAX_CARS_NUMBER || names.size() != input.size()) {
             throw new IllegalArgumentException();// 이름을 초과 입력 또는 중복된 이름이 있을 경우 예외 처리
         }
-        return new ArrayList<>(input);// 순서 유지하기 위해서 리스트를 기준으로 만듦
+        ArrayList<Car> cars = new ArrayList<>();
+
+        for(String n : input){ // 순서 유지하기 위해서 리스트를 기준으로 만듦
+            cars.add(new Car(n));
+        }
+
+        return cars;
     }
 
-    public static ArrayList<String> getCarNames() {
+    public static ArrayList<Car> getCarNames() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String in = Console.readLine();
         in = in.replaceAll("\\s", "");  //공백 있을시 삭제해줌
