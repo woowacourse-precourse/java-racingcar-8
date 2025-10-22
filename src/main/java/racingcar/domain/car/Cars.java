@@ -1,12 +1,17 @@
 package racingcar.domain.car;
 
+import racingcar.interfaces.adapter.outbound.ErrorMessages;
+
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.IntSupplier;
 
 public class Cars {
     private final List<Car> cars;
 
     public Cars(List<Car> cars) {
+        duplicateValidate(cars);
         this.cars = cars;
     }
 
@@ -27,5 +32,12 @@ public class Cars {
                 .filter(car -> car.moveCount() == maxCount)
                 .map(Car::name)
                 .toList();
+    }
+
+    public void duplicateValidate(List<Car> cars) {
+        Set<Car> duplicateExceptedCars = new HashSet<>(cars);
+        if (duplicateExceptedCars.size() != cars.size()) {
+            throw new IllegalArgumentException(ErrorMessages.CAR_NAME_DUPLICATE_ERROR.formatObject());
+        }
     }
 }
