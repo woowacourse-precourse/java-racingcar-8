@@ -28,4 +28,12 @@ public class Racing {
         validateMoveTimes(moveTimes);
         return new Racing(cars, moveTimes);
     }
+
+    public List<Car> getCars() {
+        return cars;
+    }
+
+    public int getMoveTimes() {
+        return moveTimes;
+    }
 }
