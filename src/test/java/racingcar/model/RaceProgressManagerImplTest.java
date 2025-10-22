@@ -14,8 +14,8 @@ class RaceProgressManagerImplTest {
         ForwardDecider alwaysTrueDecider = () -> true;
         RaceProgressManager raceProgressManager = new RaceProgressManagerImpl(alwaysTrueDecider);
 
-        Cars cars = new Cars(List.of(CAR_NAME));
-        Car car = getFirstCar(cars);
+        Car car = Car.from(CAR_NAME);
+        Cars cars = new Cars(List.of(car));
         int expectedForwardDistance = car.getForwardDistance() + 1;
 
         // when
@@ -32,8 +32,8 @@ class RaceProgressManagerImplTest {
         ForwardDecider alwaysFalseDecider = () -> false;
         RaceProgressManager raceProgressManager = new RaceProgressManagerImpl(alwaysFalseDecider);
 
-        Cars cars = new Cars(List.of(CAR_NAME));
-        Car car = getFirstCar(cars);
+        Car car = Car.from(CAR_NAME);
+        Cars cars = new Cars(List.of(car));
         int expectedForwardDistance = car.getForwardDistance();
 
         // when
@@ -42,11 +42,5 @@ class RaceProgressManagerImplTest {
         // then
         int actualForwardDistance = car.getForwardDistance();
         assertThat(actualForwardDistance).isEqualTo(expectedForwardDistance);
-    }
-
-    private Car getFirstCar(Cars car) {
-        return car.stream()
-                .findFirst()
-                .orElseThrow();
     }
 }

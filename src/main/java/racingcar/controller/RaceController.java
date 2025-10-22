@@ -32,7 +32,7 @@ public class RaceController {
 
     public void run() {
         List<String> carNames = getCarNames();
-        Cars cars = new Cars(carNames);
+        Cars cars = Cars.from(carNames);
 
         int forwardCount = getForwardCount();
         processRacing(cars, forwardCount);

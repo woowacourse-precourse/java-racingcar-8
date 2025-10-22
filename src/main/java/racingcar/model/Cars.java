@@ -8,16 +8,22 @@ import racingcar.dto.CarDto;
 public class Cars implements Iterable<Car> {
     private final List<Car> cars;
 
-    public Cars(List<String> carNames) {
-        validateAmount(carNames);
+    public Cars(List<Car> cars) {
+        validateAmount(cars);
 
-        cars = carNames.stream()
-                .map(Car::from)
-                .toList();
+        this.cars = cars;
     }
 
-    private void validateAmount(List<String> carNames) {
-        if (carNames.isEmpty()) {
+    public static Cars from(List<String> carNames) {
+        List<Car> cars = carNames.stream()
+                .map(Car::from)
+                .toList();
+
+        return new Cars(cars);
+    }
+
+    private void validateAmount(List<Car> cars) {
+        if (cars.isEmpty()) {
             throw new IllegalArgumentException("자동차 이름 목록이 비어 있습니다.");
         }
     }
