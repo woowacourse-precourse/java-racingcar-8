@@ -1,0 +1,34 @@
+package racingcar.view;
+
+import java.util.List;
+import racingcar.model.Car;
+
+public class OutputView {
+    private static final String VISUALIZED_DASH = "-";
+
+    private OutputView() {}
+
+    public static void resultHeader() {
+        System.out.println("실행 결과");
+    }
+
+    public static void resultProcess(List<Car> cars) {
+        cars.forEach((OutputView::dashStatus));
+        System.out.println();
+    }
+
+    public static void dashStatus(Car car) {
+        String name = car.getName();
+        int dashStatus = car.getDashStatus();
+
+        String visualizeStatus = VISUALIZED_DASH.repeat(dashStatus);
+        String str = String.format("%s : %s", name, visualizeStatus);
+
+        System.out.println(str);
+    }
+
+    public static void winner(List<String> winnerNames) {
+        String joinedNames = String.join(", ", winnerNames);
+        System.out.println("최종 우승자 : " + joinedNames);
+    }
+}
