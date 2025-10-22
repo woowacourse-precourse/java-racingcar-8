@@ -16,6 +16,7 @@ public class GameController {
 
     private void gameReady() {
         String userInput = readCarName();
+        Cars cars = Cars.from(userInput);
     }
 
     private String readCarName() {
