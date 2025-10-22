@@ -1,6 +1,7 @@
 package racingcar.view;
 
 import org.junit.jupiter.api.*;
+import racingcar.model.Racer;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -79,6 +80,30 @@ public class OutputTest
             String expected = Message.WINNER.getMessage() + Message.COLON.getMessage() + "pobi,woni,jun";
             assertThat(result).isEqualTo(expected);
         }
+    }
+
+
+
+    @Test
+    @DisplayName("차수별 출력")
+    void 차수별_출력()
+    {
+        Racer[] racers = {
+                new Racer("pobi"),
+                new Racer("woni"),
+                new Racer("jun")
+        };
+
+        racers[0].move();
+        racers[0].move();
+        racers[1].move();
+
+        output.situation(racers);
+        String result = outputStream.toString();
+
+        assertThat(result).contains("pobi : --");
+        assertThat(result).contains("woni : -");
+        assertThat(result).contains("jun :");
     }
 
 }

@@ -2,7 +2,7 @@ package racingcar.model;
 
 public class Racer
 {
-    private String name;
+    private final String name;
     private int status;
 
     public Racer(String name)
