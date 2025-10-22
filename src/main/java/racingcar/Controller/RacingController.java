@@ -24,4 +24,11 @@ public class RacingController {
             OutputView.printMoveStatus(car);
         }
     }
+    public void moveCar() {
+        System.out.println("\n실행결과");
+        for(int i = 0; i < trialCount; i++) {
+            moveEachCar();
+            System.out.println();
+        }
+    }
 }
