@@ -20,7 +20,7 @@ public class RacingCarGame {
         }
     }
 
-    public void playRound() {
+    private void playRound() {
         for (Car car : cars) {
             int randomNumber = RandomNumberGenerator.generateRandomNumber();
             if (randomNumber >= CAR_MOVE_STANDARD) {
