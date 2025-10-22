@@ -26,7 +26,7 @@ public class RacingCarController {
     }
     public void run() {
         Cars cars = createCars();
-        TryCount tryCount = carMovePrompt();
+        TryCount tryCount = createTryCount();
         RaceResult raceResult = racingUseCase.process(cars, tryCount);
         RaceResultDto dto = dtoMapper.toDto(raceResult);
         outputView.racingInfo(dto);
@@ -37,7 +37,7 @@ public class RacingCarController {
         String prompt = requestReader.prompt();
         return createCarUseCase.process(prompt);
     }
-    private TryCount carMovePrompt() {
+    private TryCount createTryCount() {
         outputView.racingCarMovePrompt();
         String prompt = requestReader.prompt();
         return TryCount.of(prompt);
