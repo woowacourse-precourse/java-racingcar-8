@@ -11,10 +11,28 @@ public class CarService {
 
     public List<Car> separateCar(String carNames) {
         StringTokenizer carTokenizer = new StringTokenizer(carNames, ",");
+
         while (carTokenizer.hasMoreTokens()) {
-            Car car = new Car(carTokenizer.nextToken(), 0);
+            String carName = carTokenizer.nextToken();
+            checkCarName(carName);
+            Car car = new Car(carName, 0);
             cars.add(car);
         }
         return cars;
     }
+
+    public void checkCarName(String carName) {
+        if (carName.length() > 5) {
+            invalidArgument();
+        }
+        String regex = "[^a-zA-Z0-9가-힣ㄱ-ㅎㅏ-ㅣ]";
+        if (!carName.matches(regex)) {
+            invalidArgument();
+        }
+    }
+
+    public void invalidArgument() {
+        throw new IllegalArgumentException("잘못된 문자열을 입력하셨습니다.");
+    }
+
 }
