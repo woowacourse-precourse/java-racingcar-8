@@ -1,13 +1,14 @@
 package racingcar.bootstrap;
 
 import racingcar.application.port.inbound.CreateCarUseCase;
-import racingcar.application.port.inbound.MoveUseCase;
+import racingcar.application.port.inbound.RacingUseCase;
 import racingcar.application.port.outbound.MoveGenerator;
 import racingcar.application.service.CreateCarService;
-import racingcar.application.service.MoveService;
+import racingcar.application.service.RacingService;
 import racingcar.domain.car.MovePolicy;
 import racingcar.domain.car.ThresholdMovePolicy;
 import racingcar.domain.parser.DelimiterParser;
+import racingcar.domain.race.service.RacingProcess;
 import racingcar.infrastructure.RandomMoveGenerator;
 import racingcar.interfaces.adapter.inbound.ConsoleRequestReader;
 import racingcar.interfaces.adapter.inbound.RacingCarController;
@@ -19,6 +20,7 @@ public class AppConfig {
     // DomainBusiness
     private static final DelimiterParser delimiterParser = new DelimiterParser();
     private static final MovePolicy movePolicy = new ThresholdMovePolicy();
+    private static final RacingProcess racingProcess = new RacingProcess();
 
     // Infrastructure
     private static final MoveGenerator moveGenerator = new RandomMoveGenerator();
@@ -33,10 +35,10 @@ public class AppConfig {
 
     // UseCase
     private static final CreateCarUseCase createCarUseCase = new CreateCarService(delimiterParser);
-    private static final MoveUseCase moveUseCase = new MoveService(moveGenerator, movePolicy, dtoMapper);
+    private static final RacingUseCase racingUseCase = new RacingService(moveGenerator, movePolicy, racingProcess);
 
 
     public static RacingCarController racingCarController() {
-        return new RacingCarController(createCarUseCase, moveUseCase, requestReader, outputView);
+        return new RacingCarController(createCarUseCase, racingUseCase, requestReader, outputView, dtoMapper);
     }
 }

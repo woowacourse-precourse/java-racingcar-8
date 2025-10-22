@@ -1,5 +1,6 @@
 package racingcar.domain.car;
 
+import racingcar.domain.race.Snapshot;
 import racingcar.interfaces.adapter.outbound.ErrorMessages;
 
 import java.util.HashSet;
