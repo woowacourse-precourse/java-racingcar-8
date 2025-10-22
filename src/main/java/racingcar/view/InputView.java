@@ -12,6 +12,8 @@ public class InputView {
     private static final String NUMBER_OF_ATTEMPT_PROMPT = "시도할 횟수는 몇 회인가요?";
     private static final String CAR_NAME_DELIMITER = ",";
 
+    private static final int MIN_ATTEMPT_NUMBER = 0;
+
     public CarNames readCarNames() {
         System.out.println(CAR_INPUT_PROMPT);
         String input = Console.readLine();
@@ -54,7 +56,7 @@ public class InputView {
     }
 
     private void validatePositive(int attempt) {
-        if (attempt <= 0) {
+        if (attempt <= MIN_ATTEMPT_NUMBER) {
             throw new IllegalArgumentException(
                 ErrorMessage.INVALID_ATTEMPT_COUNT_RANGE.getMessage());
         }
