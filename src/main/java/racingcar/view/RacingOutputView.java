@@ -48,7 +48,7 @@ public class RacingOutputView implements OutputView {
 
     @Override
     public void printRaceResult(List<String> winnerNames) {
-        String output = "최종 우승자 : " + concatNames(winnerNames);
+        String output = "최종 우승자 : " + joinNames(winnerNames);
 
         System.out.println(output);
     }
@@ -64,7 +64,7 @@ public class RacingOutputView implements OutputView {
                 + FORWARD_INDICATOR.repeat(car.forwardDistance());
     }
 
-    private String concatNames(List<String> names) {
+    private String joinNames(List<String> names) {
         return String.join(", ", names);
     }
 }
