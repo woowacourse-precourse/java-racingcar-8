@@ -1,5 +1,10 @@
 package racingcar.domain;
 
+import static racingcar.exception.ExceptionMessage.CAR_NAME_LIST_CANNOT_BE_EMPTY;
+import static racingcar.exception.ExceptionMessage.INVALID_ROUND_COUNT;
+import static racingcar.exception.ExceptionMessage.MOVE_POLICY_CANNOT_BE_NULL;
+import static racingcar.exception.ExceptionMessage.NUMBER_GENERATOR_CANNOT_BE_NULL;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,6 +15,7 @@ import racingcar.policy.NumberGenerator;
 public class Game {
 
     public static final int INVALID_REPEAT_TIME = 0;
+    
     private final List<Car> cars;
     private final NumberGenerator numberGenerator;
     private final MovePolicy movePolicy;
@@ -68,7 +74,7 @@ public class Game {
 
     private void validateRepeatTimesIsBiggerThanZero(int times) {
         if (times <= INVALID_REPEAT_TIME) {
-            throw new IllegalArgumentException("반복 횟수는 1 이상이어야 합니다.");
+            throw new IllegalArgumentException(INVALID_ROUND_COUNT);
         }
     }
 
@@ -80,19 +86,19 @@ public class Game {
 
     private void validateMovePolicyIsNull(MovePolicy movePolicy) {
         if (movePolicy == null) {
-            throw new IllegalArgumentException("MovePolicy는 null일 수 없습니다.");
+            throw new IllegalArgumentException(MOVE_POLICY_CANNOT_BE_NULL);
         }
     }
 
     private void validateNumberGeneratorIsNull(NumberGenerator numberGenerator) {
         if (numberGenerator == null) {
-            throw new IllegalArgumentException("NumberGenerator는 null일 수 없습니다.");
+            throw new IllegalArgumentException(NUMBER_GENERATOR_CANNOT_BE_NULL);
         }
     }
 
     private void validateCarsIsNullOrEmpty(List<Car> cars) {
         if (cars == null || cars.isEmpty()) {
-            throw new IllegalArgumentException("자동차 리스트는 비어있을 수 없습니다.");
+            throw new IllegalArgumentException(CAR_NAME_LIST_CANNOT_BE_EMPTY);
         }
     }
 }

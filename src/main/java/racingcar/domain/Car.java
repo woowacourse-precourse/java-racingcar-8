@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import static racingcar.exception.ExceptionMessage.INVALID_CAR_NAME;
+
 public class Car {
 
     private final String name;
@@ -13,7 +15,7 @@ public class Car {
 
     private void validateIsValidName(String name) {
         if (name.isEmpty() || name.length() > 5) {
-            throw new IllegalArgumentException("자동차 이름은 1자 이상 5자 이하이어야 합니다.");
+            throw new IllegalArgumentException(INVALID_CAR_NAME);
         }
     }
 
