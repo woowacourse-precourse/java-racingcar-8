@@ -33,6 +33,7 @@ public class RacingGame {
     List<String> determineWinners(List<Pair<String, Integer>> cars) {
         List<String> winners = new ArrayList<>();
         Integer maxval = 0;
+
         for(int i = 0; i < cars.size(); i++) {
             if(maxval < cars.get(i).second) maxval = cars.get(i).second;
         }
