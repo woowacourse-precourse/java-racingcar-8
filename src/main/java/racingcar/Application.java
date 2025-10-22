@@ -20,6 +20,12 @@ public class Application {
             }
         }
 
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String number = Console.readLine();
+        if (!number.matches("\\d+")) {
+            throw new IllegalArgumentException("잘못된 횟수를 입력하였습니다.");
+        }
+
         Console.close();
     }
 }
