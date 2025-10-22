@@ -1,6 +1,6 @@
 package racingcar;
 
-import java.util.Random;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Car {
 
@@ -24,9 +24,8 @@ public class Car {
 
     // 전진 시도 메서드
     public void tryAccelerate() {
-        // 무작위 값을 구하기 위한 Random 객체 사용
-        Random random = new Random();
-        int randomNum = random.nextInt(10);
+        // 무작위 값을 구하기 위한 Randoms 객체 사용
+        int randomNum = Randoms.pickNumberInRange(0, 10);
 
         // 4 이상 나오면 전진 횟수에 "-" 추가
         if (randomNum >= 4) {
