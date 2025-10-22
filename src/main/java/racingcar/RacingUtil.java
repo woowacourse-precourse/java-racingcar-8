@@ -16,6 +16,18 @@ public class RacingUtil {
         return randomNumber >= MOVE_THRESHOLD;
     }
 
+    public void startRacing(Racing racing) {
+        int moveTimes = racing.getMoveTimes();
+        List<Car> participatedCars = racing.getCars();
+
+        System.out.println("실행결과");
+        for (int i = 0; i < moveTimes; i++) {
+            tryMove(participatedCars);
+            showCurrentSituation(participatedCars);
+        }
+        showWinner(participatedCars);
+    }
+
     private void tryMove(List<Car> cars) {
         for (Car car : cars) {
             final int randomNumber = Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
