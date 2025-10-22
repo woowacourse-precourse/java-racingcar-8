@@ -14,4 +14,10 @@ public class CarFactory {
             throw new IllegalArgumentException("경주할 자동차를 등록해야합니다.");
     }
 
+    public static List<Car> createCars(String input) {
+        validateInput(input);
+        List<String> cars = splitInput(input);
+        return cars.stream().map(Car::create).toList();
+    }
+
 }
