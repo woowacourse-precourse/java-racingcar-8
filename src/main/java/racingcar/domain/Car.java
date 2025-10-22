@@ -9,7 +9,15 @@ public class Car {
         this.position = 0;
     }
 
-    public void move(int amount) {
-        this.position += amount;
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
+
+    public void move() {
+        this.position += 1;
     }
 }
