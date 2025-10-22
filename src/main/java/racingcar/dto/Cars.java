@@ -11,6 +11,9 @@ public class Cars implements Iterable<Car> {
         this.cars = List.copyOf(cars);
     }
 
+    public List<Car> getCars() {
+        return cars;
+    }
 
     @Override
     public Iterator<Car> iterator() {
