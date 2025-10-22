@@ -17,6 +17,6 @@ public class RaceAnalyzerImpl implements RaceAnalyzer {
         return cars.stream()
                 .mapToInt(Car::getForwardDistance)
                 .max()
-                .orElseThrow(() -> new IllegalArgumentException("최대 값을 찾을 수 없습니다."));
+                .orElseThrow();
     }
 }
