@@ -13,9 +13,11 @@ public class ConsoleOutput {
         System.out.println("시도할 횟수는 몇 회인가요?");
     }
 
-    public void printResult(Cars cars) {
+    public void printResultMessage() {
         System.out.println("실행 결과");
+    }
 
+    public void printResult(Cars cars) {
         for (Car car : cars.toList()) {
             System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
         }
