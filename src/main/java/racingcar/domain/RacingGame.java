@@ -24,4 +24,19 @@ public class RacingGame {
   public List<Car> getCars() {
     return cars;
   }
+
+  // 우승자 찾기
+  public List<Car> findWinners() {
+    // 최대 위치 찾기
+    int maxPosition = findMaxPosition();
+
+    return cars.stream()
+        .filter(car -> car.getPosition() == maxPosition)
+        .collect(Collectors.toList());
+  }
+
+  private int findMaxPosition() {
+    return cars.stream()
+        .mapToInt(Car::getPosition).max().orElse(0);
+  }
 }
