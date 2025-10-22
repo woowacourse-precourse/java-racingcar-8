@@ -12,4 +12,10 @@ public class MemoryCarRepository implements CarRepository {
             database.put(car.getName(),new CarEntity(car.getName(),car.getPosition()));
         }
     }
+
+    @Override
+    public List<CarDao> findAll() {
+        return List.copyOf(database.values());
+    }
+
 }
