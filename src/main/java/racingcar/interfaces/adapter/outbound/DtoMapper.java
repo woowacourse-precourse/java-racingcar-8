@@ -6,6 +6,7 @@ import racingcar.domain.race.Snapshot;
 import java.util.List;
 
 public class DtoMapper {
+    private static final String COMMA = ",";
     public RaceResultDto toDto(RaceResult raceResult) {
         List<List<SnapshotDto>> snapshotDtos = raceResult.snapshots().stream()
                 .map(this::toSnapShotDto)
@@ -19,6 +20,6 @@ public class DtoMapper {
                 .toList();
     }
     private String commaWinnersJoiner(List<String> winners) {
-        return String.join(",", winners);
+        return String.join(COMMA, winners);
     }
 }
