@@ -31,5 +31,6 @@ public class RacingGame {
         }
 
         List<String> winners = carService.getWinners(cars);
+        consoleService.printWinners(winners);
     }
 }

@@ -28,4 +28,8 @@ public class ConsoleService {
     public void printGameResult() {
         System.out.println(StringConstant.GameResult);
     }
+
+    public void printWinners(List<String> winners) {
+        System.out.println(StringConstant.WinnerIs + String.join(", ", winners));
+    }
 }
