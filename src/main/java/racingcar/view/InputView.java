@@ -12,6 +12,10 @@ public class InputView {
     public Integer readAttempts() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String attempts = Console.readLine();
-        return Integer.parseInt(attempts);
+        try {
+            return Integer.parseInt(attempts);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도할 횟수가 Integer 타입이어야 합니다.");
+        }
     }
 }

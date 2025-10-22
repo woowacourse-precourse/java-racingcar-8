@@ -26,6 +26,7 @@ public class RacingController {
         validator.validateCarNames(carNames);
 
         Integer attempts = inputView.readAttempts();
+        validator.validateAttempts(attempts);
 
         List<String> carNameList = CarNameParser.parse(carNames);
 
