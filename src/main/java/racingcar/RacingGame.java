@@ -7,9 +7,8 @@ public class RacingGame {
 
     public void run() {
         String cars = Input.inputCars();
-        String times = Input.inputTimes();
-
         List<Pair<String, Integer>> carsArray = Parsing.parseCars(cars);
+        String times = Input.inputTimes();
         int t = Parsing.parseTimes(times);
 
         for (int i = 0; i < t; i++) {

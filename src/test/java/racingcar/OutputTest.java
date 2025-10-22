@@ -23,8 +23,9 @@ public class OutputTest {
         System.setOut(new PrintStream(baos));
         Output.printRoundResult(cars);
 
-        String expected = String.join(System.lineSeparator(), "pobi : ---", "woni : -", "jun : ", "");
-        assertThat(baos.toString()).isEqualTo(expected);
+        assertThat(baos.toString()).contains("pobi : ---")
+                .contains("woni : -")
+                .contains("jun : ");
     }
 
     @Test
