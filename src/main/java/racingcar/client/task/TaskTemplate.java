@@ -24,9 +24,7 @@ public abstract class TaskTemplate implements TaskRunnable {
     protected abstract void printResult(String readLine);
 
     protected String readLine(){
-        try(reader){
-            return reader.readLine();
-        }
+        return reader.readLine();
     }
 
     protected ClientRouter getRouter() {
