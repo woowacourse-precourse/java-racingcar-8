@@ -17,8 +17,7 @@ public class ResultFormatter {
     return sb.toString();
   }
 
-  //가장 큰 값을 찾는 메서드
-  public int maxCountCar(List<Car> carList) {
+  private int maxCountCar(List<Car> carList) {
     int max = 0;
     for (Car car : carList) {
       if (car.getForwardCount() > max) {
@@ -28,8 +27,7 @@ public class ResultFormatter {
     return max;
   }
 
-  //우승자 이름 반환 (여러명일 수 있음)
-  public List<String> finalWinnerNameReturn(List<Car> carList){
+  private List<String> finalWinnerNameReturn(List<Car> carList){
     List<String> finalWinnerName = new ArrayList<>();
     int max = maxCountCar(carList);
 
@@ -41,7 +39,6 @@ public class ResultFormatter {
     return finalWinnerName;
   }
 
-  //최종 출력 반환
   public String getFinalWinner(List<Car> carList){
     List<String> finalWinnerName = finalWinnerNameReturn(carList);
     String name = String.join(", ", finalWinnerName);

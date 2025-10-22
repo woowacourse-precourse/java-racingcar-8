@@ -24,28 +24,6 @@ class ResultFormatterTest {
   }
 
   @Test
-  @DisplayName("Car 객체 중 가장 큰 forwardCount 를 반환")
-  void maxCountCar() {
-    List<Car> carList = List.of(new Car("Hong", 3), new Car("Dong", 2));
-
-    ResultFormatter resultFormatter = new ResultFormatter();
-    Assertions.assertThat(resultFormatter.maxCountCar(carList)).isEqualTo(3);
-  }
-
-  @Test
-  @DisplayName("CarList에서 forwardCount 이 가장 큰 car 객체들의 이름을 반환")
-  void finalWinnerNameReturn() {
-    List<Car> carList = List.of(new Car("Hong", 3),
-        new Car("Dong", 2),
-        new Car("K8", 3));
-
-    ResultFormatter resultFormatter = new ResultFormatter();
-    List<String> finalWinnerNames = resultFormatter.finalWinnerNameReturn(carList);
-
-    Assertions.assertThat(finalWinnerNames).containsExactly("Hong", "K8");
-  }
-
-  @Test
   @DisplayName("최종 우승자 포멧터 적용한 출력 테스트")
   void getFinalWinner(){
     List<Car> carList = List.of(new Car("Hong", 3),
