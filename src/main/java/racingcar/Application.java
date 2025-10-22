@@ -35,6 +35,10 @@ public class Application {
 
             System.out.println(result.toString());
         }
+
+        StringBuilder answerBuilder = new StringBuilder();
+        answerBuilder.append("최종 우승자 : ");
+
         Collections.sort(cars);
         int maxPosition = cars.getFirst().getPosition();
         List<String> winners = new ArrayList<>();
@@ -45,5 +49,9 @@ public class Application {
                 break;
             }
         }
+        answerBuilder.append(String.join(", ", winners));
+
+
+        System.out.println(answerBuilder.toString());
     }
 }
