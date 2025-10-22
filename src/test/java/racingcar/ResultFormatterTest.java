@@ -25,12 +25,12 @@ class ResultFormatterTest {
 
   @Test
   @DisplayName("최종 우승자 포멧터 적용한 출력 테스트")
-  void getFinalWinner(){
+  void getFinalWinner() {
     List<Car> carList = List.of(new Car("Hong", 3),
         new Car("Dong", 2),
         new Car("K8", 3));
 
-    ResultFormatter resultFormatter =  new ResultFormatter();
+    ResultFormatter resultFormatter = new ResultFormatter();
     String finalWinner = resultFormatter.getFinalWinner(carList);
 
     Assertions.assertThat(finalWinner).isEqualTo("최종 우승자 : Hong, K8");

@@ -9,7 +9,7 @@ class InputSplitterTest {
 
   @Test
   @DisplayName("문자열 파싱 확인")
-  void readCarNames(){
+  void readCarNames() {
     String input = "pobi,woni,jun";
     InputSplitter inputSplitter = new InputSplitter();
 

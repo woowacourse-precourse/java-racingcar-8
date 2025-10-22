@@ -33,19 +33,19 @@ public class InputValidator {
     }
   }
 
-  public void validateCarNames(List<String> nameCollections){
+  public void validateCarNames(List<String> nameCollections) {
     validateDuplicates(nameCollections);
     validateLength(nameCollections);
   }
 
-  public int convertToInt(String input){
+  public int convertToInt(String input) {
     try {
       int result = Integer.parseInt(input);
-      if (result < 1){
+      if (result < 1) {
         throw new IllegalArgumentException(ERROR_MIN_NUMBER);
       }
       return result;
-    }catch (NumberFormatException e){
+    } catch (NumberFormatException e) {
       throw new IllegalArgumentException(ERROR_NUMBER_FORMAT);
     }
   }

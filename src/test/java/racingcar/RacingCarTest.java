@@ -14,21 +14,18 @@ public class RacingCarTest {
     String input = "K3, K7, K8";
     int tryCnt = 2;
 
-    //1.입력값을 파싱한다.
     InputSplitter inputSplitter = new InputSplitter();
     List<String> carNames = inputSplitter.readCarNames(input);
 
-    //2.입력값을 검증한다.
     InputValidator inputValidator = new InputValidator();
     inputValidator.validateCarNames(carNames);
 
-    //3.자동차 객체를 생성한다.
     List<Car> carList = new ArrayList<>();
     for (int i = 0; i < carNames.size(); i++) {
       carList.add(new Car(carNames.get(i)));
     }
 
-    //4. 모의 시뮬레이션 (랜덤값을 줄 수 없어서 자체 테스트)
+    //모의 시뮬레이션 (랜덤값을 줄 수 없어서 자체 테스트)
     carList.get(0).run(5); //k3 -
     carList.get(1).run(2); //k7
     carList.get(2).run(6); //k8 -
@@ -37,7 +34,6 @@ public class RacingCarTest {
     carList.get(1).run(4); //k7 -
     carList.get(2).run(6); //k8 --
 
-    //4.반환값을 확인한다.
     ResultFormatter resultFormatter = new ResultFormatter();
     Assertions.assertThat(resultFormatter.currentState(carList.get(0))).isEqualTo("K3 : --");
     Assertions.assertThat(resultFormatter.currentState(carList.get(1))).isEqualTo("K7 : -");

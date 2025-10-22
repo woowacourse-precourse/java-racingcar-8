@@ -1,6 +1,9 @@
 package racingcar;
+
 import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
+
   private final String name;
   private int forwardCount;
 
@@ -8,9 +11,9 @@ public class Car {
     this.name = name;
   }
 
-  public void run(int number){
-    if (number >= 4){
-      forwardCount ++;
+  public void run(int number) {
+    if (number >= 4) {
+      forwardCount++;
     }
   }
 
