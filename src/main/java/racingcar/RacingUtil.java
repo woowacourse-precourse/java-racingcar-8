@@ -1,5 +1,10 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
+import java.util.Comparator;
+import java.util.List;
+
 public class RacingUtil {
 
     private static final int RANDOM_MIN = 0;
@@ -9,5 +14,14 @@ public class RacingUtil {
 
     private Boolean isRandomNumberAtLeastFour(int randomNumber) {
         return randomNumber >= MOVE_THRESHOLD;
+    }
+
+    private void tryMove(List<Car> cars) {
+        for (Car car : cars) {
+            final int randomNumber = Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
+            if (isRandomNumberAtLeastFour(randomNumber)) {
+                car.moveOneBlock();
+            }
+        }
     }
 }
