@@ -26,4 +26,24 @@ public class OutputTest {
         String expected = String.join(System.lineSeparator(), "pobi : ---", "woni : -", "jun : ", "");
         assertThat(baos.toString()).isEqualTo(expected);
     }
+
+    @Test
+    public void printWinnersTest() {
+        String[] winners = {"pobi", "jun"};
+        String[] oneWinners = {"pobi"};
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        System.setOut(new PrintStream(baos));
+        Output.printWinners(winners);
+
+        String expected = "최종 우승자 : pobi, jun";
+        assertThat(baos.toString()).isEqualTo(expected);
+
+        baos.reset();
+
+        Output.printWinners(oneWinners);
+        String expected2 = "최종 우승자 : pobi";
+        assertThat(baos.toString()).isEqualTo(expected2);
+    }
 }
