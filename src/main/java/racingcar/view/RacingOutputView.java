@@ -25,14 +25,25 @@ public class RacingOutputView implements OutputView {
     @Override
     public void printRaceProgress(List<CarDto> cars) {
         for (CarDto car : cars) {
-            String output = convertToOutputForm(car);
+            String output = convertToProgressOutput(car);
             System.out.println(output);
         }
     }
 
-    private String convertToOutputForm(CarDto car) {
+    @Override
+    public void printRaceResult(List<String> winnerNames) {
+        String output = "최종 우승자 : " + concatNames(winnerNames);
+
+        System.out.println(output);
+    }
+
+    private String convertToProgressOutput(CarDto car) {
         return car.name()
                 + PROGRESS_SEPARATOR
                 + FORWARD_INDICATOR.repeat(car.forwardDistance());
+    }
+
+    private String concatNames(List<String> names) {
+        return String.join(", ", names);
     }
 }

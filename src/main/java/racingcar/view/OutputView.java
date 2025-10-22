@@ -11,4 +11,6 @@ public interface OutputView {
     void printRaceProgressHeader();
 
     void printRaceProgress(List<CarDto> cars);
+
+    void printRaceResult(List<String> winnerNames);
 }
