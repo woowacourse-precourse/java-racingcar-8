@@ -2,6 +2,7 @@ package racingcar.car;
 
 public class Car implements Comparable<Car> {
 
+    public static final int START_POSITION = 0;
     private final String name;
     private int position;
 
@@ -12,7 +13,7 @@ public class Car implements Comparable<Car> {
     }
 
     public static Car create(String name) {
-        return new Car(name, 0);
+        return new Car(name, START_POSITION);
     }
 
     private void validateCarName(String name) {
