@@ -1,8 +1,7 @@
-package racingcar.domain.car;
+package racingcar.domain;
 
 import java.util.Collections;
 import java.util.List;
-import racingcar.domain.move.MoveStrategy;
 
 public class Cars {
 
