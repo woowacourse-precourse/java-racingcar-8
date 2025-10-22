@@ -6,6 +6,5 @@ public class Application {
         OutputView outputView = new OutputView();
         GameController racingGame = new GameController(inputView, outputView);
         racingGame.run();
-
     }
 }

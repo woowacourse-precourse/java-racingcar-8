@@ -10,7 +10,17 @@ public class GameController {
     }
 
     public void run() {
-        
+        gameReady();
+
+    }
+
+    private void gameReady() {
+        String userInput = readCarName();
+    }
+
+    private String readCarName() {
+        outputView.requestCarNames();
+        return inputView.readLine();
     }
 
 }
