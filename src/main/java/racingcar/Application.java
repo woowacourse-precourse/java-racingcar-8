@@ -1,18 +1,17 @@
 package racingcar;
 
-import racingcar.controller.RacingCar;
+import racingcar.controller.RacingGameController;
 import racingcar.util.InputValidator;
-import racingcar.view.InputSplitter;
+import racingcar.view.InputView;
+import racingcar.view.OutputView;
 import racingcar.view.ResultFormatter;
 
 public class Application {
 
   public static void main(String[] args) {
-    InputSplitter inputSplitter = new InputSplitter();
-    ResultFormatter resultFormatter = new ResultFormatter();
-    InputValidator inputValidator = new InputValidator();
-    RacingCar racingCar = new RacingCar(inputSplitter, inputValidator, resultFormatter);
-
-    racingCar.execute();
+    InputView inputView = new InputView();
+    OutputView outputView = new OutputView();
+    RacingGameController gameController = new RacingGameController(inputView,outputView);
+    gameController.execute();
   }
 }
