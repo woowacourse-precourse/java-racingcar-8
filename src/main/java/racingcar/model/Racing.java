@@ -25,6 +25,6 @@ public class Racing {
     }
 
     public List<Car> getCars() {
-        return cars;
+        return new ArrayList<>(cars);
     }
 }
