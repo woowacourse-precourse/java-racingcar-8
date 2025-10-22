@@ -1,5 +1,7 @@
 package racingcar.domain.car;
 
+import java.util.Objects;
+
 public class Car {
     private final Name name;
     private MoveCount moveCount;
@@ -25,5 +27,16 @@ public class Car {
     }
     public int moveCount() {
         return getMoveCount().getCount();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Car car)) return false;
+        return Objects.equals(name, car.name) && Objects.equals(moveCount, car.moveCount);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, moveCount);
     }
 }
