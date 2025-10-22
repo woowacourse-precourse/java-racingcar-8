@@ -1,6 +1,4 @@
-package racingcar.domain.move;
-
-import racingcar.domain.car.Car;
+package racingcar.domain;
 
 public interface MoveStrategy {
     void move(Car car);

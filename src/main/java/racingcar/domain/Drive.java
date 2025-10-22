@@ -1,7 +1,6 @@
-package racingcar.domain.move;
+package racingcar.domain;
 
-import racingcar.domain.generator.RandomValueGenerator;
-import racingcar.domain.car.Car;
+import racingcar.util.RandomValueGenerator;
 
 public class Drive implements MoveStrategy {
 
