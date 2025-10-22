@@ -1,11 +1,10 @@
 package racingcar.controller;
 
 import java.util.List;
-import racingcar.dto.CarDto;
 import racingcar.model.Cars;
-import racingcar.model.ForwardDecider;
 import racingcar.model.InputSplitter;
-import racingcar.model.Racing;
+import racingcar.model.RaceAnalyzer;
+import racingcar.model.RaceProgressManager;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -13,45 +12,32 @@ public class RaceController {
     private final InputView inputView;
     private final OutputView outputView;
     private final InputSplitter inputSplitter;
-    private final ForwardDecider forwardDecider;
+    private final RaceProgressManager raceProgressManager;
+    private final RaceAnalyzer raceAnalyzer;
 
     public RaceController(
             InputView inputView,
             OutputView outputView,
             InputSplitter inputSplitter,
-            ForwardDecider forwardDecider
+            RaceProgressManager raceProgressManager,
+            RaceAnalyzer raceAnalyzer
     ) {
         this.inputView = inputView;
         this.outputView = outputView;
         this.inputSplitter = inputSplitter;
-        this.forwardDecider = forwardDecider;
+        this.raceProgressManager = raceProgressManager;
+        this.raceAnalyzer = raceAnalyzer;
     }
 
     public void run() {
-        Racing racing = createRacing();
-
-        progressRacing(racing);
-
-        outputView.printRaceResult(racing.getWinnerNames());
-    }
-
-    private Racing createRacing() {
         List<String> carNames = getCarNames();
         Cars cars = new Cars(carNames);
 
-        return new Racing(forwardDecider, cars);
-    }
-
-    private void progressRacing(Racing racing) {
         int forwardCount = getForwardCount();
+        processRacing(cars, forwardCount);
 
-        outputView.printRaceProgressHeader();
-        for (int i = 0; i < forwardCount; i++) {
-            racing.progressRace();
-            List<CarDto> currentResult = racing.getCurrentResult();
-
-            outputView.printRaceProgress(currentResult);
-        }
+        List<String> winnerNames = raceAnalyzer.getWinnerNames(cars);
+        outputView.printRaceResult(winnerNames);
     }
 
     private List<String> getCarNames() {
@@ -67,5 +53,14 @@ public class RaceController {
         outputView.printEmptyLine();
 
         return forwardCount;
+    }
+
+    private void processRacing(Cars cars, int forwardCount) {
+        outputView.printRaceProgressHeader();
+
+        for (int i = 0; i < forwardCount; i++) {
+            raceProgressManager.progress(cars);
+            outputView.printRaceProgress(cars.get());
+        }
     }
 }
