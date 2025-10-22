@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class OutputPresenter {
 
-    private static final String HEADER = "실행 결과\n";
+    private static final String HEADER = "\n실행 결과";
     private static final String CAR_POSITION_SEPARATOR = " : ";
     private static final String POSITION_MARK = "-";
     private static final String NEWLINE = "\n";
@@ -22,7 +22,8 @@ public class OutputPresenter {
         StringBuilder sb = new StringBuilder();
         state.forEach((name, pos) -> {
             sb.append(name)
-                    .append(CAR_POSITION_SEPARATOR)
+                    .append(
+                            CAR_POSITION_SEPARATOR)
                     .append(POSITION_MARK.repeat(Math.max(0, pos)))
                     .append(NEWLINE);
         });
@@ -30,6 +31,6 @@ public class OutputPresenter {
     }
 
     public static String winners(List<String> names) {
-        return WINNER + String.join(DELIMITER, names) + NEWLINE;
+        return WINNER + String.join(DELIMITER, names);
     }
 }

@@ -30,7 +30,7 @@ class OutputPresenterTest {
     @Test
     @DisplayName("우승자를 정상적으로 출력한다.")
     void should_present_winners() {
-        String expectedOutput = "최종 우승자 : car1, car3\n";
+        String expectedOutput = "최종 우승자 : car1, car3";
 
         String actualOutput = OutputPresenter.winners(List.of(new String[]{"car1", "car3"}));
         assertEquals(expectedOutput, actualOutput);
