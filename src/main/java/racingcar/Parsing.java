@@ -18,4 +18,10 @@ public class Parsing {
 
         return carsList;
     }
+
+    public static int parseTimes(String times) {
+        Validator.isCorrectInput(times);
+        return Integer.parseInt(times);
+    }
+    
 }
