@@ -20,7 +20,7 @@ public class GameController {
 
     private String readCarName() {
         outputView.requestCarNames();
-        return inputView.readLine();
+        return inputView.readLine().strip();
     }
 
 }
