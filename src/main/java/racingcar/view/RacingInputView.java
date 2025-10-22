@@ -7,4 +7,11 @@ public class RacingInputView implements InputView {
     public String readCarNames() {
         return Console.readLine();
     }
+
+    @Override
+    public int readForwardCount() {
+        String forwardCount = Console.readLine();
+
+        return Integer.parseInt(forwardCount);
+    }
 }
