@@ -1,6 +1,12 @@
 package racingcar.view;
 
+import java.util.List;
+import racingcar.dto.CarDto;
+
 public class RacingOutputView implements OutputView {
+    private static final String PROGRESS_SEPARATOR = " : ";
+    private static final String FORWARD_INDICATOR = "-";
+
     @Override
     public void printCarNameGuide() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
@@ -9,5 +15,24 @@ public class RacingOutputView implements OutputView {
     @Override
     public void printForwardCountGuide() {
         System.out.println("시도할 횟수는 몇 회인가요?");
+    }
+
+    @Override
+    public void printRaceProgressHeader() {
+        System.out.println("실행 결과");
+    }
+
+    @Override
+    public void printRaceProgress(List<CarDto> cars) {
+        for (CarDto car : cars) {
+            String output = convertToOutputForm(car);
+            System.out.println(output);
+        }
+    }
+
+    private String convertToOutputForm(CarDto car) {
+        return car.name()
+                + PROGRESS_SEPARATOR
+                + FORWARD_INDICATOR.repeat(car.forwardDistance());
     }
 }
