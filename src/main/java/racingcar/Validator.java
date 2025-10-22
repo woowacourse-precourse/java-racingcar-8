@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 public class Validator {
 
-    public static void isCorrectInput(String cars) {
+    public static void isCorrectCars(String cars) {
         final String regex = "([A-Za-z0-9]{1,5},)*[A-Za-z0-9]{1,5}";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(cars);

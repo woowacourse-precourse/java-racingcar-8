@@ -6,7 +6,7 @@ import java.util.List;
 public class Parsing {
 
     public static List<Pair<String, String>> parseCars(String cars) {
-        Validator.isCorrectInput(cars);
+        Validator.isCorrectCars(cars);
 
         List<Pair<String, String>> carsList = new ArrayList<>();
 
@@ -20,8 +20,8 @@ public class Parsing {
     }
 
     public static int parseTimes(String times) {
-        Validator.isCorrectInput(times);
+        Validator.isCorrectTimes(times);
         return Integer.parseInt(times);
     }
-    
+
 }
