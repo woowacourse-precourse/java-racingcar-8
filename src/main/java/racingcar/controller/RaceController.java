@@ -39,6 +39,8 @@ public class RaceController {
 
         List<String> winnerNames = raceAnalyzer.getWinnerNames(cars);
         outputView.printRaceResult(winnerNames);
+
+        inputView.close();
     }
 
     private List<String> getCarNames() {
