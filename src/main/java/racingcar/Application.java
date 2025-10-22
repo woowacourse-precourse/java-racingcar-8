@@ -26,6 +26,14 @@ public class Application {
             System.out.println();
         }
 
+        int longest = 0;
+        for (Car car : cars) {
+            int currentPosition = car.getPosition();
+            if (longest < currentPosition) {
+                longest = currentPosition;
+            }
+        }
+
         System.out.println("최종 우승자 : ");
     }
 }
