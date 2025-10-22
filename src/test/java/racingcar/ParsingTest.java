@@ -10,7 +10,7 @@ public class ParsingTest {
     @Test
     public void parseCarsTest() {
         String cars = "pobi,woni,jun";
-        List<Pair<String, String>> carsArray = Parsing.parseCars(cars);
+        List<Pair<String, Integer>> carsArray = Parsing.parseCars(cars);
 
         assertThat(carsArray.get(0).first).isEqualTo("pobi");
         assertThat(carsArray.get(1).first).isEqualTo("woni");

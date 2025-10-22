@@ -2,7 +2,7 @@ package racingcar;
 
 public class Car {
 
-    public static void go(Pair<String, String> car) {
+    public static void go(Pair<String, Integer> car) {
 
     }
 }

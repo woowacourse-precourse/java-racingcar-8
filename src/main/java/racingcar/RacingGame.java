@@ -8,7 +8,7 @@ public class RacingGame {
         String cars = Input.inputCars();
         String times = Input.inputTimes();
 
-        List<Pair<String, String>> carsArray = Parsing.parseCars(cars);
+        List<Pair<String, Integer>> carsArray = Parsing.parseCars(cars);
         int t = Parsing.parseTimes(times);
 
         for (int i = 0; i < t; i++) {
@@ -18,7 +18,7 @@ public class RacingGame {
 
     }
 
-    void playRound(List<Pair<String, String>> cars) {
+    void playRound(List<Pair<String, Integer>> cars) {
         for(int i = 0; i < cars.size(); i++) {
             int randomNumber = Random.getRandomNumber(0, 9);
             if(randomNumber >= 4) Car.go(cars.get(i));
