@@ -2,6 +2,7 @@ package racingcar.controller;
 
 import racingcar.model.Car;
 import racingcar.parser.CarNameParser;
+import racingcar.validator.Validator;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -12,17 +13,22 @@ public class RacingController {
 
     private final InputView inputView;
     private final OutputView outputView;
+    private final Validator validator;
 
-    public RacingController(InputView inputView, OutputView outputView) {
+    public RacingController(InputView inputView, OutputView outputView, Validator validator) {
         this.inputView = inputView;
         this.outputView = outputView;
+        this.validator = validator;
     }
 
     public void run() {
         String carNames = inputView.readCarNames();
+        validator.validateCarNames(carNames);
+
         Integer attempts = inputView.readAttempts();
 
         List<String> carNameList = CarNameParser.parse(carNames);
+
         List<Car> carList = carNameList.stream()
                 .map(Car::new)
                 .toList();
