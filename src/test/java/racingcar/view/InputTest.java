@@ -125,4 +125,66 @@ public class InputTest
             assertThat(result).isTrue();
         }
     }
+
+    @Nested
+    @DisplayName("숫자가 음수인지 검증")
+    class 숫자가_음수인지_검증
+    {
+        @Test
+        @DisplayName("음수인 경우")
+        void 음수인_경우()
+        {
+            int data = -3;
+
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> validator.isNegative(data))
+                    .withMessageContaining(ErrorMessage.ERROR.getMessage() + ErrorMessage.NEGATIVE.getMessage());
+        }
+
+        @Test
+        @DisplayName("양수인 경우")
+        void 양수인_경우()
+        {
+            int data = 3;
+
+            boolean result = validator.isNegative(data);
+
+            assertThat(result).isTrue();
+        }
+    }
+
+    @Nested
+    @DisplayName("중복 검증")
+    class 중복_검증
+    {
+        @Test
+        @DisplayName("중복인 경우")
+        void 중복인_경우()
+        {
+            String[] data = new String[3];
+
+            data[0] = "pobi";
+            data[1] = "woni";
+            data[2] = "pobi";
+
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> validator.duplicationName(data))
+                    .withMessageContaining(ErrorMessage.ERROR.getMessage() + ErrorMessage.DUPLICATION.getMessage());
+        }
+
+        @Test
+        @DisplayName("중복이 없는 경우")
+        void 중복이_없는_경우()
+        {
+            String[] data = new String[3];
+
+            data[0] = "pobi";
+            data[1] = "woni";
+            data[2] = "jun";
+
+            boolean result = validator.duplicationName(data);
+
+            assertThat(result).isTrue();
+        }
+    }
 }

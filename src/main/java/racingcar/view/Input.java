@@ -32,7 +32,9 @@ public class Input
     {
         String input = readLine();
         //숫자인지 아닌지 검증
-        return validator.parseNumber(input);
+        int result = validator.parseNumber(input);
+        validator.isNegative(result);
+        return result;
     }
 
     public String[] UserName()
@@ -42,6 +44,9 @@ public class Input
         //빈 문자열이 있는지 확인
         validator.hasEmptyString(result);
         //5자 이하인지 검증
+        validator.underFive(result);
+        //이름이 중복되는지 검증
+        validator.duplicationName(result);
         return result;
     }
 
