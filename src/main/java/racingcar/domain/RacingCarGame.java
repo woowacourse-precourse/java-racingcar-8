@@ -24,8 +24,26 @@ public class RacingCarGame {
                     cars.get(j).move();
                 }
             }
-            RacingCarPrinter.printExecutionResult(this.cars);
+            RacingCarPrinter.printExecutionResult(cars);
         }
+    }
+
+    public List<String> getWinners() {
+        List<String> winners = new ArrayList<>();
+        int maxPostiion = 0;
+
+        for (Car car : cars) {
+            if (car.getPosition() > maxPostiion) {
+                maxPostiion = car.getPosition();
+            }
+        }
+
+        for (Car car : cars) {
+            if (car.getPosition() == maxPostiion) {
+                winners.add(car.getName());
+            }
+        }
+        return winners;
     }
 
     private void prepareCars(List<String> carNames) {

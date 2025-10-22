@@ -19,9 +19,12 @@ public class Application {
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         int attemptCount = Integer.parseInt(Console.readLine());
+        System.out.println();
 
         RacingCarGame game = new RacingCarGame(carNames, attemptCount);
         game.play();
+        List<String> winners = game.getWinners();
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
 
         System.out.println(carNames);
         System.out.println(attemptCount);
