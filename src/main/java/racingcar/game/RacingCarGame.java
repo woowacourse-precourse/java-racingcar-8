@@ -19,11 +19,9 @@ public class RacingCarGame {
 
     public List<Car> randomMove(int min, int max) {
         cars.stream()
-                .forEach((car) -> {
-                    if (randomNumber(min, max) >= 4) {
-                        car.plusMoveCount();
-                    }
-                });
+                .filter(car -> randomNumber(min, max) >= 4)
+                .forEach(Car::plusMoveCount);
+
         return getCars();
     }
 
