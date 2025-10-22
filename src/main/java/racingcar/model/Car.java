@@ -1,14 +1,8 @@
 package racingcar.model;
 
-import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.constants.GameConstants;
 
 public class Car {
-
-    private static final int MIN_NAME_LENGTH = 1;
-    private static final int MAX_NAME_LENGTH = 5;
-    private static final int MIN_RANDOM = 0;
-    private static final int MAX_RANDOM = 9;
-    public static final int MOVE_THRESHOLD = 4;
 
     private final String name;
     private int distance;
@@ -24,10 +18,11 @@ public class Car {
     }
 
     public void attemptMove(int randomNumber) {
-        if (randomNumber < MIN_RANDOM || randomNumber > MAX_RANDOM) {
-            throw new IllegalArgumentException("난수는 " + MIN_RANDOM + " 이상 " + MAX_RANDOM + " 이하여야 합니다.");
+        if (randomNumber < GameConstants.MIN_RANDOM || randomNumber > GameConstants.MAX_RANDOM) {
+            throw new IllegalArgumentException(
+                    "난수는 " + GameConstants.MIN_RANDOM + " 이상 " + GameConstants.MAX_RANDOM + " 이하여야 합니다.");
         }
-        if (randomNumber >= MOVE_THRESHOLD) {
+        if (randomNumber >= GameConstants.MOVE_THRESHOLD) {
             moveForward();
         }
     }
@@ -41,8 +36,9 @@ public class Car {
     }
 
     private static void validateName(String name) {
-        if (name == null || name.trim().isEmpty() || name.trim().length() > MAX_NAME_LENGTH) {
-            throw new IllegalArgumentException("이름은 공백인 아닌 " + MIN_NAME_LENGTH + "~" + MAX_NAME_LENGTH +"자의 문자열입니다.");
+        if (name == null || name.trim().isEmpty() || name.trim().length() > GameConstants.MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException(
+                    "이름은 공백인 아닌 " + GameConstants.MIN_NAME_LENGTH + "~" + GameConstants.MAX_NAME_LENGTH + "자의 문자열입니다.");
         }
     }
 

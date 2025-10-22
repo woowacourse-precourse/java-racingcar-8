@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import racingcar.constants.GameConstants;
 
 class CarTest {
 
@@ -74,7 +75,7 @@ class CarTest {
             int before = car.getDistance();
 
             // when
-            car.attemptMove(Car.MOVE_THRESHOLD);
+            car.attemptMove(GameConstants.MOVE_THRESHOLD);
 
             // then
             assertThat(car.getDistance()).isEqualTo(before + 1);
@@ -87,7 +88,7 @@ class CarTest {
             String validName = "car";
             Car car = Car.create(validName);
             int before = car.getDistance();
-            int randomNumber = Car.MOVE_THRESHOLD - 1;
+            int randomNumber = GameConstants.MOVE_THRESHOLD - 1;
 
             // when
             car.attemptMove(randomNumber);
