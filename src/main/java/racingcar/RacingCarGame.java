@@ -35,10 +35,10 @@ public class RacingCarGame {
 
         List<String> winners = new ArrayList<>();
         for (Car car : sortedCars) {
-            if (car.getPosition() == winnerPosition) {
-                winners.add(car.getName());
+            if (car.getPosition() != winnerPosition) {
+                break;
             }
-            break;
+            winners.add(car.getName());
         }
         return winners;
     }
