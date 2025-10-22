@@ -14,7 +14,15 @@ public class Car {
             throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
         }
     }
-    
+
+    public String getName() {
+        return name;
+    }
+
+    public int getDistance() {
+        return distance;
+    }
+
     public static Car create(String name) {
         validateName(name);
         return new Car(name);
