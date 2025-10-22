@@ -20,6 +20,10 @@ public class Car {
         return winner;
     }
 
+    public void plusMoveCount(){
+        moveCount += 1;
+    }
+
     public Car(String name) {
         this.name = name;
         this.moveCount = 0;
