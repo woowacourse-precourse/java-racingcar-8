@@ -11,13 +11,16 @@ public class Output {
 
     }
 
-    public static void printGame(ArrayList<String> members,HashMap<String, ArrayList<Integer>> history) {
+    public static void printGame(ArrayList<String> members,HashMap<String, ArrayList<Boolean>> history) {
 
         // assume that all members have the same arraylist length
         int attempts = history.get(members.getFirst()).size();
 
         for(int i = 0 ; i < attempts; i++){
             //TODO: 값에 따라 어떻게 표시할지
+            for(String car : members){
+                String output = String.format("");
+            }
         }
 
 
@@ -27,7 +30,7 @@ public class Output {
         System.out.println("최종 우승자: " + String.join(",", winners));
     }
 
-    public static void printResult(ArrayList<String> members, HashMap<String, ArrayList<Integer>> history, ArrayList<String> winners) {
+    public static void printResult(ArrayList<String> members, HashMap<String, ArrayList<Boolean>> history, ArrayList<String> winners) {
         System.out.println("실행 결과");
         printGame(members,history);
         System.out.println();
