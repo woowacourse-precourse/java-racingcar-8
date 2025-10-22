@@ -60,9 +60,9 @@
 - `String getName()`
 - `int getDashStatus()`
 ### class Racing
-- `int finalTurn`
-- `void validateFinalTurn()`
-- `int getTurn()`
+- `int lastTurn`
+- `void validateLastTurn()`
+- `int getLastTurn()`
 
 ## MVC 패턴
 
