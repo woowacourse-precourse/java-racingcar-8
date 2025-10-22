@@ -12,7 +12,7 @@ class ConsoleInputIsBlankValidatorTest {
 
     @DisplayName("사용자 입력이 완전히 비어있다.")
     @Test
-    void input_data_blank_ThrownException(){
+    void input_data_blank_ThrownException() {
         // given
         String input = "";
 
@@ -24,7 +24,7 @@ class ConsoleInputIsBlankValidatorTest {
 
     @DisplayName("사용자 입력이 공백으로만 아루어져 있다.")
     @Test
-    void input_data_only_blank_ThrownException(){
+    void input_data_only_blank_ThrownException() {
         // given
         String input = "             ";
 
@@ -33,8 +33,6 @@ class ConsoleInputIsBlankValidatorTest {
                 .isInstanceOf(IllegalArgumentException.class);
 
     }
-
-
 
 
 }

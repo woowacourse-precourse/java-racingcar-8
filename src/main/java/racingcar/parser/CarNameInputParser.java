@@ -5,7 +5,7 @@ import java.util.List;
 
 public class CarNameInputParser {
 
-    public List<String> defaultParser(String input){
+    public List<String> defaultParser(String input) {
         return Arrays.stream(input.split(","))
                 .map(String::trim)
                 .toList();

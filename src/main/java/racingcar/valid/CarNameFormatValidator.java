@@ -5,7 +5,6 @@ public class CarNameFormatValidator {
     private static final int DEFAULT_LENGTH = 5;
 
     public void valid(String carName) {
-
         lengthCheck(carName);
         isEmptyCheck(carName);
     }

@@ -1,6 +1,6 @@
 package racingcar.valid.input;
 
-public class ConsoleInputMoveCountValidator implements ConsoleValider{
+public class ConsoleInputMoveCountValidator implements ConsoleValider {
 
     private static final int MAX_RANGE = 1001;
     private static final int MIN_RANGE = 0;

@@ -1,6 +1,5 @@
 package racingcar.valid;
 
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +12,7 @@ class CarNameFormatValidatorTest {
 
     @DisplayName("자동차 이름이 5자 초과하면 안된다.")
     @Test
-    void carName_max_length_exceeded_ThrownException(){
+    void carName_max_length_exceeded_ThrownException() {
         // given
         String carName = "taeCar";
 
@@ -24,7 +23,7 @@ class CarNameFormatValidatorTest {
 
     @DisplayName("자동차 이름이 5자 이상이 아니다.")
     @Test
-    void carName_length_success(){
+    void carName_length_success() {
         // given
         String carName = "car1";
 
