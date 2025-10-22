@@ -15,6 +15,25 @@ public class Application {
             cars.add(Car.create(carNames[i]));
         }
 
+        int number = Integer.parseInt(numberString);
+        System.out.println("실행 결과");
 
+        for (int i = 0; i < number; i++) {
+            StringBuilder result = new StringBuilder();
+            for (Car car : cars) {
+                int randomNumber = Randoms.pickNumberInRange(0, 9);
+                if (randomNumber >= 4) {
+                    car.move();
+                }
+            }
+
+            for(Car car : cars) {
+                String name = car.getName();
+                int position = car.getPosition();
+                result.append(name).append(" : ").append("-".repeat(position)).append("\n");
+            }
+
+            System.out.println(result.toString());
+        }
     }
 }
