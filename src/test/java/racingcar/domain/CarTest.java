@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -27,5 +28,32 @@ class CarTest {
         car.move();
 
         assertThat(car.getPosition()).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("자동차의 이름은 null이 될 수 없다")
+    void 이름_null_검증() {
+        String name = null;
+
+        assertThatThrownBy(() -> new Car(name))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("자동차의 이름은 빈 문자열이 될 수 없다")
+    void 이름_빈문자열_검증() {
+        String name = "";
+
+        assertThatThrownBy(() -> new Car(name))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("자동차의 이름이 5자를 초과할 수 없다")
+    void 이름_5자_초과_검증() {
+        String name = "여섯글자이름";
+
+        assertThatThrownBy(() -> new Car(name))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
