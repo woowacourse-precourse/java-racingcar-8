@@ -39,7 +39,11 @@ class RouterImplTest {
     void route2() {
         Assertions.assertThatCode(() -> router.getResponse(RouterName.PLAY, "helloworld", Response.class)).isInstanceOf(IllegalArgumentException.class);
     }
-
+    @Test
+    @DisplayName("라우팅이 널인경우, 예외를 반환")
+    void route234() {
+        Assertions.assertThatCode(() -> router.getResponse(null, "helloworld", Response.class)).isInstanceOf(IllegalArgumentException.class);
+    }
     @Test
     @DisplayName("응답타입에 맞으면 값으로 변환가능하다.")
     void route3() {
@@ -54,5 +58,4 @@ class RouterImplTest {
         router.addRoute(RouterName.PLAY, (request) -> () -> List.of("hello", "world"));
         Assertions.assertThatThrownBy(()->router.getResponse(RouterName.PLAY, "helloworld", Integer.class)).isInstanceOf(ClassCastException.class);
     }
-
 }

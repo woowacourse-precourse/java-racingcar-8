@@ -24,7 +24,7 @@ public class RouterImpl implements Router {
 
     @Override
     public  <T> T getResponse(RouterName route,String request,Class<T> type) {
-        if(routers.get(route) == null) {
+        if(route==null||routers.get(route) == null) {
             throw new IllegalArgumentException("라우팅이 안된 경우를 접근함. 필요시 추가후에 넣으세요");
         }
         return type.cast(routers.get(route).apply(request).getResult());
