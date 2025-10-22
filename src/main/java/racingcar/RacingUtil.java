@@ -24,4 +24,16 @@ public class RacingUtil {
             }
         }
     }
+
+    private void showCurrentSituation(List<Car> participatedCars) {
+        StringBuilder currentSituation = new StringBuilder();
+        for (Car participatedCar : participatedCars) {
+            currentSituation.append(participatedCar.getName()).append(" : ");
+            for (int i = 0; i < participatedCar.getDistance(); i++) {
+                currentSituation.append(PROGRESS_CHAR);
+            }
+            currentSituation.append("\n");
+        }
+        System.out.println(currentSituation);
+    }
 }
