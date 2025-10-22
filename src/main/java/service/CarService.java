@@ -1,6 +1,7 @@
 package service;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 import constant.StringConstant;
 import domain.RacingCar;
 import java.util.Arrays;
@@ -17,5 +18,19 @@ public class CarService {
     private List<String> getCarNames() {
         String inputString = Console.readLine();
         return Arrays.asList(inputString.split(StringConstant.Delimiter));
+    }
+
+    public void moveCars(List<RacingCar> cars) {
+        for  (RacingCar car : cars) {
+            car.moveForward(tryMove());
+        }
+    }
+
+    private int tryMove() {
+        int randInt = Randoms.pickNumberInRange(0,9);
+        if (randInt >= 4) {
+            return 1;
+        }
+        return 0;
     }
 }

@@ -20,8 +20,8 @@ public class RacingCar {
         return forwardDistance;
     }
 
-    public void setForwardDistance(Integer forwardDistance) {
-        this.forwardDistance = forwardDistance;
+    public void moveForward(Integer distance) {
+        this.forwardDistance += distance;
     }
 
     @Override
