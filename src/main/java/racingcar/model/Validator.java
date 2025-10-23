@@ -6,12 +6,16 @@ public class Validator {
 
     public static void validateCarNames(RacingRequest request) {
         String carNames = request.carNames();
+
+        if (carNames.endsWith(","))
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_CAR_LIST.getMessage());
+
         String[] carNameArray = carNames.split(",");
 
         for (String carName : carNameArray) {
             if (carName.length() > CAR_NAME_MAX_LENGTH)
                 throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
-            if (carName.isEmpty())
+            if (carName.isBlank())
                 throw new IllegalArgumentException(ExceptionMessage.INVALID_CAR_LIST.getMessage());
         }
     }
