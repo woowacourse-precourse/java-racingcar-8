@@ -62,6 +62,16 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @ValueSource(strings = {"ㄱㄴㄷ", "abc", "!@#"})
+    @ParameterizedTest(name = "입력: {0}")
+    void 예외_레이싱_라운드가_숫자가_아닐_경우(final String input) {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", input))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessage("숫자만 입력할 수 있습니다.")
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
