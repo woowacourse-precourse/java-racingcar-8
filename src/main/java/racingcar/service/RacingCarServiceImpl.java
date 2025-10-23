@@ -31,6 +31,22 @@ public class RacingCarServiceImpl implements RacingCarService {
         return roundResults;
     }
 
+    @Override
+    public List<Car> findWinners(List<Car> cars) {
+        int maxPosition = cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+
+        List<Car> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car);
+            }
+        }
+        return winners;
+    }
+
     private void moveCars(List<Car> cars) {
         for (Car car : cars) {
             car.move();
