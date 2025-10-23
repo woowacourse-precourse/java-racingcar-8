@@ -7,13 +7,19 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.IntSupplier;
+import java.util.stream.Collectors;
 
 public class Cars {
     private final List<Car> cars;
 
-    public Cars(List<Car> cars) {
+    private Cars(List<Car> cars) {
         duplicateValidate(cars);
         this.cars = cars;
+    }
+    public static Cars fromNames(List<String> namesData) {
+        return namesData.stream()
+                .map(Car::new)
+                .collect(Collectors.collectingAndThen(Collectors.toList(), Cars::new));
     }
 
     public void move(MovePolicy movePolicy, IntSupplier supplier) {

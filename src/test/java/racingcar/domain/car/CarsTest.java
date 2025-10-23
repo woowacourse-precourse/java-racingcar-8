@@ -13,11 +13,10 @@ class CarsTest {
     @DisplayName("중복이_있을_경우")
     void 중복된_이름이_있을_경우() {
         // give
-        List<Car> carsData = List.of(new Car("pobi"), new Car("woni"),
-                                    new Car("jun"), new Car("pobi"));
+        List<String> carsData = List.of("pobi", "woni", "jun", "pobi");
 
         // then
-        assertThatThrownBy(() -> new Cars(carsData))
+        assertThatThrownBy(() -> Cars.fromNames(carsData))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorMessages.CAR_NAME_DUPLICATE_ERROR.formatObject());
     }
