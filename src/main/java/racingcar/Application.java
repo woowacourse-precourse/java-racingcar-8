@@ -20,6 +20,15 @@ public class Application {
 
         String attemptInput = Console.readLine();
         int attempts = parseAttemptInput(attemptInput);
+
+        System.out.println("실행 결과");
+        for (int i = 0; i < attempts; i++) {
+            for (Car car : cars) {
+                car.randomMove();
+                System.out.println(car);
+            }
+            System.out.println();
+        }
     }
 
     private static String[] splitCarNames(String input) {
