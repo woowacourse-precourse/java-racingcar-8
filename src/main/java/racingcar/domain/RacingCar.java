@@ -1,0 +1,27 @@
+package racingcar.domain;
+
+public class RacingCar implements Comparable<RacingCar> {
+    private final CarName carName;
+
+    private Position position;
+
+    public RacingCar(String carName) {
+        this.carName = new CarName(carName);
+        this.position = new Position(0);
+    }
+
+    public void move(int value) {
+        if (isMoveable(value)) {
+            this.position = this.position.move();
+        }
+    }
+
+    private boolean isMoveable(int value) {
+        return value >= 4;
+    }
+
+    @Override
+    public int compareTo(RacingCar other) {
+        return this.position.compareTo(other.position);
+    }
+}
