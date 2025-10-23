@@ -9,7 +9,10 @@ public class Validator {
         String[] carNameArray = carNames.split(",");
 
         for (String carName : carNameArray) {
-            if (carName.length() > CAR_NAME_MAX_LENGTH) throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
+            if (carName.length() > CAR_NAME_MAX_LENGTH)
+                throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
+            if (carName.isEmpty())
+                throw new IllegalArgumentException(ExceptionMessage.INVALID_CAR_LIST.getMessage());
         }
     }
 
