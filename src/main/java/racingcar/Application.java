@@ -27,7 +27,7 @@ public class Application {
         for (int i = 0; i < reps; i++) {
             for (Car car : cars) {
                 car.move();
-                System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+                System.out.println(car);
             }
             System.out.println();
         }

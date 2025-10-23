@@ -25,4 +25,9 @@ public class Car {
             this.position += 1;
         }
     }
+
+    @Override
+    public String toString() {
+        return this.name + " : " + "-".repeat(this.position);
+    }
 }
