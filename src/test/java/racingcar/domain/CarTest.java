@@ -1,5 +1,6 @@
 package racingcar.domain;
 
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -59,5 +60,32 @@ class CarTest {
 
         // then
         assertThat(car.getName()).isEqualTo("pobi1");
+    }
+
+    @Test
+    void 자동차가_전진한다() {
+        // given
+        Car car = new Car("pobi");
+        int initialPosition = car.getPosition();
+
+        // when
+        car.move();
+
+        // then
+        assertThat(car.getPosition()).isEqualTo(initialPosition + 1);
+    }
+
+    @Test
+    void 자동차가_여러_번_전진하면_위치가_누적된다() {
+        // given
+        Car car = new Car("pobi");
+
+        // when
+        car.move();
+        car.move();
+        car.move();
+
+        // then
+        assertThat(car.getPosition()).isEqualTo(3);
     }
 }
