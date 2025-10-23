@@ -28,12 +28,14 @@ public class Car {
         return this.position;
     }
 
-    public void move() {
+    public boolean canMove() {
         int pickedRandomNumber = Randoms.pickNumberInRange(RANDOM_LOWER_BOUND, RANDOM_UPPER_BOUND);
 
-        if (pickedRandomNumber >= MOVING_FORWARD) {
-            this.position += 1;
-        }
+        return pickedRandomNumber >= MOVING_FORWARD;
+    }
+
+    public void move() {
+        this.position += 1;
     }
 
     @Override

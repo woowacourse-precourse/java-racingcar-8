@@ -13,7 +13,9 @@ public class Cars {
 
     public void moveCars() {
         for (Car car : cars) {
-            car.move();
+            if (car.canMove()) {
+                car.move();
+            }
         }
     }
 
