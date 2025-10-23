@@ -8,10 +8,15 @@ import java.util.stream.Collectors;
 public class Application {
     public static void main(String[] args) {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String line = Console.readLine();
-        List<String> names = parseNames(line);
+        String rawNames = Console.readLine();
+        List<String> names = parseNames(rawNames);
         validateNames(names);
         Map<String, Integer> cars = names.stream().collect(Collectors.toMap(n -> n, n -> 0, (a, b) -> a, LinkedHashMap::new));
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String rawRounds = Console.readLine();
+        int rounds = validateRounds(rawRounds);
+
+        // TODO: 라운드 진행/출력 구현
     }
 
     static List<String> parseNames(String line) {
@@ -37,5 +42,22 @@ public class Application {
         if (set.size() != names.size()) {
             throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
         }
+    }
+
+    static int validateRounds(String num){
+        if (num == null) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+        }
+        final String s = num.trim();
+        final int n;
+        try{
+            n = Integer.parseInt(s);
+        }catch (NumberFormatException e){
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+        }
+        if (n < 1) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+        }
+        return n;
     }
 }
