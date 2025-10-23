@@ -3,6 +3,7 @@ package racingcar;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class CarTest {
     private static final int MOVING_FORWARD = 4;
@@ -34,5 +35,19 @@ public class CarTest {
         car.move(STOP);
 
         assertThat(car.getPosition()).isEqualTo(0);
+    }
+
+    @Test
+    void 자동차_이름이_5자를_초과하면_예외발생() {
+        String longName = "abcdef";
+        assertThatThrownBy(() -> new Car(longName))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 자동차_이름이_빈_문자열이면_예외발생() {
+        String emptyName = "";
+        assertThatThrownBy(() -> new Car(emptyName))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
