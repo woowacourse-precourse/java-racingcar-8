@@ -43,6 +43,10 @@ public class Application {
         }
 
 
+        int maxValue = map.values().stream()
+                .mapToInt(i -> i)
+                .max()
+                .getAsInt();
 
 
     }
