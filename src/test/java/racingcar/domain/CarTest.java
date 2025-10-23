@@ -9,5 +9,4 @@ class CarTest {
     void 자동차_객체_생성_확인() {
         assertThat(new Car("hwan2")).isNotNull();
     }
-
 }
