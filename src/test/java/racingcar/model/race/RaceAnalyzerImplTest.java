@@ -25,9 +25,9 @@ class RaceAnalyzerImplTest {
     }
 
     @Test
-    void 가장_이동을_많이_한_자동차의_이름을_반환한다() {
+    void 우승한_자동차의_이름을_반환한다() {
         // given: carA가 1등인 상황
-        carA.forward();
+        setAsWinner(carA);
 
         // when
         List<String> winnerNames = raceAnalyzer.getWinnerNames(cars);
@@ -37,15 +37,19 @@ class RaceAnalyzerImplTest {
     }
 
     @Test
-    void 가장_이동을_많이_한_자동차라_여럿이라면_해당_자동차들의_이름을_모두_반환한다() {
+    void 동점으로_우승한_자동차가_여럿이라면_해당_자동차들의_이름을_모두_반환한다() {
         // given: carA와 carB가 공동 1등인 상황
-        carA.forward();
-        carB.forward();
+        setAsWinner(carA);
+        setAsWinner(carB);
 
         // when
         List<String> winnerNames = raceAnalyzer.getWinnerNames(cars);
 
         // then
         assertThat(winnerNames).containsExactlyInAnyOrder(carA.getName(), carB.getName());
+    }
+
+    private void setAsWinner(Car car) {
+        car.forward();
     }
 }
