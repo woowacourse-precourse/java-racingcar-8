@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class racingGame {
+public class RacingGame {
     public static void start(List<String> carNameList, int iter){
 
         int cnt = 0;
@@ -28,17 +28,18 @@ public class racingGame {
                 if(flag){
                     progress.set(i,progress.get(i)+"-");
                 }
-                System.out.println(carName + " : " + progress.get(i));
 
+                PrintResult.printCarProgress(carName,progress,i);
             }
             cnt++;
-            System.out.print("\n");
+            PrintResult.printNewLine();
         }
 
         List<Integer> winnerIndexList = winnerIndex(progress);
-        printWinnerList(carNameList, winnerIndexList);
+        PrintResult.printWinnerList(carNameList, winnerIndexList);
     }
 
+    //승자가 누구인지 List에서 인덱스를 찾는 메서드
     private static List<Integer> winnerIndex(List<String> progress){
         List<Integer> winnerIndexList = new ArrayList<>();
 
@@ -47,7 +48,10 @@ public class racingGame {
                 .map(s -> (int) s.chars().filter(ch -> ch == '-').count())
                 .toList();
 
-        int maxCount = counts.stream().mapToInt(i -> i).max().orElse(0);
+        int maxCount = counts.stream()
+                .mapToInt(i -> i)
+                .max()
+                .orElse(0);
 
         List<Integer> result = new ArrayList<>();
         for (int i = 0; i < counts.size(); i++) {
@@ -58,29 +62,5 @@ public class racingGame {
         return result;
     }
 
-    private static void printWinnerList(List<String> carNameList, List<Integer> winnerIndexList){
-        List<String> winnerList = new ArrayList<>();
-        for(int i=0; i<winnerIndexList.size(); i++){
-            winnerList.add(carNameList.get(winnerIndexList.get(i)));
-        }
-        System.out.print("최종 우승자 : ");
-        for(int i=0; i<winnerList.size(); i++){
-            if(i == winnerList.size()-1) {
-                if(i == 0){
-                    System.out.print(winnerList.get(i));
-                }
-                else{
-                    System.out.print(" "+winnerList.get(i));
-                }
-            }
-            else{
-                if(i == 0){
-                    System.out.print(winnerList.get(i)+ ",");
-                }
-                else {
-                    System.out.print(" " + winnerList.get(i) + ",");
-                }
-            }
-        }
-    }
+
 }

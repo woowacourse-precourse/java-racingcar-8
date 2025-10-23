@@ -19,6 +19,6 @@ public class Application {
         int iterationCount = InputValidator.parseIterationCount(countInput);
         InputValidator.upperThanLimit(carNameList, 5);
 
-        racingGame.start(carNameList,iterationCount);
+        RacingGame.start(carNameList,iterationCount);
     }
 }
