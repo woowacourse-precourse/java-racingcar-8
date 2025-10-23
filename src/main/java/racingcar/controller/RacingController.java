@@ -17,7 +17,7 @@ public class RacingController {
         String carNames = InputView.carNames();
         String totalTurn = InputView.totalTurn();
 
-        return new RacingRequest(carNames, totalTurn);
+        return new RacingRequest(totalTurn, carNames);
     }
 
     // 검증
