@@ -10,11 +10,13 @@ public class Application {
     public static void main(String[] args) throws IllegalArgumentException {
 
         System.out.println("누가 게임을 하나요? 공백 없이 쉼표로 구분하여 각 이름을 5자 이내로 입력해 주세요.");
-        String players = Console.readLine();
+        String drivers = Console.readLine();
         System.out.println("몇번의 이동을 할까요? 양의 정수로 입력해 주세요.");
-        int moveCount = Integer.parseInt(Console.readLine());
+        String attemptCount = Console.readLine();
 
-        List<String> parsedUser = parseUserInput(players);
+
+        List<String> parsedUser = parseDriverInput(drivers);
+        int moveCount = parseAttemptInput(attemptCount);
         List<Car> cars = new ArrayList<>();
 
         for (String s : parsedUser) { // car instanciate
@@ -36,11 +38,42 @@ public class Application {
         }
     }
 
-    public static List<String> parseUserInput(String players) throws IllegalArgumentException {
+    public static List<String> parseDriverInput(String players) throws IllegalArgumentException {
 
         List<String> parsedPlayers = Arrays.asList(players.split(","));
 
+        if (parsedPlayers.size() == 0) {
+            throw new IllegalArgumentException("입력이 공란입니다.");
+        }
+
+        for (String player : parsedPlayers) {
+            if (checkInput(player)) {
+                throw new IllegalArgumentException("플레이어 이름이 5글자보다 깁니다.");
+            }
+        }
+
         return parsedPlayers;
+    }
+
+    public static int parseAttemptInput(String attemptCount) throws IllegalArgumentException {
+
+        int result = 0;
+
+        try {
+            result = Integer.parseInt(attemptCount);
+        } catch (Exception NumberFormatException) {
+            throw new IllegalArgumentException("양의 정수를 입력해야 합니다");
+        }
+
+        if (result <= 0) { // 아무것도 입력하지 않을 시 0이 들어가서 에러 발생
+            throw new IllegalArgumentException("양의 정수를 입력해야 합니다.");
+        }
+
+        return result;
+    }
+
+    public static boolean checkInput(String playerName) {
+        return playerName.length() > 5;
     }
 
     public static void race(List<Car> cars) {
