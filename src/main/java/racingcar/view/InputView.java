@@ -22,4 +22,8 @@ public class InputView {
         }
         return trimmedNames;
     }
+
+    public int readRoundCount() {
+        return Integer.parseInt(Console.readLine());
+    }
 }

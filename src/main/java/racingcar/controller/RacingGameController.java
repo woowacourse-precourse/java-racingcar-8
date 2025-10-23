@@ -14,12 +14,18 @@ public class RacingGameController {
 
     public void run() {
         String[] carNames = readCarNames();
+        int roundCount = readRoundCount();
     }
 
     private String[] readCarNames() {
         outputView.printCarNamesInputMessage();
         String input = inputView.readCarNames();
         return inputView.splitCarNames(input);
+    }
+
+    private int readRoundCount() {
+        outputView.printRoundCountInputMessage();
+        return inputView.readRoundCount();
     }
 
 }
