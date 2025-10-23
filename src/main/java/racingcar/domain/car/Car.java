@@ -32,11 +32,11 @@ public class Car {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Car car)) return false;
-        return Objects.equals(name, car.name) && Objects.equals(moveCount, car.moveCount);
+        return Objects.equals(name, car.name);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, moveCount);
+        return Objects.hashCode(name);
     }
 }
