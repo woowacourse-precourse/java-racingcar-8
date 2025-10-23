@@ -1,0 +1,25 @@
+package racingcar.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Cars {
+    private static final String SEPARATOR = ",";
+
+    private final List<Car> value;
+
+    public Cars(final String carNames) {
+        this.value = splitCarNames(carNames);;
+    }
+
+    private List<Car> splitCarNames(final String carNames) {
+        final String[] cars = carNames.split(SEPARATOR);
+
+        List<Car> result = new ArrayList<>();
+        for(String carName : cars) {
+            result.add(new Car(carName));
+        }
+
+        return result;
+    }
+}

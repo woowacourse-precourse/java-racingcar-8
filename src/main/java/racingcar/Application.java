@@ -1,7 +1,13 @@
 package racingcar;
 
+import racingcar.model.Cars;
+import racingcar.view.InputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        InputView inputView = new InputView();
+
+        final String carNames = inputView.inputCarNames();
+        Cars cars = new Cars(carNames);
     }
 }
