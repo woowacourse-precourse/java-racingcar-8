@@ -12,7 +12,7 @@ public class StringDelimiterParser implements Parser {
         String[] split = input.split(",");
 
         List<RacingCar> list = Arrays.stream(split)
-                .map(RacingCar::of)
+                .map(RacingCar::from)
                 .toList();
 
         return RacingCarManager.from(list);

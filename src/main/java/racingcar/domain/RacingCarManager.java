@@ -3,6 +3,7 @@ package racingcar.domain;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import racingcar.domain.strategy.MoveStrategy;
 
 public class RacingCarManager {
     private static final int MIN_CAR_COUNT = 1;
@@ -19,8 +20,8 @@ public class RacingCarManager {
         return new RacingCarManager(Collections.unmodifiableList(new ArrayList<>(racingCars)));
     }
 
-    public void moveCars() {
-        racingCars.forEach(RacingCar::move);
+    public void moveCars(MoveStrategy strategy) {
+        racingCars.forEach(car -> car.move(strategy));
     }
 
     public List<RacingCarSnapshot> getCarSnapshots() {

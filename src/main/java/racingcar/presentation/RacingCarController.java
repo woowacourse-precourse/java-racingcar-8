@@ -5,6 +5,8 @@ import racingcar.application.RacingCarGame;
 import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarManager;
 import racingcar.domain.RoundHistory;
+import racingcar.domain.strategy.MoveStrategy;
+import racingcar.domain.strategy.RandomMoveStrategy;
 import racingcar.presentation.parser.Parser;
 import racingcar.presentation.view.InputView;
 import racingcar.presentation.view.OutputView;
@@ -31,7 +33,9 @@ public class RacingCarController {
         outputView.printInputRoundCountGuidance();
         String roundCount = inputView.getRoundCount();
         int rounds = parser.parseInt(roundCount);
-        game.startRounds(rounds);
+
+        MoveStrategy strategy = new RandomMoveStrategy();
+        game.startRounds(rounds, strategy);
 
         List<RoundHistory> gameHistory = game.getGameHistory();
         outputView.printRoundResults(gameHistory);

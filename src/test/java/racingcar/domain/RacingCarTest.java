@@ -11,10 +11,10 @@ public class RacingCarTest {
     public void 움직이면_위치가_변해야_한다() {
         // give
         MoveStrategy strategy = new FixedMoveStrategy(true);
-        RacingCar rc = RacingCar.from("car1", strategy);
+        RacingCar rc = RacingCar.from("car1");
 
         // when
-        rc.move();
+        rc.move(strategy);
 
         // then
         assertThat(rc.showMoveDistance()).isEqualTo(1);

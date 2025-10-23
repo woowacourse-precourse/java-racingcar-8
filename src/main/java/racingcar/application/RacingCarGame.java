@@ -7,6 +7,7 @@ import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarManager;
 import racingcar.domain.RacingCarSnapshot;
 import racingcar.domain.RoundHistory;
+import racingcar.domain.strategy.MoveStrategy;
 
 public class RacingCarGame {
     private static final int MIN_ROUND_SIZE = 1;
@@ -23,10 +24,10 @@ public class RacingCarGame {
         return new RacingCarGame(racingCarManager);
     }
 
-    public void startRounds(int rounds) {
+    public void startRounds(int rounds, MoveStrategy strategy) {
         validateRange(rounds);
         for (int round = 0; round < rounds; round++) {
-            startRound();
+            startRound(strategy);
         }
     }
 
@@ -44,8 +45,8 @@ public class RacingCarGame {
         return manager.findWinner();
     }
 
-    private void startRound() {
-        manager.moveCars();
+    private void startRound(MoveStrategy strategy) {
+        manager.moveCars(strategy);
         saveHistory(manager.getCarSnapshots());
     }
 
