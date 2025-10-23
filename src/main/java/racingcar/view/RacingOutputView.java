@@ -8,7 +8,7 @@ import racingcar.model.input.DelimiterProvider;
 public class RacingOutputView implements OutputView {
     private static final String PROGRESS_SEPARATOR = " : ";
     private static final String FORWARD_INDICATOR = "-";
-    private static final String WINNER_NAME_DELIMITER = ", ";
+    private static final String WINNER_NAME_OUTPUT_DELIMITER = ", ";
 
     private final DelimiterProvider delimiterProvider;
 
@@ -49,7 +49,7 @@ public class RacingOutputView implements OutputView {
 
     @Override
     public void printRaceResult(List<String> winnerNames) {
-        String output = "최종 우승자 : " + String.join(WINNER_NAME_DELIMITER, winnerNames);
+        String output = "최종 우승자 : " + String.join(WINNER_NAME_OUTPUT_DELIMITER, winnerNames);
 
         System.out.println(output);
     }
