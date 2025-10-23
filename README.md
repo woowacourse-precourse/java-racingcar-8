@@ -61,8 +61,8 @@ racingcar/
 - [ ] **RacingGame 게임 진행 로직 구현**
   - Cars 객체를 받는 생성자 구현
   - playRound() 메서드로 한 라운드 진행
-  - 0~9 랜덤 값 생성 (Randoms.pickNumberInRange 사용) 
-  - 랜덤 값이 4 이상이면 해당 자동차 전진
+    - 0~9 랜덤 값 생성 (Randoms.pickNumberInRange 사용) 
+    - 랜덤 값이 4 이상이면 해당 자동차 전진
   - getCars() 메서드로 현재 Cars 반환
   - 관련 테스트 코드 작성 (assertRandomNumberInRangeTest 사용)
 
