@@ -14,11 +14,10 @@ public class RacingController {
     private final InputView inputView;
     private final OutputView outputView;
 
-    private RandomMove randomMove = new RandomMove();
-    private MovePolicy movePolicy = new MovePolicy();
+    private final RandomMove randomMove = new RandomMove();
+    private final MovePolicy movePolicy = new MovePolicy();
 
     private Cars cars;
-    private List<Car> carList;
 
     public RacingController(InputView inputView, OutputView outputView){
         this.inputView = inputView;
@@ -32,7 +31,7 @@ public class RacingController {
 
     public void startRace(){
 
-        carList = cars.getCarList();
+        List<Car> carList = cars.getCarList();
 
         for (int i=0; i< inputView.getNumberOfTrials(); i++){
             for (Car car : carList){
@@ -42,10 +41,7 @@ public class RacingController {
                 }
             }
 
-            // 차수별 실행 결과 출력
-            for (Car car : carList){
-                System.out.println(car.getName() + ": " + car.getScore());
-            }
+            outputView.printResultByOrder(carList);
 
         }
 

@@ -29,10 +29,8 @@ public class InputView {
     }
 
     private List<String> stringToList(String input){
-
         String[] nameArray = input.split(",");
         return Arrays.asList(nameArray);
-
     }
 
     private int stringToInt(String input){
