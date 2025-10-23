@@ -11,9 +11,6 @@ public class Application {
         String carsInput = Console.readLine();
         List<Car> cars = new ArrayList<>();
         for (String carName : carsInput.split(",")) {
-            if (carName.length() >= 5) {
-                throw new IllegalArgumentException();
-            }
             cars.add(new Car(carName));
         }
 
