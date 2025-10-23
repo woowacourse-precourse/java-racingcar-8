@@ -1,0 +1,37 @@
+package racingcar;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import org.junit.jupiter.api.Test;
+
+public class CarsTest {
+
+    @Test
+    void 입력_값이_null_이면_예외_발생() {
+        String inputText = null;
+
+        assertThatThrownBy(() -> Cars.from(inputText))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 이름이_중복되면_예외_발생() {
+        String inputText = "막스,리구,막스";
+
+        assertThatThrownBy(() -> Cars.from(inputText))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 자동차의_이름을_쉼표로_구분하기() {
+        String inputText = "막스,리구,인규";
+
+        Cars cars = Cars.from(inputText);
+
+        assertThat(cars.getCars().size()).isEqualTo(3);
+        assertThat(cars.getCars())
+                .extracting(Car::toString)
+                .containsExactly("막스", "리구", "인규");
+    }
+}
