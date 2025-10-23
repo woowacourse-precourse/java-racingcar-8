@@ -12,7 +12,7 @@ public class Output {
         }
         System.out.println();
     }
-
+    
     public static void printWinners(List<String> winners) {
         System.out.print("최종 우승자 : ");
         if (winners.size() == 1) {
