@@ -17,6 +17,15 @@ class CarTest {
     }
 
     @Test
+    void 빈_이름_예외_테스트() {
+        // given
+        String name = "";
+
+        // when, then
+        assertThatThrownBy(() -> new Car(name)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void 이동_테스트() {
         // given
         Car car = new Car("mycar");
