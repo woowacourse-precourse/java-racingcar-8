@@ -3,6 +3,8 @@ package racingcar;
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
 import racingcar.controller.RacingController;
+import racingcar.controller.View;
+import racingcar.service.RacingService;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -10,6 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class RacingControllerTest  extends NsTest {
+
 
     @Test
     void doRacingGame_사용자_입출력_테스트() {
@@ -71,11 +74,11 @@ public class RacingControllerTest  extends NsTest {
 
 
 
-
-
     @Override
     public void runMain(){
-        RacingController racingController = new RacingController();
+        View view=new View();
+        RacingService racingService=new RacingService();
+        RacingController racingController = new RacingController(view,racingService);
         racingController.doRacingGame();
     }
 }
