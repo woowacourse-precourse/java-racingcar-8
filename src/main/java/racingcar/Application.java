@@ -13,14 +13,7 @@ public class Application {
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
 
-        int carCount = 3;
-
-        //이름 입력받기
-        List<String> carNames = new ArrayList<>();
-        for (int i = 0; i < carCount; i++) {
-            System.out.println((i + 1) + "번째 자동차 이름: ");
-            carNames.add(inputView.readCarNames());
-        }
+        List<String> carNames = inputView.readCarNames();
 
         List<Car> carList = new ArrayList<>();
         for (String name : carNames) {
