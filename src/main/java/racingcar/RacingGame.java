@@ -34,12 +34,14 @@ public class RacingGame {
         List<String> winners = new ArrayList<>();
         Integer maxval = 0;
 
-        for(int i = 0; i < cars.size(); i++) {
-            if(maxval < cars.get(i).second) maxval = cars.get(i).second;
+        for (int i = 0; i < cars.size(); i++) {
+            if (maxval < cars.get(i).second) {
+                maxval = cars.get(i).second;
+            }
         }
 
-        for(int i = 0; i < cars.size(); i++) {
-            if(maxval == cars.get(i).second) {
+        for (int i = 0; i < cars.size(); i++) {
+            if (maxval == cars.get(i).second) {
                 winners.add(cars.get(i).first);
             }
         }

@@ -19,7 +19,6 @@ public class RacingGameTest {
         List<String> winnersAnswer = new ArrayList<>();
         winnersAnswer.add("pobi");
 
-
         List<String> winners = game.determineWinners(cars);
 
         assertThat(winners).isEqualTo(winnersAnswer);

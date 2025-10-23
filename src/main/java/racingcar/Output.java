@@ -6,12 +6,9 @@ import java.util.List;
 public class Output {
 
     public static void printRoundResult(List<Pair<String, Integer>> carsList) {
-        for(int i = 0; i < carsList.size(); i++) {
+        for (int i = 0; i < carsList.size(); i++) {
             System.out.print(carsList.get(i).first + " : ");
-            for(int j=0; j<carsList.get(i).second; j++){
-                System.out.print("-");
-            }
-            System.out.println();
+            printCarLocation(carsList.get(i).second);
         }
         System.out.println();
     }
@@ -20,13 +17,19 @@ public class Output {
         System.out.print("최종 우승자 : ");
         if (winners.size() == 1) {
             System.out.print(winners.get(0));
-        }
-        else {
-            for (int i = 0; i<winners.size() - 1; i++) {
+        } else {
+            for (int i = 0; i < winners.size() - 1; i++) {
                 System.out.print(winners.get(i) + ", ");
             }
             System.out.print(winners.get(winners.size() - 1));
         }
 
+    }
+
+    public static void printCarLocation(Integer n) {
+        for (int i = 0; i < n; i++) {
+            System.out.print("-");
+        }
+        System.out.println();
     }
 }
