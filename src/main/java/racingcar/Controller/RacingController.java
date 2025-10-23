@@ -1,21 +1,23 @@
 package racingcar.Controller;
 
+import racingcar.Model.Cars;
 import racingcar.View.InputView;
+import racingcar.View.OutputView;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class RacingController {
 
-    private final InputView inputView = new InputView();
+    private final OutputView outputView = new OutputView();
+
+    private Cars cars = new Cars();
 
     public void race(){
 
-        List<String> nameOfCars = new ArrayList<>();
-        int numberOfExecution = 0;
+        cars.introduce();
 
-        nameOfCars = inputView.getNameOfCars();
-        numberOfExecution = inputView.getNumberOfExecution();
+        outputView.printResult();
 
     }
 
