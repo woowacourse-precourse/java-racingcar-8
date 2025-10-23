@@ -13,7 +13,7 @@ public class CarNameValidator {
 
     public static void validateLength(List<Car> cars) {
         boolean hasInvalidLength = cars.stream()
-                .anyMatch(car -> car.getName().length() > MAX_LENGTH);
+                .anyMatch(car -> car.getName().trim().length() > MAX_LENGTH);
 
         if (hasInvalidLength) {
             throw new IllegalArgumentException(LENGTH_EXCEPTION_MESSAGE);

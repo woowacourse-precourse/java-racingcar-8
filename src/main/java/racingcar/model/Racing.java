@@ -54,9 +54,9 @@ public class Racing {
 
     public static Racing fromInput(String names, String round) {
         List<Car> cars = Arrays.stream(names.split(NAME_DELIMITER))
-                .map(name -> new Car(name, 0))
+                .map(name -> new Car(name.trim(), 0))
                 .toList();
-        int roundCount = Integer.parseInt(round);
+        int roundCount = Integer.parseInt(round.trim());
 
         return new Racing(cars, roundCount);
     }

@@ -6,7 +6,7 @@ public class RoundCountValidator {
 
     public static void validatePositiveInteger(String input) {
         try {
-            int number = Integer.parseInt(input);
+            int number = Integer.parseInt(input.trim());
             if (number <= 0) {
                 throw new IllegalArgumentException(NOT_POSITIVE_INTEGER_MESSAGE);
             }
