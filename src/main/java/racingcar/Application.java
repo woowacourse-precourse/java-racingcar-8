@@ -1,12 +1,13 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Application {
 
     public static void main(String[] args) {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
 
         String input = Console.readLine();
         String[] carNames = splitCarNames(input);
@@ -29,6 +30,8 @@ public class Application {
             }
             System.out.println();
         }
+
+        printFinalWinners(cars);
     }
 
     private static String[] splitCarNames(String input) {
@@ -56,5 +59,22 @@ public class Application {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
         }
+    }
+
+    private static void printFinalWinners(Car[] cars) {
+        ArrayList<String> winners = new ArrayList<>();
+
+        int maxMove = Arrays.stream(cars)
+                .mapToInt(Car::getMoveCount)
+                .max()
+                .orElse(0);
+
+        for (Car car : cars) {
+            if (car.getMoveCount() == maxMove) {
+                winners.add(car.getName());
+            }
+        }
+
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }

@@ -12,6 +12,14 @@ public class Car {
         this.moveCount = 0;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public int getMoveCount() {
+        return moveCount;
+    }
+
     public void randomMove() {
         int randomInt = Randoms.pickNumberInRange(0, 9);
 
