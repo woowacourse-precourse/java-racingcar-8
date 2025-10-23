@@ -1,5 +1,5 @@
 package racingcar.movestrategy;
 
-public interface MoveStrategy {
+public interface MovingStrategy {
     boolean isMovable();
 }
