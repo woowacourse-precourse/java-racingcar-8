@@ -6,7 +6,7 @@ import racingcar.exception.ErrorMessage;
 
 public class Car {
 
-    private final static String NAME_FORMAT_REGEX = "^[a-zA-Z]+$";
+    private final static String NAME_FORMAT_REGEX = "^[a-zA-Z0-9]+$";
     private final static int MAX_LENGTH = 5;
 
     private String name; // 자동차 이름

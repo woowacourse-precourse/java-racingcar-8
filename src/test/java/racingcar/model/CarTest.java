@@ -37,11 +37,4 @@ class CarTest {
             .hasMessage(ErrorMessage.INVALID_CAR_NAME_FORMAT.getMessage());
     }
 
-    @Test
-    @DisplayName("이름에 숫자가 들어오는 경우 예외를 발생시킨다.")
-    void throwExceptionWhenNameContainsNumber() throws Exception{
-        assertThatThrownBy(() -> new Car("pobi1"))
-            .isInstanceOf(IllegalArgumentException.class)
-            .hasMessage(ErrorMessage.INVALID_CAR_NAME_FORMAT.getMessage());
-    }
 }
