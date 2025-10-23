@@ -17,4 +17,18 @@ public class Cars {
     public void moveAll(RandomMoveStrategy randomMoveStrategy) {
         cars.forEach(car -> car.moveOrStop(randomMoveStrategy.generateRandomNumber()));
     }
+
+    public RaceWinners getRaceWinners() {
+        List<Car> winners = cars.stream()
+                .filter(car -> car.isWinner(getMaxPosition()))
+                .toList();
+        return new RaceWinners(winners);
+    }
+
+    private int getMaxPosition() {
+        return cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+    }
 }

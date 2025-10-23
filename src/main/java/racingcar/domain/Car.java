@@ -11,6 +11,11 @@ public class Car {
         this.position = new Position();
     }
 
+    public Car(String carName, int position) {
+        this.carName = new CarName(carName);
+        this.position = new Position(position);
+    }
+
     public String getCarName() {
         return carName.getName();
     }
@@ -23,5 +28,9 @@ public class Car {
         if (number >= MOVE_JUDGE_NUMBER) {
             this.position = position.moveForward();
         }
+    }
+
+    public boolean isWinner(int maxPosition) {
+        return maxPosition == position.getCount();
     }
 }
