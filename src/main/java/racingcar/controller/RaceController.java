@@ -1,7 +1,7 @@
 package racingcar.controller;
 
 import java.util.List;
-import racingcar.dto.CarDto;
+import racingcar.model.car.CarDtoMapper;
 import racingcar.model.car.Cars;
 import racingcar.model.input.InputSplitter;
 import racingcar.model.race.RaceAnalyzer;
@@ -13,6 +13,7 @@ public class RaceController {
     private final InputView inputView;
     private final OutputView outputView;
     private final InputSplitter inputSplitter;
+    private final CarDtoMapper carDtoMapper;
     private final RaceProgressManager raceProgressManager;
     private final RaceAnalyzer raceAnalyzer;
 
@@ -20,12 +21,14 @@ public class RaceController {
             InputView inputView,
             OutputView outputView,
             InputSplitter inputSplitter,
+            CarDtoMapper carDtoMapper,
             RaceProgressManager raceProgressManager,
             RaceAnalyzer raceAnalyzer
     ) {
         this.inputView = inputView;
         this.outputView = outputView;
         this.inputSplitter = inputSplitter;
+        this.carDtoMapper = carDtoMapper;
         this.raceProgressManager = raceProgressManager;
         this.raceAnalyzer = raceAnalyzer;
     }
@@ -63,13 +66,7 @@ public class RaceController {
 
         for (int i = 0; i < forwardCount; i++) {
             raceProgressManager.progress(cars);
-            outputView.printRaceProgress(convertToDto(cars));
+            outputView.printRaceProgress(carDtoMapper.map(cars));
         }
-    }
-
-    private List<CarDto> convertToDto(Cars cars) {
-        return cars.stream()
-                .map(CarDto::from)
-                .toList();
     }
 }

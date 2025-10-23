@@ -1,6 +1,7 @@
 package racingcar.config;
 
 import racingcar.controller.RaceController;
+import racingcar.model.car.CarDtoMapper;
 import racingcar.model.input.DelimiterProvider;
 import racingcar.model.input.DelimiterProviderImpl;
 import racingcar.model.race.ForwardDecider;
@@ -27,6 +28,8 @@ public class RaceConfig {
 
     private final InputSplitter inputSplitter = new InputSplitterImpl(delimiterProvider);
 
+    private final CarDtoMapper carDtoMapper = new CarDtoMapper();
+
     private final ForwardDecider forwardDecider = new RandomForwardDecider(
             FORWARD_DECIDE_LOWER_BOUND,
             FORWARD_DECIDE_UPPER_BOUND,
@@ -43,6 +46,7 @@ public class RaceConfig {
             inputView,
             outputView,
             inputSplitter,
+            carDtoMapper,
             raceProgressManager,
             raceAnalyzer
     );
