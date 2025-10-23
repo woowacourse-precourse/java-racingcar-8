@@ -7,25 +7,23 @@ import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
-        Scanner sc1 = new Scanner(System.in);
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String names =  sc1.nextLine();
+        Scanner sc = new Scanner(System.in);
 
-        //carName blank거나 null이면 예외 발생
-        if(names.isEmpty() || names.isBlank()){
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        String names = sc.nextLine();
+
+        if (names.isEmpty() || names.isBlank()) {
             throw new IllegalArgumentException();
         }
-
         List<String> carNameList = parseInput(names);
 
-        Scanner sc2 = new Scanner(System.in);
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int iterationCount = Integer.parseInt(sc2.nextLine());
+        int iterationCount = Integer.parseInt(sc.nextLine());
 
-        //carName 5글자 초과시 예외 발생
-        if(upperThanLimit(carNameList,5)) {
+        if (upperThanLimit(carNameList, 5)) {
             throw new IllegalArgumentException();
         }
+
         racingGame.start(carNameList,iterationCount);
     }
 

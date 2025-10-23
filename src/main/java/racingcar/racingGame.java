@@ -14,7 +14,7 @@ public class racingGame {
             progress.add("");
         }
 
-        System.out.println("실행결과");
+        System.out.println("\n실행결과");
 
         while(cnt<iter){
             for(int i=0; i<carNameList.size(); i++){
