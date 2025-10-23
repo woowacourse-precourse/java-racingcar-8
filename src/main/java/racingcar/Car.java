@@ -32,4 +32,14 @@ public class Car {
             count++;
         }
     }
+
+    // 전진 횟수를 문자열로 변환하는 메서드
+    public String getCountString() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < count; i++) {
+            sb.append("-");
+        }
+
+        return sb.toString();
+    }
 }
