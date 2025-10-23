@@ -15,7 +15,12 @@ public class Car {
             throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
     }
 
-    public void dash() {
+    public void injectedPower(int power) {
+        if (power < 4) return;
+        dash();
+    }
+
+    private void dash() {
         dashStatus++;
     }
 

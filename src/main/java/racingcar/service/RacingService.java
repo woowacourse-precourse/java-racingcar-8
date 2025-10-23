@@ -1,5 +1,6 @@
 package racingcar.service;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.List;
 import racingcar.model.Car;
 import racingcar.model.CarFactory;
@@ -14,5 +15,14 @@ public class RacingService {
         List<Car> cars = CarFactory.create(request);
 
         this.racing = new Racing(totalTurn, cars);
+    }
+
+    public void processTurn() {
+        List<Car> cars = racing.getCars();
+
+        for (Car car : cars) {
+            int power = Randoms.pickNumberInRange(0, 9);
+            car.injectedPower(power);
+        }
     }
 }
