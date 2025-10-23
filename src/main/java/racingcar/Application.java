@@ -1,8 +1,14 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Application {
+    private static final List<Car> car = new ArrayList<>();
+
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
@@ -11,13 +17,15 @@ public class Application {
             throw new IllegalArgumentException("잘못된 자동차 이름입니다.");
         }
 
-        String[] cars = carNames.split(",");
-        for (String car : cars) {
-            car = car.trim();
+        String[] names = carNames.split(",");
+        for (String s : names) {
+            String name = s.trim();
 
-            if (car.length() > 5 || car.isEmpty()) {
+            if (name.length() > 5 || name.isEmpty()) {
                 throw new IllegalArgumentException("자동차 이름이 5자를 초과하였습니다.");
             }
+
+            car.add(new Car(name));
         }
 
         System.out.println("시도할 횟수는 몇 회인가요?");
@@ -26,6 +34,34 @@ public class Application {
             throw new IllegalArgumentException("잘못된 횟수를 입력하였습니다.");
         }
 
+        System.out.println("실행 결과");
+        int i = 0, j = 0;
+        while (i < Integer.parseInt(number)) {
+            int condition = Randoms.pickNumberInRange(0, 9);
+            Car racingCar = car.get(j);
+
+            System.out.print(racingCar.getName() + " : ");
+            if (condition >= 4) {
+                racingCar.forward();
+            }
+            System.out.println(racingCar);
+
+            j++;
+            if ( j == car.size()) {
+                j = 0;
+                i++;
+                System.out.println();
+            }
+        }
+        int max = car.stream().mapToInt(Car::getDistance).max().orElse(0);
+        List<Car> winners = new ArrayList<>();
+        for (Car winner : car) {
+            if (winner.getDistance() == max) {
+                winners.add(winner);
+            }
+        }
+        String winnerNames = String.join(", ", winners.stream().map(Car::getName).toList());
+        System.out.println("최종 우승자 : " + winnerNames);
         Console.close();
     }
 }
