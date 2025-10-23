@@ -11,19 +11,7 @@ public class Application {
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String carNames = Console.readLine();
-
-        nameValidation(carNames);
-
-        String[] names = carNames.split(",");
-        for (String name : names) {
-            String carName = name.trim();
-
-            nameLengthValidation(carName);
-
-            cars.add(new Car(carName));
-        }
+        inputCarNames();
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         String number = Console.readLine();
@@ -71,6 +59,21 @@ public class Application {
     private static void nameLengthValidation(String name) {
         if (name.length() > 5) {
             throw new IllegalArgumentException("자동차 이름이 5자를 초과하였습니다.");
+        }
+    }
+
+    private static void inputCarNames() {
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        String carNames = Console.readLine();
+
+        nameValidation(carNames);
+
+        for (String name : carNames.split(",")) {
+            String carName = name.trim();
+
+            nameLengthValidation(carName);
+
+            cars.add(new Car(carName));
         }
     }
 }
