@@ -41,59 +41,60 @@ class RaceGameTest {
                     .hasMessageContaining("중복");
         }
 
+        @Nested
+        @DisplayName("한 경기 실행 테스트")
+        class PlayRound {
 
-    }
+            @DisplayName("한 경기를 실행하면 자동차들이 이동했는지 확인한다.")
+            @Test
+            void shouldMoveCarsAfterPlay() {
+                // given
+                List<String> carNames = List.of("carA", "carB", "carC", "carD");
+                int rounds = 5;
+                RaceGame raceGame = RaceGame.create(carNames, rounds);
 
-    @Nested
-    @DisplayName("경기 실행 테스트")
-    class Play {
+                // when
+                List<Car> cars = raceGame.playRound();
+                System.out.println(cars.stream().map(Car::getDistance).toList());
 
-        @DisplayName("경기를 실행하면 자동차들이 이동했는지 확인한다.")
-        @Test
-        void shouldMoveCarsAfterPlay() {
-            // given
-            List<String> carNames = List.of("carA", "carB", "carC", "carD");
-            int rounds = 5;
-            RaceGame raceGame = RaceGame.create(carNames, rounds);
-
-            // when
-            raceGame.play();
-
-            // then
-            boolean anyCarMoved = raceGame.getCars().stream()
-                    .anyMatch(car -> car.getDistance() > 0);
-            assertThat(anyCarMoved).isTrue();
-        }
-    }
-
-
-    @Nested
-    @DisplayName("우승자 찾기 테스트")
-    class FindWinners {
-
-        @DisplayName("경기 실행 후 가장 멀리 간 자동차를 우승자로 반환한다.")
-        @Test
-        void shouldReturnCarsWithMaxDistanceAsWinners() {
-            // given
-            List<String> carNames = List.of("carA", "carB", "carC", "carD");
-            int rounds = 5;
-            RaceGame raceGame = RaceGame.create(carNames, rounds);
-            raceGame.play();
-
-            // when
-            List<Car> winners = raceGame.findWinners();
-
-            // then
-            int maxDistance = raceGame.getCars().stream()
-                    .mapToInt(Car::getDistance)
-                    .max()
-                    .orElse(0);
-
-            assertThat(winners).isNotEmpty();
-            assertThat(winners).allMatch(car -> car.getDistance() == maxDistance);
+                // then
+                boolean anyCarMoved = cars.stream()
+                        .anyMatch(car -> car.getDistance() > 0);
+                assertThat(anyCarMoved).isTrue();
+            }
         }
 
+
+        @Nested
+        @DisplayName("우승자 찾기 테스트")
+        class FindWinners {
+
+            @DisplayName("경기 실행 후 가장 멀리 간 자동차를 우승자로 반환한다.")
+            @Test
+            void shouldReturnCarsWithMaxDistanceAsWinners() {
+                // given
+                List<String> carNames = List.of("carA", "carB", "carC", "carD");
+                int rounds = 5;
+                RaceGame raceGame = RaceGame.create(carNames, rounds);
+                for (int i = 0; i < rounds; i++) {
+                    raceGame.playRound();
+                }
+
+                // when
+                List<Car> winners = raceGame.findWinners();
+
+                // then
+                int maxDistance = raceGame.getCars().stream()
+                        .mapToInt(Car::getDistance)
+                        .max()
+                        .orElse(0);
+
+                assertThat(winners).isNotEmpty();
+                assertThat(winners).allMatch(car -> car.getDistance() == maxDistance);
+            }
+
+        }
+
+
     }
-
-
 }

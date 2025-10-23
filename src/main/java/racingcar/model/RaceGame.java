@@ -12,29 +12,34 @@ public class RaceGame {
     private final int roundCount;
 
     private RaceGame(List<Car> cars, int roundCount) {
-        this.cars = cars;
+        this.cars = List.copyOf(cars); // 불변 리스트로 변경
         this.roundCount = roundCount;
     }
 
     public static RaceGame create(List<String> carNames, int rounds) {
-        List<Car> cars = createCarsFromNames(carNames);
         validateRoundCount(rounds);
+        List<Car> cars = createCarsFromNames(carNames);
         return new RaceGame(cars, rounds);
     }
 
     public List<Car> getCars() {
-        return cars;
+        return List.copyOf(cars);
     }
 
-    public void play() {
-        for (int i = 0; i < roundCount; i++) {
-            playRound();
-        }
+    public int getRoundCount() {
+        return roundCount;
+    }
+
+    public List<Car> playRound() {
+        cars.forEach(car -> car.attemptMove(getRandomNumber()));
+        return getCars();
     }
 
     public List<Car> findWinners() {
         int maxDistance = cars.stream()
-                .mapToInt(Car::getDistance).max().orElse(0);
+                .mapToInt(Car::getDistance)
+                .max()
+                .orElse(0);
 
         return cars.stream()
                 .filter(car -> car.getDistance() == maxDistance)
@@ -43,7 +48,6 @@ public class RaceGame {
 
     private static List<Car> createCarsFromNames(List<String> carNames) {
         validateNoDuplicateNames(carNames);
-
         return carNames.stream()
                 .map(Car::create)
                 .toList();
@@ -59,15 +63,9 @@ public class RaceGame {
     }
 
     private static void validateRoundCount(int rounds) {
-        if (rounds < 1) {
-            throw new IllegalArgumentException("시도 횟수는 1을 넘어야 합니다.");
+        if (rounds < GameConstants.MIN_ROUND_COUNT) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
         }
-    }
-
-    private void playRound() {
-        cars.forEach(car -> {
-            car.attemptMove(getRandomNumber());
-        });
     }
 
     private int getRandomNumber() {
