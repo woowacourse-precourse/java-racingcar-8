@@ -3,6 +3,8 @@ package racingcar.controller;
 import java.util.List;
 import racingcar.model.Car;
 import racingcar.model.Racing;
+import racingcar.validator.CarNameValidator;
+import racingcar.validator.RoundCountValidator;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -20,7 +22,10 @@ public class RacingController {
         String name = inputView.getCarNames();
         String count = inputView.getRoundCount();
 
+        RoundCountValidator.validatePositiveInteger(count);
         Racing racing = Racing.fromInput(name, count);
+        CarNameValidator.validateLength(racing.getCars());
+        CarNameValidator.validateBlank(racing.getCars());
 
         outputView.printResultMessage();
         for (int i = 0; i < racing.getRoundCount(); i++) {
