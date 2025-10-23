@@ -2,6 +2,7 @@ package racingcar.view;
 
 import java.util.List;
 import racingcar.model.Car;
+import racingcar.model.RacingResponse;
 
 public class OutputView {
     private static final String VISUALIZED_DASH = "-";
@@ -27,8 +28,7 @@ public class OutputView {
         System.out.println(str);
     }
 
-    public static void winner(List<String> winnerNames) {
-        String joinedNames = String.join(", ", winnerNames);
-        System.out.println("최종 우승자 : " + joinedNames);
+    public static void winner(RacingResponse response) {
+        System.out.println("최종 우승자 : " + response.winner());
     }
 }
