@@ -1,5 +1,7 @@
 package racingcar.model.input;
 
 public interface DelimiterProvider {
-    Delimiter nameDelimiter();
+    Delimiter carNameDelimiter();
+
+    Delimiter winnerNameDelimiter();
 }

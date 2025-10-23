@@ -4,6 +4,10 @@ public enum Delimiter {
     COMMA(
             "쉼표",
             ","
+    ),
+    COMMA_SPACE(
+            "공백 쉼표",
+            ", "
     );
 
     private final String name;

@@ -12,7 +12,7 @@ class InputSplitterImplTest {
     @Test
     void 구분자로_이어진_입력을_분리한다() {
         // given
-        Delimiter delimiter = delimiterProvider.nameDelimiter();
+        Delimiter delimiter = delimiterProvider.carNameDelimiter();
         List<String> names = List.of("a", "b", "c", "d", "e");
 
         String joinedInput = String.join(delimiter.getValue(), names);
@@ -26,8 +26,13 @@ class InputSplitterImplTest {
 
     static class MockDelimiterProvider implements DelimiterProvider {
         @Override
-        public Delimiter nameDelimiter() {
+        public Delimiter carNameDelimiter() {
             return Delimiter.COMMA;
+        }
+
+        @Override
+        public Delimiter winnerNameDelimiter() {
+            return Delimiter.COMMA_SPACE;
         }
     }
 }

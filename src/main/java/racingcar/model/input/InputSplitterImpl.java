@@ -14,7 +14,7 @@ public class InputSplitterImpl implements InputSplitter {
 
     @Override
     public List<String> splitCarNames(String rawInput) {
-        Delimiter delimiter = delimiterProvider.nameDelimiter();
+        Delimiter delimiter = delimiterProvider.carNameDelimiter();
 
         String[] splitInput = rawInput.split(delimiter.getValue());
 
