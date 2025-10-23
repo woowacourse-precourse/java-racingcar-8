@@ -6,8 +6,8 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class InputSplitterImplTest {
-    final DelimiterProvider delimiterProvider = new MockDelimiterProvider();
-    final InputSplitter inputSplitter = new InputSplitterImpl(delimiterProvider);
+    private final DelimiterProvider delimiterProvider = new MockDelimiterProvider();
+    private final InputSplitter inputSplitter = new InputSplitterImpl(delimiterProvider);
 
     @Test
     void 구분자로_이어진_입력을_분리한다() {
@@ -24,7 +24,7 @@ class InputSplitterImplTest {
         assertThat(splitNames).containsExactlyElementsOf(names);
     }
 
-    static class MockDelimiterProvider implements DelimiterProvider {
+    private static class MockDelimiterProvider implements DelimiterProvider {
         @Override
         public Delimiter carNameDelimiter() {
             return Delimiter.COMMA;
