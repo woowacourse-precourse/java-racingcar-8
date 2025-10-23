@@ -7,6 +7,7 @@ import racingcar.model.Car;
 import racingcar.model.CarFactory;
 import racingcar.model.Racing;
 import racingcar.model.RacingRequest;
+import racingcar.view.OutputView;
 
 public class RacingService {
     private final Racing racing;
@@ -31,6 +32,8 @@ public class RacingService {
             int power = Randoms.pickNumberInRange(0, 9);
             car.injectedPower(power);
         }
+
+        OutputView.resultProcess(cars);
 
         racing.completeTurn();
     }
