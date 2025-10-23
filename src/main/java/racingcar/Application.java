@@ -1,7 +1,20 @@
 package racingcar;
 
+import java.util.ArrayList;
+import java.util.List;
+import racingcar.controller.GameController;
+import racingcar.domain.Car;
+import racingcar.view.InputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        List<String> carNames = InputView.readCarNames();
+        List<Car> cars = new ArrayList<>();
+        for (String carName : carNames) {
+            cars.add(new Car(carName));
+        }
+
+        GameController gameController = new GameController(cars);
+        gameController.run();
     }
 }
