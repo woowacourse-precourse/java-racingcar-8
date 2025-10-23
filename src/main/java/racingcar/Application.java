@@ -2,6 +2,9 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.repository.CarRepository;
+import racingcar.service.CarService;
+import racingcar.util.Validator;
 import racingcar.view.PrintProxy;
 import racingcar.view.PrintTarget;
 
@@ -20,6 +23,9 @@ public class Application {
         int attemptCount = Integer.parseInt(Console.readLine());
 
         String[] split = input.split(",");
+
+        CarService carService = new CarService(new CarRepository(), new Validator());
+        carService.racing(input, attemptCount);
 
         Map<String, Integer> map = new HashMap<>();
 
