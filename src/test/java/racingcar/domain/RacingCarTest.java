@@ -19,4 +19,17 @@ public class RacingCarTest {
         // then
         assertThat(rc.showMoveDistance()).isEqualTo(1);
     }
+
+    @Test
+    public void 움직이지_않으면_위치가_변하지_않는다() {
+        // give
+        MoveStrategy strategy = new FixedMoveStrategy(false);
+        RacingCar rc = RacingCar.from("car1");
+
+        // when
+        rc.move(strategy);
+
+        // then
+        assertThat(rc.showMoveDistance()).isEqualTo(0);
+    }
 }

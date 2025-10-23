@@ -19,7 +19,7 @@ public class RacingCar {
         return new RacingCar(name, DEFAULT_DISTANCE);
     }
 
-    public static RacingCar withDistance(String name, int distance) {
+    public static RacingCar from(String name, int distance) {
         return new RacingCar(name, distance);
     }
 

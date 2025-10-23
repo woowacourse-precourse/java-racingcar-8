@@ -14,9 +14,7 @@ public class StringDelimiterParser implements Parser {
         carNames = carNames.trim();
         String[] split = carNames.split(DEFAULT_DELIMITER);
 
-        List<RacingCar> list = Arrays.stream(split)
-                .map(RacingCar::from)
-                .toList();
+        List<RacingCar> list = toRacingCars(split);
 
         return RacingCarManager.from(list);
 
@@ -29,5 +27,11 @@ public class StringDelimiterParser implements Parser {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ExceptionMessage.INVALID_ROUND_COUNT_FORMAT.getMessage());
         }
+    }
+
+    private List<RacingCar> toRacingCars(String[] split) {
+        return Arrays.stream(split)
+                .map(RacingCar::from)
+                .toList();
     }
 }
