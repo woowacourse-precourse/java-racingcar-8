@@ -1,6 +1,7 @@
 package game;
 
-import racingcar.ioprocessor.InputHandler;
+import racingcar.ioprocessor.input.RacingGameInputProcessor;
+import racingcar.ioprocessor.output.RacingGameOutputProcessor;
 import racingcar.movestrategy.MovingStrategy;
 import racingcar.racingcar.RacingCar;
 
@@ -9,29 +10,38 @@ import java.util.List;
 
 public class RacingGame implements Game<RacingCar> {
 
-    private final MovingStrategy moveStrategy;
-    private final InputHandler inputHandler;
+    private final MovingStrategy movingStrategy;
+    private final RacingGameInputProcessor inputProcessor;
+    private final RacingGameOutputProcessor outputProcessor;
 
-    public RacingGame(MovingStrategy moveStrategy, InputHandler inputHandler) {
-        this.moveStrategy = moveStrategy;
-        this.inputHandler = inputHandler;
+    public RacingGame(MovingStrategy moveStrategy,
+                      RacingGameInputProcessor inputProcessor,
+                      RacingGameOutputProcessor outputProcessor) {
+        this.movingStrategy = moveStrategy;
+        this.inputProcessor = inputProcessor;
+        this.outputProcessor = outputProcessor;
     }
 
     @Override
     public void execute() {
-        String[] names = inputHandler.read("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)").split(",");
-        List<RacingCar> racingCars = generatePlayers(names);
+        try {
+            String[] names = inputProcessor.getNames();
+            List<RacingCar> racingCars = generatePlayers(names);
 
-        int raceCnt = Integer.parseInt(inputHandler.read("시도할 횟수는 몇 회인가요?"));
-        for (int i = 0; i < raceCnt; i++) {
-            for (RacingCar racingCar : racingCars) {
-                racingCar.move();
-                printMoveCnt(racingCar);
+            int raceCnt = inputProcessor.getRaceCnt();
+            outputProcessor.printResultText();
+            for (int i = 0; i < raceCnt; i++) {
+                for (RacingCar racingCar : racingCars) {
+                    racingCar.move();
+                    outputProcessor.printMoveCnt(racingCar);
+                }
+                outputProcessor.println();
             }
-            System.out.println();
+            List<String> winnerNames = getWinnerNames(racingCars);
+            outputProcessor.printWinners(winnerNames);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("시스템 수행 도중 예기치 못한 예외 발생. 메시지 = " + e);
         }
-        List<String> winnerNames = getWinnerNames(racingCars);
-        printWinners(winnerNames);
     }
 
     @Override
@@ -50,25 +60,9 @@ public class RacingGame implements Game<RacingCar> {
     public List<RacingCar> generatePlayers(String[] names) {
         List<RacingCar> racingCars = new ArrayList<>();
         for (String name : names) {
-            racingCars.add(new RacingCar(name, moveStrategy));
+            racingCars.add(new RacingCar(name, movingStrategy));
         }
         return racingCars;
-    }
-
-    private void printMoveCnt(RacingCar racingCar) {
-        System.out.print(racingCar.getName() + ": ");
-        for (int i = 0; i < racingCar.getMoveCnt(); i++) {
-            System.out.print('-');
-        }
-        System.out.println();
-    }
-
-    private void printWinners(List<String> winnerNames) {
-        System.out.print("최종 우승자 : ");
-        for (String winnerName : winnerNames.subList(0, winnerNames.size() - 1)) {
-            System.out.print(winnerName + ", ");
-        }
-        System.out.println(winnerNames.get(winnerNames.size() - 1));
     }
 
 }

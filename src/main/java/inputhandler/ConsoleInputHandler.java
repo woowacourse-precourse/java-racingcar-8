@@ -1,4 +1,4 @@
-package racingcar.ioprocessor;
+package inputhandler;
 
 import camp.nextstep.edu.missionutils.Console;
 
