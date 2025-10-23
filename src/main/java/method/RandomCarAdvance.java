@@ -13,8 +13,8 @@ public class RandomCarAdvance {
 
   public void randomAdvance() {
     for(Car car : carList) {
-      advance = Randoms.pickNumberInRange(0, 1);
-      if(advance == 1) car.addAdvanceCount();
+      advance = Randoms.pickNumberInRange(0, 9);
+      if(advance >= 4) car.addAdvanceCount();
     }
   }
 
