@@ -20,7 +20,7 @@
     - 이름이 빈 문자열이면 IllegalArgumentException 발생
     - 중복된 이름이 있으면 IllegalArgumentException 발생
 
-- [ ] 시도 횟수 검증
+- [x] 시도 횟수 검증
     - 숫자로 변환할 수 없으면 IllegalArgumentException 발생
     - 1보다 작으면 IllegalArgumentException 발생
 
