@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class RacingCarManager {
@@ -7,10 +9,10 @@ public class RacingCarManager {
     private static final int MAX_CAR_COUNT = 100;
     private final List<RacingCar> racingCars;
 
-    public RacingCarManager(List<RacingCar> racingCars) {
+    private RacingCarManager(List<RacingCar> racingCars) {
         validateIsDuplicated(racingCars);
         validateSize(racingCars);
-        this.racingCars = racingCars;
+        this.racingCars = Collections.unmodifiableList(new ArrayList<>(racingCars));
     }
 
     public static RacingCarManager from(List<String> names) {
@@ -25,6 +27,12 @@ public class RacingCarManager {
 
     public void moveCars() {
         racingCars.forEach(RacingCar::move);
+    }
+
+    public List<RacingCarSnapshot> getCarSnapshots() {
+        return racingCars.stream()
+                .map(RacingCarSnapshot::from)
+                .toList();
     }
 
     public List<RacingCar> findWinner() {
