@@ -1,6 +1,7 @@
 package racingcar.repository;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -26,12 +27,23 @@ public class CarRepository {
 
     public int findMaxValue() {
 
-        int maxValue = map.values().stream()
+        int maxValue = cars.values().stream()
                 .mapToInt(i -> i)
                 .max()
                 .getAsInt();
 
         return maxValue;
+    }
+
+    public List<String> findAllMaxCar() {
+
+        int maxValue = findMaxValue();
+
+        return cars.entrySet()
+                .stream()
+                .filter(i -> i.getValue() == maxValue)
+                .map(i -> i.getKey())
+                .toList();
     }
 
 

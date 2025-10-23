@@ -31,6 +31,8 @@ public class CarController {
 
         printProxy.printResult();
 
+        String result = carService.allMaxDistanceCarsWithDelimiter();
+
     }
 
 

@@ -21,14 +21,6 @@ public class Application {
 
 
 
-        StringBuilder sb = new StringBuilder();
-
-        List<String> list = map.entrySet()
-                .stream()
-                .filter(i -> i.getValue() == maxValue)
-                .map(i -> i.getKey())
-                .toList();
-
 
         String result = String.join(",", list);
         System.out.println("최종 우승자 : " + result);

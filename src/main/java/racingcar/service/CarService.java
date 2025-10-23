@@ -3,11 +3,9 @@ package racingcar.service;
 import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.repository.CarRepository;
 import racingcar.util.Validator;
-import racingcar.view.PrintProxy;
-import racingcar.view.PrintTarget;
 
 import java.util.Arrays;
-import java.util.Map;
+import java.util.List;
 
 public class CarService {
 
@@ -44,10 +42,20 @@ public class CarService {
             }
         }
 
+
+
+    }
+
+    public String allMaxDistanceCarsWithDelimiter() {
+        List<String> list = carRepository.findAllMaxCar();
+        return String.join(",", list);
     }
 
     private static String[] splitWithDelimiter(String input) {
         String[] split = input.split(","); // 2. 분리
         return split;
     }
+
+
+
 }

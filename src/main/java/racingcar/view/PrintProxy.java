@@ -23,6 +23,9 @@ public class PrintProxy {
             System.out.print(name + " : ");
             int carName = carRepository.findByName(name);
             target.printCount(carName);//target 호출
+
+
+
         }
         System.out.println();
     }
