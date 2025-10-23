@@ -31,7 +31,6 @@ public class Application {
 
             for (String car : map.keySet()) {
 
-                System.out.println("실행결과");
 
                 int random = Randoms.pickNumberInRange(0, 9);
 
@@ -40,6 +39,9 @@ public class Application {
                 map.put(car, map.getOrDefault(car, 0) + 1);
 
             }
+
+            PrintProxy printProxy = new PrintProxy();
+            printProxy.printResult(map);
         }
 
 
