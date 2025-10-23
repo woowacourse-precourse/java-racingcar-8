@@ -9,7 +9,7 @@ public class RacingCarName {
     private static final Pattern VALIDATE_FORMAT_REGEX = Pattern.compile("^[가-힣a-zA-Z0-9\\s]+$");
     private final String name;
 
-    public RacingCarName(String name) {
+    private RacingCarName(String name) {
         validateIsNullOrBlank(name);
         name = name.trim();
         validateLength(name);
@@ -17,15 +17,14 @@ public class RacingCarName {
         this.name = name;
     }
 
+    public static RacingCarName from(String name) {
+        return new RacingCarName(name);
+    }
+
     private void validateFormat(String name) {
         if (!VALIDATE_FORMAT_REGEX.matcher(name).matches()) {
             throw new IllegalArgumentException("이름은 한글, 영어, 숫자, 공백만 포함 가능합니다");
         }
-    }
-
-
-    public static RacingCarName from(String name) {
-        return new RacingCarName(name);
     }
 
     private void validateIsNullOrBlank(String name) {
