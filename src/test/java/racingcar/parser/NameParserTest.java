@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 public class NameParserTest {
     @Test
     void 올바른_입력(){
-        List<String> result = NameParser.parse("pobi,재우,car123");
-        assertEquals(List.of("pobi", "재우", "car123"), result);
+        List<String> result = NameParser.parse("pobi,재우,car12");
+        assertEquals(List.of("pobi", "재우", "car12"), result);
     }
 
     @Test

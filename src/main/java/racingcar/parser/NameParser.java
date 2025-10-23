@@ -2,6 +2,7 @@ package racingcar.parser;
 
 import java.util.ArrayList;
 import java.util.List;
+import racingcar.validate.NameValidate;
 
 public class NameParser {
 
@@ -15,7 +16,7 @@ public class NameParser {
 
         for (String name : temp) {
             validateEmptySpace(name);
-            names.add(name);
+            names.add(NameValidate.name(name));
         }
 
         return names;

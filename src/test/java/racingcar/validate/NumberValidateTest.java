@@ -13,7 +13,12 @@ public class NumberValidateTest {
     }
 
     @Test
-    void 시도횟수_숫자변환_실패() {
+    void 시도횟수_숫자변환_실패_숫자아님() {
         assertThrows(IllegalArgumentException.class, () -> NumberValidate.count("five"));
+    }
+
+    @Test
+    void 시도횟수_숫자변환_실패_소숫점() {
+        assertThrows(IllegalArgumentException.class, () -> NumberValidate.count("5.1"));
     }
 }

@@ -1,7 +1,10 @@
 package racingcar;
 
+import java.util.List;
 import racingcar.io.Input;
 import racingcar.io.Output;
+import racingcar.parser.NameParser;
+import racingcar.validate.NumberValidate;
 import racingcar.view.Prompt;
 
 public class AppRunner {
@@ -15,11 +18,11 @@ public class AppRunner {
 
     public void run() {
         output.println(Prompt.NAME);
-        String names = input.readLine();
+        List<String> cars = NameParser.parse(input.readLine());
         output.println(Prompt.TRY);
-        String tries = input.readLine();
-        output.println(names);
-        output.println(tries);
+        int count = NumberValidate.count(input.readLine());
+        output.println(String.valueOf(cars));
+        output.println(String.valueOf(count));
     }
 
 }
