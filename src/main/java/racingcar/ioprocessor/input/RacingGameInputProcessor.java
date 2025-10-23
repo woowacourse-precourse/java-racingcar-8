@@ -4,6 +4,8 @@ import inputhandler.InputHandler;
 
 public class RacingGameInputProcessor {
 
+    private final static int MAX_NAME_LENGTH = 5;
+
     private final InputHandler inputHandler;
 
     public RacingGameInputProcessor(InputHandler inputHandler) {
@@ -12,9 +14,15 @@ public class RacingGameInputProcessor {
 
     public String[] getNames(){
         try {
-            return inputHandler.read("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)").split(",");
+            String[] names = inputHandler.read("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)").split(",");
+            for (String name : names) {
+                if(name.length() > MAX_NAME_LENGTH){
+                    throw new IllegalArgumentException("자동차 이름은 5글자 이하만 가능합니다.");
+                }
+            }
+            return names;
         }catch (Exception e){
-            throw new IllegalArgumentException("이름을 쉼표 구분자와 함께 입력해주세요.");
+            throw new IllegalArgumentException("자동차의 이름을 쉼표 구분자와 함께 입력해주세요.");
         }
     }
 
