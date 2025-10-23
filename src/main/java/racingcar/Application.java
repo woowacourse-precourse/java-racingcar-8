@@ -27,6 +27,20 @@ public class Application {
         }
 
 
+        for (int i = 0; i < attemptCount; i++) {
+
+            for (String car : map.keySet()) {
+
+                System.out.println("실행결과");
+
+                int random = Randoms.pickNumberInRange(0, 9);
+
+                if (random < 4) continue; // 4이하면 작업수행 X
+
+                map.put(car, map.getOrDefault(car, 0) + 1);
+
+            }
+        }
 
 
 
