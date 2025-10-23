@@ -9,4 +9,8 @@ public class Car {
         this.name = name;
         this.distance = distance;
     }
+
+    public void move() {
+        this.distance++;
+    }
 }
