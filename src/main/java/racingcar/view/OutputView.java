@@ -14,6 +14,7 @@ public class OutputView {
     }
 
     public void printRaceRoundResultHeader() {
+        System.out.println();
         System.out.println("실행 결과");
     }
 
