@@ -8,13 +8,13 @@ import java.util.List;
 public class MakeWinner {
 
   private final List<String> winnerList = new ArrayList<>();
+  int max = -9;
 
   public MakeWinner() {
   }
 
   public void MakeWinnerList(List<Car> carList) {
     for(Car car : carList) {
-      int max = -9;
       if(max < car.getAdvanceCount()) {
         winnerList.clear();
         winnerList.add(car.getCarName());
