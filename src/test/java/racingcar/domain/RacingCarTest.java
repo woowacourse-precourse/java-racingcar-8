@@ -3,6 +3,8 @@ package racingcar.domain;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 import org.junit.jupiter.api.Test;
+import racingcar.domain.strategy.FixedMoveStrategy;
+import racingcar.domain.strategy.MoveStrategy;
 
 public class RacingCarTest {
     @Test

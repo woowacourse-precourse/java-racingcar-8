@@ -1,4 +1,4 @@
-package racingcar.domain;
+package racingcar.domain.strategy;
 
 public class FixedMoveStrategy implements MoveStrategy {
     private final boolean shouldMove;

@@ -3,6 +3,7 @@ package racingcar.domain;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import racingcar.domain.strategy.RandomMoveStrategy;
 
 public class RacingCarManager {
     private static final int MIN_CAR_COUNT = 1;
@@ -12,7 +13,7 @@ public class RacingCarManager {
     private RacingCarManager(List<RacingCar> racingCars) {
         validateIsDuplicated(racingCars);
         validateSize(racingCars);
-        this.racingCars = Collections.unmodifiableList(new ArrayList<>(racingCars));
+        this.racingCars = racingCars;
     }
 
     public static RacingCarManager from(List<String> names) {
@@ -22,7 +23,7 @@ public class RacingCarManager {
     }
 
     public static RacingCarManager of(List<RacingCar> racingCars) {
-        return new RacingCarManager(racingCars);
+        return new RacingCarManager(Collections.unmodifiableList(new ArrayList<>(racingCars)));
     }
 
     public void moveCars() {

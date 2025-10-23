@@ -1,7 +1,7 @@
 package racingcar.presentation;
 
 import java.util.List;
-import racingcar.RacingCarGame;
+import racingcar.application.RacingCarGame;
 import racingcar.domain.RacingCar;
 import racingcar.domain.RoundHistory;
 import racingcar.presentation.parser.Parser;

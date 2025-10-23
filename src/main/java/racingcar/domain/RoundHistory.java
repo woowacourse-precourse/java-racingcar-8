@@ -5,7 +5,7 @@ import java.util.List;
 public class RoundHistory {
     private final List<RacingCarSnapshot> histories;
 
-    public RoundHistory(List<RacingCarSnapshot> history) {
+    private RoundHistory(List<RacingCarSnapshot> history) {
         this.histories = history;
     }
 
