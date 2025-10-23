@@ -1,5 +1,7 @@
 package racingcar.model;
 
+import racingcar.exception.ExceptionMessage;
+
 import java.util.Comparator;
 import java.util.List;
 
@@ -24,7 +26,7 @@ public class RacingService {
     public Integer findMaxForwardCount() {
         Car firstWinner = carList.stream()
                 .max(compareByForwardCount())
-                .orElseThrow(() -> new IllegalArgumentException("우승자가 존재하지 않습니다."));
+                .orElseThrow(() -> new IllegalArgumentException(ExceptionMessage.WINNERS_NOT_EXIST));
         return firstWinner.getForwardCount();
     }
 

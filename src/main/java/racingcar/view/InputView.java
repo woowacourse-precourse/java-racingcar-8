@@ -1,6 +1,7 @@
 package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import racingcar.exception.ExceptionMessage;
 
 public class InputView {
 
@@ -22,7 +23,7 @@ public class InputView {
 
     private String validateCarNames(String carNames) {
         if (carNames.isBlank()) {
-            throw new IllegalArgumentException("자동차 이름 입력값이 존재하지 않습니다.");
+            throw new IllegalArgumentException(ExceptionMessage.INPUT_CAR_NAMES_BLANK);
         }
         return carNames;
     }
@@ -31,17 +32,17 @@ public class InputView {
         int attemptCount;
 
         if (attempts.isBlank()) {
-            throw new IllegalArgumentException("시도할 횟수 입력값이 존재하지 않습니다.");
+            throw new IllegalArgumentException(ExceptionMessage.INPUT_ATTEMPTS_BLANK);
         }
 
         try {
             attemptCount = Integer.parseInt(attempts);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("시도할 횟수가 Integer 타입이어야 합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.ATTEMPTS_NOT_INTEGER);
         }
 
         if (attemptCount <= 0) {
-            throw new IllegalArgumentException("시도할 횟수는 1 이상이어야 합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.ATTEMPTS_NOT_POSITIVE);
         }
 
         return attemptCount;

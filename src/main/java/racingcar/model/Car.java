@@ -1,6 +1,7 @@
 package racingcar.model;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.exception.ExceptionMessage;
 
 public class Car {
 
@@ -30,11 +31,11 @@ public class Car {
 
     private void validate(String name) {
         if (name.isBlank()) {
-            throw new IllegalArgumentException("자동차 이름을 입력해주세요.");
+            throw new IllegalArgumentException(ExceptionMessage.CAR_NAME_BLANK);
         }
 
         if (name.length() > 5) {
-            throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.CAR_NAME_TOO_LONG);
         }
     }
 }
