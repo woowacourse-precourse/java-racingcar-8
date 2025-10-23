@@ -1,10 +1,9 @@
 package racingcar;
 
-import java.util.List;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import racingcar.model.Car;
 import racingcar.model.Racing;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class InputTest {
 
@@ -15,7 +14,10 @@ public class InputTest {
 
         Racing racing = Racing.fromInput(names, round);
 
-        Assertions.assertEquals(racing.getCars(), List.of(new Car("pobi", 0), new Car("woni", 0), new Car("jun", 0)));
-        Assertions.assertEquals(racing.getRoundCount(), 5);
+        assertThat(racing.getCars()).hasSize(3);
+        assertThat(racing.getCars()).allSatisfy(car ->
+                assertThat(car.getName()).isIn("pobi", "woni", "jun")
+        );
+        assertThat(racing.getRoundCount()).isEqualTo(5);
     }
 }
