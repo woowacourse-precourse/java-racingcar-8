@@ -1,8 +1,12 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Application {
     public static void main(String[] args) {
@@ -14,7 +18,16 @@ public class Application {
         int attemptCount = Integer.parseInt(Console.readLine());
 
 
-        String[] cars = input.split(",");
+        String[] split = input.split(",");
+
+        Map<String, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < split.length; i++) {
+            map.put(split[i], 0);
+        }
+
+
+
 
 
 
