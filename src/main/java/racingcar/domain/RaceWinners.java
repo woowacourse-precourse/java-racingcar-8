@@ -12,4 +12,10 @@ public class RaceWinners {
     public List<Car> getWinners() {
         return winners;
     }
+
+    public List<String> getWinnersNames() {
+        return winners.stream()
+                .map(Car::getCarName)
+                .toList();
+    }
 }

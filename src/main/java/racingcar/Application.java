@@ -18,5 +18,6 @@ public class Application {
             cars.moveAll(randomMoveStrategy);
             OutputView.printRacingProgress(cars);
         }
+        OutputView.printWinners(cars.getRaceWinners());
     }
 }
