@@ -10,6 +10,7 @@ public class Application {
         int racingCount = inputView.readRacingCount();
 
         List<Car> cars = createCars(carNames);
+        runRacing(cars, racingCount);
     }
 
     private static List<Car> createCars(List<String> carNames) {
@@ -18,5 +19,17 @@ public class Application {
             cars.add(new Car(carName));
         }
         return cars;
+    }
+
+    private static void runRacing(List<Car> cars, int racingCount) {
+        for (int round = 0; round < racingCount; round++) {
+            moveAllCars(cars);
+        }
+    }
+
+    private static void moveAllCars(List<Car> cars) {
+        for (Car car : cars) {
+            car.tryMove();
+        }
     }
 }

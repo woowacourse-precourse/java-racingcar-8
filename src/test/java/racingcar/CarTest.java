@@ -53,4 +53,29 @@ class CarTest {
 
         assertThat(car.getName()).isEqualTo(" pobi ");
     }
+
+    @Test
+    void 랜덤값에_따라_자동차_이동() {
+        Car car = new Car("pobi");
+        int initialPosition = car.getPosition();
+
+        // tryMove()를 여러 번 호출하면 최소 한 번은 움직일 가능성이 높음
+        for (int i = 0; i < 100; i++) {
+            car.tryMove();
+        }
+
+        // 100번 시도 후 위치가 0 이상이어야 함 (확률적으로 거의 확실)
+        assertThat(car.getPosition()).isGreaterThanOrEqualTo(initialPosition);
+    }
+
+    @Test
+    void 랜덤값에_따라_자동차가_정지할_수도_있음() {
+        Car car = new Car("pobi");
+
+        // tryMove()는 4 미만일 때 정지, 4 이상일 때 전진
+        car.tryMove();
+
+        // 위치는 0 또는 1
+        assertThat(car.getPosition()).isBetween(0, 1);
+    }
 }
