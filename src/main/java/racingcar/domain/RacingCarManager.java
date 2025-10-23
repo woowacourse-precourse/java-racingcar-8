@@ -1,7 +1,7 @@
 package racingcar.domain;
 
-import static racingcar.domain.ExceptionMessage.CAR_NAME_CANNOT_BE_DUPLICATE;
-import static racingcar.domain.ExceptionMessage.INVALID_CAR_RANGE;
+import static racingcar.constants.ExceptionMessage.CAR_NAME_CANNOT_BE_DUPLICATE;
+import static racingcar.constants.ExceptionMessage.INVALID_CAR_RANGE;
 
 import java.util.ArrayList;
 import java.util.Collections;

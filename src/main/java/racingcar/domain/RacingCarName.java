@@ -1,8 +1,8 @@
 package racingcar.domain;
 
-import static racingcar.domain.ExceptionMessage.CAR_NAME_CANNOT_BE_EMPTY;
-import static racingcar.domain.ExceptionMessage.INVALID_CAR_NAME_FORMAT;
-import static racingcar.domain.ExceptionMessage.INVALID_CAR_NAME_LENGTH;
+import static racingcar.constants.ExceptionMessage.CAR_NAME_CANNOT_BE_EMPTY;
+import static racingcar.constants.ExceptionMessage.INVALID_CAR_NAME_FORMAT;
+import static racingcar.constants.ExceptionMessage.INVALID_CAR_NAME_LENGTH;
 
 import java.util.Objects;
 import java.util.regex.Pattern;

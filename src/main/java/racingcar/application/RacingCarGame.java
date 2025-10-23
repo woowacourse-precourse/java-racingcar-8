@@ -3,6 +3,7 @@ package racingcar.application;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import racingcar.constants.ExceptionMessage;
 import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarManager;
 import racingcar.domain.RacingCarSnapshot;
@@ -33,7 +34,8 @@ public class RacingCarGame {
 
     private void validateRange(int rounds) {
         if (rounds < MIN_ROUND_SIZE || rounds > MAX_ROUND_SIZE) {
-            throw new IllegalArgumentException("라운드는 1회 이상, 1000회 이하여야 합니다.");
+            throw new IllegalArgumentException(
+                    ExceptionMessage.INVALID_ROUND_RANGE.getMessage(MIN_ROUND_SIZE, MAX_ROUND_SIZE));
         }
     }
 

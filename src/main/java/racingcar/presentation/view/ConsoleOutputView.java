@@ -25,14 +25,6 @@ public class ConsoleOutputView implements OutputView {
         }
     }
 
-    private void printRoundResult(RoundHistory roundHistory) {
-        for (RacingCarSnapshot history : roundHistory.getHistories()) {
-            print(history.getCarName().toString() + " : ");
-            println("-".repeat(history.getDistance()));
-        }
-        println("");
-    }
-
     @Override
     public void printWinner(List<RacingCar> winners) {
         print("최종 우승자 : ");
@@ -43,11 +35,23 @@ public class ConsoleOutputView implements OutputView {
         print(join);
     }
 
-    public void println(String message) {
+    private void printRoundResult(RoundHistory roundHistory) {
+        for (RacingCarSnapshot history : roundHistory.getHistories()) {
+            print(history.getCarName().toString() + " : ");
+            println("-".repeat(history.getDistance()));
+        }
+        printEmptyLine();
+    }
+
+    private void printEmptyLine() {
+        println("");
+    }
+
+    private void println(String message) {
         System.out.println(message);
     }
 
-    public void print(String message) {
+    private void print(String message) {
         System.out.print(message);
     }
 }

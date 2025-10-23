@@ -1,5 +1,6 @@
 package racingcar.domain;
 
+import racingcar.constants.ExceptionMessage;
 import racingcar.domain.strategy.MoveStrategy;
 
 public class RacingCar {

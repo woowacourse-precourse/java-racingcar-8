@@ -2,7 +2,7 @@ package racingcar.presentation.parser;
 
 import java.util.Arrays;
 import java.util.List;
-import racingcar.domain.ExceptionMessage;
+import racingcar.constants.ExceptionMessage;
 import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarManager;
 
