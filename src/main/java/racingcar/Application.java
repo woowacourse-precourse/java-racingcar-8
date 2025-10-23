@@ -13,15 +13,11 @@ public class Application {
         // TODO: 프로그램 구현
         inputCarNames();
 
-        System.out.println("시도할 횟수는 몇 회인가요?");
-        String number = Console.readLine();
-        if (!number.matches("\\d+")) {
-            throw new IllegalArgumentException("잘못된 횟수를 입력하였습니다.");
-        }
+        int count = inputCount();
 
         System.out.println("실행 결과");
         int i = 0, j = 0;
-        while (i < Integer.parseInt(number)) {
+        while (i < count) {
             int condition = Randoms.pickNumberInRange(0, 9);
             Car racingCar = cars.get(j);
 
@@ -76,4 +72,20 @@ public class Application {
             cars.add(new Car(carName));
         }
     }
+
+    private static void countValidation(String number) {
+        if (!number.matches("\\d+")) {
+            throw new IllegalArgumentException("잘못된 횟수를 입력하였습니다.");
+        }
+    }
+
+    private static int inputCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String number = Console.readLine();
+
+        countValidation(number);
+
+        return Integer.parseInt(number);
+    }
+
 }
