@@ -26,7 +26,7 @@ class StringToRacingCarsConverterTest {
         RacingCars result = converter.convert(input.toString());
 
         // then
-        assertThat(result.racingCars()).hasSize(3)
+        assertThat(result.value()).hasSize(3)
             .extracting(RacingCar::getName, RacingCar::getMoveCount)
             .containsExactly(
                 Tuple.tuple("name1", 0),
