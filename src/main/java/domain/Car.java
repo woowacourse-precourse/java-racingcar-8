@@ -1,5 +1,6 @@
 package domain;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import validator.CarValidator;
 
 public class Car {
@@ -11,5 +12,12 @@ public class Car {
         CarValidator.checkNameLength(name);
         this.name = name;
         this.moveCount = moveCount;
+    }
+
+    public void move() {
+        int randomNumber = Randoms.pickNumberInRange(0, 9);
+        if (randomNumber >= 4) {
+            this.moveCount++;
+        }
     }
 }
