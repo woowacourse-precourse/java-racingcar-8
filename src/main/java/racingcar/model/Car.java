@@ -16,11 +16,15 @@ public class Car {
         private int score;
 
         public Builder name(String name) {
-            if (CarValidators.checkName(name) && CarValidators.isOverLength(name)) {
+            if (CarValidators.checkName(name) && CarValidators.checkOverLength(name)) {
                 this.name = name;
                 this.score = 0;
             }
             return this;
+        }
+
+        public Car build() {
+            return new Car(this);
         }
     }
 
