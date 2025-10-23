@@ -10,5 +10,6 @@ public class PrintTarget {
         for (int i = 0; i < count; i++) {
             System.out.print(FIX);
         }
+        System.out.println();
     }
 }

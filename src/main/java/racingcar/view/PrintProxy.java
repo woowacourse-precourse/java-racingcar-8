@@ -17,5 +17,6 @@ public class PrintProxy {
             System.out.print(car + ":");
             target.printCount(map.get(car));
         }
+        System.out.println();
     }
 }
