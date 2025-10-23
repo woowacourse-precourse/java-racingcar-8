@@ -26,4 +26,16 @@ public class Cars {
     private int getRandomValue() {
         return Randoms.pickNumberInRange(1, 9);
     }
+
+    public List<String> findWinners() {
+        int maxMove = cars.stream()
+                .mapToInt(Car::getMove)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getMove() == maxMove)
+                .map(Car::getName)
+                .toList();
+    }
 }

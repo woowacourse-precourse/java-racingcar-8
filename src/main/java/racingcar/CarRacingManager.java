@@ -18,6 +18,10 @@ public class CarRacingManager {
         cars.getCars().forEach(OutputView::printCarStatus);
     }
 
+    public List<String> getWinners() {
+        return cars.findWinners();
+    }
+
     public List<Car> getCars() {
         return cars.getCars();
     }
