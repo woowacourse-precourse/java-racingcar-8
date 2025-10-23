@@ -1,5 +1,6 @@
 package racingcar.view;
 
+import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 import racingcar.model.Car;
 import racingcar.model.RacingResponse;
@@ -30,5 +31,6 @@ public class OutputView {
 
     public static void winner(RacingResponse response) {
         System.out.println("최종 우승자 : " + response.winner());
+        Console.close();
     }
 }

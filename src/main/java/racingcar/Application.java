@@ -24,7 +24,5 @@ public class Application {
         RacingResponse response = racingController.processRacing();
 
         OutputView.winner(response);
-
-        Console.close();
     }
 }
