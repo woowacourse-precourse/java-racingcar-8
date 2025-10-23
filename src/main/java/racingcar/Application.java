@@ -21,13 +21,13 @@ public class Application {
         int tryCount = Integer.parseInt(Console.readLine());
 
         for (int i = 0; i < tryCount; i++) {
-            moveCars(cars, tryCount);
+            moveCars(cars);
             System.out.println();
         }
     }
 
-    private static void moveCars(Car[] cars, int count) {
-        for (int i = 0; i < count; i++) {
+    private static void moveCars(Car[] cars) {
+        for (int i = 0; i < cars.length; i++) {
             cars[i].move();
             CarDisplay.display(cars[i]);
         }
