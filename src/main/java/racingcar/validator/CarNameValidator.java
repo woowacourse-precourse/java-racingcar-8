@@ -21,4 +21,5 @@ public class CarNameValidator {
             throw new IllegalArgumentException("자동차 이름은 빈 값일 수 없습니다.");
         }
     }
+    
 }

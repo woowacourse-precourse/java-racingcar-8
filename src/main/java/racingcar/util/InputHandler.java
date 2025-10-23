@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import camp.nextstep.edu.missionutils.Console;
 import racingcar.validator.CarNameValidator;
+import racingcar.validator.AttemptValidator;
 
 public class InputHandler {
     public static List<String> getCarNames(){
@@ -17,4 +18,10 @@ public class InputHandler {
 		CarNameValidator.validate(nameList);
 		return nameList;
     }
+
+	public static int getAttempts(){
+		String input = Console.readLine();
+		return AttemptValidator.validateAndParse(input);
+	}
+	
 }
