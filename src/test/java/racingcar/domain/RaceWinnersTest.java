@@ -1,7 +1,6 @@
 package racingcar.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -13,5 +12,4 @@ class RaceWinnersTest {
         RaceWinners raceWinners = cars.getRaceWinners();
         assertThat(raceWinners.getWinners().size()).isEqualTo(2);
     }
-
 }
