@@ -1,6 +1,6 @@
 package racingcar.racingcar;
 
-import racingcar.movestrategy.MovingStrategy;
+import racingcar.movingmethod.MovingMethod;
 
 /**
  * 이름을 가짐
@@ -10,18 +10,18 @@ public class RacingCar {
 
     private final String name;
 
-    private final MovingStrategy movingStrategy;
+    private final MovingMethod movingMethod;
 
     private int moveCnt;
 
-    public RacingCar(String name, MovingStrategy movingStrategy) {
+    public RacingCar(String name, MovingMethod movingMethod) {
         this.name = name;
-        this.movingStrategy = movingStrategy;
+        this.movingMethod = movingMethod;
         this.moveCnt = 0;
     }
 
     public void move() {
-        if (movingStrategy.isMovable())
+        if (movingMethod.isMovable())
             this.moveCnt += 1;
     }
 

@@ -2,7 +2,7 @@ package game;
 
 import racingcar.ioprocessor.input.RacingGameInputProcessor;
 import racingcar.ioprocessor.output.RacingGameOutputProcessor;
-import racingcar.movestrategy.MovingStrategy;
+import racingcar.movingmethod.MovingMethod;
 import racingcar.racingcar.RacingCar;
 
 import java.util.ArrayList;
@@ -10,11 +10,11 @@ import java.util.List;
 
 public class RacingGame implements Game<RacingCar> {
 
-    private final MovingStrategy movingStrategy;
+    private final MovingMethod movingStrategy;
     private final RacingGameInputProcessor inputProcessor;
     private final RacingGameOutputProcessor outputProcessor;
 
-    public RacingGame(MovingStrategy moveStrategy,
+    public RacingGame(MovingMethod moveStrategy,
                       RacingGameInputProcessor inputProcessor,
                       RacingGameOutputProcessor outputProcessor) {
         this.movingStrategy = moveStrategy;
