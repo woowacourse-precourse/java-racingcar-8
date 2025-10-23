@@ -2,10 +2,10 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.view.PrintProxy;
+import racingcar.view.PrintTarget;
 
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Application {
@@ -16,7 +16,6 @@ public class Application {
         String input = Console.readLine();
         System.out.println("시도할 횟수는 몇 회인가요?");
         int attemptCount = Integer.parseInt(Console.readLine());
-
 
         String[] split = input.split(",");
 
@@ -31,7 +30,6 @@ public class Application {
 
             for (String car : map.keySet()) {
 
-
                 int random = Randoms.pickNumberInRange(0, 9);
 
                 if (random < 4) continue; // 4이하면 작업수행 X
@@ -39,8 +37,7 @@ public class Application {
                 map.put(car, map.getOrDefault(car, 0) + 1);
 
             }
-
-            PrintProxy printProxy = new PrintProxy();
+            PrintProxy printProxy = new PrintProxy(new PrintTarget());
             printProxy.printResult(map);
         }
 
