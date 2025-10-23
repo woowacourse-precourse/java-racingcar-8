@@ -53,15 +53,12 @@ public class Game {
     }
 
     private void findWinner(){
-        HashMap<String,Integer> winningCounts = new HashMap<>();
 
-        for(Car car: entry) { //find the maximum driving
-            winningCounts.put(car.getName(),car.getNumOfProceed());
-        }
-        int max = Collections.max(winningCounts.entrySet(), Map.Entry.comparingByValue()).getValue();
+        Car max = Collections.max(entry,(c1,c2)->
+                (c1.getNumOfProceed() > c2.getNumOfProceed())? 1: -1);
 
         for(Car car: entry) {
-            if (winningCounts.get(car.getName())>=max) { //update winners here
+            if (car.getNumOfProceed()>=max.getNumOfProceed()) { //update winners here
                 winners.add(car.getName());
             }
         }

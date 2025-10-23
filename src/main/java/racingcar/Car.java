@@ -2,7 +2,7 @@ package racingcar;
 
 import java.util.ArrayList;
 
-public class Car {
+public class Car implements Comparable<Car>{
     private String name;
     private int numOfProceed;
     private ArrayList<Boolean> history;
@@ -36,5 +36,10 @@ public class Car {
     }
     public void setHistory(ArrayList<Boolean> newList){
         history = newList;
+    }
+
+    @Override
+    public int compareTo(Car c) {
+        return (numOfProceed > c.numOfProceed) ? 1 : -1;
     }
 }
