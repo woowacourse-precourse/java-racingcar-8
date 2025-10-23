@@ -15,7 +15,7 @@
     - 문자열을 정수로 변환
 
 ## 2. 입력 검증 기능
-- [ ] 자동차 이름 검증
+- [x] 자동차 이름 검증
     - 이름이 5자를 초과하면 IllegalArgumentException 발생
     - 이름이 빈 문자열이면 IllegalArgumentException 발생
     - 중복된 이름이 있으면 IllegalArgumentException 발생
