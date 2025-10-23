@@ -22,6 +22,8 @@ public class Application {
 
         System.out.println("실행 결과");
         runRace(cars, rounds);
+
+        printWinners(cars);
     }
 
     static List<String> parseNames(String line) {
@@ -77,7 +79,7 @@ public class Application {
         for (Map.Entry<String, Integer> car : cars.entrySet()) {
             int pick = Randoms.pickNumberInRange(0,9);
             if (pick>=4){
-                cars.put(car.getKey(), car.getValue() + 1);
+                car.setValue(car.getValue()+1);
             }
         }
     }
@@ -85,5 +87,16 @@ public class Application {
         for (Map.Entry<String, Integer> car : cars.entrySet()) {
             System.out.println(car.getKey() + " : " + "-".repeat(car.getValue()));
         }
+    }
+
+    static void printWinners(Map<String, Integer> cars){
+        int max = cars.values().stream().max(Integer::compareTo).orElse(0);
+
+        String winners = cars.entrySet().stream()
+                .filter(e -> e.getValue() == max)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.joining(", "));
+
+        System.out.println("최종 우승자 : " + winners);
     }
 }
