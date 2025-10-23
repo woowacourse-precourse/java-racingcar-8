@@ -1,9 +1,12 @@
 package racingcar.model;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import racingcar.exception.ErrorMessage;
 
 public class Car {
 
+    private final static String NAME_FORMAT_REGEX = "^[a-zA-Z]+$";
     private final static int MAX_LENGTH = 5;
 
     private String name; // 자동차 이름
@@ -11,13 +14,23 @@ public class Car {
 
     public Car(String name) {
         validateNameLength(name);
+        validateNameFormat(name);
         this.name = name;
         this.position = 0;
     }
 
     private void validateNameLength(String name) {
         if (name.length() > MAX_LENGTH || name.isEmpty()) {
-            throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_LENGTH.getMessage());
+            throw new IllegalArgumentException(
+                ErrorMessage.INVALID_CAR_NAME_LENGTH.getMessage()
+            );
+        }
+    }
+
+    private void validateNameFormat(String name) {
+        if (!name.matches(NAME_FORMAT_REGEX)) {
+            throw new IllegalArgumentException(
+                ErrorMessage.INVALID_CAR_NAME_FORMAT.getMessage());
         }
     }
 
