@@ -2,8 +2,8 @@ package racingcar.config;
 
 import racingcar.controller.RaceController;
 import racingcar.model.car.CarDtoMapper;
-import racingcar.model.input.DelimiterProvider;
-import racingcar.model.input.DelimiterProviderImpl;
+import racingcar.model.delimiter.DelimiterProvider;
+import racingcar.model.delimiter.DelimiterProviderImpl;
 import racingcar.model.race.ForwardDecider;
 import racingcar.model.input.InputSplitter;
 import racingcar.model.input.InputSplitterImpl;

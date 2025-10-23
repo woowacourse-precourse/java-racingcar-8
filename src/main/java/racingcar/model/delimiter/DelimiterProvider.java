@@ -1,4 +1,4 @@
-package racingcar.model.input;
+package racingcar.model.delimiter;
 
 public interface DelimiterProvider {
     Delimiter carNameDelimiter();
