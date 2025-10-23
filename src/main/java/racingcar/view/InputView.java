@@ -30,6 +30,10 @@ public class InputView {
     private Integer validateAttempts(String attempts) {
         int attemptCount;
 
+        if (attempts.isBlank()) {
+            throw new IllegalArgumentException("시도할 횟수 입력값이 존재하지 않습니다.");
+        }
+
         try {
             attemptCount = Integer.parseInt(attempts);
         } catch (NumberFormatException e) {
