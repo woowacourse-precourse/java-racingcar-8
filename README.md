@@ -35,7 +35,7 @@ racingcar/
 - [ ] **Car 생성 및 이름 검증 기능 구현**
   - 생성자를 통해 이름과 위치(0) 초기화
   - validateName() 메서드로 이름이 null, 빈 문자열, 5자 초과 검증하여 IllegalArgumentException 발생
-  - getName() 메서드 구현
+  - getName(), getPosition() 메서드 구현
   - 관련 테스트 코드 작성
 
 - [ ] **Car 전진 기능 구현**
@@ -124,13 +124,13 @@ racingcar/
 
 ## 예외 처리 정리
 
-| 상황 | 예외 타입 | 메시지                    |
-|------|----------|------------------------|
-| 자동차 이름이 5자 초과 | IllegalArgumentException | "자동차 이름은 5자 이하여야 합니다." |
-| 자동차 이름이 빈 문자열 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
-| 자동차 이름 목록이 비어있음 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
-| 시도 횟수가 0 이하 | IllegalArgumentException | "시도 횟수는 1 이상이어야 합니다."  |
-| 시도 횟수가 숫자가 아님 | IllegalArgumentException | "시도 횟수가 숫자가 아닙니다."       |
+| 상황                        | 예외 타입 | 메시지                    |
+|---------------------------|----------|------------------------|
+| 자동차 이름이 5자 초과             | IllegalArgumentException | "자동차 이름은 5자 이하여야 합니다." |
+| 자동차 이름이 null이거나 빈 문자열, 공백 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
+| 자동차 이름 목록이 비어있음           | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
+| 시도 횟수가 0 이하               | IllegalArgumentException | "시도 횟수는 1 이상이어야 합니다."  |
+| 시도 횟수가 숫자가 아님             | IllegalArgumentException | "시도 횟수가 숫자가 아닙니다."       |
 
 ---
 
