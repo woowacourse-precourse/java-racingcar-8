@@ -20,6 +20,6 @@ public class OutputView {
     }
 
     public void printResult(Winners winners) {
-        System.out.println(WINNER_PROMPT + winners.getWinners());
+        System.out.println(WINNER_PROMPT + winners.formatWinner());
     }
 }

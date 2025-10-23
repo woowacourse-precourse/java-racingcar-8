@@ -10,7 +10,7 @@ public class MoveStrategy {
 
     public boolean canMove() {
         int randomValue = Randoms.pickNumberInRange(LEAST_NUMBER, MAX_NUMBER);
-        return randomValue > LEAST_MOVE_NUMBER;
+        return randomValue >= LEAST_MOVE_NUMBER;
     }
 
 }

@@ -29,15 +29,9 @@ public class RacingGameController {
             int attempt = readAttempt();
 
             RacingGame racingGame = new RacingGame(moveStrategy);
-
-            // 라운드 실행
             executeGame(racingGame, cars, attempt);
 
-            // 우승자 가져오기 -> 이걸 여기서 하는게 맞느가?
-            Winners winners = getWinner(cars);
-
-            // 출력
-            outputView.printResult(winners);
+            printWinners(cars);
         } catch (IllegalArgumentException e) {
             outputView.printErrorMessage(e.getMessage());
             throw e;
@@ -71,23 +65,9 @@ public class RacingGameController {
         outputView.printRoundResult(cars);
     }
 
-    // 이 부분을 controller 보다는 다른 곳에서 하는게 좋을 거 같다.
-    private Winners getWinner(Cars cars) {
-        int maxPosition = findMaxPosition(cars);
-
-        List<String> winners = cars.getCars().stream()
-                                   .filter(car -> car.getPosition() == maxPosition)
-                                   .map(Car::getName)
-                                   .toList();
-
-        return new Winners(winners);
+    private void printWinners(Cars cars) {
+        Winners winners = cars.findWinners();
+        outputView.printResult(winners);
     }
 
-    // 이걸도 여기서 하는 것 보단 다른 곳에서 하는게 좋을 거 같다.
-    private int findMaxPosition(Cars cars) {
-        return cars.getCars().stream()
-                   .mapToInt(Car::getPosition)
-                   .max()
-                   .orElse(0);
-    }
 }

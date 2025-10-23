@@ -11,7 +11,7 @@ public class Winners {
         this.winners = List.copyOf(winners);
     }
 
-    public String getWinners() {
+    public String formatWinner() {
         return String.join(", ", winners);
     }
 }
