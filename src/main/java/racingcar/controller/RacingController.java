@@ -23,7 +23,7 @@ public class RacingController {
 
         OutputView.resultHeader();
 
-        RacingService racingService = new RacingService(request);
+        RacingService racingService = RacingService.requestOf(request);
         return new RacingController(racingService);
     }
 

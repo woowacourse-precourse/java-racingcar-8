@@ -12,11 +12,16 @@ import racingcar.view.OutputView;
 public class RacingService {
     private final Racing racing;
 
-    public RacingService(RacingRequest request) {
+    private RacingService(Racing racing) {
+        this.racing = racing;
+    }
+
+    public static RacingService requestOf(RacingRequest request) {
         int totalTurn = Integer.parseInt(request.totalTurn());
         List<Car> cars = CarFactory.create(request);
 
-        this.racing = new Racing(totalTurn, cars);
+        Racing racing = new Racing(totalTurn, cars);
+        return new RacingService(racing);
     }
 
     public void playRacingGame() {
