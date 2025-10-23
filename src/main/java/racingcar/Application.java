@@ -19,10 +19,7 @@ public class Application {
 
 
 
-        int maxValue = map.values().stream()
-                .mapToInt(i -> i)
-                .max()
-                .getAsInt();
+
 
         StringBuilder sb = new StringBuilder();
 

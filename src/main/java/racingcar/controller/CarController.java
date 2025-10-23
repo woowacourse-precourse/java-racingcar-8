@@ -29,7 +29,7 @@ public class CarController {
         CarService carService = new CarService(new CarRepository(), new Validator());
         carService.racing(input, attemptCount);
 
-
+        printProxy.printResult();
 
     }
 

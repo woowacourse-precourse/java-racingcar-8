@@ -24,5 +24,15 @@ public class CarRepository {
     }
 
 
+    public int findMaxValue() {
+
+        int maxValue = map.values().stream()
+                .mapToInt(i -> i)
+                .max()
+                .getAsInt();
+
+        return maxValue;
+    }
+
 
 }
