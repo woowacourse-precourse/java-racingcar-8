@@ -2,6 +2,7 @@ package racingcar;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static racingcar.InputView.carNameParser;
+import static racingcar.InputView.numberParser;
 
 import java.util.List;
 import org.assertj.core.api.Assertions;
@@ -48,5 +49,31 @@ class InputViewTest {
         assertThatThrownBy(() -> carNameParser(name))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("잘못된 입력입니다.");
+    }
+
+
+    @Test
+    @DisplayName("숫자 정상 입력")
+    void gameNumberTest() {
+        // given
+        String stringNum = "6";
+
+        // when
+        int number = numberParser(stringNum);
+
+        // then
+        Assertions.assertThat(number).isEqualTo(6);
+    }
+
+    @Test
+    @DisplayName("문자열 입력시 에러")
+    void numberError() {
+        // given
+        String stringNum = "A";
+
+        // when & then
+        assertThatThrownBy(() -> numberParser(stringNum))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("숫자만 입력 가능합니다.");
     }
 }
