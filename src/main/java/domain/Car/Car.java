@@ -16,4 +16,9 @@ public class Car {
   public String getCarName() {
     return carName;
   }
+
+  public void addAdvanceCount() {
+    this.advanceCount++;
+  }
+
 }
