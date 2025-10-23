@@ -22,7 +22,7 @@ public class Application {
 
     System.out.println("시도할 횟수는 몇 회인가요?");
     String tryCountString = Console.readLine();
-    int tryCount = tryCountString.charAt(0)-'0';
+    int tryCount = Integer.parseInt(tryCountString);
 
     System.out.println("실행 결과");
     RandomCarAdvance randomCarAdvance = new RandomCarAdvance(carList);
@@ -34,6 +34,8 @@ public class Application {
 
     MakeWinner makeWinner = new MakeWinner();
     makeWinner.MakeWinnerList(carList);
-    System.out.println("최종 우승자 : " + makeWinner.getWinnerList());
+    List<String> winners = makeWinner.getWinnerList();
+    String winnerString = String.join(", ", winners);
+    System.out.println("최종 우승자 : " + winnerString);
   }
 }
