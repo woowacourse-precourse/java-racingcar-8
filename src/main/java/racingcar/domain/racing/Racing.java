@@ -17,10 +17,7 @@ public class Racing {
 
     public void play() {
         for (int i = 0; i < racingRound.getValue(); i++) {
-            for (final Car car : cars.getValue()) {
-                car.randomMove(Randoms.pickNumberInRange(0, 9));
-            }
-
+            updateCarPositions();
             cars.print();
             System.out.println();
         }
@@ -39,6 +36,12 @@ public class Racing {
                 .mapToInt(Car::getDistance)
                 .max()
                 .orElseThrow(() -> new IllegalArgumentException("자동차 거리 최대 값을 찾을 수 없습니다."));
+    }
+
+    private void updateCarPositions() {
+        for (final Car car : cars.getValue()) {
+            car.randomMove(Randoms.pickNumberInRange(0, 9));
+        }
     }
 
     public Cars getCars() {
