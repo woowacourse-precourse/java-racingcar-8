@@ -20,7 +20,7 @@ public class CarService {
     }
 
 
-    public Map<String, Integer> racing(String input, int attemptCount) {
+    public void racing(String input, int attemptCount) {
 
 
         validator.validate(input);// 1.검증
@@ -39,14 +39,10 @@ public class CarService {
 
                 if (random < 4) continue; // 4이하면 작업수행 X
 
-                carRepository.save(name);
+                carRepository.save(name);// 4초과 이면 1 증가하는 로직 -> 이름 변경필요
 
             }
-            PrintProxy printProxy = new PrintProxy(new PrintTarget());
-            printProxy.printResult(map);
         }
-
-
 
     }
 

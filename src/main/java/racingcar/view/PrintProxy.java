@@ -1,23 +1,28 @@
 package racingcar.view;
+import racingcar.repository.CarRepository;
+
 import java.util.*;
 
 
 public class PrintProxy {
 
     private final PrintTarget target;
+    private final CarRepository carRepository;
 
 
-    public PrintProxy(PrintTarget target) {
+    public PrintProxy(PrintTarget target, CarRepository carRepository) {
         this.target = target;
+        this.carRepository = carRepository;
     }
 
-    public void printResult(Map<String, Integer> map) {
+    public void printResult() {
 
-        for (String car : map.keySet()) {
+        for (String name : carRepository.findAllName()) {
 
-            if (car.length() > 5) throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
-            System.out.print(car + " : ");
-            target.printCount(map.get(car));
+            if (name.length() > 5) throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+            System.out.print(name + " : ");
+            int carName = carRepository.findByName(name);
+            target.printCount(carName);
         }
         System.out.println();
     }
