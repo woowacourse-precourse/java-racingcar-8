@@ -17,6 +17,12 @@ public class RacingService {
         this.racing = new Racing(totalTurn, cars);
     }
 
+    public void startRacingGame() {
+        while(racing.getNowTurn() < racing.getLastTurn()) {
+            processTurn();
+        }
+    }
+
     public void processTurn() {
         List<Car> cars = racing.getCars();
 
@@ -24,5 +30,7 @@ public class RacingService {
             int power = Randoms.pickNumberInRange(0, 9);
             car.injectedPower(power);
         }
+
+        racing.completeTurn();
     }
 }
