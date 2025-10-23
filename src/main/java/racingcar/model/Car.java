@@ -2,6 +2,7 @@ package racingcar.model;
 
 public class Car implements Comparable<Car> {
     private final static int CAR_NAME_MAX_LENGTH = 5;
+    private final static int CAR_REQ_MIN_POWER = 4;
     private final String name;
     private int dashStatus = 0;
 
@@ -16,7 +17,7 @@ public class Car implements Comparable<Car> {
     }
 
     public void injectedPower(int power) {
-        if (power < 4) return;
+        if (power < CAR_REQ_MIN_POWER) return;
         dash();
     }
 
