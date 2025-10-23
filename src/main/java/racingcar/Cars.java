@@ -6,9 +6,11 @@ import java.util.List;
 
 public class Cars {
     private static final String CAR_NAMES_DELIMITER = ",";
+    private static final int MIN_CAR_COUNT = 2;
     private final List<Car> cars;
 
     public Cars(List<Car> cars) {
+        validateCars(cars);
         this.cars = List.copyOf(cars);
     }
 
@@ -22,6 +24,17 @@ public class Cars {
         }
 
         return new Cars(cars);
+    }
+
+    private void validateCars(List<Car> cars) {
+        validateCarCount(cars);
+    }
+
+    private void validateCarCount(List<Car> cars) {
+        if (cars.size() < MIN_CAR_COUNT) {
+            String message = "자동차 이름을 2대 이상 입력해주세요.";
+            throw new IllegalArgumentException(message);
+        }
     }
 
     public List<Car> getCars() {

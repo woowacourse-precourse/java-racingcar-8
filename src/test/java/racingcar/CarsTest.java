@@ -1,6 +1,7 @@
 package racingcar;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -17,6 +18,15 @@ public class CarsTest {
         assertThat(carList).hasSize(3);
         assertThat(carList).extracting(Car::getName)
                 .containsExactly("pobi", "woni", "jun");
-
     }
+
+    @Test
+    void 이름_갯수_2미만_예외처리() {
+        String userInput = "pobi";
+
+        assertThatThrownBy(() -> {
+            Cars.from(userInput);
+        }).hasMessage("자동차 이름을 2대 이상 입력해주세요.");
+    }
+
 }

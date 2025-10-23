@@ -24,7 +24,7 @@
 - [x] 자동차이름 입력의 유효성 검증 수행
     - [x] 입력이 비어있거나 공백으로 이루어져있다면 `IllegalArgumentException`발생 후 종료
 - [x] 입력 문자열을 쉼표(`,`)를 기준으로 구분하여 이름 분리
-- 자동차이름의 갯수가 2개 미만이면 `IllegalArgumentException`발생 후 종료
+- [x] 자동차이름의 갯수가 2개 미만이면 `IllegalArgumentException`발생 후 종료
 - 이름들의 유효성 검증 수행
     - 이름 문자열이 비어있거나 공백으로 이루어져있다면 `IllegalArgumentException`발생 후 종료
     - 이름의 길이가 5자 초과면 `IllegalArgumentException`발생 후 종료
