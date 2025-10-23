@@ -1,5 +1,6 @@
 package racingcar;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -28,10 +29,20 @@ public class CarTest {
     }
 
     @Test
-    void 자동차는_1만큼_전진한다() {
+    void 랜덤숫자가_4인_경우_1만큼_전진한다() {
         Car car = new Car("test");
 
-        car.addMove();
+        car.addMove(4);
+
         assertThat(car.getMove()).isEqualTo(1);
+    }
+
+    @Test
+    void 랜덤숫자가_4보다_작으면_멈춘다() {
+        Car car = new Car("test");
+
+        car.addMove(3);
+
+        assertThat(car.getMove()).isEqualTo(0);
     }
 }
