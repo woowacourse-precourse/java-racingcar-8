@@ -4,9 +4,15 @@ public class Validator {
     private final static int CAR_NAME_MAX_LENGTH = 5;
     private final static int TOTAL_TURN_MINIMUM = 0;
 
-    public static void validateCarNames(RacingRequest request) {
+    public static void validateRacingRequest(RacingRequest request) {
         String carNames = request.carNames();
+        String totalTurn = request.totalTurn();
 
+        Validator.validateCarNames(carNames);
+        Validator.validateTotalTurn(totalTurn);
+    }
+
+    public static void validateCarNames(String carNames) {
         if (carNames.endsWith(","))
             throw new IllegalArgumentException(ExceptionMessage.INVALID_CAR_LIST.getMessage());
 
@@ -20,8 +26,7 @@ public class Validator {
         }
     }
 
-    public static void validateTotalTurn(RacingRequest request) {
-        String totalTurn = request.totalTurn();
+    public static void validateTotalTurn(String totalTurn) {
         int parseTotalTurn;
 
         try {

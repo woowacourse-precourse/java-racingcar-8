@@ -18,8 +18,7 @@ public class RacingController {
 
     // 정적 팩토리
     public static RacingController requestOf(RacingRequest request) {
-        Validator.validateCarNames(request);
-        Validator.validateTotalTurn(request);
+        Validator.validateRacingRequest(request);
 
         OutputView.resultHeader();
 
