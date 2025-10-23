@@ -91,4 +91,82 @@ class CarsTest {
         assertThat(carList.get(0).getName()).isEqualTo("pobi");
         assertThat(carList.get(1).getName()).isEqualTo("woni");
     }
+
+    @Test
+    void 단독_우승자를_찾는다() {
+        // given
+        List<String> names = List.of("pobi", "woni", "jun");
+        Cars cars = new Cars(names);
+
+        // pobi만 전진
+        cars.moveForwardCar(0);
+        cars.moveForwardCar(0);
+        cars.moveForwardCar(0);
+
+        // when
+        List<Car> winners = cars.findWinners();
+
+        // then
+        assertThat(winners).hasSize(1);
+        assertThat(winners.get(0).getName()).isEqualTo("pobi");
+        assertThat(winners.get(0).getPosition()).isEqualTo(3);
+    }
+
+    @Test
+    void 공동_우승자를_찾는다() {
+        // given
+        List<String> names = List.of("pobi", "woni", "jun");
+        Cars cars = new Cars(names);
+
+        // pobi, jun만 전진 (같은 위치)
+        cars.moveForwardCar(0);
+        cars.moveForwardCar(0);
+        cars.moveForwardCar(2);
+        cars.moveForwardCar(2);
+
+        // when
+        List<Car> winners = cars.findWinners();
+
+        // then
+        assertThat(winners).hasSize(2);
+        assertThat(winners).extracting(Car::getName)
+                .containsExactlyInAnyOrder("pobi", "jun");
+        assertThat(winners).allMatch(car -> car.getPosition() == 2);
+    }
+
+    @Test
+    void 모든_자동차가_우승자일_수_있다() {
+        // given
+        List<String> names = List.of("pobi", "woni", "jun");
+        Cars cars = new Cars(names);
+
+        // 모두 같은 위치로 전진
+        cars.moveForwardCar(0);
+        cars.moveForwardCar(1);
+        cars.moveForwardCar(2);
+
+        // when
+        List<Car> winners = cars.findWinners();
+
+        // then
+        assertThat(winners).hasSize(3);
+        assertThat(winners).extracting(Car::getName)
+                .containsExactlyInAnyOrder("pobi", "woni", "jun");
+    }
+
+    @Test
+    void 아무도_전진하지_않아도_우승자를_찾을_수_있다() {
+        // given
+        List<String> names = List.of("pobi", "woni");
+        Cars cars = new Cars(names);
+
+        // 아무도 전진 안 함 (모두 위치 0)
+
+        // when
+        List<Car> winners = cars.findWinners();
+
+        // then
+        assertThat(winners).hasSize(2);
+        assertThat(winners).allMatch(car -> car.getPosition() == 0);
+    }
 }

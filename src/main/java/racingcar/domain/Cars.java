@@ -36,4 +36,29 @@ public class Cars {
     public List<Car> getCars() {
         return Collections.unmodifiableList(cars);
     }
+
+    public List<Car> findWinners() {
+        int maxPosition = findMaxPosition();
+        return findCarsWithPosition(maxPosition);
+    }
+
+    private int findMaxPosition() {
+        int max = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > max) {
+                max = car.getPosition();
+            }
+        }
+        return max;
+    }
+
+    private List<Car> findCarsWithPosition(int position) {
+        List<Car> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == position) {
+                winners.add(car);
+            }
+        }
+        return winners;
+    }
 }
