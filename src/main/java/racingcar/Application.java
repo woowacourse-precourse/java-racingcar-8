@@ -60,7 +60,7 @@ public class Application {
 
 
         String result = String.join(",", list);
-        System.out.println(result);
+        System.out.println("최종 우승자 : " + result);
 
     }
 }
