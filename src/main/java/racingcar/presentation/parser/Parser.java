@@ -3,7 +3,7 @@ package racingcar.presentation.parser;
 import racingcar.domain.RacingCarManager;
 
 public interface Parser {
-    RacingCarManager parseCarNames(String input);
+    RacingCarManager carNamesToRacingCarManager(String carNames);
 
-    int parseInt(String input);
+    int roundCountToInt(String roundCount);
 }

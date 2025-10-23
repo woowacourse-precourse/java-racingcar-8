@@ -26,13 +26,13 @@ public class RacingCarController {
     public void run() {
         outputView.printInputCarNamesGuidance();
         String carNames = inputView.getCarNames();
-        RacingCarManager gameManager = parser.parseCarNames(carNames);
+        RacingCarManager gameManager = parser.carNamesToRacingCarManager(carNames);
 
         RacingCarGame game = RacingCarGame.from(gameManager);
 
         outputView.printInputRoundCountGuidance();
         String roundCount = inputView.getRoundCount();
-        int rounds = parser.parseInt(roundCount);
+        int rounds = parser.roundCountToInt(roundCount);
 
         MoveStrategy strategy = new RandomMoveStrategy();
         game.startRounds(rounds, strategy);

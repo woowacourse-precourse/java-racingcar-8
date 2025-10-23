@@ -7,9 +7,9 @@ import racingcar.domain.RacingCarManager;
 
 public class StringDelimiterParser implements Parser {
     @Override
-    public RacingCarManager parseCarNames(String input) {
-        input = input.trim();
-        String[] split = input.split(",");
+    public RacingCarManager carNamesToRacingCarManager(String carNames) {
+        carNames = carNames.trim();
+        String[] split = carNames.split(",");
 
         List<RacingCar> list = Arrays.stream(split)
                 .map(RacingCar::from)
@@ -20,9 +20,9 @@ public class StringDelimiterParser implements Parser {
     }
 
     @Override
-    public int parseInt(String value) {
+    public int roundCountToInt(String roundCount) {
         try {
-            return Integer.parseInt(value);
+            return Integer.parseInt(roundCount);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자만 입력해야 합니다.");
         }
