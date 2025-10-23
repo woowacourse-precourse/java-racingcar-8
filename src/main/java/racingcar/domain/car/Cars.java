@@ -25,8 +25,11 @@ public class Cars {
 
     private void validateDuplicate(final List<Car> cars) {
         final int size = cars.size();
+        final long distinctCarCount = cars.stream()
+                .distinct()
+                .count();
 
-        if (size != cars.stream().distinct().count()) {
+        if (size != distinctCarCount) {
             throw new IllegalArgumentException("중복된 자동차 이름이 존재합니다.");
         }
     }
