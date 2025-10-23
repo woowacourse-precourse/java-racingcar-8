@@ -8,7 +8,6 @@ import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 public class RacingController {
-
     public void run() {
         CarFactory carFactory = new CarFactory();
         Cars cars = carFactory.generateCars(InputView.inputCarNames());

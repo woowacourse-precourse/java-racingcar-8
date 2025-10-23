@@ -23,6 +23,6 @@ public class OutputView {
     }
 
     public static void printWinners(RaceWinners raceWinners) {
-        System.out.println(WINNERS_MESSAGE +String.join(COMMA,raceWinners.getWinnersNames()));
+        System.out.println(WINNERS_MESSAGE + String.join(COMMA, raceWinners.getWinnersNames()));
     }
 }
