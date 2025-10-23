@@ -12,6 +12,7 @@ public class Application {
         List<Car> cars = createCars(carNames);
         OutputView outputView = new OutputView();
         runRacing(cars, racingCount, outputView);
+        printWinners(cars, outputView);
     }
 
     private static List<Car> createCars(List<String> carNames) {
@@ -34,5 +35,11 @@ public class Application {
         for (Car car : cars) {
             car.tryMove();
         }
+    }
+
+    private static void printWinners(List<Car> cars, OutputView outputView) {
+        RacingResult racingResult = new RacingResult();
+        List<String> winners = racingResult.findWinners(cars);
+        outputView.printWinners(winners);
     }
 }
