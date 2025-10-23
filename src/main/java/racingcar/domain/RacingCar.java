@@ -38,7 +38,7 @@ public class RacingCar {
 
     private void validateIsNegativeValue(int distance) {
         if (distance < 0) {
-            throw new IllegalArgumentException("거리는 0 이상이어야 합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.CAR_DISTANCE_CANNOT_BE_NEGATIVE.getMessage());
         }
     }
 }

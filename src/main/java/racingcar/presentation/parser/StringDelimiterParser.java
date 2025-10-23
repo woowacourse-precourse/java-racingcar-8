@@ -2,6 +2,7 @@ package racingcar.presentation.parser;
 
 import java.util.Arrays;
 import java.util.List;
+import racingcar.domain.ExceptionMessage;
 import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarManager;
 
@@ -24,7 +25,7 @@ public class StringDelimiterParser implements Parser {
         try {
             return Integer.parseInt(roundCount);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자만 입력해야 합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_ROUND_COUNT_FORMAT.getMessage());
         }
     }
 }

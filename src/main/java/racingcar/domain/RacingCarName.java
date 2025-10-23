@@ -1,5 +1,9 @@
 package racingcar.domain;
 
+import static racingcar.domain.ExceptionMessage.CAR_NAME_CANNOT_BE_EMPTY;
+import static racingcar.domain.ExceptionMessage.INVALID_CAR_NAME_FORMAT;
+import static racingcar.domain.ExceptionMessage.INVALID_CAR_NAME_LENGTH;
+
 import java.util.Objects;
 import java.util.regex.Pattern;
 
@@ -23,20 +27,20 @@ public class RacingCarName {
 
     private void validateFormat(String name) {
         if (!VALIDATE_FORMAT_REGEX.matcher(name).matches()) {
-            throw new IllegalArgumentException("이름은 한글, 영어, 숫자, 공백만 포함 가능합니다");
+            throw new IllegalArgumentException(INVALID_CAR_NAME_FORMAT.getMessage());
         }
     }
 
     private void validateIsNullOrBlank(String name) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("자동차 이름은 공백이 될 수 없습니다");
+            throw new IllegalArgumentException(CAR_NAME_CANNOT_BE_EMPTY.getMessage());
         }
     }
 
     private void validateLength(String name) {
         int length = name.length();
         if (length < MIN_NAME_LENGTH || length > MAX_NAME_LENGTH) {
-            throw new IllegalArgumentException("자동차 이름은 1자 이상, 5자 이하여야 합니다.");
+            throw new IllegalArgumentException(INVALID_CAR_NAME_LENGTH.getMessage(MIN_NAME_LENGTH, MAX_NAME_LENGTH));
         }
     }
 

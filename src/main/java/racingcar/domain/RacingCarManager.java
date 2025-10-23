@@ -1,5 +1,8 @@
 package racingcar.domain;
 
+import static racingcar.domain.ExceptionMessage.CAR_NAME_CANNOT_BE_DUPLICATE;
+import static racingcar.domain.ExceptionMessage.INVALID_CAR_RANGE;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -47,7 +50,7 @@ public class RacingCarManager {
     private void validateSize(List<RacingCar> racingCars) {
         int size = racingCars.size();
         if (size < MIN_CAR_COUNT || size > MAX_CAR_COUNT) {
-            throw new IllegalArgumentException("자동차 개수는 1대 이상, 100대 이하여야 합니다.");
+            throw new IllegalArgumentException(INVALID_CAR_RANGE.getMessage(MIN_CAR_COUNT, MAX_CAR_COUNT));
         }
     }
 
@@ -57,7 +60,7 @@ public class RacingCarManager {
                 .distinct()
                 .count();
         if (distinctSize != racingCars.size()) {
-            throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
+            throw new IllegalArgumentException(CAR_NAME_CANNOT_BE_DUPLICATE.getMessage());
         }
     }
 }
