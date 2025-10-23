@@ -26,7 +26,7 @@
 - [x] 입력 문자열을 쉼표(`,`)를 기준으로 구분하여 이름 분리
 - [x] 자동차이름의 갯수가 2개 미만이면 `IllegalArgumentException`발생 후 종료
 - 이름들의 유효성 검증 수행
-    - 이름 문자열이 비어있거나 공백으로 이루어져있다면 `IllegalArgumentException`발생 후 종료
+    - [x] 이름 문자열이 공백으로 이루어져있다면 `IllegalArgumentException`발생 후 종료
     - 이름의 길이가 5자 초과면 `IllegalArgumentException`발생 후 종료
     - 정책 미결정: 자동차 이름에 공백 또는 특수문자가 있는 경우
     - 정책 미결정: 자동차 이름 양끝에 공백이 있는 경우

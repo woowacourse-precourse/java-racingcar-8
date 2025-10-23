@@ -29,4 +29,13 @@ public class CarsTest {
         }).hasMessage("자동차 이름을 2대 이상 입력해주세요.");
     }
 
+    @Test
+    void 공백으로_구성된_이름이_있으면_예외처리() {
+        String userInput = "pobi, ,woni";
+
+        assertThatThrownBy(() -> {
+            Cars.from(userInput);
+        }).hasMessage("자동차 이름은 공백으로 이루어질 수 없습니다.");
+    }
+
 }
