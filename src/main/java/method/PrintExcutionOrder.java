@@ -6,9 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PrintExcutionOrder {
-  List<Car> carList = new ArrayList<>();
 
-  public void printNowExcution() {
+  public void printNowExcution(List<Car> carList) {
     for(Car car : carList) {
       System.out.print(car.getCarName() + " : ");
       for(int i = 0; i < car.getAdvanceCount(); i++) {
@@ -19,7 +18,6 @@ public class PrintExcutionOrder {
     System.out.println();
   }
 
-  public PrintExcutionOrder(List<Car> carList) {
-    this.carList = carList;
+  public PrintExcutionOrder() {
   }
 }
