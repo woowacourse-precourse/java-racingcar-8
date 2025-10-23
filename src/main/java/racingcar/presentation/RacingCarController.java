@@ -1,0 +1,42 @@
+package racingcar.presentation;
+
+import java.util.List;
+import racingcar.RacingCarGame;
+import racingcar.domain.RacingCar;
+import racingcar.domain.RoundHistory;
+import racingcar.presentation.parser.Parser;
+import racingcar.presentation.view.InputView;
+import racingcar.presentation.view.OutputView;
+
+public class RacingCarController {
+    private final InputView inputView;
+
+    private final OutputView outputView;
+    private final Parser parser;
+
+    public RacingCarController(InputView inputView, OutputView outputView, Parser parser) {
+        this.inputView = inputView;
+        this.outputView = outputView;
+        this.parser = parser;
+    }
+
+    public void run() {
+        outputView.printInputCarNamesGuidance();
+        String carNames = inputView.getCarNames();
+        List<String> parsed = parser.parseCarNames(carNames);
+
+        RacingCarGame game = RacingCarGame.from(parsed);
+
+        outputView.printInputRoundCountGuidance();
+        String roundCount = inputView.getRoundCount();
+        int rounds = parser.parseInt(roundCount);
+        game.startRounds(rounds);
+
+        List<RoundHistory> gameHistory = game.getGameHistory();
+        outputView.printRoundResults(gameHistory);
+
+        List<RacingCar> winners = game.findWinners();
+        outputView.printWinner(winners);
+
+    }
+}
