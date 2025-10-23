@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 class CarTest {
     @Test
     void 자동차_객체_생성_확인() {
-        assertThat(new Car("hwan2")).isNotNull();
+        Car car = new Car("hwan2");
+        assertThat(car.getPosition()).isEqualTo(0);
     }
 }
