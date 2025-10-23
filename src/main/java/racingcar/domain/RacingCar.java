@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import racingcar.domain.strategy.MoveStrategy;
+import racingcar.domain.strategy.RandomMoveStrategy;
 
 public class RacingCar {
     private final RacingCarName name;
@@ -12,6 +13,11 @@ public class RacingCar {
         this.name = name;
         this.distance = distance;
         this.moveStrategy = strategy;
+    }
+
+    public static RacingCar of(String name) {
+        RacingCarName racingCarName = RacingCarName.from(name);
+        return new RacingCar(racingCarName, 0, new RandomMoveStrategy());
     }
 
     public static RacingCar from(String name, MoveStrategy strategy) {

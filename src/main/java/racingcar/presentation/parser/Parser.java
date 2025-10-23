@@ -1,9 +1,9 @@
 package racingcar.presentation.parser;
 
-import java.util.List;
+import racingcar.domain.RacingCarManager;
 
 public interface Parser {
-    List<String> parseCarNames(String input);
+    RacingCarManager parseCarNames(String input);
 
     int parseInt(String input);
 }

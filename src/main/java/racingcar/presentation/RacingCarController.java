@@ -3,6 +3,7 @@ package racingcar.presentation;
 import java.util.List;
 import racingcar.application.RacingCarGame;
 import racingcar.domain.RacingCar;
+import racingcar.domain.RacingCarManager;
 import racingcar.domain.RoundHistory;
 import racingcar.presentation.parser.Parser;
 import racingcar.presentation.view.InputView;
@@ -23,9 +24,9 @@ public class RacingCarController {
     public void run() {
         outputView.printInputCarNamesGuidance();
         String carNames = inputView.getCarNames();
-        List<String> parsed = parser.parseCarNames(carNames);
+        RacingCarManager gameManager = parser.parseCarNames(carNames);
 
-        RacingCarGame game = RacingCarGame.from(parsed);
+        RacingCarGame game = RacingCarGame.from(gameManager);
 
         outputView.printInputRoundCountGuidance();
         String roundCount = inputView.getRoundCount();

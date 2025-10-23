@@ -1,13 +1,22 @@
 package racingcar.presentation.parser;
 
+import java.util.Arrays;
 import java.util.List;
+import racingcar.domain.RacingCar;
+import racingcar.domain.RacingCarManager;
 
 public class StringDelimiterParser implements Parser {
     @Override
-    public List<String> parseCarNames(String input) {
+    public RacingCarManager parseCarNames(String input) {
         input = input.trim();
-        List<String> split = List.of(input.split(","));
-        return split;
+        String[] split = input.split(",");
+
+        List<RacingCar> list = Arrays.stream(split)
+                .map(RacingCar::of)
+                .toList();
+
+        return RacingCarManager.from(list);
+
     }
 
     @Override

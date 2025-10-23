@@ -23,8 +23,7 @@ public class RacingCarGame {
         this(manager, new ArrayList<>());
     }
 
-    public static RacingCarGame from(List<String> racingCarNames) {
-        RacingCarManager racingCarManager = RacingCarManager.from(racingCarNames);
+    public static RacingCarGame from(RacingCarManager racingCarManager) {
         return new RacingCarGame(racingCarManager);
     }
 
