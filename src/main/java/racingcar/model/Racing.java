@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Racing {
-    private int nowTurn;
+    private int nowTurn = 0;
     private final int totalTurn;
     private final List<Car> cars;
 
@@ -16,6 +16,10 @@ public class Racing {
 
     private void validateLastTurn(int totalTurn) {
         if (totalTurn < 0) throw new IllegalArgumentException(ExceptionMessage.INVALID_TOTAL_TURN.getMessage());
+    }
+
+    public void completeTurn() {
+        nowTurn++;
     }
 
     public int getNowTurn() {
