@@ -7,25 +7,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Application {
-    private static final List<Car> car = new ArrayList<>();
+    private static final List<Car> cars = new ArrayList<>();
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String carNames = Console.readLine();
-        if (carNames.isBlank()) {
-            throw new IllegalArgumentException("잘못된 자동차 이름입니다.");
-        }
+
+        nameValidation(carNames);
 
         String[] names = carNames.split(",");
-        for (String s : names) {
-            String name = s.trim();
+        for (String name : names) {
+            String carName = name.trim();
 
-            if (name.length() > 5 || name.isEmpty()) {
-                throw new IllegalArgumentException("자동차 이름이 5자를 초과하였습니다.");
-            }
+            nameLengthValidation(carName);
 
-            car.add(new Car(name));
+            cars.add(new Car(carName));
         }
 
         System.out.println("시도할 횟수는 몇 회인가요?");
@@ -38,7 +35,7 @@ public class Application {
         int i = 0, j = 0;
         while (i < Integer.parseInt(number)) {
             int condition = Randoms.pickNumberInRange(0, 9);
-            Car racingCar = car.get(j);
+            Car racingCar = cars.get(j);
 
             System.out.print(racingCar.getName() + " : ");
             if (condition >= 4) {
@@ -47,15 +44,15 @@ public class Application {
             System.out.println(racingCar);
 
             j++;
-            if ( j == car.size()) {
+            if ( j == cars.size()) {
                 j = 0;
                 i++;
                 System.out.println();
             }
         }
-        int max = car.stream().mapToInt(Car::getDistance).max().orElse(0);
+        int max = cars.stream().mapToInt(Car::getDistance).max().orElse(0);
         List<Car> winners = new ArrayList<>();
-        for (Car winner : car) {
+        for (Car winner : cars) {
             if (winner.getDistance() == max) {
                 winners.add(winner);
             }
@@ -63,5 +60,17 @@ public class Application {
         String winnerNames = String.join(", ", winners.stream().map(Car::getName).toList());
         System.out.println("최종 우승자 : " + winnerNames);
         Console.close();
+    }
+
+    private static void nameValidation(String name) {
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("잘못된 자동차 이름입니다.");
+        }
+    }
+
+    private static void nameLengthValidation(String name) {
+        if (name.length() > 5) {
+            throw new IllegalArgumentException("자동차 이름이 5자를 초과하였습니다.");
+        }
     }
 }
