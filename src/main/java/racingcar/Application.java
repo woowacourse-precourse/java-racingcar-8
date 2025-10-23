@@ -8,6 +8,22 @@ import java.util.List;
 
 public class Application {
     private static final List<Car> cars = new ArrayList<>();
+    private static final List<Car> winners = new ArrayList<>();
+
+    private static void winner() {
+        int max = cars.stream().mapToInt(Car::getDistance).max().orElse(0);
+
+        for (Car car : cars) {
+            if (max == car.getDistance()) {
+                winners.add(car);
+            }
+        }
+    }
+
+    private static void printWinner() {
+        String winnerNames = String.join(", ", winners.stream().map(Car::getName).toList());
+        System.out.println("최종 우승자 : " + winnerNames);
+    }
 
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -18,15 +34,10 @@ public class Application {
 
         racing(count);
 
-        int max = cars.stream().mapToInt(Car::getDistance).max().orElse(0);
-        List<Car> winners = new ArrayList<>();
-        for (Car winner : cars) {
-            if (winner.getDistance() == max) {
-                winners.add(winner);
-            }
-        }
-        String winnerNames = String.join(", ", winners.stream().map(Car::getName).toList());
-        System.out.println("최종 우승자 : " + winnerNames);
+        winner();
+
+        printWinner();
+
         Console.close();
     }
 
