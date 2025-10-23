@@ -11,6 +11,10 @@ public class Cars implements Iterable<Car> {
         this.cars = List.copyOf(cars);
     }
 
+    public List<Car> getCars() {
+        return cars;
+    }
+
     public Winners findWinners() {
         int maxPosition = findMaxPosition();
 

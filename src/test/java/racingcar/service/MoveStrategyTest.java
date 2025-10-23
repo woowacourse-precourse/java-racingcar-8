@@ -13,7 +13,7 @@ class MoveStrategyTest {
     void trueWhenRandomNumberIs4OrMore() throws Exception{
         // given
         NumberGenerator numberGenerator = new FixNumberGenerator(4);
-        MoveStrategy moveStrategy = new MoveStrategy(numberGenerator);
+        MoveStrategy moveStrategy = new RandomMoveStrategy(numberGenerator);
 
         // when
         boolean result = moveStrategy.canMove();
@@ -27,7 +27,7 @@ class MoveStrategyTest {
     void falseWhenRandomNumberIs3OrLess() throws Exception{
         // given
         NumberGenerator numberGenerator = new FixNumberGenerator(3);
-        MoveStrategy moveStrategy = new MoveStrategy(numberGenerator);
+        MoveStrategy moveStrategy = new RandomMoveStrategy(numberGenerator);
 
         // when
         boolean result = moveStrategy.canMove();
@@ -41,7 +41,7 @@ class MoveStrategyTest {
     void trueWhenRandomNumberIs9() throws Exception{
         // given
         NumberGenerator numberGenerator = new FixNumberGenerator(9);
-        MoveStrategy moveStrategy = new MoveStrategy(numberGenerator);
+        MoveStrategy moveStrategy = new RandomMoveStrategy(numberGenerator);
 
         // when
         boolean result = moveStrategy.canMove();
@@ -55,7 +55,7 @@ class MoveStrategyTest {
     void trueWhenRandomNumberIs0() throws Exception{
         // given
         NumberGenerator numberGenerator = new FixNumberGenerator(0);
-        MoveStrategy moveStrategy = new MoveStrategy(numberGenerator);
+        MoveStrategy moveStrategy = new RandomMoveStrategy(numberGenerator);
 
         // when
         boolean result = moveStrategy.canMove();
