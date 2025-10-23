@@ -11,7 +11,7 @@ public class NameParser {
     public static List<String> parse(String input) {
         validateCharacters(input);
         List<String> names = new ArrayList<>();
-        String[] temp = input.split(DELIMITER);
+        String[] temp = input.split(DELIMITER, -1);
 
         for (String name : temp) {
             validateEmptySpace(name);
