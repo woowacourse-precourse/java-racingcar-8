@@ -45,9 +45,11 @@ racingcar/
 
 #### **Cars (자동차 목록)**
 - [ ] **Cars 자동차 목록 관리 기능 구현**
-  - 자동차 이름 목록으로 Cars 객체 생성
-  - moveForwardCar(index) 메서드로 특정 자동차 전진
-  - getCarsList() 메서드로 자동차 목록 반환
+  - List<String> 이름 목록으로 Cars 객체 생성
+  - validateCarNames()로 2대 미만 시 예외 발생
+  - createCarsListFromCarNameList()로 Cars 이름 리스트를 받아서 이름마다 Car 객체 생성
+  - moveForwardCar(int index) 메서드로 특정 인덱스의 자동차 전진
+  - getCars() 메서드로 불변 자동차 목록 반환
   - 관련 테스트 코드 작성
 
 - [ ] **Cars 우승자 결정 기능 구현**
