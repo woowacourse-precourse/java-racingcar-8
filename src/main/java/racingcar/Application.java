@@ -7,6 +7,7 @@ public class Application {
     public static void main(String[] args) {
         InputView inputView = new InputView();
         List<String> carNames = inputView.readCarNames();
+        int racingCount = inputView.readRacingCount();
 
         List<Car> cars = createCars(carNames);
     }
