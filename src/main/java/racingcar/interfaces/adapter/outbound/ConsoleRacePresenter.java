@@ -24,6 +24,7 @@ public class ConsoleRacePresenter implements RacePresenter {
 
     @Override
     public void racingResult(RaceResult raceResult) {
+        System.out.print(OutputMessages.RACING_DISPLAY_HEADER.formatObject());
         raceResult.snapshots().forEach(this::displaySnapshot);
         String winners = winnersFormatter.format(raceResult.winners());
         System.out.print(OutputMessages.RACING_WINNER_DISPLAY.formatObject(winners));
@@ -32,7 +33,7 @@ public class ConsoleRacePresenter implements RacePresenter {
     private void displaySnapshot(List<Snapshot> snapshots) {
         snapshots.forEach(snapshot -> {
             String hyphen = convert(snapshot.moveCount());
-            System.out.print(OutputMessages.RACING_DISPLAY.formatObject(snapshot.name(), hyphen));
+            System.out.print(OutputMessages.RACING_DISPLAY_BODY.formatObject(snapshot.name(), hyphen));
         });
         System.out.println();
     }
