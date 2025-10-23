@@ -9,7 +9,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 class CarTest {
     @ParameterizedTest
     @NullAndEmptySource
-    @ValueSource(strings = {"", " ", "\t", "\n"})
+    @ValueSource(strings = {" ", "\t", "\n"})
     void 빈_이름을_통해_생성할_경우_예외가_발생한다(String emptyName) {
         assertThatThrownBy(() -> Car.from(emptyName))
                 .isInstanceOf(IllegalArgumentException.class);
