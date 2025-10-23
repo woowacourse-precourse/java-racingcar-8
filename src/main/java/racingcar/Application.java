@@ -1,19 +1,22 @@
 package racingcar;
 
-import java.util.List;
-import racingcar.domain.Car;
+import racingcar.domain.Cars;
 import racingcar.domain.Round;
+import racingcar.strategy.RandomMoveStrategy;
 import racingcar.utils.CarFactory;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 public class Application {
     public static void main(String[] args) {
         CarFactory carFactory = new CarFactory();
-        List<Car> cars = carFactory.generateCars(InputView.inputCarNames());
-        for (Car car : cars) {
-            System.out.println(car.getCarName());
-        }
+        RandomMoveStrategy randomMoveStrategy = new RandomMoveStrategy();
+        Cars cars = carFactory.generateCars(InputView.inputCarNames());
         Round round = new Round(InputView.inputRound());
-        System.out.println(round.getCount());
+        OutputView.printRacingResult();
+        for (int i = 0; i < round.getCount(); i++) {
+            cars.moveAll(randomMoveStrategy);
+            OutputView.printRacingProgress(cars);
+        }
     }
 }
