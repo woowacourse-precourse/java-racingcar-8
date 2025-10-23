@@ -6,6 +6,7 @@ import racingcar.view.PrintProxy;
 import racingcar.view.PrintTarget;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Application {
@@ -48,6 +49,17 @@ public class Application {
                 .max()
                 .getAsInt();
 
+        StringBuilder sb = new StringBuilder();
+
+        List<String> list = map.entrySet()
+                .stream()
+                .filter(i -> i.getValue() == maxValue)
+                .map(i -> i.getKey())
+                .toList();
+
+
+        String result = String.join(",", list);
+        System.out.println(result);
 
     }
 }
