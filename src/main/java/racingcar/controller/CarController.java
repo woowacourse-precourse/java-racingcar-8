@@ -33,7 +33,6 @@ public class CarController {
 
         carService.racing(input, attemptCount);
 
-        printProxy.printResult();
 
         String result = carService.allMaxDistanceCarsWithDelimiter();
 
