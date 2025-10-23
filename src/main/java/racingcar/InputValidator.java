@@ -1,10 +1,8 @@
 package racingcar;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
-public class InputHandler {
+public class InputValidator {
 
     //input 예외 던지는 메서드
     public static void IsNullOrBlank(String str) {
@@ -29,11 +27,7 @@ public class InputHandler {
         return iterationCount;
     }
 
-    //입력값을 ,로 나누는 메서드
-    public static List<String> parseInput(String input) {
-        return Arrays.stream(input.split(","))
-                .collect(Collectors.toList());
-    }
+
 
     public static void upperThanLimit(List<String> stringList, int limit) {
         boolean result = false;
