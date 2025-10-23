@@ -40,20 +40,6 @@ public class RacingCarManager {
                 .toList();
     }
 
-    private int getMaxDistance() {
-        return racingCars.stream()
-                .mapToInt(RacingCar::showMoveDistance)
-                .max()
-                .orElse(0);
-    }
-
-    private void validateSize(List<RacingCar> racingCars) {
-        int size = racingCars.size();
-        if (size < MIN_CAR_COUNT || size > MAX_CAR_COUNT) {
-            throw new IllegalArgumentException(INVALID_CAR_RANGE.getMessage(MIN_CAR_COUNT, MAX_CAR_COUNT));
-        }
-    }
-
     private void validateIsDuplicated(List<RacingCar> racingCars) {
         long distinctSize = racingCars.stream()
                 .map(RacingCar::showCarName)
@@ -63,4 +49,20 @@ public class RacingCarManager {
             throw new IllegalArgumentException(CAR_NAME_CANNOT_BE_DUPLICATE.getMessage());
         }
     }
+
+    private void validateSize(List<RacingCar> racingCars) {
+        int size = racingCars.size();
+        if (size < MIN_CAR_COUNT || size > MAX_CAR_COUNT) {
+            throw new IllegalArgumentException(INVALID_CAR_RANGE.getMessage(MIN_CAR_COUNT, MAX_CAR_COUNT));
+        }
+    }
+
+    private int getMaxDistance() {
+        return racingCars.stream()
+                .mapToInt(RacingCar::showMoveDistance)
+                .max()
+                .orElse(0);
+    }
+
+
 }

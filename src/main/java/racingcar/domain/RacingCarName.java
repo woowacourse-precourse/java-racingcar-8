@@ -25,12 +25,6 @@ public class RacingCarName {
         return new RacingCarName(name);
     }
 
-    private void validateFormat(String name) {
-        if (!VALIDATE_FORMAT_REGEX.matcher(name).matches()) {
-            throw new IllegalArgumentException(INVALID_CAR_NAME_FORMAT.getMessage());
-        }
-    }
-
     private void validateIsNullOrBlank(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException(CAR_NAME_CANNOT_BE_EMPTY.getMessage());
@@ -41,6 +35,12 @@ public class RacingCarName {
         int length = name.length();
         if (length < MIN_NAME_LENGTH || length > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException(INVALID_CAR_NAME_LENGTH.getMessage(MIN_NAME_LENGTH, MAX_NAME_LENGTH));
+        }
+    }
+
+    private void validateFormat(String name) {
+        if (!VALIDATE_FORMAT_REGEX.matcher(name).matches()) {
+            throw new IllegalArgumentException(INVALID_CAR_NAME_FORMAT.getMessage());
         }
     }
 

@@ -7,10 +7,12 @@ import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarManager;
 
 public class StringDelimiterParser implements Parser {
+    private static final String DEFAULT_DELIMITER = ",";
+
     @Override
     public RacingCarManager carNamesToRacingCarManager(String carNames) {
         carNames = carNames.trim();
-        String[] split = carNames.split(",");
+        String[] split = carNames.split(DEFAULT_DELIMITER);
 
         List<RacingCar> list = Arrays.stream(split)
                 .map(RacingCar::from)

@@ -1,25 +1,34 @@
 package racingcar.presentation.view;
 
+import static racingcar.constants.OutputViewMessage.INPUT_CAR_NAME_GUIDANCE;
+import static racingcar.constants.OutputViewMessage.INPUT_ROUND_COUNT_GUIDANCE;
+import static racingcar.constants.OutputViewMessage.PRINT_ROUND_RESULT_GUIDANCE;
+import static racingcar.constants.OutputViewMessage.PRINT_WINNER_PREFIX;
+
 import java.util.List;
 import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarSnapshot;
 import racingcar.domain.RoundHistory;
 
 public class ConsoleOutputView implements OutputView {
+    private static final String MULTIPLE_WINNER_STRING_JOINER = ", ";
+    private static final String NAME_DISTANCE_DELIMITER = " : ";
+    private static final String DISTANCE_MARKER = "-";
+    private static final String EMPTY = "";
 
     @Override
     public void printInputCarNamesGuidance() {
-        println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        println(INPUT_CAR_NAME_GUIDANCE.getMessage());
     }
 
     @Override
     public void printInputRoundCountGuidance() {
-        println("시도할 횟수는 몇 회인가요?");
+        println(INPUT_ROUND_COUNT_GUIDANCE.getMessage());
     }
 
     @Override
     public void printRoundResults(List<RoundHistory> roundHistories) {
-        println("실행 결과");
+        println(PRINT_ROUND_RESULT_GUIDANCE.getMessage());
         for (RoundHistory roundHistory : roundHistories) {
             printRoundResult(roundHistory);
         }
@@ -27,24 +36,24 @@ public class ConsoleOutputView implements OutputView {
 
     @Override
     public void printWinner(List<RacingCar> winners) {
-        print("최종 우승자 : ");
+        print(PRINT_WINNER_PREFIX.getMessage());
         List<String> list = winners.stream()
                 .map(car -> car.showCarName().toString())
                 .toList();
-        String join = String.join(", ", list);
+        String join = String.join(MULTIPLE_WINNER_STRING_JOINER, list);
         print(join);
     }
 
     private void printRoundResult(RoundHistory roundHistory) {
         for (RacingCarSnapshot history : roundHistory.getHistories()) {
-            print(history.getCarName().toString() + " : ");
-            println("-".repeat(history.getDistance()));
+            print(history.getCarName().toString() + NAME_DISTANCE_DELIMITER);
+            println(DISTANCE_MARKER.repeat(history.getDistance()));
         }
         printEmptyLine();
     }
 
     private void printEmptyLine() {
-        println("");
+        println(EMPTY);
     }
 
     private void println(String message) {

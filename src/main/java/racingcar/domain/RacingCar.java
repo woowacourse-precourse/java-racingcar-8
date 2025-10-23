@@ -4,28 +4,28 @@ import racingcar.constants.ExceptionMessage;
 import racingcar.domain.strategy.MoveStrategy;
 
 public class RacingCar {
+    private static final int DEFAULT_DISTANCE = 0;
+    private static final int MOVE_DISTANCE = 1;
     private final RacingCarName name;
     private int distance;
 
-    private RacingCar(RacingCarName name, int distance) {
+    private RacingCar(String name, int distance) {
         validateIsNegativeValue(distance);
-        this.name = name;
+        this.name = RacingCarName.from(name);
         this.distance = distance;
     }
 
     public static RacingCar from(String name) {
-        RacingCarName racingCarName = RacingCarName.from(name);
-        return new RacingCar(racingCarName, 0);
+        return new RacingCar(name, DEFAULT_DISTANCE);
     }
 
     public static RacingCar withDistance(String name, int distance) {
-        RacingCarName racingCarName = RacingCarName.from(name);
-        return new RacingCar(racingCarName, distance);
+        return new RacingCar(name, distance);
     }
 
     public void move(MoveStrategy strategy) {
         if (strategy.shouldMove()) {
-            distance += 1;
+            distance += MOVE_DISTANCE;
         }
     }
 
@@ -38,7 +38,7 @@ public class RacingCar {
     }
 
     private void validateIsNegativeValue(int distance) {
-        if (distance < 0) {
+        if (distance < DEFAULT_DISTANCE) {
             throw new IllegalArgumentException(ExceptionMessage.CAR_DISTANCE_CANNOT_BE_NEGATIVE.getMessage());
         }
     }

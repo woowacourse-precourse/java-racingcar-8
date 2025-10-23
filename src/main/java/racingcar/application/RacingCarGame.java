@@ -11,8 +11,8 @@ import racingcar.domain.RoundHistory;
 import racingcar.domain.strategy.MoveStrategy;
 
 public class RacingCarGame {
-    private static final int MIN_ROUND_SIZE = 1;
-    private static final int MAX_ROUND_SIZE = 1000;
+    private static final int MIN_ROUND_RANGE = 1;
+    private static final int MAX_ROUND_RANGE = 1000;
     private final RacingCarManager manager;
     private final List<RoundHistory> gameHistory = new ArrayList<>();
 
@@ -33,9 +33,9 @@ public class RacingCarGame {
     }
 
     private void validateRange(int rounds) {
-        if (rounds < MIN_ROUND_SIZE || rounds > MAX_ROUND_SIZE) {
+        if (rounds < MIN_ROUND_RANGE || rounds > MAX_ROUND_RANGE) {
             throw new IllegalArgumentException(
-                    ExceptionMessage.INVALID_ROUND_RANGE.getMessage(MIN_ROUND_SIZE, MAX_ROUND_SIZE));
+                    ExceptionMessage.INVALID_ROUND_RANGE.getMessage(MIN_ROUND_RANGE, MAX_ROUND_RANGE));
         }
     }
 
