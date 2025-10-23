@@ -7,10 +7,9 @@ import java.util.List;
 
 public class Cars {
 
-    private List<Car> carList = new ArrayList<>();
-    private final InputView inputView = new InputView();
+    private final List<Car> carList = new ArrayList<>();
 
-    public Cars(){
+    public Cars(InputView inputView){
 
         List<String> nameOfCars = inputView.getNameOfCars();
 
@@ -21,12 +20,8 @@ public class Cars {
 
     }
 
-    public void introduce(){
-
-        for (Car car : carList){
-            car.introduce();
-        }
-
+    public List<Car> getCarList(){
+        return this.carList;
     }
 
 }

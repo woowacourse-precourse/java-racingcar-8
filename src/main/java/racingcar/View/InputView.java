@@ -7,38 +7,36 @@ import java.util.List;
 
 public class InputView {
 
-    public List<String> getNameOfCars(){
+    private String nameOfCars;
+    private String numberOfTrials;
 
-        String input;
+    public void getInput(){
 
         System.out.println("경주할 자동차 이름을 입력하세요. (이름은 쉼표(,) 기준으로 구분)");
-        input = Console.readLine();
-        
-        return stringToList(input);
-        
-    }
-
-    public int getNumberOfExecution(){
+        this.nameOfCars = Console.readLine();
 
         System.out.println("시도할 횟수는 몇 회인가요?");
-        String input = Console.readLine();
+        this.numberOfTrials = Console.readLine();
 
-        return stringToInt(input);
+    }
 
+    public List<String> getNameOfCars(){
+        return stringToList(this.nameOfCars);
+    }
+
+    public int getNumberOfTrials(){
+        return stringToInt(this.numberOfTrials);
     }
 
     private List<String> stringToList(String input){
-        
-        String[] nameArray = input.split(",");
 
+        String[] nameArray = input.split(",");
         return Arrays.asList(nameArray);
-        
+
     }
 
     private int stringToInt(String input){
-
         return Integer.parseInt(input);
-
     }
 
 }
