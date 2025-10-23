@@ -17,4 +17,6 @@ public class CarTest {
             new Car("abcdef");
         }).hasMessage("자동차 이름은 최대 5자까지 가능합니다.");
     }
+
+
 }

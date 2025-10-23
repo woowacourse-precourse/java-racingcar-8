@@ -38,4 +38,13 @@ public class CarsTest {
         }).hasMessage("자동차 이름은 공백으로 이루어질 수 없습니다.");
     }
 
+    @Test
+    void 자동차이름_중복_존재_시_예외처리() {
+        String userInput = "pobi,pobi";
+
+        assertThatThrownBy(() -> {
+            Cars.from(userInput);
+        }).hasMessage("자동차 이름이 중복되지 않게 해주세요.");
+    }
+
 }
