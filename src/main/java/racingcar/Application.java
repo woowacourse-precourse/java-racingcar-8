@@ -8,8 +8,12 @@ public class Application {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
 
         String input = Console.readLine();
-
         String[] carNames = splitCarNames(input);
+
+        System.out.println("시도할 횟수는 몇 회인가요?");
+
+        String attemptInput = Console.readLine();
+        int attempts = parseAttemptInput(attemptInput);
     }
 
     private static String[] splitCarNames(String input) {
@@ -23,5 +27,19 @@ public class Application {
         }
 
         return trimmedNames;
+    }
+
+    private static int parseAttemptInput(String input) {
+        try {
+            int attempts = Integer.parseInt(input);
+
+            if (attempts <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다.");
+            }
+
+            return attempts;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
     }
 }
