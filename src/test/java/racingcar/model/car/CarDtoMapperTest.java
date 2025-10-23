@@ -1,7 +1,8 @@
 package racingcar.model.car;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import java.util.List;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import racingcar.dto.CarDto;
 
@@ -19,6 +20,6 @@ class CarDtoMapperTest {
         List<CarDto> carDtoCollection = carDtoMapper.map(cars);
 
         // then
-        Assertions.assertThat(carDtoCollection.size()).isEqualTo(expectedSize);
+        assertThat(carDtoCollection.size()).isEqualTo(expectedSize);
     }
 }
