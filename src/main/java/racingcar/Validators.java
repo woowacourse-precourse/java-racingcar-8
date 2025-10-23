@@ -24,10 +24,10 @@ public class Validators {
     }
 
     private static List<String> validateNameDuplication(List<String> tokens) {
-        Set<String> names=new LinkedHashSet<>();
+        Set<String> names = new LinkedHashSet<>();
         for (String token : tokens) {
             validateNamePattern(token);
-            if(!names.add(token)){
+            if (!names.add(token)) {
                 badInput();
             }
         }
@@ -40,8 +40,35 @@ public class Validators {
         }
     }
 
-    private static void checkInputNotNull(String input){
-        if(input == null){
+    public static int validateAttempts(String attempts) {
+        checkInputNotNull(attempts);
+        String attempt = trimOrFail(attempts);
+        return validatePositiveInteger(attempt);
+    }
+
+    private static String trimOrFail(String attempts) {
+        String attempt = attempts.trim();
+        if (attempt.isEmpty()) badInput();
+        return attempt;
+    }
+
+    private static int validatePositiveInteger(String attempts) {
+        try{
+            int num = Integer.parseInt(attempts);
+            validateAttemptsRange(num);
+            return num;
+        }catch (NumberFormatException e) {
+            badInput();
+            return 0;
+        }
+    }
+
+    private static void validateAttemptsRange(int n) {
+        if (n < 1) badInput();
+    }
+
+    private static void checkInputNotNull(String input) {
+        if (input == null) {
             badInput();
         }
     }
