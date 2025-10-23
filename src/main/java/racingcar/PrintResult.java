@@ -15,11 +15,7 @@ public class PrintResult {
     }
 
 
-    public static void printWinnerList(List<String> carNameList, List<Integer> winnerIndexList){
-        List<String> winnerList = new ArrayList<>();
-        for(int i=0; i<winnerIndexList.size(); i++){
-            winnerList.add(carNameList.get(winnerIndexList.get(i)));
-        }
+    public static void printWinnerList(List<String> carNameList, List<String> winnerList){
         System.out.print("최종 우승자 : ");
         for(int i=0; i<winnerList.size(); i++){
             if(i == winnerList.size()-1) {
