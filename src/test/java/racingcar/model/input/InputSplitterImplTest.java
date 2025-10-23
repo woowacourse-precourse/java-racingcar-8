@@ -13,15 +13,15 @@ class InputSplitterImplTest {
     void 구분자로_이어진_입력을_분리한다() {
         // given
         Delimiter delimiter = delimiterProvider.carNameDelimiter();
-        List<String> names = List.of("a", "b", "c", "d", "e");
+        List<String> originalInput = List.of("a", "b", "c", "d", "e");
 
-        String joinedInput = String.join(delimiter.getValue(), names);
+        String joinedInput = String.join(delimiter.getValue(), originalInput);
 
         // when
-        List<String> splitNames = inputSplitter.splitCarNames(joinedInput);
+        List<String> splitInput = inputSplitter.splitCarNames(joinedInput);
 
         // then
-        assertThat(splitNames).containsExactlyElementsOf(names);
+        assertThat(splitInput).containsExactlyElementsOf(originalInput);
     }
 
     private static class MockDelimiterProvider implements DelimiterProvider {
