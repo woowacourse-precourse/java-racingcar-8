@@ -9,5 +9,7 @@ public class Application {
 
         final String carNames = inputView.inputCarNames();
         Cars cars = new Cars(carNames);
+
+        final long racingFrequency = inputView.inputRacingFrequency();
     }
 }

@@ -9,4 +9,10 @@ public class InputView {
 
         return Console.readLine();
     }
+
+    public long inputRacingFrequency() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+
+        return Long.parseLong(Console.readLine());
+    }
 }
