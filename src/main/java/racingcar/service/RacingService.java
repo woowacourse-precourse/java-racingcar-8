@@ -1,6 +1,7 @@
 package racingcar.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.Collections;
 import java.util.List;
 import racingcar.model.Car;
 import racingcar.model.CarFactory;
@@ -17,7 +18,7 @@ public class RacingService {
         this.racing = new Racing(totalTurn, cars);
     }
 
-    public void startRacingGame() {
+    public void playRacingGame() {
         while(racing.getNowTurn() < racing.getLastTurn()) {
             processTurn();
         }
@@ -32,5 +33,17 @@ public class RacingService {
         }
 
         racing.completeTurn();
+    }
+
+    public List<String> getWinnerNames() {
+        List<Car> cars = this.racing.getCars();
+
+        Car winnableCar = Collections.max(cars);
+        int winnableScore = winnableCar.getDashStatus();
+
+        return cars.stream()
+                .filter(car -> car.getDashStatus() == winnableScore)
+                .map(Car::getName)
+                .toList();
     }
 }

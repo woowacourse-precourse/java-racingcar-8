@@ -1,6 +1,6 @@
 package racingcar.model;
 
-public class Car {
+public class Car implements Comparable<Car> {
     private final static int CAR_NAME_MAX_LENGTH = 5;
     private final String name;
     private int dashStatus = 0;
@@ -30,5 +30,10 @@ public class Car {
 
     public int getDashStatus() {
         return dashStatus;
+    }
+
+    @Override
+    public int compareTo(Car car) {
+        return Integer.compare(this.getDashStatus(), car.getDashStatus());
     }
 }
