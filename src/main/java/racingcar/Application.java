@@ -1,6 +1,8 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import domain.Car;
+import domain.CarDisplay;
 import validator.InputValidator;
 
 public class Application {
@@ -8,5 +10,26 @@ public class Application {
         // TODO: 프로그램 구현
         String userInput = Console.readLine();
         InputValidator.validateUserInput(userInput);
+
+        String[] userNames = userInput.split(",");
+        Car[] cars = new Car[userNames.length];
+
+        for (int i = 0; i < userNames.length; i++) {
+            cars[i] = new Car(userNames[i], 0);
+        }
+
+        int tryCount = Integer.parseInt(Console.readLine());
+
+        for (int i = 0; i < tryCount; i++) {
+            moveCars(cars, tryCount);
+            System.out.println();
+        }
+    }
+
+    private static void moveCars(Car[] cars, int count) {
+        for (int i = 0; i < count; i++) {
+            cars[i].move();
+            CarDisplay.display(cars[i]);
+        }
     }
 }
