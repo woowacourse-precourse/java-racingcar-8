@@ -14,26 +14,10 @@ public class Application {
         inputCarNames();
 
         int count = inputCount();
-
         System.out.println("실행 결과");
-        int i = 0, j = 0;
-        while (i < count) {
-            int condition = Randoms.pickNumberInRange(0, 9);
-            Car racingCar = cars.get(j);
 
-            System.out.print(racingCar.getName() + " : ");
-            if (condition >= 4) {
-                racingCar.forward();
-            }
-            System.out.println(racingCar);
+        racing(count);
 
-            j++;
-            if ( j == cars.size()) {
-                j = 0;
-                i++;
-                System.out.println();
-            }
-        }
         int max = cars.stream().mapToInt(Car::getDistance).max().orElse(0);
         List<Car> winners = new ArrayList<>();
         for (Car winner : cars) {
@@ -86,6 +70,31 @@ public class Application {
         countValidation(number);
 
         return Integer.parseInt(number);
+    }
+
+    private static void move(int index) {
+        Car racingCar = cars.get(index);
+        int condition = Randoms.pickNumberInRange(0, 9);
+
+        if (condition >= 4) {
+            racingCar.forward();
+        }
+        System.out.println(racingCar);
+    }
+
+    private static void racing(int count) {
+        int i = 0, j = 0;
+
+        while (i < count) {
+            move(j);
+
+            j++;
+            if (j == cars.size()) {
+                j = 0;
+                i++;
+                System.out.println();
+            }
+        }
     }
 
 }
