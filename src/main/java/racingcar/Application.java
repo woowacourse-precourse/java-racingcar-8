@@ -4,6 +4,7 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 
 import java.util.List;
+import java.util.StringJoiner;
 
 public class Application {
     public static void main(String[] args) {
@@ -29,6 +30,13 @@ public class Application {
             OutPut.printBlankLine();
         }
 
-        //TODO: 우승자 출력
+        List<String> winners = race.getWinners();
+        OutPut.printWinners(sumWinnersName(winners));
+    }
+
+    public static String sumWinnersName(List<String> names) {
+        StringJoiner joiner = new StringJoiner(", ");
+        names.forEach(joiner::add);
+        return joiner.toString();
     }
 }

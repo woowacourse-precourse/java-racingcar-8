@@ -34,4 +34,12 @@ public class Cars {
         }
         return max;
     }
+
+    public List<String> getWinnerName() {
+        int maxPosition = maxPosition();
+        return carList.stream()
+                .filter(c -> c.getPosition() == maxPosition)
+                .map(Car::getName)
+                .toList();
+    }
 }

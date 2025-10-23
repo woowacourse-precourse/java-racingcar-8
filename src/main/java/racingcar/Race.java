@@ -30,4 +30,8 @@ public class Race {
         }
         return round;
     }
+
+    public List<String> getWinners(){
+        return cars.getWinnerName();
+    }
 }
