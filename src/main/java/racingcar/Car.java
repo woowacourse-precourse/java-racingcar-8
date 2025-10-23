@@ -29,12 +29,6 @@ public class Car {
     }
 
     public String toString() {
-        String result = this.name + " : ";
-
-        for (int i = 0; i < moveCount; i++) {
-            result += "-";
-        }
-
-        return result;
+        return this.name + " : " + "-".repeat(moveCount);
     }
 }
