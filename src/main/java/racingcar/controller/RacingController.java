@@ -38,5 +38,6 @@ public class RacingController {
         List<String> winnerList = racingService.findWinners(maxForwardCount);
 
         outputView.showRacingWinner(winnerList);
+        inputView.close();
     }
 }

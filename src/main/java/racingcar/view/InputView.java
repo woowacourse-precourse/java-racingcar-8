@@ -16,6 +16,10 @@ public class InputView {
         return validateAttempts(attempts);
     }
 
+    public void close() {
+        Console.close();
+    }
+
     private String validateCarNames(String carNames) {
         if (carNames.isBlank()) {
             throw new IllegalArgumentException("자동차 이름 입력값이 존재하지 않습니다.");
