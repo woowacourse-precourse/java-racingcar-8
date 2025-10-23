@@ -5,7 +5,7 @@ import racingcar.constant.Constants;
 import racingcar.model.Car;
 
 public class CarValidators {
-    public static boolean isOverLength(String carName) {
+    public static boolean checkOverLength(String carName) {
         if (carName.length() > Constants.MAX_NAME_LENGTH) {
             throw new IllegalArgumentException();
         }

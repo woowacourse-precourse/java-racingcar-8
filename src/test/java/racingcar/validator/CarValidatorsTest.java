@@ -3,7 +3,6 @@ package racingcar.validator;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -13,8 +12,8 @@ import racingcar.model.Car;
 class CarValidatorsTest {
     @Test
     void isOverLength() {
-        assertThat(CarValidators.isOverLength("yoyo")).isTrue();
-        assertThatThrownBy(() -> CarValidators.isOverLength("abcdefg")).isInstanceOf(IllegalArgumentException.class);
+        assertThat(CarValidators.checkOverLength("yoyo")).isTrue();
+        assertThatThrownBy(() -> CarValidators.checkOverLength("abcdefg")).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -39,9 +38,10 @@ class CarValidatorsTest {
 
     @Test
     void checkNameCount() {
-        Map<String, Car> carNames1 = Map.of("후후", new Car("후후"), "히히", new Car("히히"));
-        Map<String, Car> carNames2 =
-                IntStream.range(0, 101).boxed().collect(Collectors.toMap(i -> "car" + i, i -> new Car("car" + i)));
+        Map<String, Car> carNames1 =
+                Map.of("후후", new Car.Builder().name("후후").build(), "히히", new Car.Builder().name("히히").build());
+        Map<String, Car> carNames2 = IntStream.range(0, 101).boxed().collect(
+                Collectors.toMap(i -> "차" + i, i -> new Car.Builder().name("차" + i).build()));
         assertThat(CarValidators.checkNameCount(carNames1)).isTrue();
         assertThatThrownBy(() -> CarValidators.checkNameCount(carNames2)).isInstanceOf(IllegalArgumentException.class);
     }
