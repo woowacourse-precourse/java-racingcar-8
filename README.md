@@ -25,21 +25,39 @@
 
 # Presentation Layer
 - `InputView` : 사용자 입력에 관한 책임
+    - `String <- readCarNames()`
+    - `String <- readRoundNumber()`
 - `OutputView(Implement, oneRoundFinishListener)` : 이벤트 리스너 구현 및 라운드 별 결과, 최종 결과 출력 책임
+    - `printFinalResult(CarStatusDto finalResult)`
 
 # Application Layer
 - `GameMaster` : Presentation Layer 와 Domain Layer 간의 조율, 각 구성 요소를 생성
+    - `run()`
 - `CarNameParser` : 자동차 이름 입력을 도메인에 맞는 형식으로 변환
+    - `List<String> <- extractNames(String rawUserInput)`
 - `RoundParser` : 라운드 수 입력이 도메인에 적합한지 기초적인 검증 및 변환
+    - `Integer <- parse(String rawUserInput)`
 
 # Domain Layer
 - `RacingGame` : 핵심 게임 로직을 실행 관리
+    - `addOneRoundFinishListener(oneRoundFinishListener listener)`
+    - `CarStatusDto <- playGame()`
+        - `moveAll()`
+        - `이벤트 작성`
+        - `이벤트 발행`
 - `RacingCars` : `Car` 객체들을 다루는 객체, 일급 컬렉션
+    - `moveAll()`
 - `RacingCar` : 자동차를 구현한 객체. 자동차 이름과 점수를 가짐
+    - `VO, Position`
+        - `move()`
+        - `Integer <- compareTo(Position other)`
+    - `VO, CarName`
 
 - `Interface, NumberGenerator`
-    - `RandomNumberGenerator`
+    - `generateNumber()`
+    - `Implement, RandomNumberGenerator`
 - `Interface, oneRoundFinishListener` : `OutputView` 가 구현
+    - `listenEvent()`
 - `oneRoundFinishEvent` : 이벤트를 담을 객체
 - `CarStatusDto` : 현재 자동차 상태 정보를 담는 DTO
 
