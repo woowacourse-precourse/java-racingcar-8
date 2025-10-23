@@ -8,13 +8,13 @@ import org.junit.jupiter.api.Test;
 public class RacingCarManagerTest {
     @Test
     public void 자동차_개수가_1대_미만인_경우_예외가_발생한다() {
-        Assertions.assertThatThrownBy(() -> RacingCarManager.fromNames(List.of("")))
+        Assertions.assertThatThrownBy(() -> RacingCarManager.from(List.of("")))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     public void 자동차_개수가_1대_미만인_경우_예외가_발생한다2() {
-        Assertions.assertThatThrownBy(() -> RacingCarManager.fromNames(new ArrayList<>()))
+        Assertions.assertThatThrownBy(() -> RacingCarManager.from(new ArrayList<>()))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -25,13 +25,13 @@ public class RacingCarManagerTest {
         for (int i = 0; i < 101; i++) {
             names.add(String.valueOf(i));
         }
-        Assertions.assertThatThrownBy(() -> RacingCarManager.fromNames(names))
+        Assertions.assertThatThrownBy(() -> RacingCarManager.from(names))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     public void 자동차_이름이_중복된_경우_예외가_발생한다() {
-        Assertions.assertThatThrownBy(() -> RacingCarManager.fromNames(List.of("1", "1", "2")))
+        Assertions.assertThatThrownBy(() -> RacingCarManager.from(List.of("1", "1", "2")))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -43,7 +43,7 @@ public class RacingCarManagerTest {
                 RacingCar.withDistance("car3", 5, new FixedMoveStrategy(true))
         );
 
-        RacingCarManager racingCarManager = RacingCarManager.fromCars(cars);
+        RacingCarManager racingCarManager = RacingCarManager.of(cars);
         List<RacingCar> winner = racingCarManager.findWinner();
         Assertions.assertThat(winner.size()).isEqualTo(2);
     }
@@ -56,7 +56,7 @@ public class RacingCarManagerTest {
                 RacingCar.withDistance("car3", 0, new FixedMoveStrategy(true))
         );
 
-        RacingCarManager racingCarManager = RacingCarManager.fromCars(cars);
+        RacingCarManager racingCarManager = RacingCarManager.of(cars);
         List<RacingCar> winner = racingCarManager.findWinner();
         Assertions.assertThat(winner.size()).isEqualTo(3);
     }
