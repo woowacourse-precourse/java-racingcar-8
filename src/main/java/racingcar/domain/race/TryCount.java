@@ -5,18 +5,9 @@ import racingcar.interfaces.adapter.outbound.ErrorMessages;
 public class TryCount {
     private final int count;
 
-    private TryCount(int count) {
+    public TryCount(int count) {
         naturalNumberValidate(count);
         this.count = count;
-    }
-    public static TryCount of(String data) {
-        try {
-            int parseInt = Integer.parseInt(data);
-            return new TryCount(parseInt);
-        }
-        catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorMessages.TRY_COUNT_INTEGER_ERROR.formatObject());
-        }
     }
 
     public void repeat(Runnable task) {

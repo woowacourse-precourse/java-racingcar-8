@@ -3,20 +3,15 @@ package racingcar.application.service;
 import racingcar.application.port.inbound.CreateCarUseCase;
 import racingcar.domain.car.Car;
 import racingcar.domain.car.Cars;
-import racingcar.interfaces.adapter.inbound.DelimiterParser;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 public class CreateCarService implements CreateCarUseCase {
-    private final DelimiterParser delimiterParser;
-
-    public CreateCarService(DelimiterParser delimiterParser) {
-        this.delimiterParser = delimiterParser;
-    }
 
     @Override
-    public Cars process(String data) {
-        return delimiterParser.splitToList(data).stream()
+    public Cars process(List<String> data) {
+        return data.stream()
                 .map(String::trim)
                 .map(Car::new)
                 .collect(Collectors.collectingAndThen(Collectors.toList(), Cars::new));

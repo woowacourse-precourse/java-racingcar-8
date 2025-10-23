@@ -3,22 +3,28 @@ package racingcar.bootstrap;
 import racingcar.application.port.inbound.CreateCarUseCase;
 import racingcar.application.port.inbound.RacingUseCase;
 import racingcar.application.port.outbound.MoveGenerator;
+import racingcar.interfaces.adapter.inbound.controller.RacingCarController;
+import racingcar.interfaces.adapter.inbound.input.RaceConsoleInput;
+import racingcar.interfaces.adapter.inbound.input.RaceInput;
+import racingcar.interfaces.adapter.inbound.io.ConsoleRequestReader;
+import racingcar.interfaces.adapter.inbound.io.RequestReader;
+import racingcar.interfaces.adapter.inbound.parse.Parser;
+import racingcar.interfaces.adapter.inbound.parse.TryCountParser;
+import racingcar.interfaces.adapter.outbound.RacePresenter;
 import racingcar.application.service.CreateCarService;
 import racingcar.application.service.RacingService;
 import racingcar.domain.car.MovePolicy;
 import racingcar.domain.car.ThresholdMovePolicy;
-import racingcar.interfaces.adapter.inbound.DelimiterParser;
+import racingcar.interfaces.adapter.inbound.parse.CarNamesParser;
 import racingcar.domain.race.service.RacingProcess;
-import racingcar.infrastructure.RandomMoveGenerator;
-import racingcar.interfaces.adapter.inbound.ConsoleRequestReader;
-import racingcar.interfaces.adapter.inbound.RacingCarController;
-import racingcar.interfaces.adapter.inbound.RequestReader;
-import racingcar.interfaces.adapter.outbound.DtoMapper;
-import racingcar.interfaces.adapter.outbound.OutputView;
+import racingcar.infrastructure.random.RandomMoveGenerator;
+import racingcar.interfaces.adapter.outbound.WinnersFormatter;
+import racingcar.interfaces.adapter.outbound.ConsoleRacePresenter;
+
+import java.util.List;
 
 public class AppConfig {
     // DomainBusiness
-    private static final DelimiterParser delimiterParser = new DelimiterParser();
     private static final MovePolicy movePolicy = new ThresholdMovePolicy();
     private static final RacingProcess racingProcess = new RacingProcess();
 
@@ -27,18 +33,21 @@ public class AppConfig {
 
     // adapter inbound
     private static final RequestReader requestReader = new ConsoleRequestReader();
+    private static final Parser<List<String>> carNamesParser = new CarNamesParser();
+    private static final Parser<Integer> tryCountParser = new TryCountParser();
+    private static final RaceInput raceInput = new RaceConsoleInput(requestReader, carNamesParser, tryCountParser);
 
 
     // adapter outbound
-    private static final DtoMapper dtoMapper = new DtoMapper();
-    private static final OutputView outputView = new OutputView();
+    private static final WinnersFormatter winnersFormatter = new WinnersFormatter();
+    private static final RacePresenter consoleRacePresenter = new ConsoleRacePresenter(winnersFormatter);
 
     // UseCase
-    private static final CreateCarUseCase createCarUseCase = new CreateCarService(delimiterParser);
+    private static final CreateCarUseCase createCarUseCase = new CreateCarService();
     private static final RacingUseCase racingUseCase = new RacingService(moveGenerator, movePolicy, racingProcess);
 
 
     public static RacingCarController racingCarController() {
-        return new RacingCarController(createCarUseCase, racingUseCase, requestReader, outputView, dtoMapper);
+        return new RacingCarController(raceInput, createCarUseCase, racingUseCase, consoleRacePresenter);
     }
 }

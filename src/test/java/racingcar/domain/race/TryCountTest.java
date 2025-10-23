@@ -11,9 +11,9 @@ class TryCountTest {
 
     @ParameterizedTest
     @DisplayName("1이상의_자연수가_아닌_값이_들어올_경우")
-    @ValueSource(strings = {"-1", "adfas212", "", "  ",})
-    void 자연수가_아닌_값이_들어올_경우(String n) {
-        assertThatThrownBy(() -> TryCount.of(n))
+    @ValueSource(ints = {-1, 0})
+    void 자연수가_아닌_값이_들어올_경우(int n) {
+        assertThatThrownBy(() -> new TryCount(n))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorMessages.TRY_COUNT_INTEGER_ERROR.formatObject());
     }
