@@ -35,7 +35,7 @@ class RacingTest {
         final Racing racing = new Racing(cars, 5);
 
         // when & then
-        racing.printRoundResult();
+        racing.play();
     }
 
     @Test

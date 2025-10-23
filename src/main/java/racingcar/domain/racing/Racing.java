@@ -15,7 +15,7 @@ public class Racing {
         this.racingRound = new RacingRound(racingRound);
     }
 
-    public void printRoundResult() {
+    public void play() {
         for (int i = 0; i < racingRound.getValue(); i++) {
             for (final Car car : cars.getValue()) {
                 car.randomMove(Randoms.pickNumberInRange(0, 9));

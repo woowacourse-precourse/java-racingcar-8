@@ -20,7 +20,7 @@ public class Application {
         final Racing racing = new Racing(new Cars(cars), inputRacingRound);
 
         OutputView.printResultTitle();
-        racing.printRoundResult();
+        racing.play();
         OutputView.printWinners(racing.getWinners());
     }
 }
