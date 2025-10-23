@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -25,5 +26,12 @@ class CarsTest {
         }
 
         assertThat(cars.getCars().stream().anyMatch(car -> car.getPosition() > 0)).isTrue();
+    }
+
+    @Test
+    void 자동차들의_이름은_중복될_수_없다() {
+        List<Car> carList = List.of(new Car("pobi"), new Car("pobi"), new Car("jun"));
+        assertThatThrownBy(() -> new Cars(carList))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
