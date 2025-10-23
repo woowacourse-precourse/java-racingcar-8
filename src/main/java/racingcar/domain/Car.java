@@ -7,6 +7,7 @@ public class Car {
     private Integer position;
 
     private Car(String name){
+        Validator.validateCarName(name);
         this.carName = name;
         this.position = 0;
     }
