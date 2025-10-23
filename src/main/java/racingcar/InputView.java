@@ -7,9 +7,17 @@ import java.util.regex.Pattern;
 
 public class InputView {
 
-    public static List<String> inputCar() {
+    public static void inputCar() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String input = readLine();
+        List<String> names = carNameParser(readLine());
+    }
+
+    public static void inputNumber() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        int number = numberParser(readLine());
+    }
+
+    public static List<String> carNameParser(String input) {
         return Pattern.compile(",")
                 .splitAsStream(input)
                 .peek(name -> {
@@ -23,9 +31,7 @@ public class InputView {
                 .toList();
     }
 
-    public static int inputNumber() {
-        System.out.println("시도할 횟수는 몇 회인가요?");
-        String input = readLine();
+    public static int numberParser(String input) {
         int number = 0;
         try {
             number = Integer.parseInt(input);
