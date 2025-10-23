@@ -2,6 +2,7 @@ package racingcar.repository;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class CarRepository {
 
@@ -15,5 +16,10 @@ public class CarRepository {
 
     public int findByName(String name) {
         return cars.get(name);
+    }
+
+
+    public Set<String> findAllName() {
+        return cars.keySet();
     }
 }

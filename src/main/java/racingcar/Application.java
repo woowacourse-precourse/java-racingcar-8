@@ -22,16 +22,9 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         int attemptCount = Integer.parseInt(Console.readLine());
 
-        String[] split = input.split(",");
 
         CarService carService = new CarService(new CarRepository(), new Validator());
         carService.racing(input, attemptCount);
-
-        Map<String, Integer> map = new HashMap<>();
-
-        for (int i = 0; i < split.length; i++) {
-            map.put(split[i], 0);
-        }
 
 
         System.out.println("실행 결과");

@@ -1,9 +1,13 @@
 package racingcar.service;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.repository.CarRepository;
 import racingcar.util.Validator;
+import racingcar.view.PrintProxy;
+import racingcar.view.PrintTarget;
 
 import java.util.Arrays;
+import java.util.Map;
 
 public class CarService {
 
@@ -16,7 +20,7 @@ public class CarService {
     }
 
 
-    public void racing(String input, int attemptCount) {
+    public Map<String, Integer> racing(String input, int attemptCount) {
 
 
         validator.validate(input);// 1.검증
@@ -26,6 +30,21 @@ public class CarService {
                 .forEach(carRepository::save);
 
 
+        System.out.println("실행 결과");
+        for (int i = 0; i < attemptCount; i++) {
+
+            for (String name : carRepository.findAllName()) {
+
+                int random = Randoms.pickNumberInRange(0, 9);
+
+                if (random < 4) continue; // 4이하면 작업수행 X
+
+                carRepository.save(name);
+
+            }
+            PrintProxy printProxy = new PrintProxy(new PrintTarget());
+            printProxy.printResult(map);
+        }
 
 
 
