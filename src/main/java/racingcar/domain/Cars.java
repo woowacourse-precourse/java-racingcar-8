@@ -9,7 +9,7 @@ public class Cars {
         this.cars = cars;
     }
 
-    public void raceOnce(boolean canMove) {
+    public  void raceOnce(boolean canMove) {
         for (Car car : cars) {
             car.move(canMove);
         }
