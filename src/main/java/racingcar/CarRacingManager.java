@@ -13,7 +13,13 @@ public class CarRacingManager {
         cars = new Cars(carList);
     }
 
+    public void playRound() {
+        cars.playOneRound();
+        cars.getCars().forEach(OutputView::printCarStatus);
+    }
+
     public List<Car> getCars() {
         return cars.getCars();
     }
+
 }
