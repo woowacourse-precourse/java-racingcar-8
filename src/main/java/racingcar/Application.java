@@ -4,7 +4,6 @@ import camp.nextstep.edu.missionutils.Console;
 import domain.Car.Car;
 import method.MakeWinner;
 import method.PrintExcutionOrder;
-import method.PrintWinner;
 import method.RandomCarAdvance;
 
 import java.util.ArrayList;
@@ -14,7 +13,7 @@ public class Application {
   public static void main(String[] args) {
 
     List<Car> carList = new ArrayList<>();
-    System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
+    System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
     String carNames = Console.readLine();
     String[] carNameList = carNames.split(",");
     for(String name : carNameList) {
@@ -35,7 +34,6 @@ public class Application {
 
     MakeWinner makeWinner = new MakeWinner();
     makeWinner.MakeWinnerList(carList);
-    PrintWinner printWinner = new PrintWinner(makeWinner);
-    printWinner.PrintWinnerList();
+    System.out.println("최종 우승자 : " + makeWinner.getWinnerList());
   }
 }
