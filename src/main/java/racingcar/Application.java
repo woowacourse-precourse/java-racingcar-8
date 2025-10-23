@@ -2,6 +2,7 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.controller.CarController;
 import racingcar.repository.CarRepository;
 import racingcar.service.CarService;
 import racingcar.util.Validator;
@@ -15,15 +16,6 @@ import java.util.Map;
 public class Application {
 
     public static void main(String[] args) {
-
-
-
-
-
-
-
-        String result = String.join(",", list);
-        System.out.println("최종 우승자 : " + result);
-
+        CarController.getInstance().run();
     }
 }

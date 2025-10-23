@@ -9,27 +9,31 @@ import java.util.List;
 
 public class CarService {
 
+    private static final CarService carService = new CarService(CarRepository.getInstance(), Validator.getInstance());
+
     private final CarRepository carRepository;
     private final Validator validator;
 
-    public CarService(CarRepository carRepository, Validator validator) {
+
+    private CarService(CarRepository carRepository, Validator validator) {
         this.carRepository = carRepository;
         this.validator = validator;
     }
 
+    public static CarService getInstance() {
+        return carService;
+    }
 
     public void racing(String input, int attemptCount) {
 
-
         validator.validate(input);// 1.검증
-
-
         Arrays.stream(splitWithDelimiter(input))
-                .forEach(carRepository::save);
+                .forEach(name -> carRepository.init(name));
 
 
         System.out.println("실행 결과");
         for (int i = 0; i < attemptCount; i++) {
+
 
             for (String name : carRepository.findAllName()) {
 

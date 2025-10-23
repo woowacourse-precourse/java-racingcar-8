@@ -8,13 +8,18 @@ import racingcar.view.PrintProxy;
 
 public class CarController {
 
+    private final static CarController carController = new CarController(CarService.getInstance(), PrintProxy.getInstance());
+
     private final CarService carService;
     private final PrintProxy printProxy;
 
-
-    public CarController(CarService carService, PrintProxy printProxy) {
+    private CarController(CarService carService, PrintProxy printProxy) {
         this.carService = carService;
         this.printProxy = printProxy;
+    }
+
+    public static CarController getInstance() {
+        return carController;
     }
 
 
@@ -26,7 +31,6 @@ public class CarController {
         int attemptCount = Integer.parseInt(Console.readLine());
 
 
-        CarService carService = new CarService(new CarRepository(), new Validator());
         carService.racing(input, attemptCount);
 
         printProxy.printResult();
