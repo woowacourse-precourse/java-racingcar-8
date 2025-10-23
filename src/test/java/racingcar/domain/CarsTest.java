@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -31,7 +31,18 @@ public class CarsTest {
 
         assertThat(cars.getCars().size()).isEqualTo(3);
         assertThat(cars.getCars())
-                .extracting(Car::toString)
+                .extracting(Car::getName)
                 .containsExactly("막스", "리구", "인규");
+    }
+
+    @Test
+    void 이름_앞_뒤_공백_제거() {
+        String inputText = "  막스   ,인규 ,     리구";
+
+        Cars cars = Cars.from(inputText);
+
+        assertThat(cars.getCars())
+                .extracting(Car::getName)
+                .containsExactly("막스", "인규", "리구");
     }
 }

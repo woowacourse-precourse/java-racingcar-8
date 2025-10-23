@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.domain;
 
 import java.util.Arrays;
 import java.util.List;
@@ -13,14 +13,19 @@ public class Cars {
 
     public static Cars from(String inputText) {
         validate(inputText);
-        return new Cars(Arrays.stream(inputText.split(","))
-                .map(Car::from)
+        return new Cars(Arrays.stream(splitByComma(inputText))
+                .map(String::trim)
+                .map(Car::new)
                 .toList()
         );
     }
 
     public List<Car> getCars() {
         return cars;
+    }
+
+    private static String[] splitByComma(String inputText) {
+        return inputText.split(",");
     }
 
     private static void validate(String inputText) {
@@ -30,7 +35,7 @@ public class Cars {
     }
 
     private void validate() {
-        if (cars.stream().map(Car::toString).distinct().count() != cars.size()) {
+        if (cars.stream().map(Car::getName).distinct().count() != cars.size()) {
             throw new IllegalArgumentException();
         }
     }
