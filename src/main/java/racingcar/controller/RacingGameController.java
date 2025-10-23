@@ -10,6 +10,7 @@ public class RacingGameController {
     }
 
     public void run() {
-        inputView.getInput();
+        inputView.getNames();
+        inputView.getCount();
     }
 }
