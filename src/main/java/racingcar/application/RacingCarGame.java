@@ -12,15 +12,11 @@ public class RacingCarGame {
     private static final int MIN_ROUND_SIZE = 1;
     private static final int MAX_ROUND_SIZE = 1000;
     private final RacingCarManager manager;
-    private final List<RoundHistory> gameHistory;
+    private final List<RoundHistory> gameHistory = new ArrayList<>();
 
-    private RacingCarGame(RacingCarManager manager, List<RoundHistory> gameHistory) {
-        this.manager = manager;
-        this.gameHistory = gameHistory;
-    }
 
     private RacingCarGame(RacingCarManager manager) {
-        this(manager, new ArrayList<>());
+        this.manager = manager;
     }
 
     public static RacingCarGame from(RacingCarManager racingCarManager) {
