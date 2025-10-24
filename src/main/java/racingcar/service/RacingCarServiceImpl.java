@@ -3,6 +3,7 @@ package racingcar.service;
 import java.util.ArrayList;
 import java.util.List;
 import racingcar.exception.EmptyCarNameException;
+import racingcar.exception.InvalidAttemptCountException;
 import racingcar.exception.InvalidCarNameLengthException;
 import racingcar.model.Car;
 
@@ -47,6 +48,13 @@ public class RacingCarServiceImpl implements RacingCarService {
             }
         }
         return winners;
+    }
+
+    @Override
+    public void validateAttemptCount(int attemptCount) {
+        if (attemptCount <= 0) {
+            throw new InvalidAttemptCountException();
+        }
     }
 
     private void moveCars(List<Car> cars) {

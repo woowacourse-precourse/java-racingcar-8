@@ -10,4 +10,6 @@ public interface RacingCarService {
     List<List<Car>> race(int number, List<Car> cars);
 
     List<Car> findWinners(List<Car> cars);
+
+    void validateAttemptCount(int attemptCount);
 }

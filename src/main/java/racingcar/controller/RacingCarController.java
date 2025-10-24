@@ -23,7 +23,8 @@ public class RacingCarController {
         List<Car> cars = racingCarService.parseCarNames(carNames);
 
         outputView.outputNumber();
-        int number = inputView.inputNumbers();
+        int number = inputView.inputAttemptCount();
+        racingCarService.validateAttemptCount(number);
 
         outputView.outputExecutionResult();
         List<List<Car>> raceResults = racingCarService.race(number, cars);
