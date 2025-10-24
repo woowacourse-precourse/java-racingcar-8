@@ -31,5 +31,9 @@ public class RacingCars {
                 .map(Car::getName)
                 .toList();
     }
+
+    public List<Car> getCars() {
+        return List.copyOf(cars);
+    }
 }
 

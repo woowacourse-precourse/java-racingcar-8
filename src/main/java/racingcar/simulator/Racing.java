@@ -1,24 +1,32 @@
 package racingcar.simulator;
 
-import java.util.ArrayList;
-import java.util.List;
+import racingcar.domain.Car;
+import racingcar.domain.MoveStrategy;
+import racingcar.domain.RacingCars;
+import racingcar.domain.RandomMoveStrategy;
 
 public class Racing {
-    public List<Integer> race(int count, int cars) {
-        List<Integer> moved = init(cars);
-        for (int i = 0; i < count; i++) {
-            List<Integer> update = RandomList.getList(moved);
-            System.out.println(update);
-            moved = update;
-        }
-        return moved;
+    private final MoveStrategy strategy;
+
+    public Racing() {
+        this.strategy = new RandomMoveStrategy();
     }
 
-    private static List<Integer> init(int cars) {
-        List<Integer> moved = new ArrayList<>();
-        for (int i = 0; i < cars; i++) {
-            moved.add(0);
+    public void race(RacingCars cars, int count) {
+        for (int round = 1; round <= count; round++) {
+            cars.moveAll(strategy);
+            printRoundResult(cars, round);
         }
-        return moved;
+    }
+
+    private static void printRoundResult(RacingCars racingCars, int round) {
+        for (Car car : racingCars.getCars()) {
+            System.out.println(car.getName() + " : " + repeatDash(car.getPosition()));
+        }
+        System.out.println();
+    }
+
+    private static String repeatDash(int position) {
+        return "-".repeat(position);
     }
 }

@@ -27,7 +27,11 @@ public class AppRunner {
         RacingCars racingCars = new RacingCars(names);
 
         output.println(Prompt.TRY);
-        int count = NumberValidate.count(input.readLine());
+        int round = NumberValidate.count(input.readLine());
+
+        racing.race(racingCars, round);
+
+
 
     }
 
