@@ -15,7 +15,7 @@ public class InputView {
     public int readRoundCount() {
         String input = Console.readLine();
         checkInputIsNullOrEmpty(input);
-        return Integer.parseInt(input);
+        return parseToInteger(input);
     }
 
     void checkInputIsNullOrEmpty(String input) {
@@ -28,5 +28,13 @@ public class InputView {
         return Arrays.stream(input.split(","))
                 .map(String::trim)
                 .toList();
+    }
+
+    int parseToInteger(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("입력값은 숫자여야 합니다.");
+        }
     }
 }
