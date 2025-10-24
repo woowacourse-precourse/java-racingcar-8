@@ -10,6 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import racingcar.domain.strategy.MoveStrategy;
 
 class RaceTest {
 
@@ -17,8 +18,9 @@ class RaceTest {
 
     @BeforeEach
     void setUp() {
+        MoveStrategy mustMove = () -> true;
         List<Car> carList = Stream.of("pobi", "woni", "jun")
-                .map(Car::new)
+                .map(name -> new Car(mustMove, name))
                 .toList();
         cars = new Cars(carList);
     }

@@ -1,20 +1,27 @@
 package racingcar.domain;
 
+import racingcar.domain.strategy.MoveStrategy;
+
 public class Car {
 
+    private final MoveStrategy moveStrategy;
     private final String name;
     private int distance;
 
-    public Car(String name) {
+    public Car(MoveStrategy moveStrategy, String name) {
+        this.moveStrategy = moveStrategy;
         this.name = name;
         this.distance = 0;
     }
 
-    public void move() {
+    public void tryToMove() {
+        if (moveStrategy.canMove()) {
+            distance++;
+        }
     }
 
     @Override
     public String toString() {
-        return "";
+        return name + " : " + "-".repeat(distance);
     }
 }

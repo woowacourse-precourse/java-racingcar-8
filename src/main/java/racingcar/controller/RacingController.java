@@ -4,6 +4,7 @@ import java.util.List;
 import racingcar.domain.Car;
 import racingcar.domain.CarNameDelimiter;
 import racingcar.domain.Cars;
+import racingcar.domain.strategy.RandomMoveStrategy;
 import racingcar.view.input.ConsoleInputView;
 import racingcar.view.output.ConsoleOutputView;
 
@@ -48,9 +49,13 @@ public class RacingController {
 
     private Cars generateParticipants(List<String> names) {
         List<Car> participants = names.stream()
-                .map(Car::new)
+                .map(this::generateRandomlyMoveCar)
                 .toList();
         return new Cars(participants);
+    }
+
+    private Car generateRandomlyMoveCar(String name) {
+        return new Car(new RandomMoveStrategy(), name);
     }
 
     private int readMaxRound() {
@@ -61,7 +66,7 @@ public class RacingController {
     private void startRace(Cars participants, int maxRound) {
         outputView.printExecutionResult();
         for (int round = 0; round < maxRound; round++) {
-            participants.tryToMove();
+            participants.tryToMoveForEach();
             outputView.printRoundResult(participants);
         }
     }

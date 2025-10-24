@@ -4,17 +4,19 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.domain.strategy.MoveStrategy;
 
 class CarTest {
 
     @Test
-    @DisplayName("move() 테스트")
-    void moveTest() {
+    @DisplayName("전진 테스트")
+    void tryToMoveTest() {
         // given
-        Car car = new Car("pobi");
+        MoveStrategy mustMove = () -> true;
+        Car car = new Car(mustMove, "pobi");
 
         // when
-        car.move();
+        car.tryToMove();
 
         // then
         assertThat(car.toString()).isEqualTo("pobi : -");
