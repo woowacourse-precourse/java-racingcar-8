@@ -31,8 +31,9 @@ public class Application {
                 positions[j] += move();
                 leaderPosition = Math.max(leaderPosition, positions[j]);
             }
+            printCurrentRound(positions);
+            System.out.println();
         }
-        printCurrentRound(positions);
     }
 
     static int move() {
