@@ -9,7 +9,7 @@ public class Car {
         this.name = name;
     }
 
-    public void addScore(){
+    public void increaseScore(){
         this.score++;
     }
 

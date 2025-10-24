@@ -32,15 +32,8 @@ public class RacingController {
 
         System.out.println("\n" + "실행 결과");
         for (int i=0; i< inputView.getNumberOfTrials(); i++){
-            for (Car car : carList){
-                int randomNumber = randomMove.pickNumber();
-                if (movePolicy.move(randomNumber)){
-                    car.addScore();
-                }
-            }
-
+            race(carList);
             outputView.printResultByOrder(carList);
-
         }
 
         raceResult = new RaceResult(inputView);
@@ -48,6 +41,15 @@ public class RacingController {
 
         outputView.printResult(raceResult);
 
+    }
+
+    private void race(List<Car> carList){
+        for (Car car : carList){
+            int randomNumber = randomMove.pickNumber();
+            if (movePolicy.move(randomNumber)){
+                car.increaseScore();
+            }
+        }
     }
 
 }
