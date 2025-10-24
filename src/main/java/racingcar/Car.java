@@ -2,7 +2,7 @@ package racingcar;
 
 public class Car {
     private int location;
-    private String name;
+    private final String name;
 
     public Car(String name) {
         this.name = name;
