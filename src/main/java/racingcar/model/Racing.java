@@ -6,9 +6,12 @@ import java.util.List;
 
 public class Racing {
 
-    private final static String NOT_POSITIVE_INTEGER_MESSAGE = "라운드 수가 양의 정수가 아닙니다.";
-    private final static String DUPLICATE_NAME_MESSAGE = "중복된 이름이 있습니다.";
-    private final static String NAME_DELIMITER = ",";
+    private static final String NOT_POSITIVE_INTEGER_MESSAGE = "라운드 수가 양의 정수가 아닙니다.";
+    private static final String DUPLICATE_NAME_MESSAGE = "중복된 이름이 있습니다.";
+    private static final String NAME_DELIMITER = ",";
+    private static final int RANDOM_MIN = 0;
+    private static final int RANDOM_MAX = 9;
+    private static final int MOVE_THRESHOLD = 4;
 
     private final List<Car> cars;
     private final int roundCount;
@@ -34,7 +37,7 @@ public class Racing {
     }
 
     private Car moveCar(Car car) {
-        if (Randoms.pickNumberInRange(0, 9) >= 4) {
+        if (Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX) >= MOVE_THRESHOLD) {
             return car.increaseMoveCount();
         }
         return car;
