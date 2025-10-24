@@ -8,6 +8,7 @@ public class Application {
     public static void main(String[] args) {
         cars = getCars();
         int roundCount = getRoundCount();
+        game(roundCount);
     }
 
     static String[] getCars () {
@@ -18,5 +19,11 @@ public class Application {
     static int getRoundCount () {
         System.out.println("시도할 횟수는 몇 회인가요?");
         return Integer.parseInt(Console.readLine());
+    }
+
+    static void game(int roundCount) {
+        for (int i = 0; i < roundCount; i++) {
+            for (int j = 0; j < cars.length; j++) {}
+        }
     }
 }
