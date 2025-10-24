@@ -9,13 +9,8 @@ public class Racing {
     private final List<Car> cars;
 
     public Racing(int totalTurn, List<Car> cars) {
-        validateLastTurn(totalTurn);
         this.totalTurn = totalTurn;
         this.cars = cars;
-    }
-
-    private void validateLastTurn(int totalTurn) {
-        if (totalTurn < 0) throw new IllegalArgumentException(ExceptionMessage.INVALID_TOTAL_TURN.getMessage());
     }
 
     public void completeTurn() {
