@@ -12,7 +12,7 @@ public class OutputView {
     private OutputView() {}
 
     public static void resultHeader() {
-        System.out.println("실행 결과");
+        System.out.println("\n실행 결과");
     }
 
     public static void result(RacingResponse response) {
