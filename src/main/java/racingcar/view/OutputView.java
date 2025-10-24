@@ -24,4 +24,8 @@ public class OutputView {
     public static void printWinner(List<String> winners) {
         System.out.println(WINNER_MESSAGE + COLON + String.join(COMMA, winners));
     }
+
+    public static void printEmptyLine() {
+        System.out.println();
+    }
 }
