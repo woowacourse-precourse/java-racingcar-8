@@ -2,6 +2,7 @@ package racingcar.racinggame;
 
 import java.util.List;
 import racingcar.racinggame.predicate.MovePredicate;
+import racingcar.racinggame.predicate.MovePredicateFactory;
 
 public class RacingCars {
 
@@ -11,9 +12,10 @@ public class RacingCars {
         this.racingCars = racingCars;
     }
 
-    public void moveAll(MovePredicate movePredicate) {
+    public void moveAll(MovePredicateFactory movePredicateFactory) {
         for (RacingCar racingCar : racingCars) {
-            racingCar.move(movePredicate);
+            MovePredicate predicate = movePredicateFactory.createPredicate();
+            racingCar.move(predicate);
         }
     }
 

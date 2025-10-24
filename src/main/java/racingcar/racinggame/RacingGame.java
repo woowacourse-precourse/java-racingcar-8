@@ -19,8 +19,7 @@ public class RacingGame {
 
     public GameResult play() {
         while (racingRound.tryNextRound()) {
-            MovePredicate predicate = movePredicateFactory.createPredicate();
-            cars.moveAll(predicate);
+            cars.moveAll(movePredicateFactory);
             this.gameResult.addSnapShot(cars.toSnapShot());
         }
 
