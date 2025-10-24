@@ -72,3 +72,24 @@ src
 
 ## 3. 출력 관리(RacePrinter)
 - car.getPosition 값만큼 "-"을 반복해서 출력한다.
+
+## 4. 경주 실행 및 우승자 판별 (StringRacingCar, Application)
+
+### StringRacingCar 클래스
+- 검증된 입력값을 받아 실제 자동차 경주를 실행한다.
+- 내부적으로 ValidateNames, ValidateTryCount를 호출해 입력값을 검증한다.
+- 검증이 완료되면 Cars 객체를 생성해, 자동차 여러 대를 관리한다.
+- tryCount 만큼 반복하며 각 턴(raceOnce())을 실행하고, RacePrinter를 통해 중간 결과를 출력한다.
+- 모든 턴이 종료되면 Cars.getWinners()로 우승자를 계산해 반환한다.
+
+### Application 클래스
+
+- 프로그램의 진입점으로, 사용자 입력과 최종 출력만 담당한다.
+
+- 입력값을 StringRacingCar로 전달해 검증 및 경주를 실행하고,
+- 최종 반환된 우승자 목록을 RacePrinter로 출력한다.
+
+## 5. 우승자 판별 로직 (Cars.getWinners)
+
+- 모든 자동차의 최종 위치 중 가장 큰 값을 찾고,
+그 위치에 도달한 자동차들을 공동 우승자로 선정한다.
