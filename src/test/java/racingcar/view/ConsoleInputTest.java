@@ -113,6 +113,20 @@ class ConsoleInputTest {
                 .hasMessage("이동 횟수는 숫자여야 합니다.");
     }
 
+    @Test
+    @DisplayName("정수가 아닌 이동 횟수를 입력하면 예외가 발생한다.")
+    void validateNegativeCount() throws Exception {
+        //given
+        String input = "-1";
+        provideInput(input);
+        ConsoleInput consoleInput = new ConsoleInput();
+
+        // expect
+        assertThatThrownBy(consoleInput::inputCount)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("이동 횟수는 음수일 수 없습니다.");
+    }
+
     private void provideInput(String input) {
         System.setIn(new ByteArrayInputStream(input.getBytes()));
     }
