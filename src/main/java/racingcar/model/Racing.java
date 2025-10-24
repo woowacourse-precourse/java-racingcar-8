@@ -33,4 +33,15 @@ public class Racing {
     public List<Car> getCars() {
         return new ArrayList<>(cars);
     }
+
+    public List<Car> copyCars() {
+        return cars.stream()
+                .map(Car::new)
+                .toList();
+    }
+
+    public Racing selfClone()  {
+        List<Car> clonedCars = copyCars();
+        return new Racing(totalTurn, clonedCars);
+    }
 }
