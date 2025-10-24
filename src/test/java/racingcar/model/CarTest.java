@@ -32,4 +32,13 @@ public class CarTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("이름은 1~5자까지");
     }
+
+    @Test
+    @DisplayName("4 이상 일때의 자동차 전진")
+    void moveForward() {
+        Car a = new Car("pobi");
+        NumberGenerator fakeNumber= new FakeNumber();
+        a.moveOrPause(fakeNumber);
+        assertThat(a.getDistance()).isEqualTo("-");
+    }
 }
