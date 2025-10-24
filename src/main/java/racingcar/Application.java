@@ -3,6 +3,9 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Application {
     static String[] cars;
 
@@ -34,6 +37,7 @@ public class Application {
             printCurrentRound(positions);
             System.out.println();
         }
+        printWinner(leaderPosition, positions);
     }
 
     static int move() {
@@ -52,5 +56,15 @@ public class Application {
             }
             System.out.println();
         }
+    }
+
+    static void printWinner(int leaderPosition,  int[] positions) {
+        List<String> winners = new ArrayList<>();
+        for (int i = 0; i < positions.length; i++) {
+            if (positions[i] == leaderPosition) {
+                winners.add(cars[i]);
+            }
+        }
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
