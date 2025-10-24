@@ -6,6 +6,7 @@ public class Car {
 
     private static final String NAME_FORMAT_REGEX = "^[a-zA-Z0-9]+$";
     private static final int MAX_LENGTH = 5;
+    private static final String POSITION_FORMAT = "%s : %s";
 
     private String name; // 자동차 이름
     private int position; // 자동차의 현재 위치
@@ -44,7 +45,7 @@ public class Car {
         return position;
     }
 
-    public String getPositionDisplay() {
-        return "-".repeat(position);
+    public String formatStatus() {
+        return String.format(POSITION_FORMAT, name, "-".repeat(position));
     }
 }

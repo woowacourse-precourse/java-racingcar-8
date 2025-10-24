@@ -20,15 +20,9 @@ public class OutputView {
 
     public void printRoundResult(Cars cars) {
         for (Car car : cars) {
-            printCarPosition(car);
+            System.out.println(car.formatStatus());
         }
         System.out.println();
-    }
-
-    private static void printCarPosition(Car car) {
-        System.out.println(
-            String.format(POSITION_FORMAT, car.getName(), car.getPositionDisplay())
-        );
     }
 
     public void printResult(Winners winners) {
