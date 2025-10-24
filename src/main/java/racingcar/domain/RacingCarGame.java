@@ -2,20 +2,20 @@ package racingcar.domain;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
+import racingcar.util.DefaultRandomNumberGenerator;
+import racingcar.util.MoveCondition;
+import racingcar.util.RandomMoveCondition;
 import racingcar.view.RaceTrackPrinter;
 
 public class RacingCarGame {
     private List<Car> cars;
     private int attemptCount;
-    private static final Random random = new Random();
-
-    private static final int RANDOM_BOUND = 10; // 0~9 난수 생성
-    private static final int MOVE_THRESHOLD = 4; // 4 이상이면 이동
+    private final MoveCondition moveCondition;
 
     public RacingCarGame(List<String> carNames, int attemptCount) {
         prepareCars(carNames);
         this.attemptCount = attemptCount;
+        this.moveCondition = new RandomMoveCondition(new DefaultRandomNumberGenerator());
     }
 
     public void play() {
@@ -28,8 +28,7 @@ public class RacingCarGame {
 
     private void moveCars() {
         for (Car car : cars) {
-            int number = random.nextInt(RANDOM_BOUND);
-            if (number >= MOVE_THRESHOLD) {
+            if (moveCondition.canMove()) {
                 car.move();
             }
         }
