@@ -72,7 +72,7 @@ public class RacingController {
     }
 
     private Cars determineWinner(Cars participants) {
-        return null;
+        return participants.frontRunner();
     }
 
     private void printWinner(Cars winner) {

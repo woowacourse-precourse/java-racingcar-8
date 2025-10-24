@@ -14,6 +14,10 @@ public class Cars {
         cars.forEach(Car::tryToMove);
     }
 
+    public Cars frontRunner() {
+        return null;
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

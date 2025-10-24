@@ -10,7 +10,8 @@ import racingcar.domain.strategy.MoveStrategy;
 
 class ParticipantsTest {
 
-    Cars participants;
+    Cars participants1;
+    Cars participants2;
     MoveStrategy mustMove = () -> true;
     MoveStrategy mustNotMove = () -> false;
 
@@ -18,8 +19,10 @@ class ParticipantsTest {
     void setUp() {
         Car pobi = new Car(mustMove, "pobi");
         Car woni = new Car(mustNotMove, "woni");
+        Car jun = new Car(mustMove, "jun");
 
-        participants = new Cars(List.of(pobi, woni));
+        participants1 = new Cars(List.of(pobi, woni));
+        participants2 = new Cars(List.of(pobi, woni, jun));
     }
 
     @Test
@@ -29,9 +32,25 @@ class ParticipantsTest {
         String expected = "pobi : -\nwoni : \n";
 
         // when
-        participants.tryToMoveForEach();
+        participants1.tryToMoveForEach();
 
         // then
-        assertThat(participants.toString()).isEqualTo(expected);
+        assertThat(participants1.toString()).isEqualTo(expected);
+    }
+
+    @Test
+    @DisplayName("현재 선두주자 계산 테스트 - 선두 1명")
+    void firstRunnerTest() {
+        // given
+        String expected = "pobi : --\n";
+
+        participants1.tryToMoveForEach();
+        participants1.tryToMoveForEach();
+
+        // when
+        Cars frontRunner = participants1.frontRunner();
+
+        // then
+        assertThat(frontRunner.toString()).isEqualTo(expected);
     }
 }
