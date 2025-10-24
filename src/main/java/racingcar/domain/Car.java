@@ -17,11 +17,9 @@ public class Car {
         this.name = name;
     }
 
-    /**
-     * 자동차 이름이 5자 이하인지 검증합니다.
-     */
+
+    // 자동차 이름이 5자 이하인지 검증합니다.
     private void validateNameLength(String name) {
-        // TODO:
         // 1. name이 null이거나, name.length()가 MAX_NAME_LENGTH 보다 크면
         // 2. IllegalArgumentException 발생
     }
@@ -38,7 +36,6 @@ public class Car {
      * 값이 4 이상이면 전진합니다.
      */
     private void moveForward(int number) {
-        // TODO:
         // 1. number가 MOVE_THRESHOLD 이상이면 position 1 증가 (3항 연산자 X)
     }
 
