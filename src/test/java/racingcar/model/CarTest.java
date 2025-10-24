@@ -14,6 +14,6 @@ public class CarTest {
     @DisplayName("자동차 이름 받기")
     void setName(){
         Car a = new Car("pobi");
-        assertThat(a.getName()).isEqualto("pobi");
+        assertThat(a.getName()).isEqualTo("pobi");
     }
 }
