@@ -59,12 +59,12 @@ public class CarService {
         return carRepository.findAllMaxCar();
     }
 
-    private static String[] splitWithDelimiter(String input) {
+    public static String[] splitWithDelimiter(String input) {
         String[] split = input.split(","); // 2. 분리
         return split;
     }
 
-    public String joinWithNames(List<String> names) {
+    public static String joinWithNames(List<String> names) {
         return String.join(",", names);
     }
 

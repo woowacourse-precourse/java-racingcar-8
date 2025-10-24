@@ -5,7 +5,6 @@ import racingcar.repository.CarRepository;
 import racingcar.service.CarService;
 import racingcar.util.Validator;
 import racingcar.view.PrintProxy;
-import racingcar.view.PrintTarget;
 
 public class AppConfig {
 
