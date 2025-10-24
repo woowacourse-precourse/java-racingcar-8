@@ -2,6 +2,8 @@ package racingcar.controller;
 
 import java.util.List;
 import racingcar.model.Car;
+import racingcar.model.CarNameValidator;
+import racingcar.model.RaceCountValidator;
 import racingcar.model.RaceGame;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -19,9 +21,11 @@ public class RaceGameController {
     public void run() {
         outputView.printCarNameInputPrompt();
         List<String> carNames = inputView.readCarNames();
+        CarNameValidator.validate(carNames);
 
         outputView.printRoundCountInputPrompt();
         int roundCount = inputView.readRoundCount();
+        RaceCountValidator.validate(roundCount);
 
         RaceGame raceGame = RaceGame.create(carNames, roundCount);
         outputView.printRaceRoundResultHeader();
