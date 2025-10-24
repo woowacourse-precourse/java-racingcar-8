@@ -52,5 +52,6 @@ public class Application {
 
         winners.delete(winners.length()-2,winners.length());
 
+        System.out.println(winners);
     }
 }
