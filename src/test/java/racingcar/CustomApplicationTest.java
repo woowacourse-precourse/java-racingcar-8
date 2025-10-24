@@ -15,16 +15,17 @@ public class CustomApplicationTest extends NsTest {
 
     /**
      * 1. 성공 케이스
-     * - 단일 라운드 정상 실행 (자동차 이동 여부 검증)
-     * - 여러 라운드 반복 실행 (누적 이동 거리 반영 검증)
-     * - 우승자 여러 명인 경우 출력 검증
+     * 1-1 단일 라운드 정상 실행 (자동차 이동 여부 검증)
+     * 1-2 여러 라운드 반복 실행 (누적 이동 거리 반영 검증)
+     * 1-3 우승자 여러 명인 경우 출력 검증
      * 2. 예외 케이스
-     * - 자동차 이름이 5자를 초과할 때 예외
-     * - 자동차 이름에 잘못된 문자 포함 시 예외 (예: ‘@’)
-     * - 자동차 이름이 중복될 때 예외
-     * - 시도 횟수가 0 이하일 때 예외
-     * - 시도 횟수가 숫자가 아닐 때 예외
-     * - 마지막 쉼표로 인해 빈 이름이 포함될 때 예외
+     * 2-1 자동차 이름이 5자를 초과할 때 예외
+     * 2-2 자동차 이름이 중복될 때 예외
+     * 2-3 시도 횟수가 0 이하일 때 예외
+     * 2-4 시도 횟수가 숫자가 아닐 때 예외
+     * 2-5 마지막 쉼표로 인해 빈 이름이 포함될 때 예외
+     * 2-6 입력값 전체가 공백이거나 비어 있을 때
+     * 2-7 시도 횟수가 공백일 때
      */
 
     // [성공 1] 단일 라운드 정상 실행
@@ -83,17 +84,8 @@ public class CustomApplicationTest extends NsTest {
         );
     }
 
-    // [예외 2] 이름에 특수문자 포함
-    @Test
-    void 이름에_특수문자가_포함되면_예외() {
-        assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("po@bi,woni", "1"))
-                        .isInstanceOf(IllegalArgumentException.class)
-                        .hasMessageContaining("자동차 이름은 한글, 영어, 숫자, 쉼표(,)만 사용할 수 있습니다")
-        );
-    }
 
-    // [예외 3] 중복 이름 존재
+    // [예외 2] 중복 이름 존재
     @Test
     void 이름이_중복되면_예외() {
         assertSimpleTest(() ->
@@ -103,7 +95,7 @@ public class CustomApplicationTest extends NsTest {
         );
     }
 
-    // [예외 4] 시도 횟수가 0 이하
+    // [예외 3] 시도 횟수가 0 이하
     @Test
     void 시도횟수가_0이하이면_예외() {
         assertSimpleTest(() ->
@@ -113,7 +105,7 @@ public class CustomApplicationTest extends NsTest {
         );
     }
 
-    // [예외 5] 시도 횟수가 숫자가 아닐 때
+    // [예외 4] 시도 횟수가 숫자가 아닐 때
     @Test
     void 시도횟수가_숫자가_아니면_예외() {
         assertSimpleTest(() ->
@@ -123,7 +115,7 @@ public class CustomApplicationTest extends NsTest {
         );
     }
 
-    // [예외 6] 마지막 쉼표로 빈 이름 포함
+    // [예외 5] 마지막 쉼표로 빈 이름 포함
     @Test
     void 마지막_쉼표로_빈이름이_포함되면_예외() {
         assertSimpleTest(() ->
@@ -133,13 +125,23 @@ public class CustomApplicationTest extends NsTest {
         );
     }
 
-    // [예외 7] 입력값 전체가 공백이거나 비어 있을 때
+    // [예외 6] 입력값 전체가 공백이거나 비어 있을 때
     @Test
     void 모든_이름이_공백이거나_비어있으면_예외() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException(",   ,", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
                         .hasMessageContaining("공백이 포함되었습니다")
+        );
+    }
+
+    // [예외 7] 시도 횟수가 공백일 때
+    @Test
+    void 시도_횟수가_공백이면_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("aaa  ,bb b,cc", ""))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("시도할 횟수는 비워둘 수 없습니다.")
         );
     }
 

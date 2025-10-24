@@ -17,7 +17,6 @@ public class NameParser {
 
         for (String name : temp) {
             NameValidate.validateEmptySpace(name);
-            NameValidate.validateCharacters(input);
             names.add(NameValidate.name(name));
         }
 

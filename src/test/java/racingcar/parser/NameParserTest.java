@@ -20,20 +20,26 @@ public class NameParserTest {
     }
 
     @Test
-    @DisplayName("잘못된 입력: 마지막 쉼표로 인해 빈 이름이 포함되면 예외 발생")
     void 잘못된_입력_마지막_쉼표() {
         assertThrows(IllegalArgumentException.class, () -> NameParser.parse("pobi,재우,"));
     }
 
     @Test
-    @DisplayName("잘못된 입력: 중간에 공백 이름이 포함되면 예외 발생")
     void 잘못된_입력_공백_포함() {
         assertThrows(IllegalArgumentException.class, () -> NameParser.parse("pobi, ,재우"));
     }
 
     @Test
-    @DisplayName("잘못된 입력: 중복된 이름이 포함되면 예외 발생")
     void 중복_이름_예외() {
         assertThrows(IllegalArgumentException.class, () -> NameParser.parse("pobi,pobi,재우"));
     }
+
+    @Test
+    void 공백이_포함된_이름_트림() {
+        List<String> result = NameParser.parse("  pobi, 재우,car 1");
+        assertEquals("pobi", result.get(0));
+        assertEquals("재우", result.get(1));
+        assertEquals("car 1", result.get(2));
+    }
+
 }
