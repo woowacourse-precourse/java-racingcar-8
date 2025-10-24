@@ -20,14 +20,25 @@ public class RacingController {
     public void run() {
         consoleOutput.printStartMessage();
 
-        Cars cars = consoleInput.inputCarName();
+        Cars cars = getCarNamesFromUser();
+        int count = getMoveCountFromUser();
 
-        consoleOutput.printCountMessage();
-        int count = consoleInput.inputCount();
-
-        consoleOutput.printResultMessage();
-        racingService.range(cars, count);
+        startRacing(cars, count);
 
         consoleOutput.printWinner(cars);
+    }
+
+    private Cars getCarNamesFromUser() {
+        return consoleInput.inputCarName();
+    }
+
+    private int getMoveCountFromUser() {
+        consoleOutput.printCountMessage();
+        return consoleInput.inputCount();
+    }
+
+    private void startRacing(Cars cars, int count) {
+        consoleOutput.printResultMessage();
+        racingService.range(cars, count);
     }
 }
