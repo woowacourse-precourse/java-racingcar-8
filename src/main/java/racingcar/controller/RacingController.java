@@ -2,6 +2,7 @@ package racingcar.controller;
 
 
 import java.util.List;
+import racingcar.model.Racing;
 import racingcar.model.RacingRequest;
 import racingcar.model.RacingResponse;
 import racingcar.model.Validator;
@@ -29,7 +30,9 @@ public class RacingController {
     // Racing 시작
     public RacingResponse processRacing() {
         racingService.playRacingGame();
+
+        List<Racing> racingContainer = racingService.getRacingContainer();
         List<String> winnerList = racingService.getWinnerNames();
-        return new RacingResponse(winnerList);
+        return new RacingResponse(racingContainer, winnerList);
     }
 }
