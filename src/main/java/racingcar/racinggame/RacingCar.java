@@ -1,5 +1,6 @@
 package racingcar.racinggame;
 
+import java.util.Objects;
 import racingcar.racinggame.predicate.MovePredicate;
 
 public class RacingCar {
@@ -31,6 +32,20 @@ public class RacingCar {
 
     public long getPosition() {
         return this.position;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        RacingCar racingCar = (RacingCar) o;
+        return Objects.equals(name, racingCar.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(name);
     }
 
     private void validateName(String name) {

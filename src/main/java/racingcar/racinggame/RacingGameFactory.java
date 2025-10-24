@@ -12,9 +12,9 @@ public class RacingGameFactory {
     private static final int MIN_RANGE = 0;
     private static final int MAX_RANGE = 9;
 
-    public static RacingGame createRacingGame(long round) {
+    public static RacingGame createRacingGame(long round, List<String> names) {
         MovePredicateFactory movePredicateFactory = createMovePredicateFactory();
-        return new RacingGame(new RacingRound(round),RacingCarsFactory.create(), movePredicateFactory);
+        return new RacingGame(new RacingRound(round), RacingCarsFactory.create(names), movePredicateFactory);
     }
 
     private static MovePredicateFactory createMovePredicateFactory() {
