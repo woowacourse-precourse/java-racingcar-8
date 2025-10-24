@@ -1,7 +1,6 @@
 package racingcar.View;
 
 import racingcar.Model.Car;
-import racingcar.Model.Cars;
 import racingcar.Model.RaceResult;
 
 import java.util.List;
