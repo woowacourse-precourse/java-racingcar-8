@@ -18,11 +18,12 @@ class InputViewTest {
         String name = "abcd,abc,def";
 
         // when
-        List<String> names = carNameParser(name);
+        List<Car> cars = carNameParser(name);
 
         //then
-        Assertions.assertThat(names)
+        Assertions.assertThat(cars)
                 .hasSize(3)
+                .extracting(Car::getName)
                 .containsExactly("abcd", "abc", "def");
     }
 
