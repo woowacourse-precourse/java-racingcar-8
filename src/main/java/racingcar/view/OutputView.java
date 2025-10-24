@@ -16,19 +16,9 @@ public class OutputView {
 
     public void outputRaceRoundResult(final Cars cars) {
         for(Car car : cars.getValue()) {
-            System.out.println(car.getName() + " : " + getPositionBar(car));
+            System.out.println(car.getName() + " : " + POSITION_BAR.repeat(car.getPosition()));
         }
         System.out.println();
-    }
-
-    private String getPositionBar(Car car) {
-        StringBuilder result = new StringBuilder();
-
-        for(int i=0; i<car.getPosition(); i++) {
-            result.append(POSITION_BAR);
-        }
-
-        return result.toString();
     }
 
     public void outputWinners(List<Car> winners) {
