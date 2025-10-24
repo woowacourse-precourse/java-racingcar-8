@@ -31,6 +31,9 @@ public class Application {
             }
             //실행 결과 출력
             System.out.println("실행 결과");
+            for (Car car : cars) {
+                car.printCarLocation();
+            }
 
         }
 
