@@ -1,6 +1,8 @@
 package racingcar;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
+import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
+
 
 public class Application {
     public static void main(String[] args) {
@@ -18,5 +20,13 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String attemptsInput = readLine();
         int attempts = Integer.parseInt(attemptsInput);
+
+        for(int i=0;i<attempts;i++){
+            //각 차마다 전진/멈춤 계산
+            for(Car car : cars){
+                int randomNumber =pickNumberInRange(0,9);
+            }
+        }
+
     }
 }
