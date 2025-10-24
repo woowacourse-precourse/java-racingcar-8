@@ -6,7 +6,6 @@ import static racingcar.constants.OutputViewMessage.PRINT_ROUND_RESULT_GUIDANCE;
 import static racingcar.constants.OutputViewMessage.PRINT_WINNER_PREFIX;
 
 import java.util.List;
-import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarSnapshot;
 import racingcar.domain.RoundHistory;
 
@@ -35,10 +34,10 @@ public class ConsoleOutputView implements OutputView {
     }
 
     @Override
-    public void printWinner(List<RacingCar> winners) {
+    public void printWinner(List<RacingCarSnapshot> winners) {
         print(PRINT_WINNER_PREFIX.getMessage());
         List<String> carNames = winners.stream()
-                .map(car -> car.showCarName().toString())
+                .map(car -> car.getCarName().toString())
                 .toList();
         String winnerNames = String.join(MULTIPLE_WINNER_STRING_JOINER, carNames);
         print(winnerNames);

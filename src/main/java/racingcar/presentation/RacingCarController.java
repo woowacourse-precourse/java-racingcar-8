@@ -2,8 +2,8 @@ package racingcar.presentation;
 
 import java.util.List;
 import racingcar.application.RacingCarGame;
-import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarManager;
+import racingcar.domain.RacingCarSnapshot;
 import racingcar.domain.RoundHistory;
 import racingcar.domain.strategy.MoveStrategy;
 import racingcar.domain.strategy.RandomMoveStrategy;
@@ -40,7 +40,7 @@ public class RacingCarController {
         List<RoundHistory> gameHistory = game.getGameHistory();
         outputView.printRoundResults(gameHistory);
 
-        List<RacingCar> winners = game.findWinners();
+        List<RacingCarSnapshot> winners = game.findWinners();
         outputView.printWinner(winners);
 
     }

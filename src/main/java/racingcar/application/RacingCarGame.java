@@ -5,7 +5,6 @@ import static racingcar.constants.ExceptionMessage.INVALID_ROUND_RANGE;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import racingcar.domain.RacingCar;
 import racingcar.domain.RacingCarManager;
 import racingcar.domain.RacingCarSnapshot;
 import racingcar.domain.RoundHistory;
@@ -44,7 +43,7 @@ public class RacingCarGame {
         return Collections.unmodifiableList(new ArrayList<>(gameHistory));
     }
 
-    public List<RacingCar> findWinners() {
+    public List<RacingCarSnapshot> findWinners() {
         return manager.findWinner();
     }
 

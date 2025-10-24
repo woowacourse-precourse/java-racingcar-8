@@ -33,10 +33,11 @@ public class RacingCarManager {
                 .toList();
     }
 
-    public List<RacingCar> findWinner() {
+    public List<RacingCarSnapshot> findWinner() {
         int max = getMaxDistance();
         return racingCars.stream()
                 .filter(car -> car.showMoveDistance() == max)
+                .map(RacingCarSnapshot::from)
                 .toList();
     }
 

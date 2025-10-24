@@ -47,7 +47,7 @@ public class RacingCarManagerTest {
 
         // when
         RacingCarManager racingCarManager = RacingCarManager.from(cars);
-        List<RacingCar> winner = racingCarManager.findWinner();
+        List<RacingCarSnapshot> winner = racingCarManager.findWinner();
 
         // then
         Assertions.assertThat(winner.size()).isEqualTo(2);
@@ -63,7 +63,7 @@ public class RacingCarManagerTest {
 
         // when
         RacingCarManager racingCarManager = RacingCarManager.from(cars);
-        List<RacingCar> winner = racingCarManager.findWinner();
+        List<RacingCarSnapshot> winner = racingCarManager.findWinner();
 
         // then
         Assertions.assertThat(winner.size()).isEqualTo(3);
