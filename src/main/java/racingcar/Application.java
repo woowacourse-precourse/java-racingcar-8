@@ -24,10 +24,12 @@ public class Application {
 
     static void game(int roundCount) {
         int[] positions = new int[cars.length];
+        int leaderPosition = 0;
 
         for (int i = 0; i < roundCount; i++) {
             for (int j = 0; j < cars.length; j++) {
                 positions[j] += move();
+                leaderPosition = Math.max(leaderPosition, positions[j]);
             }
         }
         printCurrentRound(positions);
