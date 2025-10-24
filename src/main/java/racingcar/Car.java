@@ -8,6 +8,8 @@ public class Car {
 
     Car(String name) {
         this.name = name;
+        distance = 0;
+        footPrint = "";
     }
 
     public void move() {
@@ -28,6 +30,6 @@ public class Car {
 
     @Override
     public String toString() {
-        return this.name + " :" + this.distance;
+        return this.name + " : " + this.footPrint;
     }
 }
