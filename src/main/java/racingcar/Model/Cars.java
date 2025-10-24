@@ -15,9 +15,6 @@ public class Cars {
         List<String> nameOfCars = inputView.getNameOfCars();
 
         for (String nameOfCar : nameOfCars) {
-            if (nameOfCar.length() > 5){
-                throw new IllegalArgumentException("이름이 5자 초과되었습니다.");
-            }
             Car car = new Car(nameOfCar);
             carList.add(car);
         }
