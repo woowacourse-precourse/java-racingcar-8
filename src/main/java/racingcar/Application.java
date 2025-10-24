@@ -10,11 +10,7 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class Application {
 
-    private static List<String> solution(String rawCarNames, int count){
-
-        String[] carNames = rawCarNames.split(","); // 자동차 string 배열
-        int[] move = new int[carNames.length];  // 자동차 개수와 같은 크기의 int 배열
-
+    private static void movement(String[] carNames, int[] move, int count){
         for(int i = 0 ; i < count ; i++){
             for(int j = 0 ; j < carNames.length ; j++){
 
@@ -26,29 +22,42 @@ public class Application {
                     move[j]++;
                 }
 
-                for(int k = 0; k<move[j] ; k++){  // 이동 출력
+                for(int k = 0; k < move[j] ; k++){  // 이동 출력
                     System.out.print("-");
                 }
                 System.out.print("\n");
             }
             System.out.print("\n");
         }
+    }
 
+    private static List<String> whoIsWinner(String[] carNames, int[] move){
         int max = -1;
-        int idx = 0;
         List<String> winner = new ArrayList<>();
 
-        for(int i = 0; i<move.length;i++){
+        for(int i = 0 ; i < move.length ; i++){
             if(max < move[i]){
                 max = move[i];
-                winner.add(carNames[i]);
             }
-            else if(max == move[i]){
+        }
+
+        for(int i = 0 ; i < move.length ; i++){
+            if(max == move[i]){
                 winner.add(carNames[i]);
             }
         }
 
         return winner;
+    }
+
+    private static List<String> solution(String rawCarNames, int count){
+
+        String[] carNames = rawCarNames.split(","); // 자동차 string 배열
+        int[] move = new int[carNames.length];  // 자동차 개수와 같은 크기의 int 배열
+
+        movement(carNames, move, count);
+
+        return whoIsWinner(carNames, move);
     }
 
     public static void main(String[] args) {
@@ -64,7 +73,7 @@ public class Application {
         // 출력 양식
         System.out.print("최종 우승자 : ");
         for(int i=0;i< result.size()-1;i++){
-            System.out.print(result.get(i)+",");
+            System.out.print(result.get(i)+", ");
         }
         System.out.print(result.get(result.size()-1));
     }
