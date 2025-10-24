@@ -65,10 +65,10 @@ public class RacingCarServiceImpl implements RacingCarService {
 
     private void validateCarName(String carName) {
         if (carName.isBlank()) {
-            throw new EmptyCarNameException("자동차 이름은 비어 있을 수 없습니다.");
+            throw new EmptyCarNameException();
         }
         if (carName.length() > 5) {
-            throw new InvalidCarNameLengthException("차 이름은 5자 이하여야 합니다.");
+            throw new InvalidCarNameLengthException();
         }
     }
 }

@@ -14,11 +14,11 @@ public class InputView {
         try {
             int number = Integer.parseInt(input);
             if (number <= 0) {
-                throw new InvalidAttemptCountException("시도 횟수는 1 이상이어야 합니다.");
+                throw new InvalidAttemptCountException();
             }
             return number;
         } catch (NumberFormatException e) {
-            throw new NotNumericInputException("숫자만 입력하세요.");
+            throw new NotNumericInputException();
         }
     }
 }
