@@ -1,12 +1,14 @@
 package racingcar;
 
 import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
+import static racingcar.OutputView.printGameResult;
 
 import java.util.List;
 
 public class Game {
 
     public List<Car> startGame(List<Car> cars, int number) {
+        System.out.println("실행 결과");
         cars = playGame(number, cars);
         int maxDistance = maxDistance(cars);
         return winnerSelection(cars, maxDistance);
@@ -23,6 +25,7 @@ public class Game {
                     .filter(car -> pickRandomNumber() >= 4)
                     .forEach(Car::move);
             count--;
+            printGameResult(cars);
         }
         return cars;
     }
