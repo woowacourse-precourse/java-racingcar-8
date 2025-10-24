@@ -76,5 +76,6 @@ public class RacingController {
     }
 
     private void printWinner(Cars winner) {
+        outputView.printWinner(winner);
     }
 }

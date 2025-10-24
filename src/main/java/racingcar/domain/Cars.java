@@ -30,6 +30,13 @@ public class Cars {
         return furthest;
     }
 
+    public String names() {
+        List<String> names = cars.stream()
+                .map(Car::getName)
+                .toList();
+        return String.join(", ", names);
+    }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

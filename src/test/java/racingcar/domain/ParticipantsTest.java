@@ -61,4 +61,20 @@ class ParticipantsTest {
         // then
         assertThat(frontRunner.toString()).isEqualTo(expected);
     }
+
+    @Test
+    @DisplayName("이름 출력 테스트")
+    void joinNamesTest() {
+        // given
+        String expected1 = "pobi, woni";
+        String expected2 = "pobi, woni, jun";
+
+        // when
+        String joinedName1 = participants1.names();
+        String joinedName2 = participants2.names();
+
+        // then
+        assertThat(joinedName1).isEqualTo(expected1);
+        assertThat(joinedName2).isEqualTo(expected2);
+    }
 }

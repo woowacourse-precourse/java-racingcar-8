@@ -20,4 +20,8 @@ public class ConsoleOutputView {
     public void printRoundResult(Cars participants) {
         System.out.println(participants);
     }
+
+    public void printWinner(Cars winner) {
+        System.out.println("최종 우승자 : " + winner.names());
+    }
 }
