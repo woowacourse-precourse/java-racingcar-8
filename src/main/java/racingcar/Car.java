@@ -1,20 +1,17 @@
 package racingcar;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
 public class Car {
     private static final int MAX_NAME_LENGTH = 5;
     private static final int MIN_NAME_LENGTH = 1;
-    private static final int RANDOM_MIN = 0;
-    private static final int RANDOM_MAX = 9;
-    private static final int MOVE_THRESHOLD = 4;
 
     private final String name;
+    private final MoveStrategy moveStrategy;
     private int position;
 
-    public Car(String name) {
+    public Car(String name, MoveStrategy moveStrategy) {
         validateName(name);
         this.name = name;
+        this.moveStrategy = moveStrategy;
         this.position = 0;
     }
 
@@ -42,8 +39,7 @@ public class Car {
     }
 
     public void tryMove() {
-        int randomValue = Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
-        if (randomValue >= MOVE_THRESHOLD) {
+        if (moveStrategy.shouldMove()) {
             move();
         }
     }

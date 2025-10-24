@@ -26,11 +26,12 @@ class OutputViewTest {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
 
-        Car car1 = new Car("pobi");
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        Car car1 = new Car("pobi", moveStrategy);
         car1.move();
         car1.move();
 
-        Car car2 = new Car("woni");
+        Car car2 = new Car("woni", moveStrategy);
         car2.move();
 
         OutputView outputView = new OutputView();
@@ -47,7 +48,8 @@ class OutputViewTest {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
 
-        Car car = new Car("jun");
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        Car car = new Car("jun", moveStrategy);
 
         OutputView outputView = new OutputView();
         outputView.printRoundResult(List.of(car));

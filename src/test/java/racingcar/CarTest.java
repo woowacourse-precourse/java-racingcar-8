@@ -11,7 +11,8 @@ class CarTest {
 
     @Test
     void 정상적인_자동차_이름으로_생성() {
-        Car car = new Car("pobi");
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        Car car = new Car("pobi", moveStrategy);
 
         assertThat(car.getName()).isEqualTo("pobi");
         assertThat(car.getPosition()).isEqualTo(0);
@@ -20,28 +21,32 @@ class CarTest {
     @ParameterizedTest
     @ValueSource(strings = {"", " ", "  "})
     void 빈_이름으로_생성시_예외_발생(String name) {
-        assertThatThrownBy(() -> new Car(name))
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        assertThatThrownBy(() -> new Car(name, moveStrategy))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("비어있을 수 없습니다");
     }
 
     @Test
     void 이름이_5자를_초과하면_예외_발생() {
-        assertThatThrownBy(() -> new Car("pobiii"))
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        assertThatThrownBy(() -> new Car("pobiii", moveStrategy))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("1자 이상 5자 이하");
     }
 
     @Test
     void null_이름으로_생성시_예외_발생() {
-        assertThatThrownBy(() -> new Car(null))
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        assertThatThrownBy(() -> new Car(null, moveStrategy))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("비어있을 수 없습니다");
     }
 
     @Test
     void 자동차_이동() {
-        Car car = new Car("pobi");
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        Car car = new Car("pobi", moveStrategy);
         car.move();
 
         assertThat(car.getPosition()).isEqualTo(1);
@@ -49,14 +54,16 @@ class CarTest {
 
     @Test
     void 공백이_포함된_이름도_trim_처리() {
-        Car car = new Car(" pobi ");
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        Car car = new Car(" pobi ", moveStrategy);
 
         assertThat(car.getName()).isEqualTo(" pobi ");
     }
 
     @Test
     void 랜덤값에_따라_자동차_이동() {
-        Car car = new Car("pobi");
+        MoveStrategy moveStrategy = new RandomMoveStrategy();
+        Car car = new Car("pobi", moveStrategy);
         int initialPosition = car.getPosition();
 
         // tryMove()를 여러 번 호출하면 최소 한 번은 움직일 가능성이 높음
@@ -69,13 +76,26 @@ class CarTest {
     }
 
     @Test
-    void 랜덤값에_따라_자동차가_정지할_수도_있음() {
-        Car car = new Car("pobi");
+    void MoveStrategy로_항상_전진하는_자동차() {
+        MoveStrategy moveStrategy = new FixedMoveStrategy(true);
+        Car car = new Car("pobi", moveStrategy);
 
-        // tryMove()는 4 미만일 때 정지, 4 이상일 때 전진
+        car.tryMove();
+        car.tryMove();
         car.tryMove();
 
-        // 위치는 0 또는 1
-        assertThat(car.getPosition()).isBetween(0, 1);
+        assertThat(car.getPosition()).isEqualTo(3);
+    }
+
+    @Test
+    void MoveStrategy로_항상_정지하는_자동차() {
+        MoveStrategy moveStrategy = new FixedMoveStrategy(false);
+        Car car = new Car("pobi", moveStrategy);
+
+        car.tryMove();
+        car.tryMove();
+        car.tryMove();
+
+        assertThat(car.getPosition()).isEqualTo(0);
     }
 }

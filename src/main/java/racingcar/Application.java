@@ -17,8 +17,9 @@ public class Application {
 
     private static List<Car> createCars(List<String> carNames) {
         List<Car> cars = new ArrayList<>();
+        MoveStrategy moveStrategy = new RandomMoveStrategy();
         for (String carName : carNames) {
-            cars.add(new Car(carName));
+            cars.add(new Car(carName, moveStrategy));
         }
         return cars;
     }
