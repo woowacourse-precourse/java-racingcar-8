@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import racingcar.model.Car;
+import racingcar.model.Racing;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -31,5 +32,18 @@ public class CarNameValidatorTest {
         assertThatThrownBy(() -> new Car(name, 0))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("이름은 빈칸일 수 없습니다.");
+    }
+
+    @Test
+    void 이름_중복_테스트() {
+        List<Car> cars = List.of(
+                new Car("pobi", 0),
+                new Car("woni", 0),
+                new Car("pobi", 0)
+        );
+
+        assertThatThrownBy(() -> new Racing(cars, 1))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("중복된 이름이 있습니다.");
     }
 }
