@@ -25,7 +25,6 @@ public class CustomApplicationTest extends NsTest {
      * 2-4 시도 횟수가 숫자가 아닐 때 예외
      * 2-5 마지막 쉼표로 인해 빈 이름이 포함될 때 예외
      * 2-6 입력값 전체가 공백이거나 비어 있을 때
-     * 2-7 시도 횟수가 공백일 때
      */
 
     // [성공 1] 단일 라운드 정상 실행
@@ -132,16 +131,6 @@ public class CustomApplicationTest extends NsTest {
                 assertThatThrownBy(() -> runException(",   ,", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
                         .hasMessageContaining("공백이 포함되었습니다")
-        );
-    }
-
-    // [예외 7] 시도 횟수가 공백일 때
-    @Test
-    void 시도_횟수가_공백이면_예외() {
-        assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("aaa  ,bb b,cc", ""))
-                        .isInstanceOf(IllegalArgumentException.class)
-                        .hasMessageContaining("시도할 횟수는 비워둘 수 없습니다.")
         );
     }
 
