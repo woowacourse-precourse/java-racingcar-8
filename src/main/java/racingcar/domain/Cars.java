@@ -15,7 +15,19 @@ public class Cars {
     }
 
     public Cars frontRunner() {
-        return null;
+        int furthestDistance = calculateFurthest();
+        List<Car> frontRunner = cars.stream()
+                .filter(car -> car.getDistance() == furthestDistance)
+                .toList();
+        return new Cars(frontRunner);
+    }
+
+    private int calculateFurthest() {
+        int furthest = 0;
+        for (Car car : cars) {
+            furthest = Math.max(furthest, car.getDistance());
+        }
+        return furthest;
     }
 
     @Override

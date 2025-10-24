@@ -21,8 +21,16 @@ class ParticipantsTest {
         Car woni = new Car(mustNotMove, "woni");
         Car jun = new Car(mustMove, "jun");
 
-        participants1 = new Cars(List.of(pobi, woni));
-        participants2 = new Cars(List.of(pobi, woni, jun));
+        List<Car> cars1 = new java.util.ArrayList<>();
+        cars1.add(pobi);
+        cars1.add(woni);
+        participants1 = new Cars(cars1);
+
+        List<Car> cars2 = new java.util.ArrayList<>();
+        cars2.add(pobi);
+        cars2.add(woni);
+        cars2.add(jun);
+        participants2 = new Cars(cars2);
     }
 
     @Test
