@@ -9,8 +9,8 @@ public class ConsoleInputView {
         return Console.readLine();
     }
 
-    public int readRaceRound() {
-        String round = Console.readLine();
-        return IntParser.parse(round);
+    public int readMaxRound() {
+        String maxRound = Console.readLine();
+        return IntParser.parse(maxRound);
     }
 }

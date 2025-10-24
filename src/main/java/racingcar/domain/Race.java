@@ -5,12 +5,12 @@ public class Race {
     private static final int MINIMUM_RACE_ROUND = 1;
 
     private final Cars participants;
-    private final int round;
+    private final int maxRound;
 
-    public Race(Cars participants, int round) {
-        validateRound(round);
+    public Race(Cars participants, int maxRound) {
+        validateRound(maxRound);
         this.participants = participants;
-        this.round = round;
+        this.maxRound = maxRound;
     }
 
     private void validateRound(int round) {

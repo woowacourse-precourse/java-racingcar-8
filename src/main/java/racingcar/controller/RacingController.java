@@ -4,7 +4,6 @@ import java.util.List;
 import racingcar.domain.Car;
 import racingcar.domain.CarNameDelimiter;
 import racingcar.domain.Cars;
-import racingcar.domain.Race;
 import racingcar.view.input.ConsoleInputView;
 import racingcar.view.output.ConsoleOutputView;
 
@@ -29,10 +28,9 @@ public class RacingController {
         List<String> nameList = parseParticipantNames(names);
         Cars participants = generateParticipants(nameList);
 
-        int round = readRaceRound();
+        int maxRound = readMaxRound();
 
-        Race race = new Race(participants, round);
-        startRace(race);
+        startRace(participants, maxRound);
 
         Cars winner = determineWinner(participants);
 
@@ -55,14 +53,13 @@ public class RacingController {
         return new Cars(participants);
     }
 
-    private int readRaceRound() {
-        outputView.printEnterRaceRound();
-        return inputView.readRaceRound();
+    private int readMaxRound() {
+        outputView.printEnterMaxRound();
+        return inputView.readMaxRound();
     }
 
-    private void startRace(Race race) {
+    private void startRace(Cars participants, int maxRound) {
         outputView.printExecutionResult();
-        race.start();
     }
 
     private Cars determineWinner(Cars participants) {
