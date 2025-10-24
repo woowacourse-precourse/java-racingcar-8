@@ -37,15 +37,20 @@ class CarsTest {
 
     @Test
     void 우승자_찾기_단독_우승() {
-        List<String> carNames = Arrays.asList("pobi", "woni", "jun");
         MoveStrategy moveStrategy = new FixedMoveStrategy(true);
-        Cars cars = new Cars(carNames, moveStrategy);
+        Car car1 = new Car("pobi", moveStrategy);
+        car1 = car1.move().move().move(); // 3번 이동
 
-        cars.moveAll();
-        cars.moveAll();
-        cars.getCars().get(0).move(); // pobi 한 번 더 이동
+        Car car2 = new Car("woni", moveStrategy);
+        car2 = car2.move().move(); // 2번 이동
 
-        List<String> winners = cars.findWinners();
+        Car car3 = new Car("jun", moveStrategy);
+        car3 = car3.move(); // 1번 이동
+
+        Cars cars = new Cars(List.of(car1, car2, car3));
+        RacingResult racingResult = new RacingResult();
+        List<String> winners = racingResult.findWinners(cars);
+
         assertThat(winners).hasSize(1);
         assertThat(winners).containsExactly("pobi");
     }

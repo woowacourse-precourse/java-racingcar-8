@@ -5,14 +5,15 @@ import java.util.List;
 
 public class RacingResult {
 
-    public List<String> findWinners(List<Car> cars) {
-        int maxPosition = findMaxPosition(cars);
-        return getWinnerNames(cars, maxPosition);
+    public List<String> findWinners(Cars cars) {
+        List<Car> carList = cars.getCars();
+        int maxPosition = findMaxPosition(carList);
+        return getWinnerNames(carList, maxPosition);
     }
 
-    private int findMaxPosition(List<Car> cars) {
+    private int findMaxPosition(List<Car> carList) {
         int maxPosition = 0;
-        for (Car car : cars) {
+        for (Car car : carList) {
             if (car.getPosition() > maxPosition) {
                 maxPosition = car.getPosition();
             }
@@ -20,9 +21,9 @@ public class RacingResult {
         return maxPosition;
     }
 
-    private List<String> getWinnerNames(List<Car> cars, int maxPosition) {
+    private List<String> getWinnerNames(List<Car> carList, int maxPosition) {
         List<String> winners = new ArrayList<>();
-        for (Car car : cars) {
+        for (Car car : carList) {
             if (car.getPosition() == maxPosition) {
                 winners.add(car.getName());
             }

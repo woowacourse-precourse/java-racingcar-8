@@ -28,11 +28,11 @@ class OutputViewTest {
 
         MoveStrategy moveStrategy = new FixedMoveStrategy(true);
         Car car1 = new Car("pobi", moveStrategy);
-        car1.move();
-        car1.move();
+        car1 = car1.move();
+        car1 = car1.move();
 
         Car car2 = new Car("woni", moveStrategy);
-        car2.move();
+        car2 = car2.move();
 
         OutputView outputView = new OutputView();
         outputView.printRoundResult(List.of(car1, car2));

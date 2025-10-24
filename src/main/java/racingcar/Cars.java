@@ -13,6 +13,11 @@ public class Cars {
         this.cars = createCars(carNames, moveStrategy);
     }
 
+    // 테스트를 위한 생성자 (이미 만들어진 Car 객체들로 Cars 생성)
+    Cars(List<Car> cars) {
+        this.cars = new ArrayList<>(cars);
+    }
+
     private void validateDuplicateNames(List<String> names) {
         Set<String> uniqueNames = new HashSet<>(names);
         if (uniqueNames.size() != names.size()) {
@@ -29,8 +34,8 @@ public class Cars {
     }
 
     public void moveAll() {
-        for (Car car : cars) {
-            car.tryMove();
+        for (int i = 0; i < cars.size(); i++) {
+            cars.set(i, cars.get(i).tryMove());
         }
     }
 

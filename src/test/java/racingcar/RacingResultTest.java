@@ -11,16 +11,17 @@ class RacingResultTest {
     void 단독_우승자_찾기() {
         MoveStrategy moveStrategy = new FixedMoveStrategy(true);
         Car car1 = new Car("pobi", moveStrategy);
-        car1.move();
-        car1.move();
+        car1 = car1.move();
+        car1 = car1.move();
 
         Car car2 = new Car("woni", moveStrategy);
-        car2.move();
+        car2 = car2.move();
 
         Car car3 = new Car("jun", moveStrategy);
 
+        Cars cars = new Cars(List.of(car1, car2, car3));
         RacingResult racingResult = new RacingResult();
-        List<String> winners = racingResult.findWinners(List.of(car1, car2, car3));
+        List<String> winners = racingResult.findWinners(cars);
 
         assertThat(winners).hasSize(1);
         assertThat(winners).contains("pobi");
@@ -30,18 +31,19 @@ class RacingResultTest {
     void 공동_우승자_찾기() {
         MoveStrategy moveStrategy = new FixedMoveStrategy(true);
         Car car1 = new Car("pobi", moveStrategy);
-        car1.move();
-        car1.move();
+        car1 = car1.move();
+        car1 = car1.move();
 
         Car car2 = new Car("woni", moveStrategy);
-        car2.move();
-        car2.move();
+        car2 = car2.move();
+        car2 = car2.move();
 
         Car car3 = new Car("jun", moveStrategy);
-        car3.move();
+        car3 = car3.move();
 
+        Cars cars = new Cars(List.of(car1, car2, car3));
         RacingResult racingResult = new RacingResult();
-        List<String> winners = racingResult.findWinners(List.of(car1, car2, car3));
+        List<String> winners = racingResult.findWinners(cars);
 
         assertThat(winners).hasSize(2);
         assertThat(winners).contains("pobi", "woni");
@@ -54,8 +56,9 @@ class RacingResultTest {
         Car car2 = new Car("woni", moveStrategy);
         Car car3 = new Car("jun", moveStrategy);
 
+        Cars cars = new Cars(List.of(car1, car2, car3));
         RacingResult racingResult = new RacingResult();
-        List<String> winners = racingResult.findWinners(List.of(car1, car2, car3));
+        List<String> winners = racingResult.findWinners(cars);
 
         assertThat(winners).hasSize(3);
         assertThat(winners).contains("pobi", "woni", "jun");
@@ -65,10 +68,11 @@ class RacingResultTest {
     void 한_대의_자동차만_있는_경우() {
         MoveStrategy moveStrategy = new FixedMoveStrategy(true);
         Car car = new Car("pobi", moveStrategy);
-        car.move();
+        car = car.move();
 
+        Cars cars = new Cars(List.of(car));
         RacingResult racingResult = new RacingResult();
-        List<String> winners = racingResult.findWinners(List.of(car));
+        List<String> winners = racingResult.findWinners(cars);
 
         assertThat(winners).hasSize(1);
         assertThat(winners).contains("pobi");

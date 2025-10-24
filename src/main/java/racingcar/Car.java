@@ -6,13 +6,17 @@ public class Car {
 
     private final String name;
     private final MoveStrategy moveStrategy;
-    private int position;
+    private final int position;
 
     public Car(String name, MoveStrategy moveStrategy) {
+        this(name, moveStrategy, 0);
+    }
+
+    private Car(String name, MoveStrategy moveStrategy, int position) {
         validateName(name);
         this.name = name;
         this.moveStrategy = moveStrategy;
-        this.position = 0;
+        this.position = position;
     }
 
     private void validateName(String name) {
@@ -34,13 +38,14 @@ public class Car {
         return position;
     }
 
-    public void move() {
-        position++;
+    public Car move() {
+        return new Car(name, moveStrategy, position + 1);
     }
 
-    public void tryMove() {
+    public Car tryMove() {
         if (moveStrategy.shouldMove()) {
-            move();
+            return move();
         }
+        return this;
     }
 }

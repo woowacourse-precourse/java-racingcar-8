@@ -47,7 +47,7 @@ class CarTest {
     void 자동차_이동() {
         MoveStrategy moveStrategy = new FixedMoveStrategy(true);
         Car car = new Car("pobi", moveStrategy);
-        car.move();
+        car = car.move();
 
         assertThat(car.getPosition()).isEqualTo(1);
     }
@@ -68,7 +68,7 @@ class CarTest {
 
         // tryMove()를 여러 번 호출하면 최소 한 번은 움직일 가능성이 높음
         for (int i = 0; i < 100; i++) {
-            car.tryMove();
+            car = car.tryMove();
         }
 
         // 100번 시도 후 위치가 0 이상이어야 함 (확률적으로 거의 확실)
@@ -80,9 +80,9 @@ class CarTest {
         MoveStrategy moveStrategy = new FixedMoveStrategy(true);
         Car car = new Car("pobi", moveStrategy);
 
-        car.tryMove();
-        car.tryMove();
-        car.tryMove();
+        car = car.tryMove();
+        car = car.tryMove();
+        car = car.tryMove();
 
         assertThat(car.getPosition()).isEqualTo(3);
     }
@@ -92,9 +92,9 @@ class CarTest {
         MoveStrategy moveStrategy = new FixedMoveStrategy(false);
         Car car = new Car("pobi", moveStrategy);
 
-        car.tryMove();
-        car.tryMove();
-        car.tryMove();
+        car = car.tryMove();
+        car = car.tryMove();
+        car = car.tryMove();
 
         assertThat(car.getPosition()).isEqualTo(0);
     }
