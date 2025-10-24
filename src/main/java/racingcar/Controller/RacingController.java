@@ -1,9 +1,6 @@
 package racingcar.Controller;
 
-import racingcar.Model.Car;
-import racingcar.Model.Cars;
-import racingcar.Model.MovePolicy;
-import racingcar.Model.RandomMove;
+import racingcar.Model.*;
 import racingcar.View.InputView;
 import racingcar.View.OutputView;
 
@@ -12,16 +9,16 @@ import java.util.List;
 public class RacingController {
 
     private final InputView inputView;
-    private final OutputView outputView;
+    private final OutputView outputView = new OutputView();
 
     private final RandomMove randomMove = new RandomMove();
     private final MovePolicy movePolicy = new MovePolicy();
+    private RaceResult raceResult;
 
     private Cars cars;
 
-    public RacingController(InputView inputView, OutputView outputView){
+    public RacingController(InputView inputView){
         this.inputView = inputView;
-        this.outputView = outputView;
     }
 
     public void getInfo(){
@@ -33,6 +30,7 @@ public class RacingController {
 
         List<Car> carList = cars.getCarList();
 
+        System.out.println("\n" + "실행 결과");
         for (int i=0; i< inputView.getNumberOfTrials(); i++){
             for (Car car : carList){
                 int randomNumber = randomMove.pickNumber();
@@ -44,6 +42,11 @@ public class RacingController {
             outputView.printResultByOrder(carList);
 
         }
+
+        raceResult = new RaceResult(inputView);
+        raceResult.setWinner(cars);
+
+        outputView.printResult(raceResult);
 
     }
 

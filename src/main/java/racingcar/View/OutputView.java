@@ -1,6 +1,8 @@
 package racingcar.View;
 
 import racingcar.Model.Car;
+import racingcar.Model.Cars;
+import racingcar.Model.RaceResult;
 
 import java.util.List;
 
@@ -8,6 +10,7 @@ public class OutputView {
 
     // 차수별 실행 결과.
     public void printResultByOrder(List<Car> carList){
+
         for (Car car : carList){
             System.out.print(car.getName() + " : ");
             for (int i=0; i<car.getScore(); i++){
@@ -18,9 +21,10 @@ public class OutputView {
         System.out.println();
     }
 
-    public void printResult(){
+    public void printResult(RaceResult raceResult){
 
-        System.out.println("\n" + "실행 결과");
+        System.out.print("최종 우승자 : ");
+        System.out.println(raceResult.getWinnerList());
 
     }
 
