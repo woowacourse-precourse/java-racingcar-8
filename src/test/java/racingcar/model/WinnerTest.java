@@ -23,6 +23,27 @@ public class WinnerTest {
         Winner w = new Winner(cars);
 
         assertThat(w.decide()).isEqualTo("woni");
+    }
 
+    @Test
+    @DisplayName("공동 우승자 결정하기")
+    public void chooseManyWinner() {
+        List<Car> cars = new ArrayList<>();
+        Car a = new Car("pobi");
+        Car b = new Car("woni");
+        Car c = new Car("jun");
+        a.moveOrPause(3);
+        b.moveOrPause(4);
+        c.moveOrPause(4);
+
+        cars.add(a);
+        cars.add(b);
+        cars.add(c);
+        Winner w = new Winner(cars);
+
+        List<String> winners = w.decide();
+
+        assertThat(winners).hasSize(2);
+        assertThat(winners).containsExactlyInAnyOrder("woni", "jun");
     }
 }
