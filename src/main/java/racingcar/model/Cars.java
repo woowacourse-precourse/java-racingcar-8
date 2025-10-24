@@ -22,4 +22,8 @@ public class Cars {
 
         return result;
     }
+
+    public void move() {
+        value.forEach(Car::judgeMove);
+    }
 }

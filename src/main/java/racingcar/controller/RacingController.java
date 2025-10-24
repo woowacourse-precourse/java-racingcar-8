@@ -13,8 +13,16 @@ public class RacingController {
 
     public void startRacing() {
         final String carNames = inputView.inputCarNames();
-        Cars cars = new Cars(carNames);
+        final Cars cars = new Cars(carNames);
 
         final long racingFrequency = inputView.inputRacingFrequency();
+
+        moveRandomCars(cars, racingFrequency);
+    }
+
+    private void moveRandomCars(final Cars cars, final long racingFrequency) {
+        for (int i = 0; i < racingFrequency; i++){
+            cars.move();
+        }
     }
 }
