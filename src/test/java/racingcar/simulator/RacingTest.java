@@ -9,7 +9,8 @@ import org.junit.jupiter.api.Test;
 public class RacingTest {
     @Test
     void 레이싱_테스트(){
-        List<Integer> moved = Racing.race(5, 3);
+        Racing racing = new Racing();
+        List<Integer> moved = racing.race(5, 3);
         assertEquals(3, moved.size());
         for (int move : moved) {
             assertTrue(move >= 0 && move <= 5);
