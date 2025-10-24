@@ -10,8 +10,8 @@ public class Cars {
         this.cars = cars;
     }
 
-    public void tryToMove() {
-        cars.forEach(Car::move);
+    public void tryToMoveForEach() {
+        cars.forEach(Car::tryToMove);
     }
 
     @Override
