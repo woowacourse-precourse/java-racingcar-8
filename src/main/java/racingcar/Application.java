@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import racingcar.domain.RacingCarGame;
+import racingcar.exception.ErrorMessage;
 
 public class Application {
     public static void main(String[] args) {
@@ -32,14 +33,14 @@ public class Application {
 
     private static void validateCarNameLength(String name) {
         if (name.isEmpty() || name.length() > 5) {
-            throw new IllegalArgumentException("[ERROR] 자동차 이름은 1~5자여야 합니다. (입력한 자동차 이름: " + name + ")");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_LENGTH.getMessage());
         }
     }
 
     private static void validateDuplicateNames(List<String> carNames) {
         Set<String> checkedNames = new HashSet<>(carNames);
         if (checkedNames.size() != carNames.size()) {
-            throw new IllegalArgumentException("[ERROR] 중복된 자동차 이름이 존재합니다.");
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_CAR_NAME.getMessage());
         }
     }
 }
