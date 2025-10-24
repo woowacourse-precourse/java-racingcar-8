@@ -10,6 +10,10 @@ public class Cars {
         this.cars = cars;
     }
 
+    public void tryToMove() {
+        cars.forEach(Car::move);
+    }
+
     @Override
     public String toString() {
         return "";

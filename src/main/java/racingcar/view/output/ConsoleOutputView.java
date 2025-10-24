@@ -1,6 +1,7 @@
 package racingcar.view.output;
 
 import racingcar.domain.CarNameDelimiter;
+import racingcar.domain.Cars;
 
 public class ConsoleOutputView {
 
@@ -14,5 +15,9 @@ public class ConsoleOutputView {
 
     public void printExecutionResult() {
         System.out.println("실행 결과");
+    }
+
+    public void printRoundResult(Cars participants) {
+        System.out.println(participants);
     }
 }

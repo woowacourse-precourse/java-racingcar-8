@@ -60,6 +60,10 @@ public class RacingController {
 
     private void startRace(Cars participants, int maxRound) {
         outputView.printExecutionResult();
+        for (int round = 0; round < maxRound; round++) {
+            participants.tryToMove();
+            outputView.printRoundResult(participants);
+        }
     }
 
     private Cars determineWinner(Cars participants) {

@@ -9,4 +9,12 @@ public class Car {
         this.name = name;
         this.distance = 0;
     }
+
+    public void move() {
+    }
+
+    @Override
+    public String toString() {
+        return "";
+    }
 }
