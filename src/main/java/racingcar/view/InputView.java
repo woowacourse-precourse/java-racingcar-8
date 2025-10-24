@@ -12,7 +12,10 @@ public class InputView {
 
     public long inputRacingFrequency() {
         System.out.println("시도할 횟수는 몇 회인가요?");
+        final long racingFrequency = Long.parseLong(Console.readLine());
 
-        return Long.parseLong(Console.readLine());
+        System.out.println();
+
+        return racingFrequency;
     }
 }
