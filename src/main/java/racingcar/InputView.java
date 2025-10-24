@@ -7,14 +7,14 @@ import java.util.regex.Pattern;
 
 public class InputView {
 
-    public static void inputCar() {
+    public static List<Car> inputCar() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        List<Car> cars = carNameParser(readLine());
+        return carNameParser(readLine());
     }
 
-    public static void inputNumber() {
+    public static int inputNumber() {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int number = numberParser(readLine());
+        return numberParser(readLine());
     }
 
     public static List<Car> carNameParser(String input) {
