@@ -12,6 +12,8 @@ public class Application {
     public static void main(String[] args) {
         cars = getCars();
         int roundCount = getRoundCount();
+
+        System.out.println("실행 결과");
         game(roundCount);
     }
 
