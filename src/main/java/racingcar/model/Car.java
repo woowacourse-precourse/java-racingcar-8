@@ -13,11 +13,8 @@ public class Car {
     }
 
     private void validate(String name) {
-        if (name.length() > 5) {
-            throw new IllegalArgumentException("이름은 다섯자까지");
-        }
-        if (name.isEmpty()) {
-            throw new IllegalArgumentException("이름은 공백불가");
+        if (name.length() > 5 || name.isEmpty()) {
+            throw new IllegalArgumentException("이름은 1~5자까지");
         }
     }
 

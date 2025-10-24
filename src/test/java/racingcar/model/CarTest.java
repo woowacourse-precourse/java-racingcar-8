@@ -22,7 +22,7 @@ public class CarTest {
     void nameMoreThan5() {
         assertThatThrownBy(() -> new Car("pobiss"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("이름은 다섯자까지");
+                .hasMessage("이름은 1~5자까지");
     }
 
     @Test
@@ -30,6 +30,6 @@ public class CarTest {
     void validName() {
         assertThatThrownBy(() -> new Car(""))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("이름은 공백불가");
+                .hasMessage("이름은 1~5자까지");
     }
 }
