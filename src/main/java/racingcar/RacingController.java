@@ -18,6 +18,7 @@ public class RacingController {
 
     private List<Car> createCars() {
         List<String> parsedCarNames = Parser.parseCarNames(readCarNames());
+        Validator.validateCarNameLength(parsedCarNames);
         return createCarList(parsedCarNames);
     }
 
