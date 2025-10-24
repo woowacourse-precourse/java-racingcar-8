@@ -31,4 +31,8 @@ public class InputValidator {
     public String getValue() {
         return value;
     }
+
+    public int asInt() {
+        return Integer.parseInt(value);
+    }
 }
