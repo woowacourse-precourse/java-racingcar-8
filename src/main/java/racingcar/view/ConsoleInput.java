@@ -22,11 +22,12 @@ public class ConsoleInput {
     }
 
     public int inputCount() {
-        String count = Console.readLine();
-        if (count.isEmpty()) {
+        String line = Console.readLine();
+        if (line.isEmpty()) {
             throw new IllegalArgumentException(INVALID_MOVE_COUNT);
         }
-        if (count.charAt(0) == '-') {
+        String count = line.trim();
+        if (count.startsWith("-")) {
             throw new IllegalArgumentException(INVALID_NEGATIVE_COUNT);
         }
         try {
