@@ -14,11 +14,15 @@ public class RacingCarManager {
     private RacingCarManager(List<RacingCar> racingCars) {
         validateIsDuplicated(racingCars);
         validateSize(racingCars);
-        this.racingCars = racingCars;
+        this.racingCars = racingCars.stream()
+                .map(car -> RacingCar.from(
+                        car.showCarName().toString(),
+                        car.showMoveDistance()))
+                .toList();
     }
 
     public static RacingCarManager from(List<RacingCar> racingCars) {
-        return new RacingCarManager(List.copyOf(racingCars));
+        return new RacingCarManager(racingCars);
     }
 
     public void moveCars(MoveStrategy strategy) {
