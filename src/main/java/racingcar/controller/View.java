@@ -26,9 +26,7 @@ public class View {
     public void printResult(String gameHistory){
         printMessage(Message.PRINT_RESULT_START);
         printMessage(gameHistory);
-//        printMessage(String.format(Message.PRINT_FINAL_WINNER));
     }
-
 
     public void printMessage(String message){
         System.out.println(message);

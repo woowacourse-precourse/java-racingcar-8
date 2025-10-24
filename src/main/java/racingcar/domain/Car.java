@@ -18,8 +18,8 @@ public class Car {
 
     // 현재 위치 갱신
     public void updatePosition(Integer number){
-        if (number>=4){
-            position+=1;
+        if (number >= 4){
+            position += 1;
         }
     }
 

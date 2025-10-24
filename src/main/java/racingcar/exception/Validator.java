@@ -17,15 +17,15 @@ public class Validator {
 
     // 빈 문자열 검사
     public static void validateNotEmpty(String inputMessage){
-            if (inputMessage==null || inputMessage.isEmpty()){
+            if (inputMessage == null || inputMessage.isEmpty()){
                 throw new IllegalArgumentException(ErrorMessage.INPUT_NULL_ERROR.getMessage());
             }
     }
 
     // ,로 시작 안하는지 검증
     public static void validateNotStartByComma(String inputMessage){
-        Pattern pattern=Pattern.compile("^,");
-        Matcher matcher= pattern.matcher(inputMessage);
+        Pattern pattern = Pattern.compile("^,");
+        Matcher matcher = pattern.matcher(inputMessage);
         if (matcher.find()){
             throw new IllegalArgumentException(ErrorMessage.INVALID_START_CHAR.getMessage());
         }
@@ -33,8 +33,8 @@ public class Validator {
 
     // ,로 안 끝나는지 검증
     public static void validateNotEndByComma(String inputMessage){
-        Pattern pattern=Pattern.compile(",$");
-        Matcher matcher= pattern.matcher(inputMessage);
+        Pattern pattern = Pattern.compile(",$");
+        Matcher matcher = pattern.matcher(inputMessage);
         if (matcher.find()){
             throw new IllegalArgumentException(ErrorMessage.INVALID_END_CHAR.getMessage());
         }
@@ -51,15 +51,15 @@ public class Validator {
 
     // 같은 자동차 이름은 입력할 수 없다.
     public static void validateCarNameIsUnique(List<String> carNameList){
-        Set<String> carNameSet=new HashSet<>(carNameList);
-        if (carNameSet.size()!=carNameList.size()){
+        Set<String> carNameSet = new HashSet<>(carNameList);
+        if (carNameSet.size() != carNameList.size()){
             throw new IllegalArgumentException(ErrorMessage.NOT_UNIQUE_CAR_NAME.getMessage());
         }
     }
 
     // 자동차 이름은 5자 이하만 가능합니다.
     public static void validateLengthOfName(String carName){
-        if (carName.length()>5){
+        if (carName.length() > 5){
             throw new IllegalArgumentException(ErrorMessage.TOO_LONG_CAR_NAME.getMessage());
         }
     }
@@ -70,7 +70,4 @@ public class Validator {
             throw new IllegalArgumentException(ErrorMessage.NOT_BLANK_CAR_NAME.getMessage());
         }
     }
-
-
-
 }
