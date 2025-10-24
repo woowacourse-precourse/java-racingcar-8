@@ -14,4 +14,9 @@ public class RacePrinter {
         }
         System.out.println();
     }
+
+    // 최종 우승자 출력
+    public void printWinners(List<String> winners) {
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
+    }
 }
