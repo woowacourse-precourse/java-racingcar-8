@@ -7,13 +7,25 @@ import racingcar.model.RacingRequest;
 import racingcar.model.RacingResponse;
 import racingcar.model.Validator;
 import racingcar.service.RacingService;
+import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 public class RacingController {
     private RacingService racingService;
+    private InputView inputView;
+    private OutputView outputView;
 
     // 생성자
     private RacingController(RacingService racingService) {
         this.racingService = racingService;
+    }
+
+    public RacingController(InputView inputView, OutputView outputView) {
+        this.inputView = inputView;
+        this.outputView = outputView;
+
+        RacingRequest request = inputView.getRacingRequest();
+        this.racingService = RacingService.requestOf(request);
     }
 
     // 정적 팩토리
@@ -25,11 +37,13 @@ public class RacingController {
     }
 
     // Racing 시작
-    public RacingResponse processRacing() {
+    public void processRacing() {
         racingService.playRacingGame();
 
         List<Racing> racingContainer = racingService.getRacingContainer();
         List<String> winnerNames = racingService.getWinnerNames();
-        return new RacingResponse(racingContainer, winnerNames);
+        RacingResponse response =  new RacingResponse(racingContainer, winnerNames);
+
+        outputView.result(response);
     }
 }
