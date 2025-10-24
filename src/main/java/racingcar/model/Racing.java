@@ -6,13 +6,15 @@ import java.util.List;
 
 public class Racing {
 
+    private final static String NOT_POSITIVE_INTEGER_MESSAGE = "라운드 수가 양의 정수가 아닙니다.";
+    private final static String NAME_DELIMITER = ",";
+
     private final List<Car> cars;
     private final int roundCount;
-    private final static String NAME_DELIMITER = ",";
 
     public Racing(List<Car> cars, int roundCount) {
         this.cars = cars;
-        this.roundCount = roundCount;
+        this.roundCount = validateRoundCount(roundCount);
     }
 
     public List<Car> getCars() {
@@ -52,12 +54,18 @@ public class Racing {
                 .orElse(0);
     }
 
-    public static Racing fromInput(String names, String round) {
+    private int validateRoundCount(int roundCount) {
+        if (roundCount < 1) {
+            throw new IllegalArgumentException(NOT_POSITIVE_INTEGER_MESSAGE);
+        }
+        return roundCount;
+    }
+
+    public static Racing fromInput(String names, int round) {
         List<Car> cars = Arrays.stream(names.split(NAME_DELIMITER))
                 .map(name -> new Car(name.trim(), 0))
                 .toList();
-        int roundCount = Integer.parseInt(round.trim());
 
-        return new Racing(cars, roundCount);
+        return new Racing(cars, round);
     }
 }
