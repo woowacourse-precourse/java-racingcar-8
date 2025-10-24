@@ -8,30 +8,30 @@ import java.util.Set;
 public class CarRepository {
 
 
-    Map<String, Integer> cars = new HashMap<>();
+    Map<String, Integer> carDistances = new HashMap<>();
 
 
     public void save(String name) {
-        cars.put(name, cars.getOrDefault(name, 0) + 1);
+        carDistances.put(name, carDistances.getOrDefault(name, 0) + 1);
     }
 
     public int findDistanceByName(String name) {
-        return cars.get(name);
+        return carDistances.get(name);
     }
 
 
     public Set<String> findAllName() {
-        return cars.keySet();
+        return carDistances.keySet();
     }
 
     public void init(String name) {
-        cars.put(name, 0);
+        carDistances.put(name, 0);
     }
 
 
     public int findMaxValue() {
 
-        int maxValue = cars.values().stream()
+        int maxValue = carDistances.values().stream()
                 .mapToInt(i -> i)
                 .max()
                 .getAsInt();
@@ -43,7 +43,7 @@ public class CarRepository {
 
         int maxValue = findMaxValue();
 
-        return cars.entrySet()
+        return carDistances.entrySet()
                 .stream()
                 .filter(i -> i.getValue() == maxValue)
                 .map(i -> i.getKey())
