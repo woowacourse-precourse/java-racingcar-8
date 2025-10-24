@@ -13,18 +13,25 @@ public class OutputView {
 
         for (Car car : carList){
             System.out.print(car.getName() + " : ");
-            for (int i=0; i<car.getScore(); i++){
-                System.out.print("-");
-            }
+            printBar(car);
             System.out.println();
         }
         System.out.println();
+
     }
 
     public void printResult(RaceResult raceResult){
 
         System.out.print("최종 우승자 : ");
         System.out.println(raceResult.getWinnerList());
+
+    }
+
+    public void printBar(Car car){
+
+        for (int i=0; i<car.getScore(); i++){
+            System.out.print("-");
+        }
 
     }
 
