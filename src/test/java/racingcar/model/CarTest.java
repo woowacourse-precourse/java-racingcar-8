@@ -37,8 +37,8 @@ public class CarTest {
     @DisplayName("4 이상 일때의 자동차 전진")
     void moveForward() {
         Car a = new Car("pobi");
-        NumberGenerator fakeNumber= new FakeNumber();
-        a.moveOrPause(fakeNumber);
+        NumberGenerator fakeNumber = new FakeNumber();
+        a.moveOrPause(fakeNumber.pickNumber());
         assertThat(a.getDistance()).isEqualTo("-");
     }
 }
