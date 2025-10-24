@@ -14,5 +14,7 @@ public class Application {
         for(int i=0;i< carsLength;i++){
             cars[i] = new Car(carsName[i]);
         }
+
+        System.out.println("시도할 횟수는 몇 회인가요?");
     }
 }
