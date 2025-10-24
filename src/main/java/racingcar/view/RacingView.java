@@ -2,9 +2,9 @@ package racingcar.view;
 
 public class RacingView {
     InputView input = new InputView();
-    OutputView outputView = new OutputView();
+    OutputView output = new OutputView();
 
     public InputView getInput() { return this.input; }
 
-    public OutputView getOutputView() { return outputView; }
+    public OutputView getOutput() { return output; }
 }
