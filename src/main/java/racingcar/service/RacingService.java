@@ -11,6 +11,7 @@ import racingcar.view.OutputView;
 
 public class RacingService {
     private final Racing racing;
+    private List<Racing> racingContainer;
 
     private RacingService(Racing racing) {
         this.racing = racing;
@@ -39,6 +40,8 @@ public class RacingService {
         }
 
         OutputView.resultProcess(cars);
+
+        racingContainer.add(racing.selfClone());
 
         racing.completeTurn();
     }
