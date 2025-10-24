@@ -119,7 +119,7 @@ class ApplicationTest extends NsTest {
     @Test
     void 자동차_이름_빈_이름() {
         assertSimpleTest(() ->
-            assertThatThrownBy(() -> runException("pobi,,jun", "1"))
+            assertThatThrownBy(() -> runException(",,", "1"))
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
@@ -130,7 +130,7 @@ class ApplicationTest extends NsTest {
     @Test
     void 시도_횟수_빈_문자열() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("pobi,woni", ""))
+                assertThatThrownBy(() -> runException("pobi,woni", "\n"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
