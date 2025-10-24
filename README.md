@@ -14,6 +14,11 @@
 - "시도할 횟수는 몇 회인가요?" 문구 출력
 - 시도할 횟수(숫자) 입력받기
 
+  1-1. **예외처리**
+    - 자동차 이름이 5자를 초과할 경우 `IllegalArgumentException` 발생
+    - 시도할 횟수가 숫자가 아닐 경우 `IllegalArgumentException` 발생
+    - 그 외 사용자의 잘못된 입력값에 대해 `IllegalArgumentException` 발생 후 애플리케이션 종료
+
 2. **핵심 로직 (Domain)**
 
 - 입력받은 이름으로 Car 객체 목록 생성
@@ -30,13 +35,7 @@
 - 각 라운드(차수)별 실행 결과 출력 (예: pobi : --)
 - 최종 우승자(들) 출력 (예: 최종 우승자 : pobi 또는 최종 우승자 : pobi, jun)
 
-4. **예외 처리**
-
-- 자동차 이름이 5자를 초과할 경우 `IllegalArgumentException` 발생
-- 시도할 횟수가 숫자가 아닐 경우 `IllegalArgumentException` 발생
-- 그 외 사용자의 잘못된 입력값에 대해 `IllegalArgumentException` 발생 후 애플리케이션 종료
-
-5. **전체 흐름 제어 (Controller)**
+4. **전체 흐름 제어 (Controller)**
 
 - `Application`의 `main` 메서드에서 `GameController`를 실행
 - 입력 -> (라운드 반복) -> 최종 결과 출력의 흐름을 제어
