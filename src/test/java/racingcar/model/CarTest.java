@@ -18,10 +18,18 @@ public class CarTest {
     }
 
     @Test
-    @DisplayName("자동차 이름 예외 처리")
-    void validName() {
+    @DisplayName("초과된 자동차 이름 예외 처리")
+    void nameMoreThan5() {
         assertThatThrownBy(() -> new Car("pobiss"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("이름은 다섯자까지");
+    }
+
+    @Test
+    @DisplayName("공백인 자동차 이름 예외 처리")
+    void validName() {
+        assertThatThrownBy(() -> new Car(""))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("이름은 공백불가");
     }
 }
