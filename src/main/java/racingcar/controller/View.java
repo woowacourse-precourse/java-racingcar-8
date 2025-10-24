@@ -23,10 +23,10 @@ public class View {
         return Integer.parseInt(inputTryNumber);
     }
 
-    public void printResult(String gameHistory,String finalWinner){
+    public void printResult(String gameHistory){
         printMessage(Message.PRINT_RESULT_START);
         printMessage(gameHistory);
-        printMessage(String.format(Message.PRINT_FINAL_WINNER,finalWinner));
+//        printMessage(String.format(Message.PRINT_FINAL_WINNER));
     }
 
 

@@ -19,8 +19,7 @@ public class RacingController {
         List<String> carNameList=splitCarName(carNameString);
         Integer tryNumber=view.requestTryNumber();
         String gameHistory=racingService.getGameHistory(carNameList,tryNumber);
-        String finalWinner=racingService.getWinners();
-        view.printResult(gameHistory,finalWinner);
+        view.printResult(gameHistory);
     }
 
     public List<String> splitCarName(String carNameString){

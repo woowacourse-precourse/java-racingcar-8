@@ -18,11 +18,19 @@ public class Car {
 
     // 현재 위치 갱신
     public void updatePosition(Integer number){
-        position+=number;
+        if (number>=4){
+            position+=1;
+        }
     }
 
     // 현재 위치 반환
     public Integer getCarPosition(){
         return position;
     }
+
+    // 자동차 이름 반환
+    public String getCarName(){
+        return carName;
+    }
+
 }
