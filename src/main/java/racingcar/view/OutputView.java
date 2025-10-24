@@ -3,6 +3,7 @@ package racingcar.view;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 import racingcar.model.Car;
+import racingcar.model.Racing;
 import racingcar.model.RacingResponse;
 
 public class OutputView {
@@ -12,6 +13,14 @@ public class OutputView {
 
     public static void resultHeader() {
         System.out.println("실행 결과");
+    }
+
+    public static void result(RacingResponse response) {
+        resultHeader();
+        List<Racing> racings = response.racingContainer();
+
+        racings.forEach((racing -> resultProcess(racing.getCars())));
+        winner(response);
     }
 
     public static void resultProcess(List<Car> cars) {
