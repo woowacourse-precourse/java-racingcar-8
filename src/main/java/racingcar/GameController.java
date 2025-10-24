@@ -9,6 +9,11 @@ public class GameController {
     private final int attemptCount;
 
     public GameController(Cars cars, int attemptCount) {
+
+        if (attemptCount <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 1이상이어야 합니다.");
+        }
+
         this.cars = cars;
         this.attemptCount = attemptCount;
     }

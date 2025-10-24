@@ -7,6 +7,7 @@ import java.util.List;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
 class GameControllerTest extends NsTest {
@@ -47,6 +48,17 @@ class GameControllerTest extends NsTest {
                 MOVING_FORWARD, STOP,
                 MOVING_FORWARD, STOP
         );
+    }
+
+    @Test
+    void 시도_횟수가_0_이하면_예외_발생() {
+        Cars cars = new Cars("pobi,woni");
+
+        assertThatThrownBy(() -> new GameController(cars, 0))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThatThrownBy(() -> new GameController(cars, -1))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Override
