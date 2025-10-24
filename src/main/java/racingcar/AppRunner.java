@@ -8,12 +8,14 @@ import racingcar.parser.NameParser;
 import racingcar.simulator.Racing;
 import racingcar.validate.NameValidate;
 import racingcar.validate.NumberValidate;
+import racingcar.view.OutputView;
 import racingcar.view.Prompt;
 
 public class AppRunner {
     private final Input input;
     private final Output output;
     private final Racing racing;
+
     public AppRunner(Input input, Output output, Racing racing) {
         this.input = input;
         this.output = output;
@@ -30,9 +32,6 @@ public class AppRunner {
         int round = NumberValidate.count(input.readLine());
 
         racing.race(racingCars, round);
-
-
-
     }
 
 }

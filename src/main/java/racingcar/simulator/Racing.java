@@ -4,29 +4,27 @@ import racingcar.domain.Car;
 import racingcar.domain.MoveStrategy;
 import racingcar.domain.RacingCars;
 import racingcar.domain.RandomMoveStrategy;
+import racingcar.io.ConsoleOutput;
+import racingcar.io.Output;
+import racingcar.view.OutputView;
 
 public class Racing {
     private final MoveStrategy strategy;
+    private final OutputView outputView;
+    private final Output output;
 
-    public Racing() {
-        this.strategy = new RandomMoveStrategy();
+    public Racing(MoveStrategy strategy, OutputView outputView, Output output) {
+        this.strategy = strategy;
+        this.outputView = outputView;
+        this.output = output;
     }
 
     public void race(RacingCars cars, int count) {
+        output.println(outputView.startMessage());
         for (int round = 1; round <= count; round++) {
             cars.moveAll(strategy);
-            printRoundResult(cars, round);
+            output.println(outputView.roundResult(cars));
         }
-    }
-
-    private static void printRoundResult(RacingCars racingCars, int round) {
-        for (Car car : racingCars.getCars()) {
-            System.out.println(car.getName() + " : " + repeatDash(car.getPosition()));
-        }
-        System.out.println();
-    }
-
-    private static String repeatDash(int position) {
-        return "-".repeat(position);
+        output.println(outputView.winners(cars.findWinners()));
     }
 }
