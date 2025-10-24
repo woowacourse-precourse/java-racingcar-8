@@ -3,7 +3,7 @@ package racingcar.util;
 import java.util.List;
 import racingcar.domain.Car;
 
-public class RacingCarPrinter {
+public class RaceTrackPrinter {
     public static void printExecutionResult(List<Car> cars) {
         for (Car car : cars) {
             StringBuilder sb = new StringBuilder();
