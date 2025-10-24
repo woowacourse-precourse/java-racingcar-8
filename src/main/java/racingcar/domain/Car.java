@@ -2,6 +2,8 @@ package racingcar.domain;
 
 import racingcar.exception.UserInputException;
 
+import java.util.Objects;
+
 import static racingcar.exception.ErrorCode.BLANK_CAR_NAME;
 import static racingcar.exception.ErrorCode.CAR_NAME_TOO_LONG;
 
@@ -39,4 +41,14 @@ public class Car {
         return ++mileage;
     }
 
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof Car car)) return false;
+        return Objects.equals(name, car.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(name);
+    }
 }

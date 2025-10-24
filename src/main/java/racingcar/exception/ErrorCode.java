@@ -2,7 +2,8 @@ package racingcar.exception;
 
 public enum ErrorCode {
     CAR_NAME_TOO_LONG("자동차 이름 '%s'은(는) 5자 이하여야 합니다."),
-    BLANK_CAR_NAME("자동차 이름으로 공백 문자는 허용하지 않습니다.");
+    BLANK_CAR_NAME("자동차 이름으로 공백 문자는 허용하지 않습니다."),
+    RACING_CAR_DUPLICATE("이름이 같은 자동차는 중복해서 경주에 참여할 수 없습니다.");
 
     private final String message;
 
