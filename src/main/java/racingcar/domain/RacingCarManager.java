@@ -3,8 +3,6 @@ package racingcar.domain;
 import static racingcar.constants.ExceptionMessage.CAR_NAME_CANNOT_BE_DUPLICATE;
 import static racingcar.constants.ExceptionMessage.INVALID_CAR_RANGE;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import racingcar.domain.strategy.MoveStrategy;
 
@@ -20,7 +18,7 @@ public class RacingCarManager {
     }
 
     public static RacingCarManager from(List<RacingCar> racingCars) {
-        return new RacingCarManager(Collections.unmodifiableList(new ArrayList<>(racingCars)));
+        return new RacingCarManager(List.copyOf(racingCars));
     }
 
     public void moveCars(MoveStrategy strategy) {

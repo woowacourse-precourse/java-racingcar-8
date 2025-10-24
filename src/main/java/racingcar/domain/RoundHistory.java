@@ -14,6 +14,6 @@ public class RoundHistory {
     }
 
     public List<RacingCarSnapshot> getHistories() {
-        return histories;
+        return List.copyOf(histories);
     }
 }
