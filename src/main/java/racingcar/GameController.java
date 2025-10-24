@@ -17,6 +17,14 @@ public class GameController {
     private void gameReady() {
         String userInput = readCarName();
         Cars cars = Cars.from(userInput);
+        String userInput2 = readRounds();
+    }
+
+    private String readRounds() {
+        outputView.requestRounds();
+        String userInput = inputView.readLine().strip();
+        InputValidator.validateRoundsInput(userInput);
+        return userInput;
     }
 
     private String readCarName() {
