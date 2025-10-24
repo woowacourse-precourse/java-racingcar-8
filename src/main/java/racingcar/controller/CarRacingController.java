@@ -13,7 +13,8 @@ public class CarRacingController {
         List<String> carNames = InputNamesSplitter.getSplitNames(InputView.inputCarNames());
         CarRacingManager carRacingManager = new CarRacingManager(carNames);
 
-        int rounds = InputView.inputTryingCount();
+        String input = InputView.inputTryingCount();
+        int rounds = parseToInt(input);
 
         OutputView.printResultMessage();
         for (int i = 0; i < rounds; i++) {
@@ -22,5 +23,20 @@ public class CarRacingController {
             OutputView.printEmptyLine();
         }
         OutputView.printWinner(carRacingManager.getWinners());
+    }
+
+    private static int parseToInt(String input) {
+        try {
+            return validate(Integer.parseInt(input));
+        } catch(NumberFormatException exception) {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private static int validate(int input) {
+        if (input < 0) {
+            throw new IllegalArgumentException();
+        }
+        return input;
     }
 }

@@ -12,23 +12,8 @@ public class InputView {
         return Console.readLine();
     }
 
-    public static int inputTryingCount() {
+    public static String inputTryingCount() {
         System.out.println(GET_TRYING_COUNT_MESSAGE);
-        return parseToInt(Console.readLine());
-    }
-
-    private static int parseToInt(String input) {
-        try {
-            return validate(Integer.parseInt(input));
-        } catch(NumberFormatException exception) {
-            throw new IllegalArgumentException();
-        }
-    }
-
-    private static int validate(int input) {
-        if (input < 0) {
-            throw new IllegalArgumentException();
-        }
-        return input;
+        return Console.readLine();
     }
 }
