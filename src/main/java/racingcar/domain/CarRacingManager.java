@@ -1,7 +1,5 @@
 package racingcar.domain;
 
-import racingcar.view.OutputView;
-
 import java.util.List;
 
 public class CarRacingManager {
@@ -17,7 +15,6 @@ public class CarRacingManager {
 
     public void playRound() {
         cars.playOneRound();
-        cars.getCars().forEach(OutputView::printCarStatus);
     }
 
     public List<String> getWinners() {
