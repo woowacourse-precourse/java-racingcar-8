@@ -1,5 +1,6 @@
 package racingcar.utils;
 
+import racingcar.config.GameConfig;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -7,7 +8,6 @@ import java.util.Set;
 
 public class CarNameValidator {
 
-    private static final int MAX_NAME_LENGTH = 5;
     private static final String SEPARATOR = ",";
 
     public static List<String> validateAndSplit(String carNamesInput) {
@@ -26,8 +26,9 @@ public class CarNameValidator {
 
     private static void validateNameLength(List<String> names) {
         for (String name : names) {
-            if (name.length() > MAX_NAME_LENGTH) {
-                throw new IllegalArgumentException("자동차 이름은 " + MAX_NAME_LENGTH + "자 이하만 가능합니다");
+            int maxNameLength = GameConfig.MAX_NAME_LENGTH.getValue();
+            if (name.length() > maxNameLength) {
+                throw new IllegalArgumentException("자동차 이름은 " + maxNameLength + "자 이하만 가능합니다");
             }
         }
     }

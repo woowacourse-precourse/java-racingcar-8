@@ -1,14 +1,16 @@
 package racingcar.utils;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.config.GameConfig;
 
 public class RandomNumberGenerator {
-    private static final int MIN_VALUE = 0;
-    private static final int MAX_VALUE = 9;
 
     private RandomNumberGenerator() {}
 
     public static int generate() {
-        return Randoms.pickNumberInRange(MIN_VALUE, MAX_VALUE);
+        return Randoms.pickNumberInRange(
+                GameConfig.RANDOM_MIN_VALUE.getValue(),
+                GameConfig.RANDOM_MAX_VALUE.getValue()
+        );
     }
 }

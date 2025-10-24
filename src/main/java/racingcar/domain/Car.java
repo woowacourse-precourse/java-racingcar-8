@@ -1,8 +1,8 @@
 package racingcar.domain;
 
-public class Car {
-    private static final int MOVE_CONDITION_THRESHOLD = 4;
+import racingcar.config.GameConfig;
 
+public class Car {
     private final String name;
     private int position;
 
@@ -12,7 +12,7 @@ public class Car {
     }
 
     public void move(int randomNumber) {
-        if (randomNumber >= MOVE_CONDITION_THRESHOLD) {
+        if (randomNumber >= GameConfig.MOVE_CONDITION_THRESHOLD.getValue()) {
             position++;
         }
     }
