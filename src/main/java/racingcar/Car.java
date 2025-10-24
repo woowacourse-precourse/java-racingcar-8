@@ -25,7 +25,7 @@ public class Car {
     // 전진 시도 메서드
     public void tryAccelerate() {
         // 무작위 값을 구하기 위한 Randoms 객체 사용
-        int randomNum = Randoms.pickNumberInRange(0, 10);
+        int randomNum = Randoms.pickNumberInRange(0, 9);
 
         // 4 이상 나오면 전진 횟수 증가
         if (randomNum >= 4) {
