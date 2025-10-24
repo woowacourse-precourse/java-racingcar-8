@@ -24,17 +24,16 @@ public class RacingGameController {
             // 3. 시뮬레이션 실행
             runRacingRounds(cars, tryCount);
 
-            // 4. TODO: 최종 결과 출력
+            // 4. 최종 결과 출력
+            List<String> winners = cars.getWinnerNames();
+            OutputView.printWinners(winners);
 
         } catch (IllegalArgumentException e) {
             // 요구사항: IllegalArgumentException 발생 시 메시지 출력 후 종료
             System.out.println(e.getMessage());
         }
-
-
     }
 
-    // indent 2를 넘지 않도록 메서드 분리
     private List<String> getValidCarNames() {
         OutputView.printCarNamesInputMessage();
         String carNamesInput = InputView.readCarNames();
@@ -42,7 +41,7 @@ public class RacingGameController {
         Validator.validateCarNames(carNames);
         return carNames;
     }
-    // indent 2를 넘지 않도록 메서드 분리
+
     private int getValidTryCount() {
         OutputView.printTryCountInputMessage();
         String tryCountInput = InputView.readTryCount();
@@ -54,7 +53,6 @@ public class RacingGameController {
         OutputView.printExecutionResultMessage();
         for (int i = 0; i < tryCount; i++) {
             cars.moveAll(new RandomMoveStrategy());
-
             List<String> roundStatus = cars.getCurrentStatuses();
             OutputView.printRoundStatus(roundStatus);
         }
