@@ -14,6 +14,8 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,28 +28,31 @@ class RacingCarsTest {
     @BeforeEach
     void setUp() {
         racingCarsMove = new RacingCars(
-                List.of(new RacingCar("Pobi"), new RacingCar("woni"), new RacingCar("jun")), new MoveNumberGenerator()
+                List.of("Pobi", "woni", "jun"), new MoveNumberGenerator()
         );
 
         racingCarsStop = new RacingCars(
-                List.of(new RacingCar("Pobi"), new RacingCar("woni"), new RacingCar("jun")), new StopNumberGenerator()
+                List.of("Pobi", "woni", "jun"), new StopNumberGenerator()
         );
     }
 
-   @Test
-   void racingCars() {
-        List<RacingCar> mutableList = new ArrayList<>();
-        mutableList.add(new RacingCar("Pobi"));
-        mutableList.add(new RacingCar("woni"));
+    @Test
+    void racingCars_FailLongName() {
+        List<String> longCarNames = List.of("PobiPobi", "woni", "jun");
 
-       int expectedSize = mutableList.size();
+        assertThatThrownBy(() -> new RacingCars(longCarNames, new StopNumberGenerator()))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("이름은 1자 이상 5자 이하여야 합니다");
+    }
 
-       RacingCars racingCars = new RacingCars(mutableList, new StopNumberGenerator());
-       mutableList.add(new RacingCar("jun"));
+    @Test
+    void racingCars_Duplicate() {
+        List<String> duplicateCarNames = List.of("Pobi", "Pobi");
 
-       assertThat(racingCars.getAllCarStatusDto())
-               .hasSize(expectedSize);
-   }
+        assertThatThrownBy(() -> new RacingCars(duplicateCarNames, new StopNumberGenerator()))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("자동차 이름은 중복을 허용하지 않습니다");
+    }
 
     @Test
     void moveAll_Move() {

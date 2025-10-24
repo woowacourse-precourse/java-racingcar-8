@@ -3,7 +3,9 @@ package racingcar.domain;
 import racingcar.domain.dto.CarStatusDto;
 import racingcar.domain.number.NumberGenerator;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class RacingCars {
 
@@ -11,9 +13,20 @@ public class RacingCars {
 
     private final NumberGenerator numberGenerator;
 
-    public RacingCars(List<RacingCar> racingCars, NumberGenerator numberGenerator) {
-        this.racingCars = List.copyOf(racingCars);
+    public RacingCars(List<String> carNames, NumberGenerator numberGenerator) {
+        validateDuplicates(carNames);
+        this.racingCars = carNames.stream()
+                .map(RacingCar::new)
+                .toList();
+
         this.numberGenerator = numberGenerator;
+    }
+
+    private void validateDuplicates(List<String> carNames) {
+        Set<String> checkUnique = new HashSet<>(carNames);
+        if (checkUnique.size() != carNames.size()) {
+            throw new IllegalArgumentException("자동차 이름은 중복을 허용하지 않습니다");
+        }
     }
 
     public void moveAll() {
