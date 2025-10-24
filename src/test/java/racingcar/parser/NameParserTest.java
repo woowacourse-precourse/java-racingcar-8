@@ -30,5 +30,4 @@ public class NameParserTest {
     void 잘못된_입력_공백_포함() {
         assertThrows(IllegalArgumentException.class, () -> NameParser.parse("pobi, ,재우"));
     }
-
 }

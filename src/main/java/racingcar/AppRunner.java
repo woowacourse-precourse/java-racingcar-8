@@ -5,6 +5,7 @@ import racingcar.io.Input;
 import racingcar.io.Output;
 import racingcar.parser.NameParser;
 import racingcar.simulator.Racing;
+import racingcar.validate.NameValidate;
 import racingcar.validate.NumberValidate;
 import racingcar.view.Prompt;
 
@@ -21,6 +22,7 @@ public class AppRunner {
     public void run() {
         output.println(Prompt.NAME);
         List<String> cars = NameParser.parse(input.readLine());
+        NameValidate.uniqueCheck(cars);
         output.println(Prompt.TRY);
         int count = NumberValidate.count(input.readLine());
         racing.race(count, cars.size());
