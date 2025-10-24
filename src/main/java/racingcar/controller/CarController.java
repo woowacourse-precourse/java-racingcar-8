@@ -24,7 +24,7 @@ public class CarController {
         int attemptCount = Integer.parseInt(Console.readLine());
 
         // 서비스 로직 시작
-        carService.startRace(input, attemptCount);
+        carService.initCars(input, attemptCount);
         System.out.println(Messages.FINAL_WINNER + carService.getFinalWinners());
     }
 

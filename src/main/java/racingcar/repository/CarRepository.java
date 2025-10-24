@@ -13,7 +13,7 @@ public class CarRepository {
     Map<String, Integer> carDistances = new HashMap<>();
 
 
-    public void save(String name) {
+    public void updateDistance(String name) {
         carDistances.put(name, carDistances.getOrDefault(name, 0) + 1);
     }
 
@@ -53,7 +53,9 @@ public class CarRepository {
     }
 
 
-    public void save(Car car) {
 
+    public void updateDistance(List<Car> cars) {
+        cars.stream()
+                .forEach(car -> carDistances.put(car.getName(), car.getDistance()));
     }
 }

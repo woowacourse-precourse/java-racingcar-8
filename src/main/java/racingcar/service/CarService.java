@@ -1,6 +1,7 @@
 package racingcar.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.domain.CarFactory;
 import racingcar.entity.Car;
 import racingcar.repository.CarRepository;
 import racingcar.util.InputParser;
@@ -24,20 +25,23 @@ public class CarService {
     }
 
 
-    public void startRace(String input, int attemptCount) {
+    public void initCars(String input, int attemptCount) {
 
         Validator.validateInputPattern(input);// 입력패턴검증
         String[] carNames = parseToCarNames(input);
         Arrays.stream(carNames)// , 으로 파싱
                         .forEach(carName -> Validator.validateInputLength(carName));// 길이 검증
 
+        List<Car> cars = CarFactory.makeCars(carNames);
 
-        Arrays.stream(carNames)
-                        .map(carName -> new Car(carName, 0))
-                                .toList();
+        carRepository.updateDistance(cars);
 
+        PrintUtil.printResultTitle();// 실행 결과 출력
 
-        PrintUtil.printResultTitle();
+        startRace(attemptCount);
+    }
+
+    private void startRace(int attemptCount) {
         for (int i = 0; i < attemptCount; i++) {
             moveCarsOnce();
             printResult();
@@ -60,18 +64,13 @@ public class CarService {
         System.out.println();
     }
 
-    public void initAllCars(String name) {
-
-        Car car = new Car(name, 0);
-
-    }
-
     private void moveCarsOnce() {
 
         for (String name : carRepository.findAllName()) {
             int random = Randoms.pickNumberInRange(0, 9);
             if (random < 4) continue; // 4이하면 작업수행 X
-            carRepository.save(name);// 4초과 이면 1 증가하는 로직 -> 이름 변경필요
+
+            carRepository.get
         }
     }
 
