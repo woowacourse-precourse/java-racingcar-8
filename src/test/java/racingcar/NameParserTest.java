@@ -21,7 +21,6 @@ public class NameParserTest {
         // when
         List<String> result = NameParser.parse(input);
 
-
         // then
         List<String> expected = List.of("pobi", "woni", "jun");
         assertThat(result).isEqualTo(expected);
