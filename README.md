@@ -103,7 +103,48 @@
 ### 디렉터리 구조
 
 ~~~
-
+src
+├── main
+│   └── java
+│       └── racingcar
+│           ├── AppRunner.java
+│           ├── Application.java
+│           ├── domain
+│           │   ├── Car.java
+│           │   ├── MoveStrategy.java
+│           │   ├── RacingCars.java
+│           │   └── RandomMoveStrategy.java
+│           ├── io
+│           │   ├── ConsoleInput.java
+│           │   ├── ConsoleOutput.java
+│           │   ├── Input.java
+│           │   └── Output.java
+│           ├── parser
+│           │   ├── NameParser.java
+│           │   └── NumberParser.java
+│           ├── simulator
+│           │   └── Racing.java
+│           ├── validate
+│           │   ├── NameValidate.java
+│           │   └── NumberValidate.java
+│           └── view
+│               ├── OutputView.java
+│               └── Prompt.java
+└── test
+    └── java
+        └── racingcar
+            ├── ApplicationTest.java
+            ├── CustomApplicationTest.java
+            ├── io
+            │   ├── ConsoleInputTest.java
+            │   └── ConsoleOutputTest.java
+            ├── parser
+            │   └── NameParserTest.java
+            ├── simulator
+            │   └── RacingTest.java
+            └── validate
+                ├── NameValidateTest.java
+                └── NumberValidateTest.java
 
 ~~~
 
