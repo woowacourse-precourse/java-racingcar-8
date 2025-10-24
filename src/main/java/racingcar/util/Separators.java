@@ -14,6 +14,6 @@ public class Separators {
 
     public static List<String> deleteEmpty(String carNames) {
         List<String> cars = Arrays.asList(carNames.split(Constants.CAR_SEPARATOR));
-        return cars.stream().filter(car -> !car.trim().isEmpty()).toList();
+        return cars.stream().map(String::trim).filter(car -> !car.isEmpty()).toList();
     }
 }
