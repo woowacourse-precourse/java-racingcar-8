@@ -20,4 +20,14 @@ public class Game {
         return cars;
     }
 
+    public List<Car> winnerSelection(List<Car> cars) {
+        int maxDistance = cars.stream()
+                .mapToInt(Car::getDistance)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getDistance() == maxDistance)
+                .toList();
+    }
 }
