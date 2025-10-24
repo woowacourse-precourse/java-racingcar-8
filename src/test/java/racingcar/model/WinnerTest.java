@@ -22,7 +22,8 @@ public class WinnerTest {
         cars.add(b);
         Winner w = new Winner(cars);
 
-        assertThat(w.decide()).isEqualTo("woni");
+        List<String> winner = w.decide();
+        assertThat(winner.get(0)).isEqualTo("woni");
     }
 
     @Test
