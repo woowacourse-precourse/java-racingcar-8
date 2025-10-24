@@ -1,6 +1,8 @@
 package racingcar;
 
 import static org.assertj.core.api.Assertions.assertThat;
+
+import camp.nextstep.edu.missionutils.Console;
 import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -16,6 +18,7 @@ public class ViewTest {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         System.setIn(input);
         System.setOut(new PrintStream(output));
+        Console.close();
 
         // When
         InputView inputView = new InputView();
@@ -38,7 +41,7 @@ public class ViewTest {
 
         // When
         InputView inputView = new InputView();
-        String result = inputView.inputTryCount();
+        int result = inputView.inputAttemptCount();
 
         // Then
         String inputMessage = output.toString();
