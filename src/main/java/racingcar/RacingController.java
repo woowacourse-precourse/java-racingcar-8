@@ -14,6 +14,7 @@ public class RacingController {
 
     public void run() {
         List<Car> cars = createCars();
+        int attemptCount = getAttemptCount();
     }
 
     private List<Car> createCars() {
@@ -33,5 +34,11 @@ public class RacingController {
             cars.add(new Car(carName));
         }
         return cars;
+    }
+
+    private int getAttemptCount() {
+        outputView.printAttemptCountPrompt();
+        String attemptCount = inputView.readAttemptCountString();
+        return Integer.parseInt(attemptCount);
     }
 }
