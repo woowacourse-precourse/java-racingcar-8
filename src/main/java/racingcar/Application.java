@@ -54,7 +54,7 @@ public class Application {
             }
         }
 
-        String winners =  String.join(",",winnerList);
+        String winners =  "최종 우승자 : " +String.join(",",winnerList);
 
         //2.5 우승자 출력
         System.out.println(winners);
