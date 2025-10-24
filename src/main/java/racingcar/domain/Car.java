@@ -1,6 +1,8 @@
 package racingcar.domain;
 
 public class Car {
+    private static final int MOVE_CONDITION_THRESHOLD = 4;
+
     private final String name;
     private int position;
 
@@ -10,7 +12,7 @@ public class Car {
     }
 
     public void move(int randomNumber) {
-        if (randomNumber >= 4) {
+        if (randomNumber >= MOVE_CONDITION_THRESHOLD) {
             position++;
         }
     }
