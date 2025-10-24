@@ -29,6 +29,8 @@ public class RacingService {
     public void playRacingGame() {
         while(racing.getNowTurn() < racing.getLastTurn()) {
             processTurn();
+            addRacingContainer();
+            racing.completeTurn();
         }
     }
 
@@ -39,11 +41,11 @@ public class RacingService {
             int power = Randoms.pickNumberInRange(0, 9);
             car.injectPower(power);
         }
+    }
 
+    public void addRacingContainer() {
         Racing clonedRacing = racing.selfClone();
         racingContainer.add(clonedRacing);
-
-        racing.completeTurn();
     }
 
     public List<Racing> getRacingContainer() {
