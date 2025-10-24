@@ -28,7 +28,7 @@ public class CarService {
         return carService;
     }
 
-    public void racing(String input, int attemptCount) {
+    public void startRace(String input, int attemptCount) {
 
         validator.validate(input);// 입력검증
         Arrays.stream(splitWithDelimiter(input)) //(,) 로 분리
@@ -37,27 +37,19 @@ public class CarService {
 
         System.out.println(Messages.RESULT_TITLE);
         for (int i = 0; i < attemptCount; i++) {
-
-
-            carRacing();
-
+            moveCarsOnce();
             printProxy.printResult();
         }
 
 
-
-
     }
 
-    private void carRacing() {
+    private void moveCarsOnce() {
+
         for (String name : carRepository.findAllName()) {
-
             int random = Randoms.pickNumberInRange(0, 9);
-
             if (random < 4) continue; // 4이하면 작업수행 X
-
             carRepository.save(name);// 4초과 이면 1 증가하는 로직 -> 이름 변경필요
-
         }
     }
 

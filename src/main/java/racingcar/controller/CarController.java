@@ -2,9 +2,7 @@ package racingcar.controller;
 
 import camp.nextstep.edu.missionutils.Console;
 import racingcar.Messages;
-import racingcar.repository.CarRepository;
 import racingcar.service.CarService;
-import racingcar.util.Validator;
 import racingcar.view.PrintProxy;
 
 public class CarController {
@@ -33,7 +31,7 @@ public class CarController {
         int attemptCount = Integer.parseInt(Console.readLine());
 
 
-        carService.racing(input, attemptCount);
+        carService.startRace(input, attemptCount);
 
 
         String result = carService.allMaxDistanceCarsWithDelimiter();
