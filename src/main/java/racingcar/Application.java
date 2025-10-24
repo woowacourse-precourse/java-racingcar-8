@@ -1,5 +1,7 @@
 package racingcar;
 
+import java.util.List;
+
 import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
@@ -12,6 +14,10 @@ public class Application {
 
         System.out.println();
 
-        new StringRacingCar().validateInputs(inputNames, inputTryCount);
+        List<String> winners = new StringRacingCar().runRace(inputNames, inputTryCount);
+
+        // 최종 우승자 출력
+        new RacePrinter().printWinners(winners);
+
     }
 }
