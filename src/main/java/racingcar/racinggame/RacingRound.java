@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.racinggame;
 
 public class RacingRound {
 
