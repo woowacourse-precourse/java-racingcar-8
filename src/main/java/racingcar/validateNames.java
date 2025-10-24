@@ -5,9 +5,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class validateNames {
-    public List<String> add(String names) {
-        // 추가 적인 고민
+public class ValidateNames {
+    public List<String> parse(String names) {
+        // 추가적인 고민
         // 1. 이름에 공백이 있는 경우 공백도 하나의 글자로 볼 경우 (하나의 글자로 보고 있다.)
         // 2. 이름에 대소문자로 이루어져 있는 경우 (대소문자를 구분하고 있다.)
         // 3. 마지막에 ,로 끝나서 마지막 이름이 공백으로 생각해서 예외처리를 해야 할 경우 (마지막,다음을 버리고 있다.)
