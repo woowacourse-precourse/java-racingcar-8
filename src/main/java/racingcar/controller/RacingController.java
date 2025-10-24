@@ -32,7 +32,7 @@ public class RacingController {
         int round = readRaceRound();
 
         Race race = new Race(participants, round);
-        race.start();
+        startRace(race);
 
         Cars winner = determineWinner(participants);
 
@@ -58,6 +58,11 @@ public class RacingController {
     private int readRaceRound() {
         outputView.printEnterRaceRound();
         return inputView.readRaceRound();
+    }
+
+    private void startRace(Race race) {
+        outputView.printExecutionResult();
+        race.start();
     }
 
     private Cars determineWinner(Cars participants) {
