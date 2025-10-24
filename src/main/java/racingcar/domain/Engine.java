@@ -1,5 +1,6 @@
 package racingcar.domain;
 
-public class Engine {
-    // TODO
+@FunctionalInterface
+public interface Engine {
+    boolean isMovable();
 }
