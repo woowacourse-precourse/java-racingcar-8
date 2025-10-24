@@ -26,7 +26,7 @@ public class RacingTest {
 
     @Test
     void 전체_라운드_테스트() {
-        Racing racing = Racing.fromInput("pobi,woni,jun", "5");
+        Racing racing = Racing.fromInput("pobi,woni,jun", 5);
 
         for (int i = 0; i < racing.getRoundCount(); i++) {
             racing = racing.playRound();

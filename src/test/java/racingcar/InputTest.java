@@ -10,7 +10,7 @@ public class InputTest {
     @Test
     void 입력_변환_테스트() {
         String names = "pobi,woni,jun";
-        String round = "5";
+        int round = 5;
 
         Racing racing = Racing.fromInput(names, round);
 
