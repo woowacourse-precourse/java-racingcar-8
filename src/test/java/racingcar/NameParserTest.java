@@ -27,17 +27,17 @@ public class NameParserTest {
     }
 
     @Test
-    void 입력이_빈_경우_테스트() {
+    void 입력이_비었으면_예외() {
         assertIllegalArgument(" ", "빈 문자열입니다.");
     }
 
     @Test
-    void 쉼표만_입력된_경우_테스트() {
+    void 쉼표만_입력되면_예외() {
         assertIllegalArgument(",", "쉼표(,)만 입력되었습니다.");
     }
 
     @Test
-    void 쉼표_사이_공백만_있는_경우_테스트() {
+    void 쉼표_사이_공백만_있으면_예외() {
         assertIllegalArgument("pobi,  ,jun", "비어있는 이름이 있습니다.");
     }
 }
