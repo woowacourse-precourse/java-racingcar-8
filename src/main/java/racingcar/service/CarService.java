@@ -4,19 +4,20 @@ import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.Messages;
 import racingcar.repository.CarRepository;
 import racingcar.util.Validator;
-import racingcar.view.PrintProxy;
+import racingcar.view.PrintUtil;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 public class CarService {
 
     private final CarRepository carRepository;
     private final Validator validator;
-    private final PrintProxy printProxy;
+    private final PrintUtil printProxy;
 
 
-    public CarService(CarRepository carRepository, Validator validator, PrintProxy printProxy) {
+    public CarService(CarRepository carRepository, Validator validator, PrintUtil printProxy) {
         this.carRepository = carRepository;
         this.validator = validator;
         this.printProxy = printProxy;
@@ -32,8 +33,20 @@ public class CarService {
         System.out.println(Messages.RESULT_TITLE);
         for (int i = 0; i < attemptCount; i++) {
             moveCarsOnce();
-            printProxy.printResult();
+            printResult();
         }
+    }
+
+
+    public void printResult() {
+        carRepository.findAllName()
+                .stream()
+                .forEach(name -> {
+                    System.out.print(name + " : ");
+                    int distance = carRepository.findDistanceByName(name);
+                    PrintUtil.moveDistance(distance);
+                });
+        System.out.println();
     }
 
     public void initAllCars(String[] names) {
@@ -72,5 +85,17 @@ public class CarService {
     public String getFinalWinners() {
         return joinWithNames(findMaxDistanceCars());
     }
+
+
+    public int findDistanceByName(String name) {
+        return carRepository.findDistanceByName(name);
+    }
+
+    public Set<String> findAllCarNames() {
+        return carRepository.findAllName();
+    }
+
+
+
 
 }

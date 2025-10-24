@@ -3,16 +3,14 @@ package racingcar.controller;
 import camp.nextstep.edu.missionutils.Console;
 import racingcar.Messages;
 import racingcar.service.CarService;
-import racingcar.view.PrintProxy;
-
-import java.util.List;
+import racingcar.view.PrintUtil;
 
 public class CarController {
 
     private final CarService carService;
-    private final PrintProxy printProxy;
+    private final PrintUtil printProxy;
 
-    public CarController(CarService carService, PrintProxy printProxy) {
+    public CarController(CarService carService, PrintUtil printProxy) {
         this.carService = carService;
         this.printProxy = printProxy;
     }
