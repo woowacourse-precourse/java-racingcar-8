@@ -9,8 +9,17 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ValidatorTest {
     @Test
+    void 자동차_이름_입력_대수_제한() {
+        var carNames = List.of("pobi");
+
+        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("경주할 자동차를 2대 이상 입력해주세요.(최대 10대)");
+    }
+
+    @Test
     void 빈_문자열_이름_사용_제한() {
-        var carNames = List.of("");
+        var carNames = List.of("pobi", "");
 
         assertThatThrownBy(() -> Validator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)

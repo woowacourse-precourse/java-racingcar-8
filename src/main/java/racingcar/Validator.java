@@ -4,13 +4,20 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class Validator {
-    //숫자, 영문자, 완성형 한글만 허용
+    // 숫자, 영문자, 완성형 한글만 허용
     private static final Pattern CAR_NAME_PATTERN = Pattern.compile("^[0-9a-zA-Z가-힣]+$");
 
     public static void validateCarNames(List<String> parsedCarNames) {
+        validateCarNameQty(parsedCarNames);
         validateEmptyCarName(parsedCarNames);
         validateCarNameLength(parsedCarNames);
         validateUsedChars(parsedCarNames);
+    }
+
+    private static void validateCarNameQty(List<String> input) {
+        if (input.size() < 2 || input.size() > 10) {
+            throw new IllegalArgumentException("경주할 자동차를 2대 이상 입력해주세요.(최대 10대)");
+        }
     }
 
     private static void validateEmptyCarName(List<String> input) {
@@ -19,16 +26,16 @@ public class Validator {
         }
     }
 
-    private static void validateCarNameLength(List<String> parsedCarNames) {
-        for (String carName : parsedCarNames) {
+    private static void validateCarNameLength(List<String> input) {
+        for (String carName : input) {
             if (carName.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 5자 이하로만 지정할 수 있습니다.");
             }
         }
     }
 
-    private static void validateUsedChars(List<String> parsedCarNames) {
-        for (String carName : parsedCarNames) {
+    private static void validateUsedChars(List<String> input) {
+        for (String carName : input) {
             if (!CAR_NAME_PATTERN.matcher(carName).matches()) {
                 throw new IllegalArgumentException("자동차 이름에는 영문자, 완성형 한글, 숫자만 사용 가능합니다.");
             }
