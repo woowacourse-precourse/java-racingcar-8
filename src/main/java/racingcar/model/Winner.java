@@ -11,9 +11,16 @@ public class Winner {
         this.cars = cars;
     }
 
-    public String decide() {
-        Optional<Car> winnerOptional = cars.stream()
-                .max(Comparator.comparing(car -> car.getDistance().length()));
-        return winnerOptional.get().getName();
+    public List<String> decide() {
+        int maxDistance = cars.stream()
+                .mapToInt(car -> car.getDistance().length())
+                .max()
+                .orElse(0);
+        List<Car> winners = cars.stream()
+                .filter(car -> car.getDistance().length() == maxDistance)
+                .toList();
+        return winners.stream()
+                .map(Car::getName)
+                .toList();
     }
 }
