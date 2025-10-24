@@ -32,5 +32,21 @@ public class RacingGame {
         System.out.println();
     }
 
+    public void printWinners(){
+        int maxPosition = cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+
+        List<String> winners = new ArrayList<>();
+        for (Car car: cars){
+            if (car.getPosition() == maxPosition){
+                winners.add(car.getName());
+            }
+        }
+
+        System.out.println("최종 우승자 : " + String.join(",", winners));
+
+    }
 
 }
