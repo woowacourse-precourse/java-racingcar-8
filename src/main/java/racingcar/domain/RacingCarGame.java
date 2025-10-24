@@ -21,13 +21,17 @@ public class RacingCarGame {
     public void play() {
         System.out.println("실행 결과");
         for (int i = 0; i < attemptCount; i++) {
-            for (int j = 0; j < cars.size(); j++) {
-                int number = random.nextInt(RANDOM_BOUND);
-                if (number >= MOVE_THRESHOLD) {
-                    cars.get(j).move();
-                }
-            }
+            moveCars();
             RaceTrackPrinter.printExecutionResult(cars);
+        }
+    }
+
+    private void moveCars() {
+        for (Car car : cars) {
+            int number = random.nextInt(RANDOM_BOUND);
+            if (number >= MOVE_THRESHOLD) {
+                car.move();
+            }
         }
     }
 
