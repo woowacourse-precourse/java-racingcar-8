@@ -9,7 +9,7 @@ public class InputView {
 
     public static void inputCar() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        List<String> names = carNameParser(readLine());
+        List<Car> cars = carNameParser(readLine());
     }
 
     public static void inputNumber() {
@@ -17,7 +17,7 @@ public class InputView {
         int number = numberParser(readLine());
     }
 
-    public static List<String> carNameParser(String input) {
+    public static List<Car> carNameParser(String input) {
         return Pattern.compile(",")
                 .splitAsStream(input)
                 .peek(name -> {
@@ -28,6 +28,7 @@ public class InputView {
                         throw new IllegalArgumentException("잘못된 입력입니다.");
                     }
                 })
+                .map(name -> new Car(name, 0))
                 .toList();
     }
 
