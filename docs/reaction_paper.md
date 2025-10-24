@@ -159,3 +159,104 @@ classDiagram
 의존역전(Dependency Inversion)을 위해 운전기사(Driver)라는 인터페이스를 도메인 영역에 선언했고 외부(adaptor)에서 구현체를 전달받는다.  
 즉 도메인은 운전기사(Driver)라는 인터페이스에만 의존하고 상세 구현체를 의존하지 않는다. 따라서 느스한 결합이 이뤄졌고 전체적 의존 방향이 매우 좋아졌다.  
 최근에 헥사고날 아키텍쳐를 배우면서 특별히 의존역전원칙(DIP)에 대해 공부하고 연습한 것이 도움이 되었다. 
+
+---
+
+
+**랜덤객체를 테스트에서 모킹(Mocking)하기**  
+실제 프로덕트에서 어떤 의존 객체가 랜덤한 결과를 내놓더라도 실제 테스트에서는 랜덤하지 않게 변경해야 재현성 있는 테스트가 가능하다.  
+앞서 운전기사(Driver)를 인터페이스로 선언 하였기 때문에 나는 쉽게 익명 클래스를 만들 수 있었다.  
+예를 들어 매 운전마다 단순히 전진만 수행하는 드라이버는 다음과 같이 만들 수 있었다.
+
+```java
+    Driver moveOnlyDriver = Vehicle::move;
+```
+
+람다식 하나로 익명 클래스를 만든 셈인데 이는 Driver 인터페이스가 drive(Vehicle)하나인 함수형 인터페이스라서 가능했다.  
+또한 주어진 순서대로 작동을 수행하는 Driver를 테스트 목적으로 구현했다.
+
+```java
+public class SequentialDriver implements Driver {
+    private final Queue<MovableState> states;
+
+    public SequentialDriver(MovableState... states) {
+        Queue<MovableState> queue = new ArrayDeque<>();
+        Collections.addAll(queue, states);
+        this.states = queue;
+    }
+
+    @Override
+    public void drive(Vehicle vehicle) {
+        MovableState state = states.poll();
+
+        if (state == MovableState.MOVE) {
+            vehicle.move();
+            return;
+        }
+
+        vehicle.stop();
+    }
+
+}
+```
+
+이 클래스는 생성자에서 주어진 Enum 상수를 바탕으로 MOVE인경우 차량을 움직인다. 이 클래스와 상수는 테스트에서만 추가하였다.   
+이 클래스는 다음과 같이 쓸 수 있다.
+
+```java
+    import static racingcar.helper.MovableState.*;
+
+Driver sequentialDriver = new SequentialDriver(MOVE, STOP, MOVE, STOP);
+```
+
+이러한 개선은 실제 구현체에 상관하지 않고 필요한 테스트 코드마다 Mock Driver를 만들어 쓸 수 있는 손쉬운 환경을 제공했다.  
+덕분에 많은 테스트 코드에서 매우 쉽게 결합도가 낮은 코드를 작성할 수 있었다.
+
+---
+
+**참조 객체를 직접 관리하지 않고 일을 시키기**
+경주(Race) 객체를 설계할 때 경주는 차량들(Cars, 일급컬렉션)을 가지고 차량들은 자동차(Car)를 참조로 가지도록 했다.
+
+```mermaid
+classDiagram
+    direction RL
+    class Race_2["Race"] {
+        - Cars cars
+        + someMethods()
+    }
+
+    class Cars {
+        - List~Car~ cars
+    }
+
+    class Car {
+    }
+
+    Car --o Cars
+    Cars --* Race_2
+```
+
+처음엔 Race가 애그리거트 루트라고 생각했기 때문에 하위 객체들의 생성과 각종 비지니스로직을 전부 수행하게 했다.  
+예를 들어 생성자를 통해서 즉시 하위 객체를 초기화했고 차량의 중복을 검사하거나 가장 멀리 달린 차량을 가져오는 등의 작업들은 전부 경주(Race)의 역할이었다.  
+이는 비지니스 로직의 캡슐화 측면에서는 괜찮은 선택이었지만 결과적으로 테스트가 어렵게 만들었다.
+
+흔히 프라이빗 메서드를 테스트해야할 때는 코드스멜인 상태라고 한다. 이처럼 경기(Race)의 책임이 너무 크다보니 하위 객체의 안정성을 보장할 수 없었다.  
+나는 경주(Race)책임을 분리하기로 했다.
+
+우선 가급적 불변식은 각 하위객체 스스로가 지키도록 했다.  
+예를들어 중복된 차량을 추가할 수 없다는 규칙은 경주(Race)가 아니라 차량들(Cars)이 관리하도록 했다.  
+그리고 가장 멀리 달린 차량을 가져오는 작업은 차량들(Cars)을 통해 가져오도록 했다. 경주(Race)는 이를 추상화시켜 Cars getWinner를 반환하게 했다. 즉 위임 메서드를 활용했다.  
+또한 각 차량을 운전(Drive)하는 것도 경주(Race), 차량들(Cars) 그리고 자동차(Car)이 연속으로 위임 메서드를 호출하여 자동차가 참조하고 있는 운전기사(Driver)에게 자동차(Car)자신을 전달하는
+drive(Vehicle vehicle)실행하도록 했다.
+
+추가적으로 차량들(Cars)은 경주(Race)가 직접 생성하고 초기화하지 않고 정적팩토리 메서드를 통해 전달받기로 했다.  
+이렇게하니 경주(Race)는 전달받은 인자에 대한 불변식만 검증하면 되었다. 전체적인 결합도가 낮아지고 대신 응집도가 높아져서 테스트 코드를 작성하기 무척 쉬워졌다.
+
+지난 1주차에서는 비슷한 사례로 구분자를 가지고 문자열 분할과 커스텀 구분자 선언문을 동시에 처리하는 슈퍼 클래스를 만들었던 기억이 난다.  
+그때의 학습을 통해서 이렇게 객체의 결합도를 낮추는 구조를 보는 눈이 성장한 것 같았다.
+
+약간의 아쉬운 점은 경주(Race)가 차량들(Cars)을 생성자로 주입받다보니 결국 잠깐이지만 인자의 참조가 외부로 노출되고 캡슐화가 무너질 우려가 있던 점이다.
+이부분은 좀 더 집중 공략해볼만한 점이다.
+
+**깊은 복사를 통한 캡슐화 강화**  
+
