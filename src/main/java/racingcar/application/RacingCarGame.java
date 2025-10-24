@@ -3,18 +3,16 @@ package racingcar.application;
 import static racingcar.constants.ExceptionMessage.INVALID_ROUND_RANGE;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import racingcar.domain.RacingCarManager;
 import racingcar.domain.RacingCarSnapshot;
-import racingcar.domain.RoundHistory;
 import racingcar.domain.strategy.MoveStrategy;
 
 public class RacingCarGame {
     private static final int MIN_ROUND_RANGE = 1;
     private static final int MAX_ROUND_RANGE = 1000;
     private final RacingCarManager manager;
-    private final List<RoundHistory> gameHistory = new ArrayList<>();
+    private final List<List<RacingCarSnapshot>> gameHistory = new ArrayList<>();
 
 
     private RacingCarGame(RacingCarManager manager) {
@@ -39,8 +37,8 @@ public class RacingCarGame {
         }
     }
 
-    public List<RoundHistory> getGameHistory() {
-        return Collections.unmodifiableList(new ArrayList<>(gameHistory));
+    public List<List<RacingCarSnapshot>> getGameHistory() {
+        return List.copyOf(gameHistory);
     }
 
     public List<RacingCarSnapshot> findWinners() {
@@ -52,7 +50,7 @@ public class RacingCarGame {
     }
 
     private void saveHistory(List<RacingCarSnapshot> history) {
-        gameHistory.add(RoundHistory.from(history));
+        gameHistory.add(history);
     }
 
 }

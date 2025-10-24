@@ -4,7 +4,6 @@ import java.util.List;
 import racingcar.application.RacingCarGame;
 import racingcar.domain.RacingCarManager;
 import racingcar.domain.RacingCarSnapshot;
-import racingcar.domain.RoundHistory;
 import racingcar.domain.strategy.MoveStrategy;
 import racingcar.domain.strategy.RandomMoveStrategy;
 import racingcar.presentation.parser.Parser;
@@ -37,7 +36,7 @@ public class RacingCarController {
         MoveStrategy strategy = new RandomMoveStrategy();
         game.startRounds(rounds, strategy);
 
-        List<RoundHistory> gameHistory = game.getGameHistory();
+        List<List<RacingCarSnapshot>> gameHistory = game.getGameHistory();
         outputView.printRoundResults(gameHistory);
 
         List<RacingCarSnapshot> winners = game.findWinners();

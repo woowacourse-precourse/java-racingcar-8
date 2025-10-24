@@ -7,7 +7,6 @@ import static racingcar.constants.OutputViewMessage.PRINT_WINNER_PREFIX;
 
 import java.util.List;
 import racingcar.domain.RacingCarSnapshot;
-import racingcar.domain.RoundHistory;
 
 public class ConsoleOutputView implements OutputView {
     private static final String MULTIPLE_WINNER_STRING_JOINER = ", ";
@@ -26,9 +25,9 @@ public class ConsoleOutputView implements OutputView {
     }
 
     @Override
-    public void printRoundResults(List<RoundHistory> roundHistories) {
+    public void printRoundResults(List<List<RacingCarSnapshot>> roundHistories) {
         println(PRINT_ROUND_RESULT_GUIDANCE.getMessage());
-        for (RoundHistory roundHistory : roundHistories) {
+        for (List<RacingCarSnapshot> roundHistory : roundHistories) {
             printRoundResult(roundHistory);
         }
     }
@@ -43,11 +42,11 @@ public class ConsoleOutputView implements OutputView {
         print(winnerNames);
     }
 
-    private void printRoundResult(RoundHistory roundHistory) {
-        for (RacingCarSnapshot history : roundHistory.getHistories()) {
-            print(history.getCarName().toString());
+    private void printRoundResult(List<RacingCarSnapshot> snapshots) {
+        for (RacingCarSnapshot snapshot : snapshots) {
+            print(snapshot.getCarName().toString());
             print(NAME_DISTANCE_DELIMITER);
-            println(buildDistanceMarker(history.getDistance()));
+            println(buildDistanceMarker(snapshot.getDistance()));
         }
         printEmptyLine();
     }
