@@ -16,4 +16,8 @@ public class Car {
     public void forward() {
         this.state = CarState.FORWOARD;
     }
+
+    public void stop() {
+        this.state = CarState.STOP;
+    }
 }
