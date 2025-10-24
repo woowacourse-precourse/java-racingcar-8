@@ -34,7 +34,7 @@ public class RacingController {
 
     private String readCarNames() {
         outputView.printEnterCarNames(carNameDelimiter);
-        return null;
+        return inputView.readCarNames();
     }
 
     private Cars generateParticipants(String names) {
