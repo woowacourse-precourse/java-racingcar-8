@@ -42,7 +42,7 @@ class CarValidatorsTest {
                 Map.of("후후", new Car.Builder().name("후후").build(), "히히", new Car.Builder().name("히히").build());
         Map<String, Car> carNames2 = IntStream.range(0, 101).boxed().collect(
                 Collectors.toMap(i -> "차" + i, i -> new Car.Builder().name("차" + i).build()));
-        assertThat(CarValidators.checkNameCount(carNames1)).isTrue();
-        assertThatThrownBy(() -> CarValidators.checkNameCount(carNames2)).isInstanceOf(IllegalArgumentException.class);
+        assertThat(CarValidators.checkCarCount(carNames1)).isTrue();
+        assertThatThrownBy(() -> CarValidators.checkCarCount(carNames2)).isInstanceOf(IllegalArgumentException.class);
     }
 }

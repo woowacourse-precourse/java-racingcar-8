@@ -27,7 +27,7 @@ public class CarValidators {
         return true;
     }
 
-    public static boolean checkNameCount(Map<String, Car> cars) {
+    public static boolean checkCarCount(Map<String, Car> cars) {
         if (cars.size() > Constants.MAX_CAR_COUNT || cars.size() < Constants.MIN_CAR_COUNT) {
             throw new IllegalArgumentException();
         }
