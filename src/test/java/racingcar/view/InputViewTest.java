@@ -7,6 +7,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class InputViewTest extends NsTest {
+    private static final String EXPECTED_CAR_NAME_MESSAGE = "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)";
+    private static final String EXPECTED_TRY_COUNT_MESSAGE = "시도할 횟수는 몇 회인가요?";
+
     private InputView inputView;
 
     @BeforeEach
@@ -25,7 +28,7 @@ public class InputViewTest extends NsTest {
 
         //then
         assertThat(result).isEqualTo(input);
-        assertThat(output()).contains("경주할 자동차 이름을 입력하세요.");
+        assertThat(output()).contains(EXPECTED_CAR_NAME_MESSAGE);
     }
 
     @Test
@@ -39,10 +42,10 @@ public class InputViewTest extends NsTest {
 
         //then
         assertThat(result).isEqualTo(input);
-        assertThat(output()).contains("시도할 횟수는 몇 회인가요?");
+        assertThat(output()).contains(EXPECTED_TRY_COUNT_MESSAGE);
     }
 
     @Override
-    protected void runMain() {
+    public void runMain() {
     }
 }
