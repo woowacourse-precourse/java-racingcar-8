@@ -98,4 +98,17 @@ public class CarNameParserTest{
         //then
         assertThat(result).isEqualTo(expected);
     }
+
+    @Test
+    void 이름_구분자_연속() {
+        //given
+        String input = "pobi,,,woni";
+        List<String> expected = List.of("pobi", "", "", "woni");
+
+        //when
+        List<String> result = carNameParser.parse(input);
+
+        //then
+        assertThat(result).isEqualTo(expected);
+    }
 }
