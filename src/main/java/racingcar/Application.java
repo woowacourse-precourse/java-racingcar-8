@@ -15,6 +15,7 @@ public class Application {
         String inputValue = Console.readLine();
 
         List<String> carNames = Spliter.splitDot(inputValue);
+        Validator.lengthMoreThanFive(carNames);
         List<Car> carList = CarFactory.generateCarList(carNames);
 
         System.out.println("시도할 횟수는 몇 회인가요?");
