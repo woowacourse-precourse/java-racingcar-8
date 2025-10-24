@@ -13,6 +13,12 @@ public class Racing {
         this.cars = cars;
     }
 
+    private Racing(int nowTurn, int totalTurn, List<Car> cars) {
+        this.nowTurn = nowTurn;
+        this.totalTurn = totalTurn;
+        this.cars = cars;
+    }
+
     public void completeTurn() {
         nowTurn++;
     }
@@ -37,6 +43,6 @@ public class Racing {
 
     public Racing selfClone()  {
         List<Car> clonedCars = copyCars();
-        return new Racing(totalTurn, clonedCars);
+        return new Racing(nowTurn, totalTurn, clonedCars);
     }
 }
