@@ -25,6 +25,9 @@ public class Application {
             //각 차마다 전진/멈춤 계산
             for(Car car : cars){
                 int randomNumber =pickNumberInRange(0,9);
+                if(randomNumber>=4){
+                    car.forward();
+                }
             }
         }
 
