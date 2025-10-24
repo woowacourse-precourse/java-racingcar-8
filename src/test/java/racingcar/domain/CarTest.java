@@ -37,5 +37,41 @@ public class CarTest {
                     .doesNotThrowAnyException();
         }
     }
+
+    @Nested
+    @DisplayName("자동차 이동")
+    class Movement {
+
+        @Test
+        @DisplayName("이동 조건을 만족하면 전진하여 거리 +1 증가한다")
+        void movableCondition_move_increasesDistance() {
+            Car car = new Car("woo", new FixedEngine());
+
+            car.move();
+
+            assertThat(car.getDistance()).isEqualTo(1);
+        }
+
+        @Test
+        @DisplayName("이동 조건을 만족하지 않으면 거리 변화가 없다")
+        void immovableCondition_move_keepsDistance() {
+            Car car = new Car("woo", new FixedEngine());
+            car.move();
+
+            assertThat(car.getDistance()).isEqualTo(0);
+        }
+
+        @Test
+        @DisplayName("자동차 이름과 거리만큼 하이픈(-)을 출력 문자열로 반환한다")
+        void validCar_toResultString_returnsDashedFormat() {
+            Car car = new Car("woo", new FixedEngine());
+            car.move();
+            car.move();
+
+            String result = car.toResultString();
+
+            assertThat(result).isEqualTo("woo : --");
+        }
+    }
 }
 
