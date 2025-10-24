@@ -26,7 +26,7 @@ public class RacingService {
         return new RacingService(racing);
     }
 
-    public void playRacingGame() {
+    public void processRacing() {
         while(racing.getNowTurn() < racing.getLastTurn()) {
             processTurn();
             addRacingContainer();
