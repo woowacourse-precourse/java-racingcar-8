@@ -28,6 +28,8 @@ public class RacingController {
         List<String> nameList = parseParticipantNames(names);
         Cars participants = generateParticipants(nameList);
 
+        int round = readRaceRound();
+
         startRace(participants);
 
         Cars winner = determineWinner(participants);
@@ -49,6 +51,11 @@ public class RacingController {
                 .map(Car::new)
                 .toList();
         return new Cars(participants);
+    }
+
+    private int readRaceRound() {
+        outputView.printEnterRaceRound();
+        return 0;
     }
 
     private void startRace(Cars participants) {
