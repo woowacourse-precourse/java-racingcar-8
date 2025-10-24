@@ -9,4 +9,6 @@ public class Car {
         this.location=0;
     }
 
-}
+    public void forward(){
+        this.location++;
+    }
