@@ -11,6 +11,11 @@ public class Car implements Comparable<Car> {
         this.name = name;
     }
 
+    public Car(Car car) {
+        this.name = car.getName();
+        this.dashStatus = car.getDashStatus();
+    }
+
     private void validateName(String name) {
         if (name.length() > CAR_NAME_MAX_LENGTH)
             throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
