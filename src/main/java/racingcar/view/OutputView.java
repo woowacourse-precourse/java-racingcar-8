@@ -1,25 +1,22 @@
 package racingcar.view;
 
 import java.util.List;
-import java.util.stream.Collectors;
-import racingcar.domain.Car;
+import racingcar.domain.Cars;
 
 public class OutputView {
 
-    public static void printGameResult(List<Car> cars) {
-        for (Car car : cars) {
-            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+    public static void printGameResult(Cars cars) {
+        for (String status : cars.getGameStatus()) {
+            System.out.println(status);
         }
         System.out.println();
     }
 
-    public static void printGameWinner(List<Car> winnerCars) {
-        List<String> winnerNames = winnerCars.stream()
-                .map(Car::getName)
-                .collect(Collectors.toList());
-
+    public static void printGameWinner(Cars cars) {
+        List<String> winnerNames = cars.getWinnerNames();
         String winners = String.join(",", winnerNames);
 
         System.out.println("최종 우승자 : " + winners);
     }
 }
+

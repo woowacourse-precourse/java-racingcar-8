@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import racingcar.controller.GameController;
 import racingcar.domain.Car;
+import racingcar.domain.Cars;
 import racingcar.view.InputView;
 
 public class Application {
@@ -14,7 +15,7 @@ public class Application {
             cars.add(new Car(carName));
         }
 
-        GameController gameController = new GameController(cars);
+        GameController gameController = new GameController(new Cars(cars));
         gameController.run();
     }
 }
