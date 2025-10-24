@@ -20,8 +20,7 @@ public class AppConfig {
 
     private final CarRepository carRepository = new CarRepository();
     private final Validator validator = new Validator();
-    private final PrintTarget printTarget = new PrintTarget();
-    private final PrintProxy printProxy = new PrintProxy(printTarget, carRepository);
+    private final PrintProxy printProxy = new PrintProxy(carRepository);
     private final CarService carService = new CarService(carRepository,validator, printProxy);
     private final CarController carController = new CarController(carService, printProxy);
 

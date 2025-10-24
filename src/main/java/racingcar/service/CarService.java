@@ -34,8 +34,6 @@ public class CarService {
             moveCarsOnce();
             printProxy.printResult();
         }
-
-
     }
 
     public void initAllCars(String[] names) {
@@ -72,9 +70,7 @@ public class CarService {
 
 
     public String getFinalWinners() {
-        return carService.joinWithNames(carService.findMaxDistanceCars());
+        return joinWithNames(findMaxDistanceCars());
     }
-
-
 
 }

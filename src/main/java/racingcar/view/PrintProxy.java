@@ -4,11 +4,10 @@ import racingcar.repository.CarRepository;
 
 public class PrintProxy {
 
-    private final PrintTarget target;
     private final CarRepository carRepository;
+    private static final String MOVE = "-";
 
-    public PrintProxy(PrintTarget target, CarRepository carRepository) {
-        this.target = target;
+    public PrintProxy(CarRepository carRepository) {
         this.carRepository = carRepository;
     }
 
@@ -17,7 +16,9 @@ public class PrintProxy {
         for (String name : carRepository.findAllName()) {
             System.out.print(name + " : ");
             int distance = carRepository.findDistanceByName(name);
-            target.printCount(distance);//target 호출
+            String repeat = MOVE.repeat(distance);
+            System.out.print(repeat);
+            System.out.println();
 
         }
         System.out.println();
