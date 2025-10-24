@@ -1,6 +1,7 @@
 package racingcar.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.Messages;
 import racingcar.repository.CarRepository;
 import racingcar.util.Validator;
 import racingcar.view.PrintProxy;
@@ -29,24 +30,16 @@ public class CarService {
 
     public void racing(String input, int attemptCount) {
 
-        validator.validate(input);// 1.검증
-        Arrays.stream(splitWithDelimiter(input))
-                .forEach(name -> carRepository.init(name));
+        validator.validate(input);// 입력검증
+        Arrays.stream(splitWithDelimiter(input)) //(,) 로 분리
+                .forEach(name -> carRepository.init(name)); // HashMap에 (key : 자동차이름 , value : 거리) 형태로 저장
 
 
-        System.out.println("실행 결과");
+        System.out.println(Messages.RESULT_TITLE);
         for (int i = 0; i < attemptCount; i++) {
 
 
-            for (String name : carRepository.findAllName()) {
-
-                int random = Randoms.pickNumberInRange(0, 9);
-
-                if (random < 4) continue; // 4이하면 작업수행 X
-
-                carRepository.save(name);// 4초과 이면 1 증가하는 로직 -> 이름 변경필요
-
-            }
+            carRacing();
 
             printProxy.printResult();
         }
@@ -54,6 +47,18 @@ public class CarService {
 
 
 
+    }
+
+    private void carRacing() {
+        for (String name : carRepository.findAllName()) {
+
+            int random = Randoms.pickNumberInRange(0, 9);
+
+            if (random < 4) continue; // 4이하면 작업수행 X
+
+            carRepository.save(name);// 4초과 이면 1 증가하는 로직 -> 이름 변경필요
+
+        }
     }
 
     public String allMaxDistanceCarsWithDelimiter() {
