@@ -6,9 +6,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-public class NameParserTest {
+public class CarNameManagerTest {
     private void assertIllegalArgument(String input, String expectedMessage) {
-        assertThatThrownBy(() -> NameParser.parse(input))
+        assertThatThrownBy(() -> CarNameManager.parse(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(expectedMessage);
     }
@@ -19,7 +19,7 @@ public class NameParserTest {
         String input = "pobi,woni,jun";
 
         // when
-        List<String> result = NameParser.parse(input);
+        List<String> result = CarNameManager.parse(input);
 
         // then
         List<String> expected = List.of("pobi", "woni", "jun");

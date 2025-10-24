@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class NameParser {
+public class CarNameManager {
     public static List<String> parse(String input){
 
         if (input == null || input.trim().isEmpty()) {
