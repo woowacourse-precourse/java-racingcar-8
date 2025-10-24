@@ -1,9 +1,6 @@
 package racingcar;
 
 public class Car {
-    // 자동차 한대의 상태
-    // move() getPosition(), getName()
-
     private final String name;
     private int position = 0;
 
