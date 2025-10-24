@@ -22,7 +22,7 @@ public class CarRepository {
         cars.put(name, cars.getOrDefault(name, 0) + 1);
     }
 
-    public int findByName(String name) {
+    public int findDistanceByName(String name) {
         return cars.get(name);
     }
 

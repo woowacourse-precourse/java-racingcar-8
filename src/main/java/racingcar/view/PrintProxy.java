@@ -1,8 +1,6 @@
 package racingcar.view;
 import racingcar.repository.CarRepository;
 
-import java.util.*;
-
 
 public class PrintProxy {
 
@@ -27,8 +25,8 @@ public class PrintProxy {
         for (String name : carRepository.findAllName()) {
             if (name.length() > 5) throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
             System.out.print(name + " : ");
-            int carName = carRepository.findByName(name);
-            target.printCount(carName);//target 호출
+            int distance = carRepository.findDistanceByName(name);
+            target.printCount(distance);//target 호출
 
         }
         System.out.println();
