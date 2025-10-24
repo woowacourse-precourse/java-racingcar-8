@@ -17,12 +17,25 @@ public class Application {
 
         while (st.hasMoreTokens()) {
             String name = st.nextToken();
+
+            // 이름 길이 예외처리
+            if (name.length() > 5) {
+                throw new IllegalArgumentException("이름이 너무 깁니다.");
+            }
+            // 알파벳 이외의 값 예외처리
+            if (!name.matches("[a-zA-Z]+")) {
+                throw new IllegalArgumentException("영문자만 입력 가능합니다.");
+            }
+
             Car car = new Car(name);
             cars.add(car);
         }
 
-        // 시도 횟수 입력받기
+        // 시도 횟수 입력받기 / 예외처리
         int tries = Integer.parseInt(Console.readLine());
+        if (tries <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 0보다 커야합니다.");
+        }
 
         // 전진 메서드를 시도 횟수 만큼 실행 / 실행 결과 출력
         System.out.println("실행 결과");
