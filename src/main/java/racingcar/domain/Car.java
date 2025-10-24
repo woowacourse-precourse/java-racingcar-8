@@ -7,7 +7,7 @@ public class Car {
     private int position;
 
     public Car(String name) {
-        validateName(name);
+        validateNameLength(name);
         this.name = name;
         this.position = 0;
     }
@@ -26,17 +26,9 @@ public class Car {
         return this.position;
     }
 
-    private void validateName(String name) {
-        if (name == null) {
-            throw new IllegalArgumentException("[ERROR] 자동차의 이름은 필수 항목입니다.");
-        }
-
-        if (name.isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 자동차의 이름이 입력되지 않았습니다.");
-        }
-
+    private void validateNameLength(String name) {
         if (name.length() > 5) {
-            throw new IllegalArgumentException("[ERROR] 자동차의 이름은 5자를 초과할 수 없습니다.");
+            throw new IllegalArgumentException("자동차의 이름은 5자를 초과할 수 없습니다.");
         }
     }
 }
