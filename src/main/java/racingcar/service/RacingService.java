@@ -30,13 +30,28 @@ public class RacingService {
             gameHistory=gameHistory+"\n";
         }
 
-        // TODO : 우승자 구하기
+        // 게임 우승자 정하기
+        List<String> winnerList=getWinners(cars);
+        String winners=String.format(Message.PRINT_FINAL_WINNER,String.join(", ", winnerList));
+        gameHistory+=winners;
         return gameHistory;
     }
 
-    public String getWinners(){
-        String winners="pobi";
+    public List<String> getWinners(List<Car> cars){
+        List<String> winners=new ArrayList<>();
+        Integer winnerPosition=0;
+        for (Car car:cars){
+            Integer position=car.getCarPosition();
+            if (position>winnerPosition){
+                winnerPosition=position;
+                winners=new ArrayList<>();
+            }
+            if (position==winnerPosition){
+                winners.add(car.getCarName());
+            }
+        }
         return winners;
     }
+
 }
 
