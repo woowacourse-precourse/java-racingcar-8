@@ -12,8 +12,17 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class CarTest {
     @Test
     @DisplayName("자동차 이름 받기")
-    void setName(){
+    void setName() {
         Car a = new Car("pobi");
         assertThat(a.getName()).isEqualTo("pobi");
+    }
+
+    @Test
+    @DisplayName("자동차 이름 예외 처리")
+    void validName() {
+        Car a = new Car("pobiss");
+        assertThatThrownBy(() -> a.getName())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("이름은 다섯자까지");
     }
 }
