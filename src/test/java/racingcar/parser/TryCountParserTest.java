@@ -17,4 +17,11 @@ public class TryCountParserTest {
         int result = TryCountParser.parse(input);
         Assertions.assertThat(result).isEqualTo(4);
     }
+
+    @Test
+    void 음수가_입력되면_예외가_발생한다() {
+        String input = "-1";
+        Assertions.assertThatThrownBy(() -> TryCountParser.parse(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
