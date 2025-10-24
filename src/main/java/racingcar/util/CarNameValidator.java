@@ -12,21 +12,23 @@ import racingcar.enums.ExceptionMessages;
 public class CarNameValidator {
     private static final String INVALID_CAR_NAME_LENGTH = ExceptionMessages.INVALID_CAR_NAME_LENGTH.getMessage();
     private static final String DUPLICATE_CAR_NAME = ExceptionMessages.DUPLICATE_CAR_NAME.getMessage();
+    private static final int NAME_MIN_LENGTH = 1;
+    private static final int NAME_MAX_LENGTH = 5;
 
-    public void verifyCarNames(List<String> carNames) throws IllegalArgumentException {
+    public void validate(List<String> carNames) throws IllegalArgumentException {
         for (String name : carNames) {
-            verifyCarNamesLength(name.length());
+            validateLength(name.length());
         }
-        verifyCarNamesDuplicate(carNames);
+        validateDuplicate(carNames);
     }
 
-    private void verifyCarNamesLength(int length) {
-        if (length < 1 || length > 5) { // 5 부분 후에 리팩토링 필요
+    private void validateLength(int length) {
+        if (length < NAME_MIN_LENGTH || length > NAME_MAX_LENGTH) {
             throw new IllegalArgumentException(INVALID_CAR_NAME_LENGTH);
         }
     }
 
-    private void verifyCarNamesDuplicate(List<String> carNames) {
+    private void validateDuplicate(List<String> carNames) {
         Set<String> uniqueNames = new HashSet<>(carNames);
         if (uniqueNames.size() != carNames.size()) {
             throw new IllegalArgumentException(DUPLICATE_CAR_NAME);

@@ -27,7 +27,7 @@ public class CarNameValidatorTest {
         List<String> input = List.of("pobi");
 
         //when & then
-        assertThatCode(() -> carNameValidator.verifyCarNames(input))
+        assertThatCode(() -> carNameValidator.validate(input))
                 .doesNotThrowAnyException();
     }
 
@@ -37,7 +37,7 @@ public class CarNameValidatorTest {
         List<String> input = List.of("pobi", "jun", "woni");
 
         //when & then
-        assertThatCode(() -> carNameValidator.verifyCarNames(input))
+        assertThatCode(() -> carNameValidator.validate(input))
                 .doesNotThrowAnyException();
     }
 
@@ -50,7 +50,7 @@ public class CarNameValidatorTest {
         List<String> input = List.of("pobi", "junghun");
 
         //when & then
-        assertThatThrownBy(() -> carNameValidator.verifyCarNames(input))
+        assertThatThrownBy(() -> carNameValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(INVALID_CAR_NAME_LENGTH);
     }
@@ -61,7 +61,7 @@ public class CarNameValidatorTest {
         List<String> input = List.of("pobi", "");
 
         //when & then
-        assertThatThrownBy(() -> carNameValidator.verifyCarNames(input))
+        assertThatThrownBy(() -> carNameValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(INVALID_CAR_NAME_LENGTH);
     }
@@ -72,7 +72,7 @@ public class CarNameValidatorTest {
         List<String> input = List.of("pobi", "jun", "pobi");
 
         //when & then
-        assertThatThrownBy(() -> carNameValidator.verifyCarNames(input))
+        assertThatThrownBy(() -> carNameValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(DUPLICATE_CAR_NAME);
     }
