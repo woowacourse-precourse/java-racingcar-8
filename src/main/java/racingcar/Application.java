@@ -1,6 +1,7 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Application {
     static String[] cars;
@@ -22,8 +23,21 @@ public class Application {
     }
 
     static void game(int roundCount) {
+        int[] positions = new int[cars.length];
+
         for (int i = 0; i < roundCount; i++) {
-            for (int j = 0; j < cars.length; j++) {}
+            for (int j = 0; j < cars.length; j++) {
+                positions[j] += move();
+            }
         }
     }
+
+    static int move() {
+        if (Randoms.pickNumberInRange(0, 9) >= 4) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
 }
