@@ -3,6 +3,7 @@ package racingcar.domain;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.domain.dto.CarStatusDto;
 import racingcar.domain.number.MoveNumberGenerator;
 import racingcar.domain.number.StopNumberGenerator;
 
@@ -25,6 +26,16 @@ class RacingCarTest {
         pobi.move(moveNumberGenerator.generateNumber());
 
         // 어떻게 검증하지??
+    }
+
+    @Test
+    void getCarStatusDto() {
+        RacingCar pobi = new RacingCar("Pobi");
+
+        CarStatusDto carStatusDto = pobi.getCarStatusDto();
+
+        assertThat(carStatusDto.carName()).isEqualTo("Pobi");
+        assertThat(carStatusDto.position()).isEqualTo(0);
     }
 
     @Test

@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import racingcar.domain.dto.CarStatusDto;
+
 public class RacingCar implements Comparable<RacingCar> {
     private final CarName carName;
 
@@ -14,6 +16,10 @@ public class RacingCar implements Comparable<RacingCar> {
         if (isMoveable(value)) {
             this.position = this.position.move();
         }
+    }
+
+    public CarStatusDto getCarStatusDto() {
+        return new CarStatusDto(this.carName.carName(), this.position.position());
     }
 
     private boolean isMoveable(int value) {
