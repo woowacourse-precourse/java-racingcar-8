@@ -67,7 +67,7 @@ class OutputViewTest {
         outputView.winner(carDtos);
         String result =
                 """
-                        최종 우승자 : car1,car2,car3
+                        최종 우승자 : car1, car2, car3
                         """;
 
         // then

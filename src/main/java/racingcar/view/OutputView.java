@@ -20,7 +20,7 @@ public class OutputView {
 
         List<String> winners = cars.stream().map(CarDto::getCarName).toList();
 
-        System.out.println("최종 우승자 : " + String.join(",", winners));
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 
     private String getMoveLine(int moveCount) {
