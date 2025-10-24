@@ -1,8 +1,11 @@
 package racingcar.controller;
 
+import racingcar.model.Car;
 import racingcar.model.Cars;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
+
+import java.util.List;
 
 public class RacingController {
 
@@ -22,6 +25,8 @@ public class RacingController {
 
         outputView.outputRacingResultMessage();
         raceRound(cars, racingFrequency);
+
+        List<Car> winners = cars.judgeWinners();
     }
 
     private void raceRound(final Cars cars, final long racingFrequency) {

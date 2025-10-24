@@ -30,4 +30,15 @@ public class Cars {
     public List<Car> getValue() {
         return value;
     }
+
+    public List<Car> judgeWinners() {
+        final int maxPosition = value.stream()
+            .mapToInt(Car::getPosition)
+            .max()
+            .orElse(0);
+
+        return value.stream()
+            .filter(car -> car.getPosition() == maxPosition)
+            .toList();
+    }
 }
