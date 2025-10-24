@@ -1,0 +1,20 @@
+package racingcar.exception;
+
+public enum ErrorCode {
+    CAR_NAME_TOO_LONG("자동차 이름 '%s'은(는) 5자 이하여야 합니다."),
+    BLANK_CAR_NAME("자동차 이름으로 공백 문자는 허용하지 않습니다.");
+
+    private final String message;
+
+    ErrorCode(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public String getMessage(Object... args) {
+        return String.format(message, args);
+    }
+}

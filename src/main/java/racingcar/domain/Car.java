@@ -1,5 +1,10 @@
 package racingcar.domain;
 
+import racingcar.exception.UserInputException;
+
+import static racingcar.exception.ErrorCode.BLANK_CAR_NAME;
+import static racingcar.exception.ErrorCode.CAR_NAME_TOO_LONG;
+
 public class Car {
 
     public static final int CAR_NAME_MAX_LENGTH = 5;
@@ -14,8 +19,19 @@ public class Car {
     }
 
     private void validateCarName(String carName) {
-        if (carName.length() > CAR_NAME_MAX_LENGTH || carName.isBlank()) {
-            throw new IllegalArgumentException("자동차 이름이 유효하지 않습니다.");
+        validateBlankName(carName);
+        validateNameLength(carName);
+    }
+
+    private void validateBlankName(String carName) {
+        if (carName.isBlank()) {
+            throw new UserInputException(BLANK_CAR_NAME);
+        }
+    }
+
+    private void validateNameLength(String carName) {
+        if (carName.length() > CAR_NAME_MAX_LENGTH) {
+            throw new UserInputException(CAR_NAME_TOO_LONG, carName);
         }
     }
 

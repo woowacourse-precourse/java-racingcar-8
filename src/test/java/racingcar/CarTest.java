@@ -3,6 +3,7 @@ package racingcar;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.Car;
+import racingcar.exception.UserInputException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -16,7 +17,7 @@ public class CarTest {
         String longName = "pobbii";
 
         // when, then
-        assertThrows(IllegalArgumentException.class, () -> new Car(longName));
+        assertThrows(UserInputException.class, () -> new Car(longName));
     }
 
     @Test
@@ -27,8 +28,8 @@ public class CarTest {
         String blankName = " ";
 
         // when, then
-        assertThrows(IllegalArgumentException.class, () -> new Car(emptyName));
-        assertThrows(IllegalArgumentException.class, () -> new Car(blankName));
+        assertThrows(UserInputException.class, () -> new Car(emptyName));
+        assertThrows(UserInputException.class, () -> new Car(blankName));
     }
 
     @Test
