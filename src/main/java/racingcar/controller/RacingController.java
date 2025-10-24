@@ -29,7 +29,7 @@ public class RacingController {
         racingService.playRacingGame();
 
         List<Racing> racingContainer = racingService.getRacingContainer();
-        List<String> winnerList = racingService.getWinnerNames();
-        return new RacingResponse(racingContainer, winnerList);
+        List<String> winnerNames = racingService.getWinnerNames();
+        return new RacingResponse(racingContainer, winnerNames);
     }
 }

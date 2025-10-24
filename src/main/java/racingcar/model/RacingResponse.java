@@ -4,5 +4,5 @@ import java.util.List;
 
 public record RacingResponse(
         List<Racing> racingContainer,
-        List<String> winnerList) {
+        List<String> winnerNames) {
 }

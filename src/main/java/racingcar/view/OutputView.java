@@ -19,7 +19,7 @@ public class OutputView {
         resultHeader();
 
         List<Racing> racings = response.racingContainer();
-        List<String> winner = response.winnerList();
+        List<String> winner = response.winnerNames();
 
         racings.forEach((racing -> resultProcess(racing.getCars())));
         winner(winner);
