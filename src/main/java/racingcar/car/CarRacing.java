@@ -32,7 +32,7 @@ public class CarRacing {
 
     private List<Car> findWinners(int target) {
         return Collections.singletonList(carList.stream()
-                .filter(car -> car.getForwardCount() != target)
+                .filter(car -> car.getForwardCount() == target)
                 .findAny()
                 .orElse(null));
     }
