@@ -16,7 +16,6 @@ public class CarsTest {
 
         cars.append(Car.of(of("John"), moveDriver));
         cars.append(Car.of(of("Arya"), stopDriver));
-
     }
 
     @Test

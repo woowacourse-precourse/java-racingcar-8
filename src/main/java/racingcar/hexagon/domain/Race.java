@@ -1,77 +1,68 @@
 package racingcar.hexagon.domain;
 
-import static racingcar.hexagon.domain.Round.ZERO;
-
 public class Race {
     private final Cars cars;
-    private final Round totalRound;
-    private Round roundCount = ZERO;
+    private final Rounds rounds;
 
-    private Race(Round total, Cars cars) {
-        this.totalRound = total;
+    private Race(Rounds rounds, Cars cars) {
+        this.rounds = rounds.copy();
         this.cars = cars.copy();
-
         assertReady();
     }
 
-    public static Race of(Round total, Cars cars) {
-        return new Race(total, cars);
+    public static Race of(Rounds rounds, Cars cars) {
+        return new Race(rounds, cars);
     }
 
     public void progressRound() {
-        assertNotFinished();
-        roundCount = roundCount.increase();
+        rounds.next();
         cars.drive();
     }
 
-    public boolean isFinished() {
-        return roundCount.equals(totalRound);
-    }
 
     public Cars getWinners() {
         assertFinished();
         return cars.getHasMaxDistance();
     }
 
-    public Cars cars() {
+    public Cars getCars() {
         return cars.copy();
     }
 
+    public boolean isStarted() {
+        return rounds.isStarted();
+    }
+
+    public boolean isFinished() {
+        return rounds.isFinished();
+    }
+
     public Round getTotalRound() {
-        return totalRound;
+        return rounds.getTotalRound();
     }
 
     public Round getRoundCount() {
-        return roundCount;
+        return rounds.getRoundCount();
     }
 
     public Race copy() {
-        Race copied = new Race(totalRound, cars.copy());
-        copied.roundCount = roundCount;
-
-        return copied;
+        return new Race(rounds.copy(), cars.copy());
     }
 
     private void assertReady() {
-        assertNonZeroTotalRound();
+        assertNotStarted();
         cars.forEach(this::assertNotMoved);
     }
 
-    private void assertNonZeroTotalRound() {
-        if (totalRound.equals(ZERO)) {
-            throw new IllegalArgumentException("총 라운드는 0일 수 없습니다");
+    private void assertNotStarted() {
+        if (rounds.isStarted()) {
+            throw new IllegalArgumentException("이미 시작된 라운드 입니다");
         }
     }
 
     private void assertNotMoved(Car car) {
         if (car.isMoved()) {
             throw new IllegalArgumentException("이미 움직한 차량입니다 :" + car);
-        }
-    }
-
-    private void assertNotFinished() {
-        if (isFinished()) {
-            throw new IllegalStateException("종료된 경기입니다");
         }
     }
 
