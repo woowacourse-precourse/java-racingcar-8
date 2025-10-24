@@ -5,6 +5,7 @@ import racingcar.domain.RacingCars;
 import racingcar.io.Input;
 import racingcar.io.Output;
 import racingcar.parser.NameParser;
+import racingcar.parser.NumberParser;
 import racingcar.simulator.Racing;
 import racingcar.validate.NameValidate;
 import racingcar.validate.NumberValidate;
@@ -29,7 +30,7 @@ public class AppRunner {
         RacingCars racingCars = new RacingCars(names);
 
         output.println(Prompt.TRY);
-        int round = NumberValidate.count(input.readLine());
+        int round = NumberParser.parse(input.readLine());
 
         racing.race(racingCars, round);
     }
