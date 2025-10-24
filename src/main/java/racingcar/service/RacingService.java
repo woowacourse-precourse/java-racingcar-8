@@ -46,6 +46,10 @@ public class RacingService {
         racing.completeTurn();
     }
 
+    public List<Racing> getRacingContainer() {
+        return racingContainer;
+    }
+
     public List<String> getWinnerNames() {
         List<Car> cars = this.racing.getCars();
 
