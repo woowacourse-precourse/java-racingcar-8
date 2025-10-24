@@ -11,7 +11,7 @@ import java.util.List;
 public class CarNameParser {
 
     public List<String> parse(String input) {
-        String[] names = input.split(",");
+        String[] names = input.split(",",-1);
         names = stream(names)
                 .map(String::trim)
                 .toArray(String[]::new);
