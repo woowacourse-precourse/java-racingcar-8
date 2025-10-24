@@ -8,8 +8,8 @@
 
 ### 검증
 - [x]  자동차 이름 5자 이하 검증
-- [ ]  시도 횟수 양수 검증
-- [ ]  잘못된 입력 시 `IllegalArgumentException` 발생
+- [x]  시도 횟수 양수 검증
+- [x]  잘못된 입력 시 `IllegalArgumentException` 발생
 
 ### 자동차 경주
 - [x]  0~9 무작위 값 생성
