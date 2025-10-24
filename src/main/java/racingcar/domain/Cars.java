@@ -16,6 +16,10 @@ public class Cars {
 
     @Override
     public String toString() {
-        return "";
+        StringBuilder sb = new StringBuilder();
+        for (Car car : cars) {
+            sb.append(car.toString()).append("\n");
+        }
+        return sb.toString();
     }
 }

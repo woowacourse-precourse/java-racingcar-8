@@ -26,7 +26,7 @@ class ParticipantsTest {
     @DisplayName("전진 1회전 테스트")
     void tryToMoveForEach() {
         // given
-        String expected = "pobi : -\nwoni : ";
+        String expected = "pobi : -\nwoni : \n";
 
         // when
         participants.tryToMoveForEach();
