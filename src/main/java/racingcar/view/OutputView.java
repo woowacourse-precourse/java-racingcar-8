@@ -18,9 +18,11 @@ public class OutputView {
     public static void result(RacingResponse response) {
         resultHeader();
         List<Racing> racings = response.racingContainer();
+        String winner = response.winner();
 
         racings.forEach((racing -> resultProcess(racing.getCars())));
-        winner(response);
+        winner(winner);
+        Console.close();
     }
 
     public static void resultProcess(List<Car> cars) {
@@ -38,8 +40,7 @@ public class OutputView {
         System.out.println(str);
     }
 
-    public static void winner(RacingResponse response) {
-        System.out.println("최종 우승자 : " + response.winner());
-        Console.close();
+    public static void winner(String winner) {
+        System.out.println("최종 우승자 : " + winner);
     }
 }
