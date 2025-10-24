@@ -27,13 +27,17 @@ public class Game {
     }
 
     public List<Car> winnerSelection(List<Car> cars) {
-        int maxDistance = cars.stream()
+        int maxDistance = maxDistance(cars);
+        return cars.stream()
+                .filter(car -> car.getDistance() == maxDistance)
+                .toList();
+    }
+
+    public int maxDistance(List<Car> cars) {
+        return cars.stream()
                 .mapToInt(Car::getDistance)
                 .max()
                 .orElse(0);
 
-        return cars.stream()
-                .filter(car -> car.getDistance() == maxDistance)
-                .toList();
     }
 }
