@@ -84,6 +84,17 @@
 | 입력 받은 이름의 길이가 5자 보다 긴 경우 | "aaaaaa,bbbbbb,ccc,ddddd" | IllegalArgumentException | `자동차의 이름은 5자 이하만 가능합니다. 사용 불가 이름 : [aaaaaa,bbbbbb]` |
 | 시도 횟수가 0보다 큰 정수가 아닌 경우   | "-1" , "1.1", "10s"       | IllegalArgumentException | `시도할 횟수는 0보다 큰 정수만 가능합니다.`                           |
 
+| 구분                        | 상황 (입력 예시)                    | 예외 타입                      | 메시지 예시                                   |
+| ------------------------- | ----------------------------- | -------------------------- | ---------------------------------------- |
+| **자동차 이름 길이 초과**          | `"aaaaaa,bbbbbb,ccc,ddddd"`   | `IllegalArgumentException` | `자동차의 이름은 5자 이하만 가능합니다.`                 |
+| **자동차 이름에 허용되지 않은 문자 포함** | `"po@bi,woni"`, `"car#,준"`    | `IllegalArgumentException` | `자동차 이름은 한글, 영어, 숫자, 쉼표(,)만 사용할 수 있습니다.` |
+| **자동차 이름이 비어 있는 경우**      | `"pobi,,jun"`, `"pobi,woni,"` | `IllegalArgumentException` | `공백이 포함되었습니다.`                           |
+| **자동차 이름 중복**             | `"pobi,pobi,woni"`            | `IllegalArgumentException` | `자동차의 이름은 중복될 수 없습니다.`                   |
+| **시도 횟수가 0 이하**           | `"0"`, `"-5"`                 | `IllegalArgumentException` | `시도할 횟수는 0보다 큰 정수만 가능합니다.`               |
+| **시도 횟수가 정수가 아님**         | `"1.1"`, `"one"`, `"2s"`      | `IllegalArgumentException` | `시도할 횟수는 0보다 큰 정수만 가능합니다.`               |
+| **입력값 전체가 공백이거나 비어 있음**   | `""` , `"   "`                | `IllegalArgumentException` | `입력값이 비어있습니다.` *(선택적으로 적용 가능)*           |
+
+
 ---
 
 ## 2주차 회고

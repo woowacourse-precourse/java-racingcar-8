@@ -25,7 +25,7 @@ public class AppRunner {
     public void run() {
         output.println(Prompt.NAME);
         List<String> names = NameParser.parse(input.readLine());
-        NameValidate.uniqueCheck(names);
+
         RacingCars racingCars = new RacingCars(names);
 
         output.println(Prompt.TRY);

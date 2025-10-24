@@ -50,12 +50,13 @@ public class CustomApplicationTest extends NsTest {
                 () -> {
                     run("pobi,woni", "3");
                     String result = output();
-                    assertThat(result).contains("pobi : ---");
-                    assertThat(result).contains("woni : --");
+                    assertThat(result).contains("pobi : -");
+                    assertThat(result).contains("woni : ---");
+                    assertThat(result).contains("최종 우승자 : woni");
                 },
-                MOVE, MOVE, STOP,  // 1라운드
-                MOVE, STOP, MOVE,  // 2라운드
-                MOVE, MOVE, MOVE   // 3라운드
+                MOVE, MOVE,  // 1라운드
+                STOP, MOVE,  // 2라운드
+                STOP, MOVE   // 3라운드
         );
     }
 
@@ -127,6 +128,16 @@ public class CustomApplicationTest extends NsTest {
     void 마지막_쉼표로_빈이름이_포함되면_예외() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,woni,", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("공백이 포함되었습니다")
+        );
+    }
+
+    // [예외 7] 입력값 전체가 공백이거나 비어 있을 때
+    @Test
+    void 모든_이름이_공백이거나_비어있으면_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(",   ,", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
                         .hasMessageContaining("공백이 포함되었습니다")
         );

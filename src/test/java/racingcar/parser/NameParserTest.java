@@ -30,4 +30,10 @@ public class NameParserTest {
     void 잘못된_입력_공백_포함() {
         assertThrows(IllegalArgumentException.class, () -> NameParser.parse("pobi, ,재우"));
     }
+
+    @Test
+    @DisplayName("잘못된 입력: 중복된 이름이 포함되면 예외 발생")
+    void 중복_이름_예외() {
+        assertThrows(IllegalArgumentException.class, () -> NameParser.parse("pobi,pobi,재우"));
+    }
 }
