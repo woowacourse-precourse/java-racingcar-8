@@ -40,7 +40,8 @@ public class RacingService {
             car.injectedPower(power);
         }
 
-        racingContainer.add(racing.selfClone());
+        Racing clonedRacing = racing.selfClone();
+        racingContainer.add(clonedRacing);
 
         racing.completeTurn();
     }
