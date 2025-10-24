@@ -19,7 +19,7 @@ public class CarRacingController {
         for (int i = 0; i < rounds; i++) {
             carRacingManager.playRound();
             carRacingManager.getCars().forEach(OutputView::printCarStatus);
-            System.out.println();
+            OutputView.printEmptyLine();
         }
         OutputView.printWinner(carRacingManager.getWinners());
     }
