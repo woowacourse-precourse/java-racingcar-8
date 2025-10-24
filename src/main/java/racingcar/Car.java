@@ -20,6 +20,9 @@ public class Car {
         }
         System.out.println();
         System.out.println();
-        
+    }
+
+    public int getLocation(){
+        return this.location;
     }
 }
