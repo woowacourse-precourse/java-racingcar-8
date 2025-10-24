@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import racingcar.exception.Validator;
 import racingcar.service.RacingService;
 import java.util.List;
 
@@ -24,7 +25,7 @@ public class RacingController {
 
     public List<String> splitCarName(String carNameString){
         List<String> carNameList = List.of(carNameString.split(","));
-        // TODO: 검증 코드 추가
+        Validator.validateCarNameIsUnique(carNameList);
         return carNameList;
     }
 

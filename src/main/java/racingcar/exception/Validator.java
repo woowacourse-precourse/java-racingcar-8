@@ -1,5 +1,8 @@
 package racingcar.exception;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -9,6 +12,7 @@ public class Validator {
     public static void validateCarName(String CarName){
         validateLengthOfName(CarName);
         validateNotEmpty(CarName);
+        validateCarNameIsNotBlank(CarName);
     }
 
     // 빈 문자열 검사
@@ -45,10 +49,25 @@ public class Validator {
         }
     }
 
+    // 같은 자동차 이름은 입력할 수 없다.
+    public static void validateCarNameIsUnique(List<String> carNameList){
+        Set<String> carNameSet=new HashSet<>(carNameList);
+        if (carNameSet.size()!=carNameList.size()){
+            throw new IllegalArgumentException(ErrorMessage.NOT_UNIQUE_CAR_NAME.getMessage());
+        }
+    }
+
     // 자동차 이름은 5자 이하만 가능합니다.
     public static void validateLengthOfName(String carName){
         if (carName.length()>5){
             throw new IllegalArgumentException(ErrorMessage.TOO_LONG_CAR_NAME.getMessage());
+        }
+    }
+
+    // 자동차 이름은 공백일 수 없습니다.
+    public static void validateCarNameIsNotBlank(String carName){
+        if (carName.isBlank()){
+            throw new IllegalArgumentException(ErrorMessage.NOT_BLANK_CAR_NAME.getMessage());
         }
     }
 
