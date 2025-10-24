@@ -1,5 +1,7 @@
 package racingcar.entity;
 
+import java.util.Objects;
+
 public class RacingCar {
 
     private final static int MAX_NAME_LENGTH = 5;
@@ -19,6 +21,10 @@ public class RacingCar {
         return moveCount;
     }
 
+    public void move(){
+        this.moveCount++;
+    }
+
     private RacingCar(String name, int moveCount) {
         validName(name);
 
@@ -32,5 +38,18 @@ public class RacingCar {
             || name.length() > MAX_NAME_LENGTH){
             throw new IllegalArgumentException("invalid name " + name);
         }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof RacingCar racingCar)) {
+            return false;
+        }
+        return Objects.equals(name, racingCar.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 }
