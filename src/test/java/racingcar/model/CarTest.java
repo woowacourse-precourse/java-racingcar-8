@@ -25,41 +25,41 @@ class CarTest {
             assertThat(car.getName()).isEqualTo(validName);
         }
 
-        @DisplayName("6자 이상 이름으로 생성 시 예외를 던진다.")
-        @Test
-        void shouldThrow_whenNameLengthOver() {
-            // given
-            String longName = "carWithLongName";
+//        @DisplayName("6자 이상 이름으로 생성 시 예외를 던진다.")
+//        @Test
+//        void shouldThrow_whenNameLengthOver() {
+//            // given
+//            String longName = "carWithLongName";
+//
+//            // when & then
+//            assertThatThrownBy(() -> Car.create(longName))
+//                    .isInstanceOf(IllegalArgumentException.class)
+//                    .hasMessageContaining("1~5자의 문자열");
+//        }
 
-            // when & then
-            assertThatThrownBy(() -> Car.create(longName))
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("1~5자의 문자열");
-        }
+//        @DisplayName("빈 문자열로 생성 시 예외를 던진다.")
+//        @Test
+//        void shouldThrow_whenNameIsEmpty() {
+//            // given
+//            String emptyName = "";
+//
+//            // when & then
+//            assertThatThrownBy(() -> Car.create(emptyName))
+//                    .isInstanceOf(IllegalArgumentException.class)
+//                    .hasMessageContaining("1~5자의 문자열");
+//        }
 
-        @DisplayName("빈 문자열로 생성 시 예외를 던진다.")
-        @Test
-        void shouldThrow_whenNameIsEmpty() {
-            // given
-            String emptyName = "";
-
-            // when & then
-            assertThatThrownBy(() -> Car.create(emptyName))
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("1~5자의 문자열");
-        }
-
-        @DisplayName("null 이름으로 생성 시 예외를 던진다.")
-        @Test
-        void shouldThrow_whenNameIsNull() {
-            // given
-            String nullName = null;
-
-            // when & then
-            assertThatThrownBy(() -> Car.create(nullName))
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("1~5자의 문자열");
-        }
+//        @DisplayName("null 이름으로 생성 시 예외를 던진다.")
+//        @Test
+//        void shouldThrow_whenNameIsNull() {
+//            // given
+//            String nullName = null;
+//
+//            // when & then
+//            assertThatThrownBy(() -> Car.create(nullName))
+//                    .isInstanceOf(IllegalArgumentException.class)
+//                    .hasMessageContaining("1~5자의 문자열");
+//        }
     }
 
     @Nested

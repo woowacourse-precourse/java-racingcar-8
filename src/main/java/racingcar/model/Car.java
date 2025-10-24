@@ -14,7 +14,6 @@ public class Car {
     }
 
     public static Car create(String name) {
-        validateName(name);
         return new Car(name);
     }
 
@@ -34,13 +33,6 @@ public class Car {
 
     public int getDistance() {
         return distance;
-    }
-
-    private static void validateName(String name) {
-        if (name == null || name.trim().isEmpty() || name.trim().length() > GameConstants.MAX_NAME_LENGTH) {
-            throw new IllegalArgumentException(
-                    "이름은 공백인 아닌 " + GameConstants.MIN_NAME_LENGTH + "~" + GameConstants.MAX_NAME_LENGTH + "자의 문자열입니다.");
-        }
     }
 
     private void moveForward() {

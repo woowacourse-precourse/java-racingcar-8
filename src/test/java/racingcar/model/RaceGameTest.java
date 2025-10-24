@@ -1,7 +1,6 @@
 package racingcar.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -27,18 +26,6 @@ class RaceGameTest {
             // then
             assertThat(raceGame).isNotNull();
             assertThat(raceGame.getCars()).hasSize(4);
-        }
-
-        @DisplayName("중복된 자동차 이름이 있으면 예외가 발생한다.")
-        @Test
-        void shouldThrowException_whenDuplicateNames() {
-            // given
-            List<String> carNames = List.of("carA", "carA", "carB", "carC");
-
-            // when & then
-            assertThatThrownBy(() -> RaceGame.create(carNames, 5))
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("중복");
         }
 
         @Nested

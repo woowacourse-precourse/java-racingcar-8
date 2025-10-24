@@ -1,9 +1,7 @@
 package racingcar.model;
 
 import camp.nextstep.edu.missionutils.Randoms;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import racingcar.constants.GameConstants;
 
 public class RaceGame {
@@ -47,19 +45,9 @@ public class RaceGame {
     }
 
     private static List<Car> createCarsFromNames(List<String> carNames) {
-        validateNoDuplicateNames(carNames);
         return carNames.stream()
                 .map(Car::create)
                 .toList();
-    }
-
-    private static void validateNoDuplicateNames(List<String> carNames) {
-        Set<String> nameSet = new HashSet<>();
-        for (String name : carNames) {
-            if (!nameSet.add(name)) {
-                throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다: " + name);
-            }
-        }
     }
 
     private static void validateRoundCount(int rounds) {
