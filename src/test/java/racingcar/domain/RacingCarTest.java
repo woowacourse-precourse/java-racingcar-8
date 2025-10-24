@@ -1,7 +1,10 @@
 package racingcar.domain;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.domain.number.MoveNumberGenerator;
+import racingcar.domain.number.StopNumberGenerator;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -10,13 +13,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RacingCarTest {
 
+    private final StopNumberGenerator stopNumberGenerator = new StopNumberGenerator();
+    private final MoveNumberGenerator moveNumberGenerator = new MoveNumberGenerator();
+
+
     @Test
     void move() {
         RacingCar pobi = new RacingCar("Pobi");
 
-        pobi.move(0);
-        pobi.move(4);
-        pobi.move(9);
+        pobi.move(stopNumberGenerator.generateNumber());
+        pobi.move(moveNumberGenerator.generateNumber());
 
         // 어떻게 검증하지??
     }
@@ -28,10 +34,10 @@ class RacingCarTest {
         RacingCar jun = new RacingCar("jun");
         RacingCar crong = new RacingCar("crong");
 
-        pobi.move(4);
-        pobi.move(4);
-        pobi.move(4);
-        jun.move(4);
+        pobi.move(moveNumberGenerator.generateNumber());
+        pobi.move(moveNumberGenerator.generateNumber());
+        pobi.move(moveNumberGenerator.generateNumber());
+        jun.move(moveNumberGenerator.generateNumber());
 
         assertThat(pobi.compareTo(jun)).isGreaterThan(0);
         assertThat(pobi.compareTo(woni)).isGreaterThan(0);
