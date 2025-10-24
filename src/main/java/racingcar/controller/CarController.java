@@ -5,6 +5,8 @@ import racingcar.Messages;
 import racingcar.service.CarService;
 import racingcar.view.PrintProxy;
 
+import java.util.List;
+
 public class CarController {
 
     private final static CarController carController = new CarController(CarService.getInstance(), PrintProxy.getInstance());
@@ -32,10 +34,7 @@ public class CarController {
 
 
         carService.startRace(input, attemptCount);
-
-
-        String result = carService.allMaxDistanceCarsWithDelimiter();
-
+        System.out.println(Messages.FINAL_WINNER + carService.getFinalWinners());
     }
 
 

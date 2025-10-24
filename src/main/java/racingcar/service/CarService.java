@@ -53,14 +53,22 @@ public class CarService {
         }
     }
 
-    public String allMaxDistanceCarsWithDelimiter() {
-        List<String> list = carRepository.findAllMaxCar();
-        return String.join(",", list);
+    public List<String> findMaxDistanceCars() {
+        return carRepository.findAllMaxCar();
     }
 
     private static String[] splitWithDelimiter(String input) {
         String[] split = input.split(","); // 2. 분리
         return split;
+    }
+
+    public String joinWithNames(List<String> names) {
+        return String.join(",", names);
+    }
+
+
+    public String getFinalWinners() {
+        return carService.joinWithNames(carService.findMaxDistanceCars());
     }
 
 
