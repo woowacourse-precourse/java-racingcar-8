@@ -34,8 +34,12 @@ public class Application {
             for (Car car : cars) {
                 car.printCarLocation();
             }
-
         }
 
+        int max=0;
+
+        for (Car car : cars) {
+            max = Math.max(car.getLocation(),max);
+        }
     }
 }
