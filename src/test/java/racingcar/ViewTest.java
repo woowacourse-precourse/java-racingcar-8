@@ -7,10 +7,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
 public class ViewTest {
-    String InputMessage = "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)";
 
     @Test
-    void 자동차_이름_입력_테스트 () {
+    void 자동차_이름_입력_테스트() {
         // Given
         String fakeInput = "pobi,woni";
         ByteArrayInputStream input = new ByteArrayInputStream(fakeInput.getBytes());
@@ -27,4 +26,24 @@ public class ViewTest {
         assertThat(inputMessage).contains("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         assertThat(result).isEqualTo("pobi,woni");
     }
+
+    @Test
+    void 시도_횟수_입력_테스트() {
+        // Given
+        String fakeInput = "3";
+        ByteArrayInputStream input = new ByteArrayInputStream(fakeInput.getBytes());
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        System.setIn(input);
+        System.setOut(new PrintStream(output));
+
+        // When
+        InputView inputView = new InputView();
+        String result = inputView.inputTryCount();
+
+        // Then
+        String inputMessage = output.toString();
+        assertThat(inputMessage).contains("시도할 횟수는 몇 회인가요?");
+        assertThat(result).isEqualTo(3);
+    }
+
 }
