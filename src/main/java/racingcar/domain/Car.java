@@ -21,7 +21,7 @@ public class Car {
 
     public Position getMaxPosition(Position maxPosition) {
         if (position.compareTo(maxPosition) > 0) {
-            return this.position
+            return this.position;
         }
         return maxPosition;
     }
