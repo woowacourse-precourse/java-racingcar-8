@@ -1,7 +1,10 @@
 package racingcar.view.output;
 
+import racingcar.domain.CarNameDelimiter;
+
 public class ConsoleOutputView {
 
-    public void printEnterCarNames() {
+    public void printEnterCarNames(CarNameDelimiter carNameDelimiter) {
+        System.out.printf("경주할 자동차 이름을 입력하세요.(이름은 %s 기준으로 구분)%n", carNameDelimiter);
     }
 }
