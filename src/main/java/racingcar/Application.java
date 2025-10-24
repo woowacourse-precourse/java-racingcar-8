@@ -1,5 +1,7 @@
 package racingcar;
 
+import java.util.ArrayList;
+
 import static camp.nextstep.edu.missionutils.Console.readLine;
 import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 
@@ -45,15 +47,14 @@ public class Application {
             max = Math.max(car.getLocation(),max);
         }
 
-        StringBuilder winners = new StringBuilder();
+        ArrayList<String> winnerList = new ArrayList<>();
         for (Car car : cars) {
             if(car.getLocation()==max){
-                winners.append(car.getName());
-                winners.append(", ");
+                winnerList.add(car.getName());
             }
         }
 
-        winners.delete(winners.length()-2,winners.length());
+        String winners =  String.join(",",winnerList);
 
         //2.5 우승자 출력
         System.out.println(winners);
