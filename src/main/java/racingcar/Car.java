@@ -6,21 +6,23 @@ public class Car {
     int distance;
     String footPrint;
 
-    Car(String name){
+    Car(String name) {
         this.name = name;
     }
 
-    public void move(){
+    public void move() {
         this.distance += 1;
         footPrint += "-";
     }
 
-    public boolean isMove(int random){
+    public boolean isMove(int random) {
         return random >= 4;
     }
 
-    public String race(int random){
-        if(isMove(random)) move();
+    public String race(int random) {
+        if (isMove(random)) {
+            move();
+        }
         return toString();
     }
 
