@@ -28,4 +28,17 @@ public class Cars {
     public List<Car> getCars() {
         return cars;
     }
+
+    // 최종 우승자 계산
+    public List<String> getWinners() {
+        List<String> winners = new ArrayList<>();
+        int max = cars.stream().mapToInt(Car::getPosition).max().orElse(0);
+
+        for (Car car : cars) {
+            if (car.getPosition() == max) {
+                winners.add(car.getName());
+            }
+        }
+        return winners;
+    }
 }
