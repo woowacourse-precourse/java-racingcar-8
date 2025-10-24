@@ -1,6 +1,6 @@
 package racingcar.validator;
 
-import java.util.Map;
+import java.util.List;
 import racingcar.constant.Constants;
 import racingcar.model.Car;
 
@@ -27,7 +27,7 @@ public class CarValidators {
         return true;
     }
 
-    public static boolean checkCarCount(Map<String, Car> cars) {
+    public static boolean checkCarCount(List<Car> cars) {
         if (cars.size() > Constants.MAX_CAR_COUNT || cars.size() < Constants.MIN_CAR_COUNT) {
             throw new IllegalArgumentException();
         }

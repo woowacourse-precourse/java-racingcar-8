@@ -3,8 +3,7 @@ package racingcar.validator;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.List;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 import racingcar.model.Car;
@@ -38,10 +37,8 @@ class CarValidatorsTest {
 
     @Test
     void checkNameCount() {
-        Map<String, Car> carNames1 =
-                Map.of("후후", new Car.Builder().name("후후").build(), "히히", new Car.Builder().name("히히").build());
-        Map<String, Car> carNames2 = IntStream.range(0, 101).boxed().collect(
-                Collectors.toMap(i -> "차" + i, i -> new Car.Builder().name("차" + i).build()));
+        List<Car> carNames1 = List.of(new Car.Builder().name("후후").build(), new Car.Builder().name("히히").build());
+        List<Car> carNames2 = IntStream.range(0, 101).mapToObj(i -> new Car.Builder().name("차" + i).build()).toList();
         assertThat(CarValidators.checkCarCount(carNames1)).isTrue();
         assertThatThrownBy(() -> CarValidators.checkCarCount(carNames2)).isInstanceOf(IllegalArgumentException.class);
     }
