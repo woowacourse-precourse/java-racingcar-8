@@ -35,6 +35,17 @@ public class TryCountValidatorTest {
      * 예외 테스트 케이스
      */
     @Test
+    void 시도_횟수_빈_문자열() {
+        //given
+        String input = "";
+
+        //when & then
+        assertThatCode(()->tryCountValidator.validate(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(TRY_COUNT_NOT_NATURAL_NUMBER);
+    }
+
+    @Test
     void 시도_횟수_문자_포함() {
         //given
         String input = "5a";
