@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class ParserTest {
-
     @Test
     void 문자열을_쉼표로_구분하여_파싱() {
         String input = "pobi, woni, tjdakf";
