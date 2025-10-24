@@ -3,7 +3,7 @@ package racingcar.domain;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import racingcar.util.RaceTrackPrinter;
+import racingcar.view.RaceTrackPrinter;
 
 public class RacingCarGame {
     private List<Car> cars;
