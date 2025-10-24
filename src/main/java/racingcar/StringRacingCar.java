@@ -3,10 +3,10 @@ package racingcar;
 import java.util.List;
 
 public class StringRacingCar {
-    public int add(String inputNames, String inputTryCount) {
+    public int validateInputs(String inputNames, String inputTryCount) {
 
-        List<String> names = new validateNames().add(inputNames);
-        new validateTryCount().add(inputTryCount);
+        List<String> names = new ValidateNames().parse(inputNames);
+        int tryCount = new ValidateTryCount().parse(inputTryCount);
         return 0;
     }
 }
