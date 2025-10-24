@@ -6,6 +6,7 @@ import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 
 public class Application {
     public static void main(String[] args) {
+        // 2.1 경주할 자동차 이름 및 시도 횟수 입력
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
 
         String carInput = readLine();
@@ -21,8 +22,9 @@ public class Application {
         String attemptsInput = readLine();
         int attempts = Integer.parseInt(attemptsInput);
 
+        // 2.3 시도 횟수만큼 실행 구현
         for(int i=0;i<attempts;i++){
-            //각 차마다 전진/멈춤 계산
+            // 2.2 각 자동차별로, 랜덤값을 얻어 낸 후에 자동차 전진 또는 멈춤 판단
             for(Car car : cars){
                 int randomNumber =pickNumberInRange(0,9);
                 if(randomNumber>=4){
@@ -36,8 +38,8 @@ public class Application {
             }
         }
 
+        // 2.4 우승자 판단
         int max=0;
-
         for (Car car : cars) {
             max = Math.max(car.getLocation(),max);
         }
@@ -52,6 +54,7 @@ public class Application {
 
         winners.delete(winners.length()-2,winners.length());
 
+        //2.5 우승자 출력
         System.out.println(winners);
     }
 }
