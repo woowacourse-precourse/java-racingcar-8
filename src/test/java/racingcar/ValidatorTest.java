@@ -8,21 +8,29 @@ import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ValidatorTest {
+    @Test
+    void 빈_문자열_이름_사용_제한() {
+        var carNames = List.of("");
+
+        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("빈 입력 또는 공백으로 된 이름은 사용할 수 없습니다.");
+    }
 
     @Test
     void 자동차_이름이_5자_초과하면_예외_발생() {
         var carNames = List.of("pobi", "tjdakf");
 
-        assertThatThrownBy(() -> Validator.validateCarNameLength(carNames))
+        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 5자 이하로만 지정할 수 있습니다.");
     }
 
     @Test
-    void 자동차_이름_5자_이하_모두_허용() {
-        var carNames = List.of("pobi", "");
+    void 자동차_이름_5자까지_허용() {
+        var carNames = List.of("pobi", "cary");
 
         assertThatNoException()
-                .isThrownBy(() -> Validator.validateCarNameLength(carNames));
+                .isThrownBy(() -> Validator.validateCarNames(carNames));
     }
 }
