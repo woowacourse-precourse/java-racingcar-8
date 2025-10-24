@@ -11,7 +11,7 @@ public enum ErrorMessage {
         this.message = message;
     }
 
-    public void throwException(){
-        throw new IllegalArgumentException(this.message);
+    public String getMessage(){
+        return message;
     }
 }
