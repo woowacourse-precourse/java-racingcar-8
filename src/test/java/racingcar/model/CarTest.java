@@ -41,4 +41,13 @@ public class CarTest {
         a.moveOrPause(fakeNumber.pickNumber());
         assertThat(a.getDistance()).isEqualTo("-");
     }
+
+    @Test
+    @DisplayName("4 이하 일때의 자동차 멈춤")
+    void pause() {
+        Car a = new Car("pobi");
+        FakeNumber fakeNumber = new FakeNumber();
+        a.moveOrPause(fakeNumber.pickNumberToPause());
+        assertThat(a.getDistance()).isEqualTo("");
+    }
 }
