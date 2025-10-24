@@ -7,7 +7,6 @@ import racingcar.model.RacingRequest;
 import racingcar.model.RacingResponse;
 import racingcar.model.Validator;
 import racingcar.service.RacingService;
-import racingcar.view.OutputView;
 
 public class RacingController {
     private RacingService racingService;
@@ -20,8 +19,6 @@ public class RacingController {
     // 정적 팩토리
     public static RacingController requestOf(RacingRequest request) {
         Validator.validateRacingRequest(request);
-
-        OutputView.resultHeader();
 
         RacingService racingService = RacingService.requestOf(request);
         return new RacingController(racingService);
