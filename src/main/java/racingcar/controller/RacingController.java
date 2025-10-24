@@ -26,7 +26,7 @@ public class RacingController {
         racingService.playRacingGame(racingGame);
 
         List<Car> winners = racingService.getWinners(racingGame);
-       racingService.printWinners(winners);
+        racingService.printWinners(winners);
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(e.getMessage());
         } catch (Exception e) {
