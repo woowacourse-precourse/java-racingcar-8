@@ -37,19 +37,24 @@ public class ConsoleOutputView implements OutputView {
     @Override
     public void printWinner(List<RacingCar> winners) {
         print(PRINT_WINNER_PREFIX.getMessage());
-        List<String> list = winners.stream()
+        List<String> carNames = winners.stream()
                 .map(car -> car.showCarName().toString())
                 .toList();
-        String join = String.join(MULTIPLE_WINNER_STRING_JOINER, list);
-        print(join);
+        String winnerNames = String.join(MULTIPLE_WINNER_STRING_JOINER, carNames);
+        print(winnerNames);
     }
 
     private void printRoundResult(RoundHistory roundHistory) {
         for (RacingCarSnapshot history : roundHistory.getHistories()) {
-            print(history.getCarName().toString() + NAME_DISTANCE_DELIMITER);
-            println(DISTANCE_MARKER.repeat(history.getDistance()));
+            print(history.getCarName().toString());
+            print(NAME_DISTANCE_DELIMITER);
+            println(buildDistanceMarker(history.getDistance()));
         }
         printEmptyLine();
+    }
+
+    private String buildDistanceMarker(int count) {
+        return DISTANCE_MARKER.repeat(count);
     }
 
     private void printEmptyLine() {
