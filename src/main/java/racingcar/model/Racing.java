@@ -7,13 +7,14 @@ import java.util.List;
 public class Racing {
 
     private final static String NOT_POSITIVE_INTEGER_MESSAGE = "라운드 수가 양의 정수가 아닙니다.";
+    private final static String DUPLICATE_NAME_MESSAGE = "중복된 이름이 있습니다.";
     private final static String NAME_DELIMITER = ",";
 
     private final List<Car> cars;
     private final int roundCount;
 
     public Racing(List<Car> cars, int roundCount) {
-        this.cars = cars;
+        this.cars = validateDuplicateNames(cars);
         this.roundCount = validateRoundCount(roundCount);
     }
 
@@ -59,6 +60,13 @@ public class Racing {
             throw new IllegalArgumentException(NOT_POSITIVE_INTEGER_MESSAGE);
         }
         return roundCount;
+    }
+
+    private List<Car> validateDuplicateNames(List<Car> cars) {
+        if (cars.size() != cars.stream().map(Car::getName).distinct().count()) {
+            throw new IllegalArgumentException(DUPLICATE_NAME_MESSAGE);
+        }
+        return cars;
     }
 
     public static Racing fromInput(String names, int round) {
