@@ -2,30 +2,23 @@ package racingcar.utils;
 
 public class TryCountValidator {
 
-    private TryCountValidator() {}
+    private static final String ERROR_NOT_EMPTY = "문자열이 비어있거나 공백입니다.";
+    private static final String ERROR_NOT_NUMBER = "시도 횟수는 숫자여야 합니다.";
+    private static final String ERROR_NOT_POSITIVE = "시도 횟수는 1 이상의 양수여야 합니다.";
 
     public static int validateAndConvert(String input) {
-        if (input == null || input.trim().isEmpty()) {
-            throw new IllegalArgumentException("시도 횟수는 입력되어야 합니다.");
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException(ERROR_NOT_EMPTY);
         }
 
-        int tryCount = convertToNumber(input);
-        validatePositive(tryCount);
-
-        return tryCount;
-    }
-
-    private static int convertToNumber(String input) {
         try {
-            return Integer.parseInt(input);
+            int count = Integer.parseInt(input);
+            if (count <= 0) {
+                throw new IllegalArgumentException(ERROR_NOT_POSITIVE);
+            }
+            return count;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다. (입력: " + input + ")");
-        }
-    }
-
-    private static void validatePositive(int count) {
-        if (count <= 0) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상의 양수여야 합니다.");
+            throw new IllegalArgumentException(ERROR_NOT_NUMBER + " (입력: " + input + ")");
         }
     }
 }
