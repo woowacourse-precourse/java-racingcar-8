@@ -28,23 +28,29 @@ public class Cars {
     public List<String> getWinnerList(){
 
         List<Integer> scoresOfCars = new ArrayList<>();
-
-        for (Car car : carList){
-            scoresOfCars.add(car.getScore());
-        }
-
-        int maxScore = Collections.max(scoresOfCars);
+        setScoreList(scoresOfCars);
 
         List<String> winnerList = new ArrayList<>();
+        int maxScore = Collections.max(scoresOfCars);
 
         for (Car car : carList){
-            if (maxScore == car.getScore()){
-                winnerList.add(car.getName());
-            }
+            addWinner(maxScore, car, winnerList);
         }
 
         return winnerList;
 
+    }
+
+    public void setScoreList(List<Integer> scoresOfCars){
+        for (Car car : carList){
+            scoresOfCars.add(car.getScore());
+        }
+    }
+
+    public void addWinner(int maxScore, Car car, List<String> winnerList){
+        if (maxScore == car.getScore()){
+            winnerList.add(car.getName());
+        }
     }
 
 }
