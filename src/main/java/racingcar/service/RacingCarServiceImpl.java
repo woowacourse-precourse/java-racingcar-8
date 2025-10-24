@@ -8,9 +8,11 @@ import racingcar.model.Car;
 
 public class RacingCarServiceImpl implements RacingCarService {
 
+    private final String DELEMETER = ",";
+
     @Override
     public List<Car> parseCarNames(String carName) {
-        String[] carNames = carName.split(",");
+        String[] carNames = carName.split(DELEMETER);
         List<Car> cars = new ArrayList<>();
 
         for (String name : carNames) {
