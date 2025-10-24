@@ -15,7 +15,6 @@ public class RaceGame {
     }
 
     public static RaceGame create(List<String> carNames, int rounds) {
-        validateRoundCount(rounds);
         List<Car> cars = createCarsFromNames(carNames);
         return new RaceGame(cars, rounds);
     }
@@ -48,12 +47,6 @@ public class RaceGame {
         return carNames.stream()
                 .map(Car::create)
                 .toList();
-    }
-
-    private static void validateRoundCount(int rounds) {
-        if (rounds < GameConstants.MIN_ROUND_COUNT) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
-        }
     }
 
     private int getRandomNumber() {
