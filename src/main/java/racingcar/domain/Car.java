@@ -1,9 +1,8 @@
-package racingcar;
+package racingcar.domain;
 
 public class Car {
 
     private static final int MAX_NAME_LENGTH = 5;
-
     private static final int MIN_MOVE_CONDITION = 4;
 
     private String name;
