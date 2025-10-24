@@ -1,13 +1,11 @@
 package racingcar.model;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import racingcar.exception.ErrorMessage;
 
 public class Car {
 
-    private final static String NAME_FORMAT_REGEX = "^[a-zA-Z0-9]+$";
-    private final static int MAX_LENGTH = 5;
+    private static final String NAME_FORMAT_REGEX = "^[a-zA-Z0-9]+$";
+    private static final int MAX_LENGTH = 5;
 
     private String name; // 자동차 이름
     private int position; // 자동차의 현재 위치
@@ -44,5 +42,9 @@ public class Car {
 
     public int getPosition() {
         return position;
+    }
+
+    public String getPositionDisplay() {
+        return "-".repeat(position);
     }
 }

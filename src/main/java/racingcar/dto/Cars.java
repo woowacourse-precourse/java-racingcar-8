@@ -1,16 +1,14 @@
 package racingcar.dto;
 
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Set;
 import racingcar.exception.ErrorMessage;
 import racingcar.model.Car;
 
 public class Cars implements Iterable<Car> {
 
-    private final static int MIN_CAR_NUMBER = 1;
-    private final static int MAX_CAR_NUMBER = 50;
+    private static final int MIN_CAR_NUMBER = 2;
+    private static final int MAX_CAR_NUMBER = 50;
 
     private final List<Car> cars;
 
@@ -25,7 +23,7 @@ public class Cars implements Iterable<Car> {
     }
 
     private void validateCarNumber(List<Car> cars) {
-        if (cars.size() <= MIN_CAR_NUMBER || cars.size() > MAX_CAR_NUMBER) {
+        if (cars.size() < MIN_CAR_NUMBER || cars.size() > MAX_CAR_NUMBER) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NUMBER.getMessage());
         }
 

@@ -55,6 +55,7 @@ public class RacingGameController {
     }
 
     private void executeGame(RacingGame racingGame, Cars cars, int attempt) {
+        outputView.printResultHeader();
         for (int i = 0; i < attempt; i++) {
             executeRound(racingGame, cars);
         }
