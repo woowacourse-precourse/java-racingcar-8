@@ -1,5 +1,6 @@
 package racingcar.domain;
 
-public class Rule {
-    // TODO
+@FunctionalInterface
+public interface Rule {
+    boolean isSatisfiedBy(int randomNumber);
 }
