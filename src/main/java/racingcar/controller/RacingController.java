@@ -27,6 +27,7 @@ public class RacingController {
         raceRound(cars, racingFrequency);
 
         List<Car> winners = cars.judgeWinners();
+        outputView.outputWinners(winners);
     }
 
     private void raceRound(final Cars cars, final long racingFrequency) {
