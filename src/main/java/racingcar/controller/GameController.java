@@ -1,4 +1,9 @@
-package racingcar;
+package racingcar.controller;
+
+import racingcar.domain.Cars;
+import racingcar.domain.InputValidator;
+import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 public class GameController {
     private final InputView inputView;

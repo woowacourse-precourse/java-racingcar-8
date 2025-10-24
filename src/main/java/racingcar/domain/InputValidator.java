@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.domain;
 
 public class InputValidator {
     public static void validateCarNamesInput(String userInput) {

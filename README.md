@@ -36,7 +36,7 @@
 
 - [x] 시도 횟수 입력 안내를 출력하고 사용자 입력 받음
 - 시도 횟수 입력의 유효성 검증 수행
-    - 입력이 공백이거나 비어있다면 `IllegalArgumentException`발생 후 종료
+    - [x] 입력이 공백이거나 비어있다면 `IllegalArgumentException`발생 후 종료
     - 시도 횟수가 숫자가 아니면 `IllegalArgumentException`발생 후 종료
     - 시도 횟수가 자연수가 아니면 `IllegalArgumentException`발생 후 종료
 
