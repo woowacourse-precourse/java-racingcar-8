@@ -1,6 +1,5 @@
 package racingcar;
 
-import camp.nextstep.edu.missionutils.Console;
 import racingcar.controller.RacingController;
 import racingcar.model.RacingRequest;
 import racingcar.model.RacingResponse;
@@ -23,6 +22,6 @@ public class Application {
 
         RacingResponse response = racingController.processRacing();
 
-        OutputView.winner(response);
+        OutputView.result(response);
     }
 }
