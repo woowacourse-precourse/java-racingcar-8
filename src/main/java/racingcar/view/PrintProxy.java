@@ -13,14 +13,25 @@ public class PrintProxy {
 
     public void printResult() {
 
-        for (String name : carRepository.findAllName()) {
-            System.out.print(name + " : ");
-            int distance = carRepository.findDistanceByName(name);
-            String repeat = MOVE.repeat(distance);
-            System.out.print(repeat);
-            System.out.println();
-
-        }
+        carRepository.findAllName()
+                .stream()
+                .forEach(name -> {
+                    System.out.print(name + " : ");
+                    printDistance(findDistanceByName(name));
+                });
         System.out.println();
+
+    }
+
+    private int findDistanceByName(String name) {
+        return carRepository.findDistanceByName(name);
+    }
+
+    private static void printDistance(int distance) {
+        System.out.println(moveDistance(distance));
+    }
+
+    private static String moveDistance(int distance) {
+        return MOVE.repeat(distance);
     }
 }
