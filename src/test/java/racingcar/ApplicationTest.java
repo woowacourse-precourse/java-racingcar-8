@@ -13,6 +13,14 @@ class ApplicationTest extends NsTest {
     private static final int STOP = 3;
 
     @Test
+    void 시도_횟수가_0_이하면_예외_발생() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "0"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 기능_테스트() {
         assertRandomNumberInRangeTest(
             () -> {

@@ -50,17 +50,6 @@ class GameControllerTest extends NsTest {
         );
     }
 
-    @Test
-    void 시도_횟수가_0_이하면_예외_발생() {
-        Cars cars = new Cars("pobi,woni");
-
-        assertThatThrownBy(() -> new GameController(cars, 0))
-                .isInstanceOf(IllegalArgumentException.class);
-
-        assertThatThrownBy(() -> new GameController(cars, -1))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
     @Override
     protected void runMain() {
         Application.main(new String[]{});
