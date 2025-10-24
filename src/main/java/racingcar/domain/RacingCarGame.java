@@ -10,6 +10,9 @@ public class RacingCarGame {
     private int attemptCount;
     private static final Random random = new Random();
 
+    private static final int RANDOM_BOUND = 10; // 0~9 난수 생성
+    private static final int MOVE_THRESHOLD = 4; // 4 이상이면 이동
+
     public RacingCarGame(List<String> carNames, int attemptCount) {
         prepareCars(carNames);
         this.attemptCount = attemptCount;
@@ -19,8 +22,8 @@ public class RacingCarGame {
         System.out.println("실행 결과");
         for (int i = 0; i < attemptCount; i++) {
             for (int j = 0; j < cars.size(); j++) {
-                int number = random.nextInt(10);
-                if (number >= 4) {
+                int number = random.nextInt(RANDOM_BOUND);
+                if (number >= MOVE_THRESHOLD) {
                     cars.get(j).move();
                 }
             }

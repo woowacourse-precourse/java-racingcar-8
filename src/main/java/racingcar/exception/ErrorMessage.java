@@ -5,6 +5,8 @@ public enum ErrorMessage {
     INVALID_CAR_NAME_LENGTH("자동차 이름은 1~5자여야 합니다."),
     ;
 
+    private static final String PREFIX = "[ERROR] ";
+
     private final String message;
 
     ErrorMessage(String message) {
@@ -12,6 +14,6 @@ public enum ErrorMessage {
     }
 
     public String getMessage() {
-        return String.format("[ERROR] %s", message);
+        return String.format("%s%s", PREFIX, message);
     }
 }

@@ -9,10 +9,13 @@ import racingcar.domain.RacingCarGame;
 import racingcar.exception.ErrorMessage;
 
 public class Application {
+    private static final int CAR_NAME_MAX_LENGTH = 5;
+    private static final String INPUT_SEPERATOR = ",";
+
     public static void main(String[] args) {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String input = Console.readLine();
-        List<String> carNames = Arrays.stream(input.split(","))
+        List<String> carNames = Arrays.stream(input.split(INPUT_SEPERATOR))
                 .map(String::trim)
                 .peek(Application::validateCarNameLength)
                 .toList();
@@ -32,7 +35,7 @@ public class Application {
     }
 
     private static void validateCarNameLength(String name) {
-        if (name.isEmpty() || name.length() > 5) {
+        if (name.isEmpty() || name.length() > CAR_NAME_MAX_LENGTH) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_LENGTH.getMessage());
         }
     }

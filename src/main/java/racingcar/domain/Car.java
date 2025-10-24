@@ -4,6 +4,8 @@ public class Car {
     private String name;
     private int position;
 
+    private static final int MOVE_STEP = 1;
+
     public Car(String name) {
         this.name = name;
         this.position = 0;
@@ -18,6 +20,6 @@ public class Car {
     }
 
     public void move() {
-        this.position += 1;
+        this.position += MOVE_STEP;
     }
 }
