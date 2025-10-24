@@ -11,20 +11,13 @@ public class RandomDriverTest {
 
     @Test
     void 확률_5할_검증() {
-        final AtomicLong drivenCount = new AtomicLong(0);
+        final long drivenCount = 1_000_000;
         final AtomicLong moveCount = new AtomicLong(0);
-
-        long testSize = 1_000_000;
+        final AtomicLong stopCount = new AtomicLong(0);
 
         double tolerance = 1.0;
 
         Vehicle vehicle = new Vehicle() {
-            @Override
-            public void drive() {
-                drivenCount.incrementAndGet();
-                randomDriver.drive(this);
-            }
-
             @Override
             public void move() {
                 moveCount.incrementAndGet();
@@ -32,21 +25,18 @@ public class RandomDriverTest {
 
             @Override
             public void stop() {
+                stopCount.incrementAndGet();
             }
         };
 
-        for (long i = 0; i < testSize; i++) {
-            vehicle.drive();
+        for (long i = 0; i < drivenCount; i++) {
+            randomDriver.drive(vehicle);
         }
 
-        double rate = getErrorRate(drivenCount.get(), moveCount.get());
+        long error = Math.abs(moveCount.get() - stopCount.get());
+        double rate = (double) error / drivenCount * 100;
 
         assertThat(rate).isLessThan(tolerance);
-    }
-
-    private double getErrorRate(long total, long half) {
-        long absError = Math.abs(2 * half - total);
-        return (double) absError / total * 100;
     }
 
 }

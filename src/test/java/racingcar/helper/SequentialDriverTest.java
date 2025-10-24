@@ -1,17 +1,12 @@
 package racingcar.helper;
 
-import static java.util.stream.Collectors.toCollection;
 import static org.assertj.core.api.Assertions.assertThat;
-import static racingcar.helper.MovableState.FORWARD;
-import static racingcar.helper.MovableState.IDLE;
+import static racingcar.helper.MovableState.MOVE;
+import static racingcar.helper.MovableState.STOP;
 
-import java.util.ArrayDeque;
-import java.util.Queue;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import racingcar.hexagon.domain.Driver;
 import racingcar.hexagon.domain.Vehicle;
 
 public class SequentialDriverTest {
@@ -21,44 +16,35 @@ public class SequentialDriverTest {
 
     @BeforeEach
     void setUp() {
-        Queue<MovableState> states = Stream.of(FORWARD, IDLE, FORWARD, IDLE)
-                .collect(toCollection(ArrayDeque::new));
-
-        driver = new SequentialDriver(states);
+        driver = new SequentialDriver(MOVE, STOP, MOVE, STOP);
     }
 
     @Test
     void 지정한대로_운전() {
 
         Vehicle vehicle = new Vehicle() {
-            final Driver randomDriver = driver;
-
-            @Override
-            public void drive() {
-                randomDriver.drive(this);
-            }
 
             @Override
             public void move() {
-                lastState.set(FORWARD);
+                lastState.set(MOVE);
             }
 
             @Override
             public void stop() {
-                lastState.set(IDLE);
+                lastState.set(STOP);
             }
         };
 
-        vehicle.drive();
-        assertThat(lastState.get()).isEqualTo(FORWARD);
+        driver.drive(vehicle);
+        assertThat(lastState.get()).isEqualTo(MOVE);
 
-        vehicle.drive();
-        assertThat(lastState.get()).isEqualTo(IDLE);
+        driver.drive(vehicle);
+        assertThat(lastState.get()).isEqualTo(STOP);
 
-        vehicle.drive();
-        assertThat(lastState.get()).isEqualTo(FORWARD);
+        driver.drive(vehicle);
+        assertThat(lastState.get()).isEqualTo(MOVE);
 
-        vehicle.drive();
-        assertThat(lastState.get()).isEqualTo(IDLE);
+        driver.drive(vehicle);
+        assertThat(lastState.get()).isEqualTo(STOP);
     }
 }
