@@ -8,7 +8,7 @@ public class InputView {
 
     public static final String MOVE_COUNT_READ_COMMENT = "시도할 횟수는 몇 회인가요?";
 
-    public String input(String comment){
+    public String input(String comment) {
         System.out.println(comment);
         return Console.readLine();
     }

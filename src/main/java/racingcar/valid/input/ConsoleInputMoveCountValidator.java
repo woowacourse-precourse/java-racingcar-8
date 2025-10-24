@@ -7,6 +7,7 @@ public class ConsoleInputMoveCountValidator implements Validator {
     private static final int MAX_RANGE = 1001;
     private static final int MIN_RANGE = 0;
 
+    @Override
     public void valid(String consoleInput) {
 
         int moveCount = Integer.parseInt(consoleInput);

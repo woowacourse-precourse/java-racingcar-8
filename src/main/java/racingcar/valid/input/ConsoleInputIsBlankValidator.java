@@ -4,6 +4,7 @@ import racingcar.valid.Validator;
 
 public class ConsoleInputIsBlankValidator implements Validator {
 
+    @Override
     public void valid(String consoleInput) {
         isBlank(consoleInput);
     }
