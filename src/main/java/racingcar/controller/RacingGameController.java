@@ -12,26 +12,19 @@ import java.util.List;
 public class RacingGameController {
 
     public void run() {
+        // 1. 입력 검증 (Validation)
+        List<String> carNames = getValidCarNames();
+        int tryCount = getValidTryCount();
 
-        try {
-            // 1. 입력 검증 (Validation)
-            List<String> carNames = getValidCarNames();
-            int tryCount = getValidTryCount();
+        // 2. 도메인 객체 생성 (Car, Cars)
+        Cars cars = new Cars(carNames);
 
-            // 2. 도메인 객체 생성 (Car, Cars)
-            Cars cars = new Cars(carNames);
+        // 3. 시뮬레이션 실행
+        runRacingRounds(cars, tryCount);
 
-            // 3. 시뮬레이션 실행
-            runRacingRounds(cars, tryCount);
-
-            // 4. 최종 결과 출력
-            List<String> winners = cars.getWinnerNames();
-            OutputView.printWinners(winners);
-
-        } catch (IllegalArgumentException e) {
-            // 요구사항: IllegalArgumentException 발생 시 메시지 출력 후 종료
-            System.out.println(e.getMessage());
-        }
+        // 4. 최종 결과 출력
+        List<String> winners = cars.getWinnerNames();
+        OutputView.printWinners(winners);
     }
 
     private List<String> getValidCarNames() {
