@@ -17,7 +17,7 @@ public class RacingGameController {
 //        OutputView.printTryCountInputMessage();
 //        String tryCountInput = InputView.readTryCount();
         try {
-            List<String> carNames = getVAlidCarNames();
+            List<String> carNames = getValidCarNames();
             int tryCount = getValidTryCount();
         } catch (IllegalArgumentException e) {
             // 요구사항: IllegalArgumentException 발생 시 메시지 출력 후 종료
