@@ -1,7 +1,10 @@
 package racingcar;
 
+import racingcar.presentation.RacingGameRunner;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        RacingGameRunner runner = new RacingGameRunner();
+        runner.run();
     }
 }
