@@ -6,7 +6,7 @@ import java.util.List;
 public class CarFactory {
 
     public List<Car> makeCarList(String nameSeq) {
-        String[] names = nameSeq.split(",");
+        String[] names = StringUtils.split(nameSeq, ",");
         return makeCars(names);
     }
 

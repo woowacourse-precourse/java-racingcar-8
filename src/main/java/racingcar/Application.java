@@ -16,7 +16,7 @@ public class Application {
         List<Car> cars = carFactory.makeCarList(str);
 
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int round = Integer.parseInt(Console.readLine());
+        int round = StringUtils.convertStringToInteger(Console.readLine());
 
         carUtils.printRace(round, cars);
 
