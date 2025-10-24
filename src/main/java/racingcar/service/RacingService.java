@@ -1,6 +1,7 @@
 package racingcar.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import racingcar.model.Car;
@@ -13,6 +14,7 @@ public class RacingService {
     private List<Racing> racingContainer;
 
     private RacingService(Racing racing) {
+        this.racingContainer = new ArrayList<>();
         this.racing = racing;
     }
 
