@@ -9,7 +9,7 @@ public class InputView {
         return Console.readLine();
     }
 
-    public int inputNumbers() {
+    public int inputAttemptCount() {
         String input = Console.readLine();
         try {
             int number = Integer.parseInt(input);
