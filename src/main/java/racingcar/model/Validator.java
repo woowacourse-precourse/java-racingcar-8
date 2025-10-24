@@ -1,8 +1,8 @@
 package racingcar.model;
 
 public class Validator {
-    private final static int CAR_NAME_MAX_LENGTH = 5;
-    private final static int TOTAL_TURN_MINIMUM = 0;
+    public final static int CAR_NAME_MAX_LENGTH = 5;
+    public final static int TOTAL_TURN_MINIMUM = 0;
 
     public static void validateRacingRequest(RacingRequest request) {
         String carNames = request.carNames();
