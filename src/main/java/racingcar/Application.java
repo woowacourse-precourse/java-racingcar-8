@@ -8,9 +8,11 @@ public class Application {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String carNames = Console.readLine();
         System.out.println("시도할 횟수는 몇 회인가요?\n");
-        String tryCount = Console.readLine();
+        String tryCountInput = Console.readLine();
 
-        String winner="";
+        RaceController raceController = new RaceController();
+        String winner = raceController.race(carNames, tryCountInput);
+
         System.out.println("최종 우승자 : " + winner);
     }
 }
