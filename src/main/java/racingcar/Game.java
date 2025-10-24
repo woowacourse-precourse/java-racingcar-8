@@ -8,7 +8,8 @@ public class Game {
 
     public List<Car> startGame(List<Car> cars, int number) {
         cars = playGame(number, cars);
-        return winnerSelection(cars);
+        int maxDistance = maxDistance(cars);
+        return winnerSelection(cars, maxDistance);
     }
 
 
@@ -26,8 +27,7 @@ public class Game {
         return cars;
     }
 
-    public List<Car> winnerSelection(List<Car> cars) {
-        int maxDistance = maxDistance(cars);
+    public List<Car> winnerSelection(List<Car> cars, int maxDistance) {
         return cars.stream()
                 .filter(car -> car.getDistance() == maxDistance)
                 .toList();
