@@ -23,7 +23,9 @@ public class OutputView {
     public void printResult(RaceResult raceResult){
 
         System.out.print("최종 우승자 : ");
-        System.out.println(raceResult.getWinnerList());
+
+        String result = String.join(", ", raceResult.getWinnerList());
+        System.out.println(result);
 
     }
 
