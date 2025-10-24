@@ -4,6 +4,7 @@ import racingcar.service.RacingService;
 import java.util.List;
 import racingcar.util.InputHandler;
 import racingcar.domain.RacingGame;
+import racingcar.domain.Car;
 
 public class RacingController {
 
@@ -22,6 +23,8 @@ public class RacingController {
        
        RacingGame racingGame = racingService.createRacingGame(carNames, attempts);
        racingService.playRacingGame(racingGame);
-       racingService.printResult(racingGame);
+
+       List<Car> winners = racingService.getWinners(racingGame);
+       racingService.printWinners(winners);
     }
 }

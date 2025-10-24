@@ -24,19 +24,18 @@ public class RacingGame {
         }
     }
     public void playGame() {
-        for(int i = 0; i < attempts; i++){
-            playRound();
-        }
+            System.out.println("실행 결과");
+            for(int i = 0; i < attempts; i++){
+                playRound();
+                printRoundResult();
+            }
     }
     
-    public void printResult() {
-        System.out.println("실행 결과");
-        for(int i = 0; i < attempts; i++){
-            for(Car car : cars){
-                System.out.println(car.getName() + " : " + car.getPositionString());
-            }
-            System.out.println();
+    public void printRoundResult() {
+        for(Car car : cars){
+            System.out.println(car.getName() + " : " + car.getPositionString());
         }
+        System.out.println();
     }
 
     public List<Car> getCars() {
