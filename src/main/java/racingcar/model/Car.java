@@ -16,6 +16,9 @@ public class Car {
         if (name.length() > 5) {
             throw new IllegalArgumentException("이름은 다섯자까지");
         }
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("이름은 공백불가");
+        }
     }
 
 }
