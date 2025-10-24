@@ -8,7 +8,7 @@ import java.util.List;
 public class Game {
 
     public List<Car> startGame(List<Car> cars, int number) {
-        System.out.println("실행 결과");
+        System.out.println("\n실행 결과");
         cars = playGame(number, cars);
         int maxDistance = maxDistance(cars);
         return winnerSelection(cars, maxDistance);

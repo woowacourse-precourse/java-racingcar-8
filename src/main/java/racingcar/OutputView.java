@@ -11,6 +11,7 @@ public class OutputView {
             System.out.print("-".repeat(car.getDistance()));
             System.out.println();
         });
+        System.out.println();
     }
 
     public static void printWinners(List<Car> winners) {
