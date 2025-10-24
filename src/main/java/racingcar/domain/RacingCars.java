@@ -2,6 +2,7 @@ package racingcar.domain;
 
 import racingcar.exception.UserInputException;
 
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -22,5 +23,10 @@ public class RacingCars {
         if (racingCarSet.size() != racingCars.size()) {
             throw new UserInputException(RACING_CAR_DUPLICATE);
         }
+    }
+
+    public List<Car> rank() {
+        return racingCars.stream()
+                .sorted(Comparator.comparing(Car::getMileage).reversed()).toList();
     }
 }

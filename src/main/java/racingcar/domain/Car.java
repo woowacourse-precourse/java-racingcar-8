@@ -15,9 +15,13 @@ public class Car {
     private int mileage;
 
     public Car(String name) {
+        this(name, 0);
+    }
+
+    public Car(String name, int mileage) {
         validateCarName(name);
         this.name = name;
-        mileage = 0;
+        this.mileage = mileage;
     }
 
     private void validateCarName(String carName) {
@@ -50,5 +54,9 @@ public class Car {
     @Override
     public int hashCode() {
         return Objects.hashCode(name);
+    }
+
+    public int getMileage() {
+        return mileage;
     }
 }
