@@ -43,7 +43,7 @@ public class OutputView {
     }
 
     public void winner(List<String> winnerList) {
-        String winner = String.join(",", winnerList);
+        String winner = String.join(", ", winnerList);
         System.out.println("최종 우승자 : " + winner);
     }
 }
