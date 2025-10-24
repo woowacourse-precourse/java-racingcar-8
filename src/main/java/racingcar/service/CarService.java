@@ -1,14 +1,14 @@
 package racingcar.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
-import racingcar.Messages;
+import racingcar.entity.Car;
 import racingcar.repository.CarRepository;
+import racingcar.util.InputParser;
 import racingcar.util.Validator;
 import racingcar.view.PrintUtil;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
 
 public class CarService {
 
@@ -26,14 +26,27 @@ public class CarService {
 
     public void startRace(String input, int attemptCount) {
 
-        validator.validate(input);// 입력검증
-        initAllCars(splitWithDelimiter(input));
+        Validator.validateInputPattern(input);// 입력패턴검증
+        String[] carNames = parseToCarNames(input);
+        Arrays.stream(carNames)// , 으로 파싱
+                        .forEach(carName -> Validator.validateInputLength(carName));// 길이 검증
+
+
+        Arrays.stream(carNames)
+                        .map(carName -> new Car(carName, 0))
+                                .toList();
+
 
         PrintUtil.printResultTitle();
         for (int i = 0; i < attemptCount; i++) {
             moveCarsOnce();
             printResult();
         }
+    }
+
+    private static String[] parseToCarNames(String input) {
+        String[] carNames = InputParser.parse(input);
+        return carNames;
     }
 
     public void printResult() {
@@ -47,14 +60,10 @@ public class CarService {
         System.out.println();
     }
 
-    public void initAllCars(String[] names) {
-        Arrays.stream(names) //(,) 로 분리
-                .peek(name -> {
-                    if (name.length() > 5) {
-                        throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
-                    }
-                })
-                .forEach(name -> carRepository.init(name)); // HashMap에 (key : 자동차이름 , value : 거리) 형태로 저장
+    public void initAllCars(String name) {
+
+        Car car = new Car(name, 0);
+
     }
 
     private void moveCarsOnce() {
@@ -70,10 +79,6 @@ public class CarService {
         return carRepository.findAllMaxCar();
     }
 
-    public static String[] splitWithDelimiter(String input) {
-        String[] split = input.split(","); // 2. 분리
-        return split;
-    }
 
     public static String joinWithNames(List<String> names) {
         return String.join(",", names);

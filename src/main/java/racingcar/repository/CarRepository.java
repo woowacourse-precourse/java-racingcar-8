@@ -1,5 +1,7 @@
 package racingcar.repository;
 
+import racingcar.entity.Car;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,4 +53,7 @@ public class CarRepository {
     }
 
 
+    public void save(Car car) {
+
+    }
 }
