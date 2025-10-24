@@ -55,7 +55,7 @@ public class RacingController {
 
     private int readRaceRound() {
         outputView.printEnterRaceRound();
-        return 0;
+        return inputView.readRaceRound();
     }
 
     private void startRace(Cars participants) {
