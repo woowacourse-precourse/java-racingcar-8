@@ -39,6 +39,7 @@ public class RacingController {
     private int getAttemptCount() {
         outputView.printAttemptCountPrompt();
         String attemptCount = inputView.readAttemptCountString();
+        Validator.validateAttemptCount(attemptCount);
         return Integer.parseInt(attemptCount);
     }
 }

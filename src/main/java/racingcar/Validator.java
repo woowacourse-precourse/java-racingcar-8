@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
 public class Validator {
     // 숫자, 영문자, 완성형 한글만 허용
     private static final Pattern CAR_NAME_PATTERN = Pattern.compile("^[0-9a-zA-Z가-힣]+$");
+    private static final String ATTEMPT_COUNT_PATTERN = "^([1-9]|10)$";
 
     public static void validateCarNames(List<String> parsedCarNames) {
         validateCarNameQty(parsedCarNames);
@@ -49,6 +50,12 @@ public class Validator {
         Set<String> carNameSet = new HashSet<>(input);
         if (input.size() != carNameSet.size()) {
             throw new IllegalArgumentException("자동차 이름은 중복되게 입력할 수 없습니다.");
+        }
+    }
+
+    public static void validateAttemptCount(String attemptCount) {
+        if (!attemptCount.matches(ATTEMPT_COUNT_PATTERN)) {
+            throw new IllegalArgumentException("시도할 횟수는 10 이하의 자연수만 입력 가능합니다.");
         }
     }
 }

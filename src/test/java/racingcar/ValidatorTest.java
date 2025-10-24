@@ -60,4 +60,14 @@ class ValidatorTest {
         assertThatNoException()
                 .isThrownBy(() -> Validator.validateCarNames(carNames));
     }
+
+    @Test
+    void 시도할_횟수는_1부터_10사이의_자연수만_허용() {
+        String[] input = {"11", "", "0", "삼", " 09"};
+        for (String attemptCount : input) {
+            assertThatThrownBy(() -> Validator.validateAttemptCount(attemptCount))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage("시도할 횟수는 10 이하의 자연수만 입력 가능합니다.");
+        }
+    }
 }
