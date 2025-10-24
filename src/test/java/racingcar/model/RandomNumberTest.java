@@ -14,5 +14,4 @@ public class RandomNumberTest {
         RandomNumber a = new RandomNumber();
         assertThat(a.pickRandom()).isBetween(0, 9);
     }
-
 }

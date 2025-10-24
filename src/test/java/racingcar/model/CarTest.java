@@ -1,0 +1,19 @@
+package racingcar.model;
+
+import camp.nextstep.edu.missionutils.test.NsTest;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
+import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+public class CarTest {
+    @Test
+    @DisplayName("자동차 이름 받기")
+    void setName(){
+        Car a = new Car("pobi");
+        assertThat(a.getName()).isEqualto("pobi");
+    }
+}
