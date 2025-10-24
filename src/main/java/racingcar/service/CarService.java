@@ -29,14 +29,12 @@ public class CarService {
         validator.validate(input);// 입력검증
         initAllCars(splitWithDelimiter(input));
 
-
-        System.out.println(Messages.RESULT_TITLE);
+        PrintUtil.printResultTitle();
         for (int i = 0; i < attemptCount; i++) {
             moveCarsOnce();
             printResult();
         }
     }
-
 
     public void printResult() {
         carRepository.findAllName()
@@ -85,17 +83,5 @@ public class CarService {
     public String getFinalWinners() {
         return joinWithNames(findMaxDistanceCars());
     }
-
-
-    public int findDistanceByName(String name) {
-        return carRepository.findDistanceByName(name);
-    }
-
-    public Set<String> findAllCarNames() {
-        return carRepository.findAllName();
-    }
-
-
-
 
 }
