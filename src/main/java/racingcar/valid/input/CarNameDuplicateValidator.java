@@ -1,10 +1,11 @@
-package racingcar.valid;
+package racingcar.valid.input;
 
 import racingcar.parser.CarNameInputParser;
+import racingcar.valid.Validator;
 
 import java.util.List;
 
-public class CarNameDuplicateValidator implements Validator{
+public class CarNameDuplicateValidator implements Validator {
 
     @Override
     public void valid(String consoleInput) {

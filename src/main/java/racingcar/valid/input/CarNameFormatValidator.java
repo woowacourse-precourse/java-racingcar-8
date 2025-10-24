@@ -1,4 +1,6 @@
-package racingcar.valid;
+package racingcar.valid.input;
+
+import racingcar.valid.Validator;
 
 import static racingcar.parser.CarNameInputParser.defaultParser;
 
@@ -6,6 +8,7 @@ public class CarNameFormatValidator implements Validator {
 
     private static final int DEFAULT_LENGTH = 5;
 
+    @Override
     public void valid(String carName) {
         isBlankCheck(carName);
         lengthCheck(carName);
