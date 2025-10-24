@@ -72,7 +72,13 @@ public class RacingControllerTest  extends NsTest {
         );
     }
 
-
+    @Test
+    void doRacingGame_같은_자동차_입력불가_예외_테스트() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,javaji,pobi", "2"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
 
     @Override
     public void runMain(){
