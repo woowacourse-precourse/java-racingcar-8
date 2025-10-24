@@ -6,6 +6,12 @@ import java.util.List;
 
 public class Game {
 
+    public List<Car> startGame(List<Car> cars, int number) {
+        cars = playGame(number, cars);
+        return winnerSelection(cars);
+    }
+
+
     public int pickRandomNumber() {
         return pickNumberInRange(0, 9);
     }
