@@ -20,4 +20,5 @@
 ## 예외 처리
 - [ ] 자동차의 개수가 1개 이하이면, IllegalArgumentException을 발생시킨다.
 - [ ] 자동차 이름이 5자를 초과하면, IllegalArgumentException을 발생시킨다.
+- [ ] 자동차 이름이 공백이라면, IllegalArgumentException을 발생시킨다.
 - [ ] 시도할 횟수가 0 이하인 경우, IllegalArgumentException을 발생시킨다.
