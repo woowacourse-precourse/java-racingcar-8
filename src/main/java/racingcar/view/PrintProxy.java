@@ -4,18 +4,10 @@ import racingcar.repository.CarRepository;
 
 public class PrintProxy {
 
-    private static final PrintProxy printProxy = new PrintProxy(PrintTarget.getInstance(), CarRepository.getInstance());
-
-
     private final PrintTarget target;
     private final CarRepository carRepository;
 
-    public static PrintProxy getInstance() {
-        return printProxy;
-    }
-
-
-    private PrintProxy(PrintTarget target, CarRepository carRepository) {
+    public PrintProxy(PrintTarget target, CarRepository carRepository) {
         this.target = target;
         this.carRepository = carRepository;
     }

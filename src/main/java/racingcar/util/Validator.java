@@ -4,15 +4,6 @@ import java.util.regex.Pattern;
 
 public class Validator {
 
-    private static final Validator validator = new Validator();
-
-    private Validator(){};
-
-    public static Validator getInstance() {
-        return validator;
-    }
-
-
     static final String INPUT_PATTERN = "^.+(,.+)*$";
 
 

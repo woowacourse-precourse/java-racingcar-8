@@ -9,18 +9,12 @@ import java.util.List;
 
 public class CarController {
 
-    private final static CarController carController = new CarController(CarService.getInstance(), PrintProxy.getInstance());
-
     private final CarService carService;
     private final PrintProxy printProxy;
 
-    private CarController(CarService carService, PrintProxy printProxy) {
+    public CarController(CarService carService, PrintProxy printProxy) {
         this.carService = carService;
         this.printProxy = printProxy;
-    }
-
-    public static CarController getInstance() {
-        return carController;
     }
 
 

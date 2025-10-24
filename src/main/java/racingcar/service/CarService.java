@@ -11,22 +11,17 @@ import java.util.List;
 
 public class CarService {
 
-    private static final CarService carService = new CarService(CarRepository.getInstance(), Validator.getInstance(), PrintProxy.getInstance());
-
     private final CarRepository carRepository;
     private final Validator validator;
     private final PrintProxy printProxy;
 
 
-    private CarService(CarRepository carRepository, Validator validator, PrintProxy printProxy) {
+    public CarService(CarRepository carRepository, Validator validator, PrintProxy printProxy) {
         this.carRepository = carRepository;
         this.validator = validator;
         this.printProxy = printProxy;
     }
 
-    public static CarService getInstance() {
-        return carService;
-    }
 
     public void startRace(String input, int attemptCount) {
 
@@ -43,7 +38,7 @@ public class CarService {
 
     }
 
-    private void initAllCars(String[] names) {
+    public void initAllCars(String[] names) {
         Arrays.stream(names) //(,) 로 분리
                 .peek(name -> {
                     if (name.length() > 5) {

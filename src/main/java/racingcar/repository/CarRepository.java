@@ -7,13 +7,6 @@ import java.util.Set;
 
 public class CarRepository {
 
-    private static final CarRepository carRepository = new CarRepository();
-
-    private CarRepository() {}
-
-    public static CarRepository getInstance() {
-        return carRepository;
-    }
 
     Map<String, Integer> cars = new HashMap<>();
 
