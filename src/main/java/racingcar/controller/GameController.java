@@ -17,6 +17,6 @@ public class GameController {
     public void run() {
         String carNames = inputView.readCarNames();
         List<String> names = nameParser.parse(carNames);
-        String tryCount = inputView.readTryCount();
+        String moveCount = inputView.readMoveCount();
     }
 }
