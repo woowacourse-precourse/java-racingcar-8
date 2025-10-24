@@ -2,13 +2,16 @@ package racingcar.controller;
 
 import racingcar.model.Cars;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 public class RacingController {
 
     private final InputView inputView;
+    private final OutputView outputView;
 
-    public RacingController(final InputView inputView) {
+    public RacingController(final InputView inputView, OutputView outputView) {
         this.inputView = inputView;
+        this.outputView = outputView;
     }
 
     public void startRacing() {
@@ -17,12 +20,14 @@ public class RacingController {
 
         final long racingFrequency = inputView.inputRacingFrequency();
 
-        moveRandomCars(cars, racingFrequency);
+        outputView.outputRacingResultMessage();
+        raceRound(cars, racingFrequency);
     }
 
-    private void moveRandomCars(final Cars cars, final long racingFrequency) {
+    private void raceRound(final Cars cars, final long racingFrequency) {
         for (int i = 0; i < racingFrequency; i++){
             cars.move();
+            outputView.outputRaceRoundResult(cars);
         }
     }
 }
