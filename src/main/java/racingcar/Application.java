@@ -15,6 +15,13 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         int tryCount = Integer.parseInt(Console.readLine());
 
+        // 결과 출력
+        System.out.println("실행결과");
 
+        RacingGame game = new RacingGame(input);
+        game.startRace(tryCount);
+        game.printWinners();
+
+        Console.close();
     }
 }
