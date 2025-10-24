@@ -1,17 +1,14 @@
 package racingcar.model;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
 public class FakeNumber implements NumberGenerator {
-    public FakeNumber() {
+    private final int number;
+
+    public FakeNumber(int number) {
+        this.number = number;
     }
 
     @Override
     public int pickNumber() {
-        return Randoms.pickNumberInRange(4, 9);
-    }
-
-    public int pickNumberToPause() {
-        return Randoms.pickNumberInRange(0, 3);
+        return number;
     }
 }
