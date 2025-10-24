@@ -2,11 +2,11 @@ package racingcar.domain;
 
 import racingcar.exception.UserInputException;
 
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static racingcar.exception.ErrorCode.EMPTY_RACING_CARS;
 import static racingcar.exception.ErrorCode.RACING_CAR_DUPLICATE;
 
 public class RacingCars {
@@ -25,8 +25,21 @@ public class RacingCars {
         }
     }
 
-    public List<Car> rank() {
-        return racingCars.stream()
-                .sorted(Comparator.comparing(Car::getMileage).reversed()).toList();
+    public List<Car> determineWinners() {
+        final Car maxMileageCar = findMaxMileageCar();
+        return findSameMileageCar(maxMileageCar);
     }
+
+    private Car findMaxMileageCar() {
+        return racingCars.stream()
+                .max(Car::compareTo)
+                .orElseThrow(() -> new UserInputException(EMPTY_RACING_CARS));
+    }
+
+    private List<Car> findSameMileageCar(Car maxMileageCar) {
+        return racingCars.stream()
+                .filter(maxMileageCar::hasSameMileage)
+                .toList();
+    }
+    
 }

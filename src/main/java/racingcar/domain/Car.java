@@ -7,7 +7,7 @@ import java.util.Objects;
 import static racingcar.exception.ErrorCode.BLANK_CAR_NAME;
 import static racingcar.exception.ErrorCode.CAR_NAME_TOO_LONG;
 
-public class Car {
+public class Car implements Comparable<Car> {
 
     public static final int CAR_NAME_MAX_LENGTH = 5;
 
@@ -56,7 +56,18 @@ public class Car {
         return Objects.hashCode(name);
     }
 
-    public int getMileage() {
-        return mileage;
+
+    @Override
+    public int compareTo(Car o) {
+        return this.mileage - o.mileage;
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
+
+    public boolean hasSameMileage(Car other) {
+        return this.mileage == other.mileage;
     }
 }
