@@ -41,5 +41,16 @@ public class Application {
         for (Car car : cars) {
             max = Math.max(car.getLocation(),max);
         }
+
+        StringBuilder winners = new StringBuilder();
+        for (Car car : cars) {
+            if(car.getLocation()==max){
+                winners.append(car.getName());
+                winners.append(", ");
+            }
+        }
+
+        winners.delete(winners.length()-2,winners.length());
+
     }
 }
