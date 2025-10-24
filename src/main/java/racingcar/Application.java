@@ -36,6 +36,7 @@ public class Application {
             for (Car car : cars) {
                 car.printCarLocation();
             }
+            System.out.println();
         }
 
         // 2.4 우승자 판단
