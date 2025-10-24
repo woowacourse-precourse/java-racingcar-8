@@ -2,12 +2,10 @@ package racingcar.car;
 
 public class Car {
     private final String name;
-    private CarState state;
     private int forwardCount;
 
     public Car(String name) {
         this.name = name;
-        this.state = CarState.STOP;
     }
 
     public String getName() {
@@ -15,12 +13,7 @@ public class Car {
     }
 
     public void forward(int n) {
-        this.state = CarState.FORWOARD;
         this.forwardCount = n;
-    }
-
-    public void stop() {
-        this.state = CarState.STOP;
     }
 
     public void printLastRace(int n) {

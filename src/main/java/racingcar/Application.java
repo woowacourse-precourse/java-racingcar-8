@@ -25,7 +25,6 @@ public class Application {
         for(int i = 0; i < n; ++i) {
             racing.race();
             System.out.println();
-
         }
     }
 }
