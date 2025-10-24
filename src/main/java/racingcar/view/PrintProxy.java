@@ -23,7 +23,6 @@ public class PrintProxy {
     public void printResult() {
 
         for (String name : carRepository.findAllName()) {
-            if (name.length() > 5) throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
             System.out.print(name + " : ");
             int distance = carRepository.findDistanceByName(name);
             target.printCount(distance);//target 호출

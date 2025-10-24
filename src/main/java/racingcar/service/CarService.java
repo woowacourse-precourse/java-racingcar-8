@@ -31,8 +31,7 @@ public class CarService {
     public void startRace(String input, int attemptCount) {
 
         validator.validate(input);// 입력검증
-        Arrays.stream(splitWithDelimiter(input)) //(,) 로 분리
-                .forEach(name -> carRepository.init(name)); // HashMap에 (key : 자동차이름 , value : 거리) 형태로 저장
+        initAllCars(splitWithDelimiter(input));
 
 
         System.out.println(Messages.RESULT_TITLE);
@@ -42,6 +41,16 @@ public class CarService {
         }
 
 
+    }
+
+    private void initAllCars(String[] names) {
+        Arrays.stream(names) //(,) 로 분리
+                .peek(name -> {
+                    if (name.length() > 5) {
+                        throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+                    }
+                })
+                .forEach(name -> carRepository.init(name)); // HashMap에 (key : 자동차이름 , value : 거리) 형태로 저장
     }
 
     private void moveCarsOnce() {

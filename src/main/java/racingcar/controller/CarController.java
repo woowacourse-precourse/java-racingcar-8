@@ -28,11 +28,10 @@ public class CarController {
 
         System.out.println(Messages.PROMPT_NAMES);
         String input = Console.readLine();
-
         System.out.println(Messages.ATTEMPTS);
         int attemptCount = Integer.parseInt(Console.readLine());
 
-
+        // 서비스 로직 시작
         carService.startRace(input, attemptCount);
         System.out.println(Messages.FINAL_WINNER + carService.getFinalWinners());
     }
