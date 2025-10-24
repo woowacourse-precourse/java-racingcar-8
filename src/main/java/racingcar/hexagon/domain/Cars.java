@@ -16,14 +16,15 @@ public class Cars implements Iterable<Car> {
     }
 
     public void append(Car car) {
-        assertNotDuplicated(car);
-        cars.add(car);
+        Car copied = car.copy();
+        assertNotDuplicated(copied);
+        cars.add(copied);
     }
 
-    public List<Car> getHasMaxDistance() {
+    public Cars getHasMaxDistance() {
         return findMaxDistance()
                 .map(this::getCarsEqual)
-                .orElseGet(List::of);
+                .orElseGet(Cars::new);
     }
 
     public int size() {
@@ -36,14 +37,10 @@ public class Cars implements Iterable<Car> {
     }
 
     public Cars copy() {
-        Cars copiedCars = new Cars();
+        Cars copied = new Cars();
+        cars.forEach(copied::append);
 
-        for (Car car : cars) {
-            Car copiedCar = car.copy();
-            copiedCars.append(copiedCar);
-        }
-
-        return copiedCars;
+        return copied;
     }
 
     private Optional<Distance> findMaxDistance() {
@@ -52,11 +49,12 @@ public class Cars implements Iterable<Car> {
                 .map(Car::getDistance);
     }
 
-    private List<Car> getCarsEqual(Distance distance) {
-        return cars.stream()
+    private Cars getCarsEqual(Distance distance) {
+        Cars founds = new Cars();
+        cars.stream()
                 .filter(car -> car.hasEqual(distance))
-                .map(Car::copy)
-                .toList();
+                .forEach(founds::append);
+        return founds;
     }
 
     private void assertNotDuplicated(Car car) {

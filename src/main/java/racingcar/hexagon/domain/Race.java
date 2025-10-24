@@ -2,8 +2,6 @@ package racingcar.hexagon.domain;
 
 import static racingcar.hexagon.domain.Round.ZERO;
 
-import java.util.List;
-
 public class Race {
     private final Cars cars;
     private final Round totalRound;
@@ -11,7 +9,7 @@ public class Race {
 
     private Race(Round total, Cars cars) {
         this.totalRound = total;
-        this.cars = cars;
+        this.cars = cars.copy();
 
         assertReady();
     }
@@ -30,7 +28,7 @@ public class Race {
         return roundCount.equals(totalRound);
     }
 
-    public List<Car> getWinners() {
+    public Cars getWinners() {
         assertFinished();
         return cars.getHasMaxDistance();
     }

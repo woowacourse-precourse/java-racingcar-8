@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static racingcar.hexagon.domain.Round.ZERO;
 import static racingcar.hexagon.domain.Round.of;
 
-import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -103,33 +102,39 @@ public class RaceTest {
         Car first = cars.get(0);
         Car last = cars.get(1);
 
-        List<Car> winners = race.getWinners();
+        Cars winners = race.getWinners();
 
         assertThat(first.getDistance()).isEqualTo(Distance.of(3));
         assertThat(last.getDistance()).isEqualTo(Distance.of(0));
         assertThat(winners.size()).isEqualTo(1);
-        assertThat(winners.getFirst()).isEqualTo(first);
+        assertThat(winners.get(0)).isEqualTo(first);
 
     }
 
     @Test
     void 경기를_끝까지_진행하고_중복승자를_가져온다() {
+        Cars cars = new Cars();
+        cars.append(Car.of(Name.of("John"), Vehicle::move));
+        cars.append(Car.of(Name.of("Arya"), Vehicle::stop));
         cars.append(Car.of(Name.of("Sansa"), Vehicle::move));
+
+        Round round = of(3);
+        Race race = Race.of(round, cars);
 
         while (!race.isFinished()) {
             race.progressRound();
         }
 
-        List<Car> winners = race.getWinners();
+        Cars winners = race.getWinners();
 
-        Cars cars = race.cars();
-        Car first = cars.get(0);
-        Car last = cars.get(2);
+        Cars carsAfterFinish = race.cars();
+        Car first = carsAfterFinish.get(0);
+        Car last = carsAfterFinish.get(2);
 
         assertThat(winners.size()).isEqualTo(2);
 
-        assertThat(winners.getFirst()).isEqualTo(first);
-        assertThat(winners.getLast()).isEqualTo(last);
+        assertThat(winners.get(0)).isEqualTo(first);
+        assertThat(winners.get(1)).isEqualTo(last);
 
         assertThat(first.getDistance()).isEqualTo(Distance.of(3));
         assertThat(last.getDistance()).isEqualTo(Distance.of(3));
