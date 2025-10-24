@@ -26,5 +26,7 @@ public class Application {
             racing.race();
             System.out.println();
         }
+        List<Car> winner = racing.getWinners();
+        System.out.println("최종 우승자 : ");
     }
 }

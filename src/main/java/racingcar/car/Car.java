@@ -16,6 +16,10 @@ public class Car {
         this.forwardCount = n;
     }
 
+    public int getForwardCount() {
+        return forwardCount;
+    }
+
     public void printLastRace(int n) {
         StringBuilder sb = new StringBuilder();
         sb.append(this.name);
