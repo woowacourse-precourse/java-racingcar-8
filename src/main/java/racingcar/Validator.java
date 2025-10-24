@@ -1,6 +1,8 @@
 package racingcar;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 public class Validator {
@@ -12,6 +14,7 @@ public class Validator {
         validateEmptyCarName(parsedCarNames);
         validateCarNameLength(parsedCarNames);
         validateUsedChars(parsedCarNames);
+        validateOverlap(parsedCarNames);
     }
 
     private static void validateCarNameQty(List<String> input) {
@@ -39,6 +42,13 @@ public class Validator {
             if (!CAR_NAME_PATTERN.matcher(carName).matches()) {
                 throw new IllegalArgumentException("자동차 이름에는 영문자, 완성형 한글, 숫자만 사용 가능합니다.");
             }
+        }
+    }
+
+    private static void validateOverlap(List<String> input) {
+        Set<String> carNameSet = new HashSet<>(input);
+        if (input.size() != carNameSet.size()) {
+            throw new IllegalArgumentException("자동차 이름은 중복되게 입력할 수 없습니다.");
         }
     }
 }

@@ -36,19 +36,28 @@ class ValidatorTest {
     }
 
     @Test
-    void 자동차_이름_5자까지_허용() {
-        var carNames = List.of("pobi", "cary");
-
-        assertThatNoException()
-                .isThrownBy(() -> Validator.validateCarNames(carNames));
-    }
-
-    @Test
     void 영문자_숫자_완성형_한글_이외_입력_시_예외_발생() {
         var carNames = List.of("ㄴJinㄱ", "Lee#3");
 
         assertThatThrownBy(() -> Validator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름에는 영문자, 완성형 한글, 숫자만 사용 가능합니다.");
+    }
+
+    @Test
+    void 중복된_이름_입력_시_예외() {
+        var carNames = List.of("pobi", "cary", "pobi");
+
+        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차 이름은 중복되게 입력할 수 없습니다.");
+    }
+
+    @Test
+    void 올바른_입력_테스트() {
+        var carNames = List.of("pobi", "woni", "cary1", "cary2");
+
+        assertThatNoException()
+                .isThrownBy(() -> Validator.validateCarNames(carNames));
     }
 }
