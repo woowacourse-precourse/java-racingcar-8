@@ -11,7 +11,7 @@ public class ConsoleInput {
 
     private static final String INVALID_MOVE_COUNT = "이동 횟수는 null일 수 없습니다.";
     private static final String INVALID_NUMBER_FORMAT = "이동 횟수는 숫자여야 합니다.";
-    public static final String INVALID_NEGATIVE_COUNT = "이동 횟수는 음수일 수 없습니다.";
+    private static final String INVALID_NEGATIVE_COUNT = "이동 횟수는 음수일 수 없습니다.";
     private static final String DUPLICATE_CAR_NAME = "자동차 이름은 중복될 수 없습니다.";
     private static final String INVALID_NAME_BLANK = "자동차 이름은 공백일 수 없습니다.";
 
