@@ -30,6 +30,7 @@ public class Application {
                 positions[j] += move();
             }
         }
+        printCurrentRound(positions);
     }
 
     static int move() {
@@ -40,4 +41,13 @@ public class Application {
         }
     }
 
+    static void printCurrentRound(int[] positions) {
+        for (int i = 0; i < positions.length; i++) {
+            System.out.print(cars[i] + " : ");
+            for (int j = 0; j < positions[i]; j++) {
+                System.out.print("-");
+            }
+            System.out.println();
+        }
+    }
 }
