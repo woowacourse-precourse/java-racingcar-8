@@ -3,7 +3,7 @@ package racingcar.model;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class RandomNumber {
-    private static int number;
+    private int number;
 
     public RandomNumber() {
         this.number = -1;
@@ -11,6 +11,6 @@ public class RandomNumber {
 
     public int pickRandom() {
         this.number = Randoms.pickNumberInRange(0, 9);
-        return  this.number;
+        return this.number;
     }
 }
