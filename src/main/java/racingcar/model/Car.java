@@ -14,7 +14,7 @@ public class Car implements Comparable<Car> {
         this.dashStatus = car.getDashStatus();
     }
 
-    public void injectedPower(int power) {
+    public void injectPower(int power) {
         if (power < CAR_REQ_MIN_POWER) return;
         dash();
     }

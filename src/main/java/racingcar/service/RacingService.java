@@ -37,7 +37,7 @@ public class RacingService {
 
         for (Car car : cars) {
             int power = Randoms.pickNumberInRange(0, 9);
-            car.injectedPower(power);
+            car.injectPower(power);
         }
 
         Racing clonedRacing = racing.selfClone();
