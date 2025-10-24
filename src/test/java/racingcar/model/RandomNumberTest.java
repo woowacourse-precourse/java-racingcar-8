@@ -12,6 +12,6 @@ public class RandomNumberTest {
     @DisplayName("랜덤한 숫자 뽑기")
     void pickRandom() {
         RandomNumber a = new RandomNumber();
-        assertThat(a.pickRandom()).isBetween(0, 9);
+        assertThat(a.pickNumber()).isBetween(0, 9);
     }
 }

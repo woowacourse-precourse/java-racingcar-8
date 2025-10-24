@@ -2,15 +2,9 @@ package racingcar.model;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-public class RandomNumber {
-    private int number;
+public class RandomNumber implements NumberGenerator {
 
-    public RandomNumber() {
-        this.number = -1;
-    }
-
-    public int pickRandom() {
-        this.number = Randoms.pickNumberInRange(0, 9);
-        return this.number;
+    public int pickNumber() {
+        return Randoms.pickNumberInRange(0, 9);
     }
 }
