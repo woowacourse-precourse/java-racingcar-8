@@ -14,6 +14,14 @@ public class StringUtils {
         return split(input, DEFAULT_SEPARATOR);
     }
 
+    public static String repeat(String input,long repeat){
+        StringBuilder builder = new StringBuilder();
+        for (long i = 0; i < repeat; i++) {
+            builder.append(input);
+        }
+        return builder.toString();
+    }
+
     public static List<String> split(String input, String separator) {
         return toList(input.split(separator));
     }
