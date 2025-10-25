@@ -9,8 +9,9 @@ public class Rounds {
     private final Round totalRound;
     private Round roundCount = Round.ZERO;
 
-    public static Rounds of(Round totalRound) {
-        return new Rounds(totalRound);
+    public static Rounds of(long totalRound) {
+        Round total = Round.of(totalRound);
+        return new Rounds(total);
     }
 
     public Rounds(Round totalRound) {

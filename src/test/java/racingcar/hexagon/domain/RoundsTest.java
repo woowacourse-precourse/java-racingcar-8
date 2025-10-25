@@ -10,7 +10,7 @@ public class RoundsTest {
 
     @Test
     void 초기화검증() {
-        final Rounds rounds = Rounds.of(of(3));
+        final Rounds rounds = Rounds.of(3);
 
         assertThat(rounds.isStarted()).isFalse();
         assertThat(rounds.isFinished()).isFalse();
@@ -20,13 +20,13 @@ public class RoundsTest {
 
     @Test
     void 불변식_검증() {
-        assertThatThrownBy(() -> Rounds.of(of(0)))
+        assertThatThrownBy(() -> Rounds.of(0))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 차수_초과해서_오류난다() {
-        final Rounds rounds = Rounds.of(of(3));
+        final Rounds rounds = Rounds.of(3);
 
         rounds.next();
         rounds.next();
@@ -40,8 +40,8 @@ public class RoundsTest {
 
     @Test
     void 동등성_검증() {
-        Rounds rounds = Rounds.of(of(3));
-        Rounds otherRounds = Rounds.of(of(3));
+        Rounds rounds = Rounds.of(3);
+        Rounds otherRounds = Rounds.of(3);
 
         assertThat(rounds).isEqualTo(otherRounds);
         assertThat(rounds.hashCode()).isEqualTo(otherRounds.hashCode());

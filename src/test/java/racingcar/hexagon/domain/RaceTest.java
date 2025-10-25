@@ -18,8 +18,7 @@ public class RaceTest {
         cars.append(Car.of(Name.of("John"), moveDriver));
         cars.append(Car.of(Name.of("Arya"), stopDriver));
 
-        Round totalRound = of(3);
-        race = Race.of(Rounds.of(totalRound), cars);
+        race = Race.of(Rounds.of(3), cars);
 
     }
 
@@ -101,8 +100,7 @@ public class RaceTest {
         cars.append(Car.of(Name.of("Arya"), Vehicle::stop));
         cars.append(Car.of(Name.of("Sansa"), Vehicle::move));
 
-        Round totalRound = of(3);
-        Rounds rounds = Rounds.of(totalRound);
+        Rounds rounds = Rounds.of(3);
 
         Race race = Race.of(rounds, cars);
 
