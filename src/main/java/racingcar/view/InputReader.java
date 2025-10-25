@@ -12,7 +12,8 @@ public class InputReader {
     }
 
     public String getCarNames() {
-        return Console.readLine().trim();
+        return Console.readLine()
+                .trim();
     }
 
 }
