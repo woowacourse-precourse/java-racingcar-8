@@ -2,6 +2,7 @@ package racingcar.model.vo;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.model.Rounds;
 import racingcar.model.exception.RoundsBlankException;
 import racingcar.model.exception.RoundsOutOfBoundException;
 
@@ -14,7 +15,8 @@ class RoundsTest {
         // given
         String rounds = "0";
         // when //then
-        assertRounds(rounds);
+        assertThatThrownBy(() -> Rounds.of(rounds))
+                .isInstanceOf(RoundsOutOfBoundException.class);
     }
 
     @Test
@@ -35,10 +37,5 @@ class RoundsTest {
         // when // then
         assertThatThrownBy(() -> Rounds.of(rounds))
                 .isInstanceOf(RoundsBlankException.class);
-    }
-
-    private void assertRounds(String rounds) {
-        assertThatThrownBy(() -> Rounds.of(rounds))
-                .isInstanceOf(RoundsOutOfBoundException.class);
     }
 }

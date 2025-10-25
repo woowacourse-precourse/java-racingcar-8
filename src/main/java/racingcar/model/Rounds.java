@@ -1,4 +1,4 @@
-package racingcar.model.vo;
+package racingcar.model;
 
 import racingcar.model.exception.RoundsBlankException;
 import racingcar.model.exception.RoundsOutOfBoundException;
@@ -10,7 +10,7 @@ public final class Rounds {
     public static final String ROUNDS_RANGE_ERROR_MESSAGE = String.format("시도할 횟수는 %d이상 %d이하입니다", MIN_ROUNDS, MAX_ROUNDS);
     public static final String ROUNDS_BLANK_ERROR_MESSAGE = "시도할 횟수를 입력하지 않았습니다";
 
-    private final int value;
+    private int value;
 
     private Rounds(final int value) {
         validateBound(value);
@@ -32,4 +32,9 @@ public final class Rounds {
             throw new RoundsOutOfBoundException(ROUNDS_RANGE_ERROR_MESSAGE);
     }
 
+    public boolean next() {
+        if (value < 0)
+            return false;
+        return --value >= 0;
+    }
 }
