@@ -1,6 +1,4 @@
-package racingcar;
-
-import camp.nextstep.edu.missionutils.Randoms;
+package racingcar.model;
 
 public class Car {
 
@@ -27,8 +25,8 @@ public class Car {
         return position;
     }
 
-    public void move() {
-        if(Randoms.pickNumberInRange(0, 9) >= 4) {
+    public void move(int number) {
+        if(number >= 4) {
             position++;
         }
     }
