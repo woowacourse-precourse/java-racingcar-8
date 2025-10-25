@@ -10,9 +10,9 @@ public class CarNamesInputParser {
         this.carNameValidator = new CarNameValidator();
     }
 
-    public Cars parse(String carNamesInputRaw) {
+    public Cars parse(String carNamesRaw) {
 
-        String[] carNames = carNamesInputRaw.split(",");
+        String[] carNames = carNamesRaw.split(",");
         carNameValidator.validate(carNames);
 
         return Cars.from(carNames);
