@@ -16,7 +16,7 @@ public class Application {
         List<String> carNames = parseCarNames(inputNames);
         int tryCount = parseTryCount(inputTry);
 
-        // TODO: 자동차 생성, 레이스 실행, 결과 출력
+        // TODO: 레이스 실행, 결과 출력
     }
 
     private static List<String> parseCarNames(String input) {
@@ -44,6 +44,31 @@ public class Application {
             return n;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+    }
+
+    private static class Car {
+        private final String name;
+        private int position = 0;
+
+        public Car(String name) {
+            this.name = name;
+        }
+
+        public void move() {
+            position++;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public int getPosition() {
+            return position;
+        }
+
+        public String getPositionBar() {
+            return "-".repeat(position);
         }
     }
 }
