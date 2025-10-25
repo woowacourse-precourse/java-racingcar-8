@@ -1,5 +1,8 @@
 package racingcar.view;
 
+import racingcar.domain.Car;
+import java.util.List;
+
 public class OutputView {
 
     public void printResultHeader() {
@@ -11,9 +14,12 @@ public class OutputView {
 
     }
 
-//    최종 우승자 출력, 나중에 값 추가
-    public void printWinners() {
-        System.out.println("최종 우승자 : ");
+    public void printWinners(List<Car> winners) {
+        String winnerNames = String.join(", ",
+                winners.stream()
+                        .map(Car::getName)
+                        .toList());
+        System.out.println("최종 우승자 : " + winnerNames);
     }
 
 }
