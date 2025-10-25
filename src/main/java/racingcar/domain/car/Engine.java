@@ -19,4 +19,8 @@ public class Engine {
         fuel = fuelGenerator.generateFuel();
     }
 
+    public boolean canRun() {
+        return fuel >= MINIMUM_FUEL;
+    }
+
 }
