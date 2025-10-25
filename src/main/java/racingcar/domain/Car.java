@@ -13,4 +13,15 @@ public class Car {
         this.name = name;
         this.moveStrategy = moveStrategy;
     }
+
+    public void move() {
+        if (moveStrategy.canMove()) {
+            distance++;
+        }
+    }
+
+    @Override
+    public String toString() {
+        return name + " : " + "-".repeat(distance);
+    }
 }

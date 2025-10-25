@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import java.util.List;
+import java.util.stream.Collectors;
 import racingcar.domain.strategy.MoveStrategy;
 
 public class RacingCars {
@@ -14,5 +15,16 @@ public class RacingCars {
         this.cars = names.stream()
                 .map(name -> new Car(name, moveStrategy))
                 .toList();
+    }
+
+    public void moveAll() {
+        cars.forEach(Car::move);
+    }
+
+    @Override
+    public String toString() {
+        return cars.stream()
+                .map(Car::toString)
+                .collect(Collectors.joining("\n"));
     }
 }
