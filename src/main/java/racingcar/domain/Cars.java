@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 import java.util.List;
 
 public class Cars {
@@ -9,9 +11,16 @@ public class Cars {
         this.cars = cars;
     }
 
-    public  void raceOnce(boolean canMove) {
+    public  void raceOnce() {
         for (Car car : cars) {
-            car.move(canMove);
+            int randomNumber = Randoms.pickNumberInRange(0, 9);
+            car.move(randomNumber);
+        }
+    }
+
+    public void repeatRace(int count) {
+        for (int i = 0; i < count; i++) {
+            raceOnce();
         }
     }
 

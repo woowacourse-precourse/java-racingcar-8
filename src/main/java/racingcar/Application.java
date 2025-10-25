@@ -26,8 +26,7 @@ public class Application {
         int rounds = 10;
 
         for (int i = 0; i < rounds; i++) {
-            boolean canMove = (i % 2 == 0); //테스트용: 짝수 턴만 이동
-            cars.raceOnce(canMove);
+            cars.raceOnce();
             outputView.printRound(cars);
         }
     }

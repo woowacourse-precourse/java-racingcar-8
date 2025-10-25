@@ -60,8 +60,8 @@ camp.nextstep.edu.missionutils에서 제공하는 Randoms 및 Console API를 사
 
 ### 자동차 이동 기능
 - [x] 주어진 횟수만큼 자동차 이동 반복
-- [ ] 0~9 사이의 랜덤 값 생성
-- [ ] 랜덤 값이 4 이상이면 자동차 전진
+- [x] 0~9 사이의 랜덤 값 생성
+- [x] 랜덤 값이 4 이상이면 자동차 전진
 
 ### 예외 처리 기능
 - [x] 자동차 이름이 5자 초과인 경우 'IllegalArgumentException' 발생
