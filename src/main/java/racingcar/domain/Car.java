@@ -17,10 +17,8 @@ public class Car {
 
 
     public void goOrStop(Integer randomNum) {
-
-    }
-
-    public Integer createRandomNumber() {
-        return pickNumberInRange(0, 9);
+        if (randomNum >= 4) {
+            now++;
+        }
     }
 }
