@@ -5,12 +5,14 @@ package racingcar.domain;
  */
 public final class RacingCar {
 
+    private static final int INITIAL_POSITION = 0;
+
     private final String name;
     private int position;
 
     public RacingCar(String name) {
         this.name = name;
-        this.position = 0;
+        this.position = INITIAL_POSITION;
     }
 
     public String getName() {
