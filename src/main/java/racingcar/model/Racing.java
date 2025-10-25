@@ -27,8 +27,12 @@ public class Racing {
         return nowTurn;
     }
 
-    public int getLastTurn() {
+    public int getTotalTurn() {
         return totalTurn;
+    }
+
+    public boolean isProgress() {
+        return nowTurn < totalTurn;
     }
 
     public List<Car> getCars() {
