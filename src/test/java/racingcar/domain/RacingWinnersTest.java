@@ -21,7 +21,7 @@ class RacingWinnersTest {
 
         RacingWinners racingWinners = RacingWinners.from(cars);
 
-        assertEquals(racingWinners.getWinnerCount(), 2);
-        assertEquals(racingWinners.toString(), "pobi, woni");
+        assertEquals(2, racingWinners.getWinnerCount());
+        assertEquals("pobi, woni", racingWinners.toString());
     }
 }
