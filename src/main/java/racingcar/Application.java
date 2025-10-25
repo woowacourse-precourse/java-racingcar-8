@@ -1,6 +1,10 @@
 package racingcar;
 
+import racingcar.domain.Car;
 import racingcar.input.* ;
+import racingcar.service.CarFactory;
+
+import java.util.List;
 
 public class Application {
 
@@ -28,6 +32,10 @@ public class Application {
 
             // 검증 및 파싱 처리
             ParsedInput parsedInput = inputValidator.validate(namesInput, tryCountInput);
+
+            // 자동차 생성
+            CarFactory carFactory = new CarFactory();
+            List<Car> cars = carFactory.createCars(parsedInput.getCarNames());
 
             // 경주 실행 + 결과 출력
 
