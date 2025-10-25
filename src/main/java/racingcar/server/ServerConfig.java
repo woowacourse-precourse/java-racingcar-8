@@ -5,6 +5,7 @@ import racingcar.common.RouterName;
 import racingcar.common.ServerRouter;
 import racingcar.server.port.in.PlayHandler;
 import racingcar.server.port.in.SaveHandler;
+import racingcar.server.port.in.WinnerHandler;
 import racingcar.server.port.out.CarRepository;
 import racingcar.server.port.out.GeneratorNumber;
 import racingcar.server.port.out.MemoryCarRepository;
@@ -29,5 +30,6 @@ public class ServerConfig {
         ServerRouter serverRouter = commonConfig.getServerRouter();
         serverRouter.addRoute(RouterName.SAVE,(request)->new SaveHandler(getService()).saveCarNames(request));
         serverRouter.addRoute(RouterName.PLAY,(request)->new PlayHandler(getService(),getPlayService()).getCars());
+        serverRouter.addRoute(RouterName.WINNER, (request) -> new WinnerHandler(getService()).getWinners());
     }
 }

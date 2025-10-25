@@ -27,4 +27,17 @@ public class CarService{
                 .stream().map(carDao -> new Car(carDao.getName(),new Position(carDao.getPosition())))
                 .toList();
     }
+
+    public List<Car> getWinners() {
+        int max = repository.findAll()
+                .stream()
+                .mapToInt(CarDao::getPosition)
+                .max()
+                .orElse(0);
+
+        return findAll()
+                .stream()
+                .filter(car -> car.getPositionValue() == max)
+                .toList();
+    }
 }
