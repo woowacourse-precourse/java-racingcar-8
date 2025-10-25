@@ -3,16 +3,16 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class InputView {
     public String[] readCarNames() {
-        System.out.println(MessageConstants.INPUT_CAR_NAMES);
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         return Console.readLine().split(",");
     }
 
     public int readAttemptCount() {
-        System.out.println(MessageConstants.INPUT_ATTEMPT_COUNT);
+        System.out.println("시도할 횟수는 몇 회인가요?");
         try {
             return Integer.parseInt(Console.readLine());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(MessageConstants.ERROR_INVALID_NUMBER);
+            throw new IllegalArgumentException("정수가 아닌 값을 입력하셨습니다.");
         }
     }
 }
