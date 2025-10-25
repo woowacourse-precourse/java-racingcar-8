@@ -22,4 +22,8 @@ public class Car {
     public int getPostion() {
         return postion;
     }
+
+    public void increasePostion(){
+        this.postion = this.postion +1;
+    }
 }

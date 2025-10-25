@@ -27,6 +27,9 @@ public class RacingCarService {
         Random random = new Random();
         for(Car car : cars){
             int number = random.nextInt(10);
+            if(number >= 4){
+                car.increasePostion();
+            }
         }
 
     }
