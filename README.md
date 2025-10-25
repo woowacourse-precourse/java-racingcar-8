@@ -33,7 +33,7 @@
     - `camp.nextstep.edu.missionutils.Randoms.pickNumberInRange(0, 9)` 사용
 - random 값이 3 이하면 false(멈춤), random 값이 4 이상이면 true(전진) 반환
 
-**플레이어 (콘솔 입력)**
+**플레이어(콘솔 입력)**
 
 - 자동차 이름을 부여한다.
     - 이름이 두개 이상인지
@@ -157,7 +157,7 @@
 
 ---
 
-### 5. 전진 규칙 (ForwardRule)
+### 5. 전진 규칙 (MoveRule)
 
 - [x]  난수(0~9) 값이 4 이상이면 전진(true), 그 외는 정지(false)를 반환한다.
 
@@ -183,19 +183,22 @@
 
   (이건 경계 테스트 / 반복 호출로 assert 범위 체크)
 
+
 ---
 
 ### 7. Race (게임 진행: 라운드 반복 실행)
 
 - [x]  Race는 (Cars, 시도 횟수, 난수 생성기)를 받아 진행한다.
 - [x]  매 라운드마다 각 자동차마다 난수를 하나씩 뽑는다.
-- [x]  난수별로 MoveRule을 적용해 “전진 여부” boolean을 구한 뒤, Cars에게 전달해 라운드 전진을 수행한다.
+- [x]  난수별로 ForwardRule을 적용해 “전진 여부” boolean을 구한 뒤, Cars에게 전달해 라운드 전진을 수행한다.
 - [x]  각 라운드가 끝날 때마다 모든 자동차의 이름과 위치 정보를 스냅샷 형태로 저장하고, 라운드별 상태 목록을 제공한다.
+
   (문자열 포맷팅은 ResultFormatter가 담당한다.)
+
 
 **테스트)**
 
-- [x]  FakeRandomNumberGenerator로 [4, 3, 4] → 첫/셋째만 전진
+- [x]  FakeNumberGenerator로 [4, 3, 4] → 첫/셋째만 전진
     - 라운드 1 종료 후 각 Car position이 기대값과 일치하는지 확인
 - [x]  여러 라운드를 돌렸을 때 누적 이동 결과가 예시와 동일하게 나오는지 확인
     - 예: 라운드 1 난수 [4,3,4], 라운드 2 난수 [3,3,9] …
@@ -207,13 +210,15 @@
 ### 8. 우승자 결정 기능 (WinnerResolver / Cars 책임 일부)
 
 - [x]  WinnerResolver는 **우승자 목록(List<String>)만 반환**한다.
-    - 문자열 포맷(`"최종 우승자 : pobi, jun"`) 생성은 WinnerFormatter의 책임이다.
+
+  문자열 포맷(`"최종 우승자 : pobi, jun"`) 생성은 WinnerFormatter의 책임이다.
 
 - [x]  레이스 종료 후 Cars는 가장 멀리 간 거리(최대 position)를 구한다.
 - [x]  Cars는 최대 거리와 동일한 position을 가진 자동차들의 이름 목록(List<String>)을 반환한다.
 - [x]  우승자는 1명일 수도 있고 여러 명일 수도 있다.
 - [x]  우승자 목록의 순서는 입력된 자동차 순서를 유지한다.
-    - (예: 입력이 **`pobi,woni,jun`** 이었고 pobi와 jun이 공동 우승이면 **`["pobi","jun"]`**)
+
+  (예: 입력이 **`pobi,woni,jun`** 이었고 pobi와 jun이 공동 우승이면 **`["pobi","jun"]`**)
 
 
 **테스트)**
@@ -264,12 +269,12 @@
 
 **테스트)**
 
-- [x]  정상 시나리오:
-    - 이름: `"pobi,woni,jun"`
-    - 횟수: `"2"`
-    - FakeRandomNumberGenerator로 미리 정해둔 난수 시퀀스 제공
-    - 예상되는 라운드별 출력과 최종 우승자 문자열이 일치하는지 검증한다.
-- [x]  비정상 시나리오(예: 입력 차량 수 `"한 대 이하"`)에서 `IllegalArgumentException`이 발생하는지 확인한다.
+- [x]  정상 시나리오(Controller 통합 테스트 기준):
+    - 이름: "pobi,woni,jun"
+    - 횟수: "2"
+    - FakeNumberGenerator로 미리 정해둔 난수 시퀀스 제공
+    - 예상되는 라운드별 출력 순서와 최종 우승자 문자열이 일치하는지 검증한다.
+- [x]  비정상 시나리오(예: 입력 차량 수 `"한 대 이하"`)에서`IllegalArgumentException`이 발생하는지 확인한다.
 - [x]  잘못된 이름 입력 시 (예: `" "`, `"pobi,,jun"`) `IllegalArgumentException`이 발생하는지 확인한다.
 
 ---
@@ -294,8 +299,10 @@ src/main/java/racingcar
 ├─ domain
 │   ├─ Car.java                        // 자동차 1대
 │   ├─ Cars.java                       // 자동차 집합
+│   ├─ CarSnapshot.java                // 특정 시점의 Car 상태를 불변으로 캡처 (출력/이력용)
 │   ├─ Race.java                       // 레이스 실행 제어 (라운드 반복)
 │   ├─ MoveRule.java                   // 이동 조건(난수→전진 여부 판정)
+│   ├─ RoundSnapshot.java              // 한 라운드 종료 시점의 전체 Cars 상태 스냅샷
 │   ├─ WinnerResolver.java             // 최종 우승자 계산
 │   └─ generator
 │       ├─ NumberGenerator.java        // 난수 공급 '포트'(interface)
@@ -303,7 +310,7 @@ src/main/java/racingcar
 │
 └─ support
     ├─ ValidationUtils.java           // 입력 검증 로직(이름/횟수), 예외 던지는 헬퍼
-    └─ ErrorMessage.java   
+    └─ ErrorMessage.java     
 ```
 
 ### 네이밍 전략 & 도메인 설계 전략
@@ -325,7 +332,7 @@ src/main/java/racingcar
 
 > “도메인 로직은 전부 domain 패키지 안에 있어야 하지만, 그 로직을 한 클래스에 몰아넣을 필요는 전혀 없다.
 >
-> 클래스가 50줄을 넘기 시작하면, 그건 새로운 도메인 역할을 만들 시점이라는 신호다.
+>
+> 클래스가 50줄을 넘기 시작하면, 그건 새로운 도메인 역할을 만들 시점이라는 신호다. 하지만 분리에 대한 기준은 “줄 수”가 아니라 “책임 수”로 판단해야한다.
 >
 > Controller는 그 역할들을 조립만 한다.”
->
