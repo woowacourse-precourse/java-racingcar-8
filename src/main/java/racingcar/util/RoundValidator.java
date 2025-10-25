@@ -6,7 +6,7 @@ package racingcar.util;
 public class RoundValidator {
 
     // 공통 예외 메시지
-    private static final String message = "시도할 횟수는 1 이상의 정수여야 합니다.";
+    private static final String MESSAGE = "시도할 횟수는 1 이상의 정수여야 합니다.";
 
     /**
      * 객체 생성 및 상속 방지
@@ -23,7 +23,7 @@ public class RoundValidator {
     public static void validate(String round) {
         // null 이거나 공백이면 제외
         if (round == null || round.isBlank()) {
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(MESSAGE);
         }
 
         try {
@@ -31,11 +31,11 @@ public class RoundValidator {
 
             // 음수면 제외
             if (value <= 0) {
-                throw new IllegalArgumentException(message);
+                throw new IllegalArgumentException(MESSAGE);
             }
         } catch (NumberFormatException e) {
             // int 형변환이 불가능하면 제외
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(MESSAGE);
         }
     }
 }
