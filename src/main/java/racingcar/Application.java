@@ -10,54 +10,51 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class Application {
 
-    private static void movement(String[] carNames, int[] move, int count){
-        for(int i = 0 ; i < count ; i++){
-            for(int j = 0 ; j < carNames.length ; j++){
+    private static void movement(String[] carNames, int[] move){
+        for(int i = 0 ; i < carNames.length ; i++){
 
-                int num = Randoms.pickNumberInRange(0, 9);
+            int num = Randoms.pickNumberInRange(0, 9);
 
-                System.out.print(carNames[j]+" : ");
+            System.out.print(carNames[i]+" : ");
 
-                if (num >= 4) {   // 무작위 값이 4 이상일 경우
-                    move[j]++;
-                }
-
-                for(int k = 0; k < move[j] ; k++){  // 이동 출력
-                    System.out.print("-");
-                }
-                System.out.print("\n");
+            if (num >= 4) {   // 무작위 값이 4 이상일 경우
+                move[i]++;
             }
+
+            for(int k = 0; k < move[i] ; k++){  // 이동 출력
+                System.out.print("-");
+            }
+            System.out.print("\n");
+        }
+    }
+
+    private static void tryMove(String[] carNames, int[] move, int count){
+        for(int i = 0 ; i < count ; i++){
+
+            movement(carNames, move);
+
             System.out.print("\n");
         }
     }
 
     private static List<String> whoIsWinner(String[] carNames, int[] move){
         int max = -1;
+        int idx = 0;
         List<String> winner = new ArrayList<>();
 
-        for(int i = 0 ; i < move.length ; i++){
+        for(int i = 0; i < move.length; i++){
             if(max < move[i]){
                 max = move[i];
             }
         }
 
-        for(int i = 0 ; i < move.length ; i++){
+        for(int i = 0; i < move.length ; i++){
             if(max == move[i]){
                 winner.add(carNames[i]);
             }
         }
 
         return winner;
-    }
-
-    private static List<String> solution(String rawCarNames, int count){
-
-        String[] carNames = rawCarNames.split(","); // 자동차 string 배열
-        int[] move = new int[carNames.length];  // 자동차 개수와 같은 크기의 int 배열
-
-        movement(carNames, move, count);
-
-        return whoIsWinner(carNames, move);
     }
 
     public static void main(String[] args) {
@@ -68,7 +65,12 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         int count = Integer.parseInt(readLine()); // 시도할 횟수 입력
 
-        List<String> result = solution(rawCarNames, count);
+        String[] carNames = rawCarNames.split(","); // 자동차 string 배열
+        int[] move = new int[carNames.length];  // 자동차 개수와 같은 크기의 int 배열
+
+        tryMove(carNames, move, count);
+
+        List<String> result = whoIsWinner(carNames, move);
 
         // 출력 양식
         System.out.print("최종 우승자 : ");
