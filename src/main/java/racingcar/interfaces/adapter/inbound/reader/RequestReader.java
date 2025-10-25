@@ -1,4 +1,4 @@
-package racingcar.interfaces.adapter.inbound.io;
+package racingcar.interfaces.adapter.inbound.reader;
 
 public interface RequestReader {
     String prompt();

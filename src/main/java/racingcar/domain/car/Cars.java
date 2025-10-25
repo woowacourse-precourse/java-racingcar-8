@@ -35,11 +35,18 @@ public class Cars {
     }
 
     public List<String> winners() {
-        int maxCount = cars.stream().mapToInt(Car::moveCount).max().orElse(0);
+        int maxCount = calculateMaxCount();
         return cars.stream()
                 .filter(car -> car.moveCount() == maxCount)
                 .map(Car::name)
                 .toList();
+    }
+
+    private int calculateMaxCount() {
+        return cars.stream()
+                .mapToInt(Car::moveCount)
+                .max()
+                .orElse(0);
     }
 
     private void duplicateValidate(List<Car> cars) {

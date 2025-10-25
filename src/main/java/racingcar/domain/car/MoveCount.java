@@ -3,6 +3,7 @@ package racingcar.domain.car;
 import java.util.Objects;
 
 public class MoveCount {
+    private static final int FIXED_MOVE = 1;
     private final int count;
 
     public MoveCount(int count) {
@@ -14,7 +15,7 @@ public class MoveCount {
     }
 
     public MoveCount increase() {
-        return new MoveCount(this.count + 1);
+        return new MoveCount(this.count + FIXED_MOVE);
     }
 
     @Override

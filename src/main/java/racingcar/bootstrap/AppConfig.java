@@ -6,11 +6,11 @@ import racingcar.application.port.outbound.MoveGenerator;
 import racingcar.interfaces.adapter.inbound.controller.RacingCarController;
 import racingcar.interfaces.adapter.inbound.input.RaceConsoleInput;
 import racingcar.interfaces.adapter.inbound.input.RaceInput;
-import racingcar.interfaces.adapter.inbound.io.ConsoleRequestReader;
-import racingcar.interfaces.adapter.inbound.io.RequestReader;
+import racingcar.interfaces.adapter.inbound.reader.ConsoleRequestReader;
+import racingcar.interfaces.adapter.inbound.reader.RequestReader;
 import racingcar.interfaces.adapter.inbound.parse.Parser;
 import racingcar.interfaces.adapter.inbound.parse.TryCountParser;
-import racingcar.interfaces.adapter.outbound.RacePresenter;
+import racingcar.interfaces.adapter.outbound.output.RacePresenter;
 import racingcar.application.service.CreateCarService;
 import racingcar.application.service.RacingService;
 import racingcar.domain.car.MovePolicy;
@@ -19,7 +19,7 @@ import racingcar.interfaces.adapter.inbound.parse.CarNamesParser;
 import racingcar.domain.race.service.RacingProcess;
 import racingcar.infrastructure.random.RandomMoveGenerator;
 import racingcar.interfaces.adapter.outbound.WinnersFormatter;
-import racingcar.interfaces.adapter.outbound.ConsoleRacePresenter;
+import racingcar.interfaces.adapter.outbound.output.ConsoleRacePresenter;
 
 import java.util.List;
 

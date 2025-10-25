@@ -1,4 +1,4 @@
-package racingcar.interfaces.adapter.outbound;
+package racingcar.interfaces.adapter.outbound.output;
 
 import racingcar.domain.race.RaceResult;
 

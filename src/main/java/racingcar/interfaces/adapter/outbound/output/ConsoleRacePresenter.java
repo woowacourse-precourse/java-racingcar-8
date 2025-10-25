@@ -1,7 +1,9 @@
-package racingcar.interfaces.adapter.outbound;
+package racingcar.interfaces.adapter.outbound.output;
 
 import racingcar.domain.race.RaceResult;
 import racingcar.domain.race.Snapshot;
+import racingcar.interfaces.adapter.outbound.OutputMessages;
+import racingcar.interfaces.adapter.outbound.WinnersFormatter;
 
 import java.util.List;
 

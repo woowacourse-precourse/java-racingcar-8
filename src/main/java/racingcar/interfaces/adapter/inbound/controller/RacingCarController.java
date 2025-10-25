@@ -3,7 +3,7 @@ package racingcar.interfaces.adapter.inbound.controller;
 import racingcar.application.port.inbound.CreateCarUseCase;
 import racingcar.application.port.inbound.RacingUseCase;
 import racingcar.interfaces.adapter.inbound.input.RaceInput;
-import racingcar.interfaces.adapter.outbound.RacePresenter;
+import racingcar.interfaces.adapter.outbound.output.RacePresenter;
 import racingcar.domain.car.Cars;
 import racingcar.domain.race.RaceResult;
 import racingcar.domain.race.TryCount;

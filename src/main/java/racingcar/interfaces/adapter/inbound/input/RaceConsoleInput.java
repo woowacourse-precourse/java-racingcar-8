@@ -1,6 +1,6 @@
 package racingcar.interfaces.adapter.inbound.input;
 
-import racingcar.interfaces.adapter.inbound.io.RequestReader;
+import racingcar.interfaces.adapter.inbound.reader.RequestReader;
 import racingcar.interfaces.adapter.inbound.parse.Parser;
 
 import java.util.List;

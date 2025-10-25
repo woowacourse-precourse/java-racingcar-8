@@ -1,4 +1,4 @@
-package racingcar.interfaces.adapter.inbound.io;
+package racingcar.interfaces.adapter.inbound.reader;
 
 import camp.nextstep.edu.missionutils.Console;
 
