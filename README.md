@@ -73,10 +73,28 @@
     - 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시킨 후 애플리케이션은 종료
 
 ---
-# 예외 처리
+# 불명확한 요구사항 처리
 
 ## 입력 관리자
 
 - 입력이 “”(공백)인 경우
 
   `IllegalArgumentException`을 발생시킨 후 애플리케이션은 종료
+
+## 자동차 이름 관리자 (CarName)
+
+- 자동차 이름이 ""(빈 문자열)인 경우
+
+  `IllegalArgumentException`을 발생시킨 후 애플리케이션은 종료
+
+- 자동차 이름이 Blank 인 경우
+
+  `IllegalArgumentException`을 발생시킨 후 애플리케이션은 종료
+
+- 자동차 이름 사이에 공백이 포함된 경우
+
+    정상 입력 처리
+
+- 자동차 이름 양 끝에 공백이 포함 된 경우
+
+    양 끝을 trim 한 문자열을 이름으로 사용, 양 끝을 trim 한 후의 최대 글자를 5자로 제한
