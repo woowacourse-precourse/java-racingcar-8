@@ -15,6 +15,9 @@ public class CarName {
         if (name.length() > 5) {
             throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다.");
         }
+        if (name.contains(",")) {
+            throw new IllegalArgumentException("자동차 이름에는 쉼표가 포함될 수 없습니다.");
+        }
     }
 
     @Override
