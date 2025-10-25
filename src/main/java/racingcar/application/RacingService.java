@@ -14,6 +14,10 @@ public class RacingService {
         this.moveStrategy = moveStrategy;
     }
 
+    public MoveStrategy getMoveStrategy() {
+        return moveStrategy;
+    }
+
     public RacingGame createRacingGame(List<String> carNames, int attemptCount) {
         InputValidator.validateCarNames(carNames);
         return new RacingGame(carNames, attemptCount);
