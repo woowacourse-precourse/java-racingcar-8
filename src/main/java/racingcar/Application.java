@@ -48,10 +48,29 @@ public class Application {
                 if (randomNumber >= 4) {
                     car.move();
                 }
+            }
+
+            for (Car car : cars) {
                 System.out.println(car.getName() + " : " + car.getPositionBar());
             }
             System.out.println();
         }
+
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+
+        List<String> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
 
