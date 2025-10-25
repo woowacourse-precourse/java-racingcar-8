@@ -14,6 +14,7 @@ public class OutputView {
             System.out.print(car.getName()+" : ");
             printPosition(car);
         }
+        System.out.println();
     }
 
     private void printPosition(Car car){
@@ -32,5 +33,6 @@ public class OutputView {
                 System.out.print(", ");
             }
         }
+        System.out.println();
     }
 }
