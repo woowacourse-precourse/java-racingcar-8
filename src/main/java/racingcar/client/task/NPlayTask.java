@@ -24,6 +24,9 @@ public class NPlayTask implements TaskRunnable{
     }
 
     private void validate(String readLine) {
+        if (readLine == null) {
+            throw new IllegalArgumentException("시도할 횟수는 널이 될수 없다.");
+        }
         Integer.parseInt(readLine);
     }
 }
