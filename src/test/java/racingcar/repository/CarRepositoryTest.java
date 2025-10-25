@@ -34,4 +34,28 @@ class CarRepositoryTest {
 
     }
 
+
+    @Test
+    @DisplayName("자동차가 이동하면 Map에 저장하면 Map에 저장된 자동차의 거리가 1증가한다.")
+    void 자동차_이동시_거리_1_증가() {
+        //given
+        CarRepository carRepository = new CarRepository();
+        Car car = new Car("Pobi", 0);
+        carRepository.save("Pobi", car);
+
+
+        //when
+        Car findCar = carRepository.findCarByName("Pobi");
+        findCar.move();
+        carRepository.save("Pobi", findCar);
+
+        //then
+
+        Assertions.assertThat(carRepository.findCarByName("Pobi").getDistance())
+                .isEqualTo(1);
+
+    }
+
+
+
 }
