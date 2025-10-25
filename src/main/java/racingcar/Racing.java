@@ -51,8 +51,7 @@ public class Racing {
     // 우승자 결정
     private int findMaxPosition() {
         int maxPosition = 0;
-
-        // fori 사용 (요청에 따라)
+        
         for (int i = 0; i < cars.size(); i++) {
             Car car = cars.get(i);
             if (car.getPosition() > maxPosition) {
