@@ -7,6 +7,20 @@ public class Application {
     public static void main(String[] args) {
         String[] carNames = getCarName();
         int moveCount = getMoveCount();
+        Car[] cars = new Car[carNames.length];
+        for(int i=0;i<carNames.length;i++){
+            cars[i] = new Car(carNames[i]);
+        }
+        System.out.println();
+        System.out.println("실행 결과");
+
+        repeatMove(cars, moveCount);
+    }
+
+    public static void repeatMove(Car[] cars, int N){
+        for(int i = 0;i<N;i++){
+            moveTotalCars(cars);
+        }
     }
     public static String[] getCarName(){
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
@@ -36,6 +50,13 @@ public class Application {
         catch(Exception e){
             throw new IllegalArgumentException();
         }
+    }
+    public static void moveTotalCars(Car[] cars){
+        for (Car car : cars) {
+            car.move();
+            car.print();
+        }
+        System.out.println();
     }
 }
 
