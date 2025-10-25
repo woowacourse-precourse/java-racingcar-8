@@ -264,13 +264,13 @@
 
 **테스트)**
 
-- [ ]  정상 시나리오:
+- [x]  정상 시나리오:
     - 이름: `"pobi,woni,jun"`
-    - 횟수: `"5"`
+    - 횟수: `"2"`
     - FakeRandomNumberGenerator로 미리 정해둔 난수 시퀀스 제공
     - 예상되는 라운드별 출력과 최종 우승자 문자열이 일치하는지 검증한다.
-- [ ]  비정상 시나리오(예: 시도 횟수 `"0"`)에서 `IllegalArgumentException`이 발생하는지 확인한다.
-- [ ]  잘못된 이름 입력 시 (예: `" "`, `"pobi,,jun"`) `IllegalArgumentException`이 발생하는지 확인한다.
+- [x]  비정상 시나리오(예: 입력 차량 수 `"한 대 이하"`)에서 `IllegalArgumentException`이 발생하는지 확인한다.
+- [x]  잘못된 이름 입력 시 (예: `" "`, `"pobi,,jun"`) `IllegalArgumentException`이 발생하는지 확인한다.
 
 ---
 
