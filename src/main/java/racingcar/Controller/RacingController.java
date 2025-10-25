@@ -31,4 +31,8 @@ public class RacingController {
             System.out.println();
         }
     }
+    public void printWinner() {
+        List<Car> winnersCar = OutputView.checkWinner(cars);
+        OutputView.printWinners(winnersCar);
+    }
 }
