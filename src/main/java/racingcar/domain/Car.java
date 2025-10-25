@@ -5,7 +5,7 @@ import racingcar.util.StringUtil;
 
 public class Car {
 
-    private static final int MAX_NAME_LENGTH = 5;
+    public static final int MAX_NAME_LENGTH = 5;
 
     private final String name;
     private final MoveStrategy moveStrategy;
@@ -46,6 +46,10 @@ public class Car {
 
     public String getName() {
         return name;
+    }
+
+    public int getDistance() {
+        return distance;
     }
 
     @Override
