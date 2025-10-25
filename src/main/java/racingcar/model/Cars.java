@@ -10,11 +10,9 @@ import racingcar.validator.CarValidators;
 
 public class Cars {
     private final List<Car> cars;
-    private final int playCount;
 
     public Cars(Builder builder) {
         this.cars = builder.cars;
-        this.playCount = builder.playCount;
     }
 
     public static class Builder {
@@ -23,11 +21,6 @@ public class Cars {
 
         public Builder cars(List<Car> cars) {
             this.cars = cars;
-            return this;
-        }
-
-        public Builder playCount(int playCount) {
-            this.playCount = playCount;
             return this;
         }
 
@@ -58,14 +51,6 @@ public class Cars {
 
     private List<Car> snapshot() {
         return cars.stream().map(car -> new Car.Builder().name(car.getName()).score(car.getScore()).build()).toList();
-    }
-
-    public List<Car> getCars() {
-        return cars;
-    }
-
-    public int getPlayCount() {
-        return playCount;
     }
 
     private void allMoveTry() {
