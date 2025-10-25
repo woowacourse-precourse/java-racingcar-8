@@ -15,24 +15,104 @@ class ApplicationTest extends NsTest {
     @Test
     void 기능_테스트() {
         assertRandomNumberInRangeTest(
-            () -> {
-                run("pobi,woni", "1");
-                assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
-            },
-            MOVING_FORWARD, STOP
+                () -> {
+                    run("pobi,woni", "1");
+                    assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
+                },
+                MOVING_FORWARD, STOP
         );
     }
 
     @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
-            assertThatThrownBy(() -> runException("pobi,javaji", "1"))
-                .isInstanceOf(IllegalArgumentException.class)
+                assertThatThrownBy(() -> runException("pobi,javaji", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
         );
     }
 
     @Override
     public void runMain() {
         Application.main(new String[]{});
+    }
+
+    @Test
+    void 자동차_이름_길이_초과_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobifsst,jason", "5"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 자동차_이름_공백_입력_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("", "5"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 자동차_이름_빈값_포함_예외_1() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,,jason", "5"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 자동차_이름_빈값_포함_예외_2() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,jason,", "5"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 자동차_이름_빈값_포함_예외_3() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(",jason,asdf", "5"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 시도_횟수가_숫자가_아닐때_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,jason", "five"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 시도_횟수_0이하_예외_1() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,jason", "-3"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 시도_횟수_0이하_예외_2() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,jason", "0"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 시도_횟수_공백_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,jason", ""))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 시도_횟수_범위_초과_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,jason", "9999999999"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
     }
 }
