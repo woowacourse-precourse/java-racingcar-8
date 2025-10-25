@@ -2,9 +2,20 @@ package racingcar.service;
 
 public class InputValidator {
 
-    public void carInputValidator(String input) {
+    public String carInputValidator(String input) {
         commaCheck(input);
         endCheck(input);
+        input = blankCheck(input);
+        return input;
+    }
+
+    private static String blankCheck(String input) {
+        input = input.trim();
+        String regex =",,";
+        if (input.contains(regex)) {
+            throw new IllegalArgumentException("빈 문자열이 포함되어 있습니다.");
+        }
+        return input;
     }
 
     private static void commaCheck(String input) {

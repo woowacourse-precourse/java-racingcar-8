@@ -10,8 +10,8 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 public class InputTest {
 
     @Test
-    @DisplayName("구분자 여부 테스트(다른 구분자 사용)")
-    void inputValidatorTest1() {
+    @DisplayName("다른 구분자 사용 테스트")
+    void otherDelimeterTest() {
         InputValidator inputValidator = new InputValidator();
         assertThatThrownBy(() -> inputValidator.carInputValidator("pobi.woni"))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -20,8 +20,8 @@ public class InputTest {
     }
 
     @Test
-    @DisplayName("구분자 여부 테스트(마지막 문자가 구분자로 끝날 때")
-    void inputValidatorTest2() {
+    @DisplayName("마지막 문자가 구분자인 경우 테스트")
+    void lastDelimeterTest() {
         InputValidator inputValidator = new InputValidator();
         assertThatThrownBy(() -> inputValidator.carInputValidator("pobi,woni,"))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -30,8 +30,17 @@ public class InputTest {
     }
 
     @Test
-    @DisplayName("구분자 여부 테스트(참여자가 한 명)")
-    void inputValidatorTest3() {
+    @DisplayName("문자열 사이 공백 테스트")
+    void blankStringTest() {
+        InputValidator inputValidator = new InputValidator();
+        assertThatThrownBy(() -> inputValidator.carInputValidator("pobi,,woni"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("빈 문자열이 포함되어 있습니다.");
+    }
+
+    @Test
+    @DisplayName("참여자가 한 명인 경우 테스트")
+    void oneRacerTest() {
         InputValidator inputValidator = new InputValidator();
         assertThatCode(() -> inputValidator.carInputValidator("pobi"))
                 .doesNotThrowAnyException();
@@ -39,11 +48,10 @@ public class InputTest {
     }
 
     @Test
-    @DisplayName("구분자 여부 테스트(정상)")
-    void inputValidatorTest4() {
+    @DisplayName("정상 입력 테스트")
+    void successTest() {
         InputValidator inputValidator = new InputValidator();
         assertThatCode(() -> inputValidator.carInputValidator("pobi,woni"))
                 .doesNotThrowAnyException();
-
     }
 }
