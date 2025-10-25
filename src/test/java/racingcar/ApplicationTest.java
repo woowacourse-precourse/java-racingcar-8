@@ -67,6 +67,16 @@ class ApplicationTest extends NsTest {
     }
 
     @ParameterizedTest
+    @ValueSource(strings = {"aaa,aaa,bbb"})
+    void carNameDuplicate(String carNames) {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(carNames, "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessage(ExceptionMessage.CAR_NAME_DUPLICATE)
+        );
+    }
+
+    @ParameterizedTest
     @ValueSource(strings = {" ", "\t", "\n"})
     void inputAttemptsBlank(String attempts) {
         assertSimpleTest(() ->
