@@ -4,7 +4,7 @@ public class RacingCar {
     private static final int MOVE_CONDITION = 4;
 
     private final String carName;
-    private StringBuilder position;
+    private final StringBuilder position;
 
     public RacingCar(String carName) {
         this.carName = carName;
