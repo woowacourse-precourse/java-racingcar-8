@@ -31,7 +31,7 @@ public class Validator {
                 throw new IllegalArgumentException(ErrorMessage.TRIAL_COUNT_NOT_A_POSITIVE_NUMBER.getMessage());
             return count;
         } catch(NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorMessage.TRIAL_COUNT_NOT_A_POSITIVE_NUMBER.getMessage());
+            throw new IllegalArgumentException(ErrorMessage.TRIAL_COUNT_NOT_A_NUMBER.getMessage());
         }
     }
 }
