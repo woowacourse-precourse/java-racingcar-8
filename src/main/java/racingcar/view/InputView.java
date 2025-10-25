@@ -7,6 +7,9 @@ import java.util.List;
 
 public class InputView {
 
+    public InputView() {
+    }
+
     public List<String> getNames() {
         while (true) {
             try {
@@ -34,6 +37,29 @@ public class InputView {
         }
         if (name.length() > 5) {
             throw new IllegalArgumentException("[ERROR] 이름은 최대 다섯 글자까지만 가능합니다. 다시 입력해주세요.");
+        }
+    }
+
+    public Integer getMoveNum() {
+        while (true) {
+            try {
+                String input = Console.readLine();
+                return validateMoveNum(input);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public Integer validateMoveNum(String rawInput) {
+        try {
+            int num = Integer.parseInt(rawInput);
+            if (num < 0) {
+                throw new IllegalArgumentException("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+            }
+            return num;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
         }
     }
 }
