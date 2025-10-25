@@ -25,7 +25,8 @@ public class Application {
             System.out.println();
         }
 
-        // TODO: 우승자 계산 및 출력
+        printWinners(cars);
+        // TODO: 코드 리팩토링
     }
 
     private static List<String> parseCarNames(String input) {
@@ -77,6 +78,27 @@ public class Application {
         for (Car c : cars) {
             System.out.println(c.getName() + " : " + c.getPositionBar());
         }
+    }
+
+    private static void printWinners(List<Car> cars) {
+        int max = findMaxPosition(cars);
+        List<String> winners = new ArrayList<>();
+        for (Car c :cars) {
+            if (c.getPosition() == max) {
+                winners.add(c.getName());
+            }
+        }
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
+    }
+
+    private static int findMaxPosition(List<Car> cars) {
+        int max = 0;
+        for (Car c : cars) {
+            if (c.getPosition() > max) {
+                max = c.getPosition();
+            }
+        }
+        return max;
     }
 
     private static class Car {
