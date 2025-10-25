@@ -23,6 +23,10 @@ public class CarNameManager {
             throw new IllegalArgumentException("비어있는 이름이 있습니다.");
         }
 
+        if(names.size() > 100){
+            throw new IllegalArgumentException("100개 이상의 이름이 입력되었습니다.");
+        }
+
         checkDuplicates(names);
 
         return names;
