@@ -4,6 +4,7 @@ import racingcar.domain.Car;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class RacingCarService {
 
@@ -19,8 +20,14 @@ public class RacingCarService {
             names = names.trim();
             cars.add(new Car(names));
         }
-
         return cars;
+    }
+
+    public void moveCars(List<Car> cars){
+        Random random = new Random();
+        for(Car car : cars){
+            int number = random.nextInt(10);
+        }
 
     }
 }

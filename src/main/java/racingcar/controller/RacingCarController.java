@@ -27,6 +27,7 @@ public class RacingCarController {
         System.out.println("실행결과");
 
         for (int i=0; i<Count; i++) {
+            racingCarService.moveCars(cars);
             outputView.printProcess(cars);
         }
 
