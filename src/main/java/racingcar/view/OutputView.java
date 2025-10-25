@@ -2,6 +2,7 @@ package racingcar.view;
 
 import racingcar.domain.Car;
 import racingcar.domain.RoundSnapshot;
+import racingcar.domain.CarSnapshot;
 
 import java.util.List;
 
@@ -12,8 +13,8 @@ public class OutputView {
     }
 
     public void printRound(RoundSnapshot snapshot) {
-        for (Car car : snapshot.getCars()) {
-            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+        for (CarSnapshot car : snapshot.getCars()) {
+            System.out.println(car.name() + " : " + "-".repeat(car.position()));
         }
         System.out.println();
     }
