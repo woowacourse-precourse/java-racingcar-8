@@ -5,6 +5,7 @@ import racingcar.domain.RacingGame;
 import racingcar.util.RacingCarNameValidator;
 import racingcar.util.RoundValidator;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class Application {
 
             RoundValidator.validate(round);
 
-            RacingGame racingGame = new RacingGame(names);
+            RacingGame racingGame = new RacingGame(names, new OutputView());
             racingGame.run(Integer.parseInt(round));
         } finally {
             Console.close();
