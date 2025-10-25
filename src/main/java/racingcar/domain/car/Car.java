@@ -29,6 +29,10 @@ public class Car {
         position = position.move();
     }
 
+    public int compareTo(Car car) {
+        return this.position.compareTo(car.position);
+    }
+
     public String toCarName() {
         return name.toString();
     }

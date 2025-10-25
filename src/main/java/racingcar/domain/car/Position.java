@@ -30,6 +30,10 @@ public class Position {
         return new Position(value + FORWARD);
     }
 
+    public int compareTo(Position position) {
+        return Integer.compare(this.value, position.value);
+    }
+
     @Override
     public String toString() {
         return DISPLAY_POSITION.repeat(value);
