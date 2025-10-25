@@ -7,14 +7,15 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 
-public class InputViewTest {
+@DisplayName("InputView 입력 처리 테스트")
+class InputViewTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"pobi,woni,jun", "pobi , woni , jun"})
-    @DisplayName("이름 문자열이 주어지면 공백을 제거하고 정제된 리스트를 반환해야 한다.")
-    void whenInputContainsSpaces_thenTrimmedNamesReturned(String input) {
+    @DisplayName("이름 문자열이 주어지면 공백을 제거하고 정제된 리스트를 반환한다.")
+    void givenInputString_whenParseNames_thenReturnTrimmedList(String input) {
         // when
         List<String> result = InputView.parseNames(input);
 
@@ -22,4 +23,50 @@ public class InputViewTest {
         assertThat(result).containsExactly("pobi", "woni", "jun");
     }
 
+    @Test
+    @DisplayName("정상적인 이름 리스트는 예외 없이 통과해야 한다.")
+    void givenValidNames_whenValidateNames_thenNoException() {
+        // given
+        List<String> names = List.of("pobi", "woni", "jun");
+
+        // when & then
+        assertThatCode(() -> InputView.validateNames(names))
+                .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("이름이 비어있으면 예외가 발생해야 한다.")
+    void givenEmptyName_whenValidateNames_thenThrowException() {
+        // given
+        List<String> names = List.of("pobi", "", "jun");
+
+        // when & then
+        assertThatThrownBy(() -> InputView.validateNames(names))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("빈 문자열일 수 없습니다");
+    }
+
+    @Test
+    @DisplayName("이름이 5자 초과면 예외가 발생한다.")
+    void givenLongName_whenValidateNames_thenThrowException() {
+        // given
+        List<String> names = List.of("pobi", "junwoo");
+
+        // when & then
+        assertThatThrownBy(() -> InputView.validateNames(names))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("5자 이하");
+    }
+
+    @Test
+    @DisplayName("이름이 중복되면 예외가 발생한다.")
+    void givenDuplicateNames_whenValidateNames_thenThrowException() {
+        // given
+        List<String> names = List.of("pobi", "woni", "pobi");
+
+        // when & then
+        assertThatThrownBy(() -> InputView.validateNames(names))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("중복");
+    }
 }
