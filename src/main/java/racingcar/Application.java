@@ -2,6 +2,7 @@ package racingcar;
 
 import java.util.ArrayList;
 import java.util.List;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Application {
     public static void main(String[] args) {
@@ -38,6 +39,15 @@ public class Application {
         if (attempts <= 0) {
             throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         }
+
+        for (int i = 0; i < attempts; i++) {
+            for (Car car : cars) {
+                int randomNumber = Randoms.pickNumberInRange(0, 9);
+                if (randomNumber >= 4) {
+                    car.move();
+                }
+            }
+        }
     }
 }
 
@@ -56,5 +66,9 @@ class Car {
 
     public int getPosition() {
         return position;
+    }
+
+    public void move() {
+        position++;
     }
 }
