@@ -16,11 +16,15 @@ public class Validator {
         String[] carNameArray = carNames.split(Delimiter.SYMBOL);
 
         for (String carName : carNameArray) {
-            if (carName.length() > Car.NAME_MAX_LENGTH)
-                throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
-            if (carName.isBlank())
-                throw new IllegalArgumentException(ExceptionMessage.INVALID_CAR_LIST.getMessage());
+            validateCarName(carName);
         }
+    }
+
+    public static void validateCarName(String carName) {
+        if (carName.length() > Car.NAME_MAX_LENGTH)
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
+        if (carName.isBlank())
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_CAR_LIST.getMessage());
     }
 
     public static void validateTotalTurn(String totalTurn) {
