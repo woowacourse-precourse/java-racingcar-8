@@ -1,5 +1,6 @@
 package racingcar.util;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -55,5 +56,16 @@ class RacingCarNameValidatorTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> RacingCarNameValidator.validate(names))
                 .withMessage("이름은 5자 이하만 가능합니다.");
+    }
+
+    @Test
+    void 중복_이름_체크() {
+        // given
+        List<String> names = List.of("pobi", "woni", "pobi");
+
+        // when  // then
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> RacingCarNameValidator.validate(names))
+                .withMessage("중복된 이름이 존재합니다.");
     }
 }
