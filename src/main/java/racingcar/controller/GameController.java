@@ -15,7 +15,7 @@ public class GameController {
     public void run() {
         int totalGameCount = readGameCount();
 
-        System.out.println("실행 결과");
+        OutputView.printGameResultMessage();
         for (int gameCount = 0; gameCount < totalGameCount; gameCount++) {
             cars.moveAll();
             OutputView.printGameResult(cars);

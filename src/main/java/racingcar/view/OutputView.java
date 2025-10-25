@@ -5,6 +5,9 @@ import racingcar.domain.CarStatus;
 import racingcar.domain.Cars;
 
 public class OutputView {
+    public static void printGameResultMessage() {
+        System.out.println("실행 결과");
+    }
 
     public static void printGameResult(Cars cars) {
         for (CarStatus status : cars.getGameStatus()) {
