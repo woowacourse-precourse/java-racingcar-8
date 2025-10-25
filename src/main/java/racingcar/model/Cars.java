@@ -12,6 +12,10 @@ public class Cars {
         this.value = splitCarNames(carNames);
     }
 
+    public Cars(final List<Car> cars) {
+        this.value = cars;
+    }
+
     private List<Car> splitCarNames(final String carNames) {
         final String[] cars = carNames.split(SEPARATOR);
 
