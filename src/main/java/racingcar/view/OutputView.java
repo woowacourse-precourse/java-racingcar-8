@@ -16,7 +16,7 @@ public class OutputView {
         List<Racing> racings = response.racingContainer();
         List<String> winner = response.winnerNames();
 
-        racings.forEach((racing -> resultProcess(racing.getCars())));
+        racings.forEach((this::resultProcess));
         winner(winner);
     }
 
@@ -24,7 +24,8 @@ public class OutputView {
         System.out.println("\n실행 결과");
     }
 
-    private void resultProcess(List<Car> cars) {
+    private void resultProcess(Racing racing) {
+        List<Car> cars = racing.getCars();
         cars.forEach((this::dashStatus));
         System.out.println();
     }
