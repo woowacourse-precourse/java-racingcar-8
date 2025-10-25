@@ -5,6 +5,7 @@ import racingcar.domain.Car;
 import racingcar.domain.CarNameDelimiter;
 import racingcar.domain.Cars;
 import racingcar.domain.strategy.RandomMoveStrategy;
+import racingcar.exception.ErrorCode;
 import racingcar.view.input.ConsoleInputView;
 import racingcar.view.output.ConsoleOutputView;
 
@@ -30,6 +31,7 @@ public class RacingController {
         Cars participants = generateParticipants(nameList);
 
         int maxRound = readMaxRound();
+        validateMaxRound(maxRound);
 
         startRace(participants, maxRound);
 
@@ -61,6 +63,12 @@ public class RacingController {
     private int readMaxRound() {
         outputView.printEnterMaxRound();
         return inputView.readMaxRound();
+    }
+
+    private void validateMaxRound(int maxRound) {
+        if (maxRound < 1) {
+            throw new IllegalArgumentException(ErrorCode.INVALID_MAX_ROUND.message());
+        }
     }
 
     private void startRace(Cars participants, int maxRound) {
