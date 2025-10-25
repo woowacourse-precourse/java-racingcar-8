@@ -8,7 +8,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import racingcar.common.ClientRouter;
 import racingcar.common.RouterName;
 
-class SaveTaskSpyTest {
+class SaveCarTaskSpyTest {
 
     @Test
     @DisplayName("차이름길이는 띄어쓰기 포함 5이하여야한다.")
@@ -57,7 +57,7 @@ class SaveTaskSpyTest {
     }
 
     TaskRunnable getTask(String readLine) {
-        return new SaveTask(new CustomConsole(){
+        return new SaveCarTask(new CustomConsole() {
             @Override
             public String readLine() {
                 return readLine;

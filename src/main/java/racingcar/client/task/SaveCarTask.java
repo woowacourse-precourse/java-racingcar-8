@@ -5,13 +5,13 @@ import java.util.function.Predicate;
 import racingcar.common.ClientRouter;
 import racingcar.common.RouterName;
 
-public class SaveTask implements TaskRunnable{
+public class SaveCarTask implements TaskRunnable {
     private final CustomConsole reader;
     private final ClientRouter router;
 
     private final static String START_MESSAGE = "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)";
 
-    public SaveTask(CustomConsole reader, ClientRouter router) {
+    public SaveCarTask(CustomConsole reader, ClientRouter router) {
         this.reader = reader;
         this.router = router;
     }
