@@ -10,7 +10,7 @@ public class CarNameParser {
     private CarNameParser() {}
 
     public static List<String> parse(String input) {
-        String[] carNames = input.split(delimiter);
+        String[] carNames = input.split(delimiter, -1);
         return Arrays.stream(carNames)
                 .toList();
     }
