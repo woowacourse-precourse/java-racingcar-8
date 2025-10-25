@@ -36,13 +36,13 @@ public class Cars {
         }
     }
 
-    public List<Car> getWinners() {
+    public List<String> getWinners() {
         List<Car> sorted = new ArrayList<>(cars);
         sorted.sort(Comparator.comparing(Car::getScore).reversed());
 
         int winnerScore = sorted.getFirst().getScore();
 
-        return sorted.stream().filter(car -> car.getScore() == winnerScore).toList();
+        return sorted.stream().filter(car -> car.getScore() == winnerScore).map(Car::getName).toList();
     }
 
     public List<List<Car>> gamePlay(int plays) {
@@ -56,7 +56,7 @@ public class Cars {
         return snapShots;
     }
 
-    public List<Car> snapshot() {
+    private List<Car> snapshot() {
         return cars.stream().map(car -> new Car.Builder().name(car.getName()).score(car.getScore()).build()).toList();
     }
 
