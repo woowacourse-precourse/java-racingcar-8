@@ -18,6 +18,9 @@ public class View {
     List<String> carNames = new ArrayList<String>();
     List<Car> cars = new ArrayList<Car>();
 
+    Game game = new Game();
+
+
     public void game(){
         int count;
         String input;
@@ -27,7 +30,7 @@ public class View {
         count = inputCount();
         cars = addCars(carNames);
         play(count,cars);
-
+        System.out.println( game.winners(cars));
     }
     /*
   실행 결과
@@ -44,6 +47,9 @@ public class View {
             }
             System.out.println();
             //여기 구분
+            if(i == count){
+                game.winners(cars);
+            }
         }
     }
     private void printGame(Car car){
@@ -54,6 +60,8 @@ public class View {
             System.out.print("-");
         }
         System.out.println();
+
+
     }
     public int inputCount(){
         System.out.println("시도할 횟수는 몇 회 인가요");
