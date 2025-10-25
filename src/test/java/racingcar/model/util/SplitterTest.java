@@ -2,6 +2,7 @@ package racingcar.model.util;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.util.Splitter;
 
 import java.util.List;
 
