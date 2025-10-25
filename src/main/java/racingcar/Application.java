@@ -32,9 +32,12 @@ class RacingGame {
     }
 
     public void run() {
+        System.out.println("\n실행 결과");
         for (int i = 0; i < tryCount; i++) {
             runRound();
+            printRoundResult();
         }
+        findWinnerAndPrint();
     }
 
     public void runRound() {
@@ -44,5 +47,27 @@ class RacingGame {
                 carPointsMap.merge(carName, 1, Integer::sum);
             }
         }
+    }
+
+    public void printRoundResult() {
+        carPointsMap.forEach((carName, carPoints) -> {
+            String dashes = "-".repeat(carPoints);
+            System.out.println(carName + " : " + dashes);
+        });
+        System.out.println();
+    }
+
+    public void findWinnerAndPrint() {
+        int maxScore = carPointsMap.values().stream()
+                .mapToInt(Integer::intValue)
+                .max()
+                .orElse(0);
+
+        List<String> winners = carPointsMap.entrySet().stream()
+                .filter(entry -> entry.getValue() == maxScore)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toList());
+
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
