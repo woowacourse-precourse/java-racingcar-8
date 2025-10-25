@@ -20,5 +20,9 @@ public class ConsoleOutput{
         System.out.println(Messages.ATTEMPTS);
     }
 
+    public static void printResultMessage() {
+        System.out.println(Messages.RESULT_TITLE);
+    }
+
 }
 

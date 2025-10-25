@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 public class Validator {
 
-    private static final String INPUT_PATTERN = "^.+(,.+)*$";
+    private static final String INPUT_PATTERN = "^[^,]+(,[^,]+)*$";
 
 
     public static void validateInputPattern(String input) {

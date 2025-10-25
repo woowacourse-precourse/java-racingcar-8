@@ -40,6 +40,7 @@ public class CarService {
     }
 
     private void startRace(int attemptCount) {
+        ConsoleOutput.printResultMessage();
         for (int i = 0; i < attemptCount; i++) {
             moveCarsOnce();
             System.out.println();
