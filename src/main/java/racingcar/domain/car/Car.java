@@ -33,6 +33,10 @@ public class Car {
         return this.position.compareTo(car.position);
     }
 
+    public boolean isJoint(Car car) {
+        return this.position.equals(car.position);
+    }
+
     public String toCarName() {
         return name.toString();
     }
