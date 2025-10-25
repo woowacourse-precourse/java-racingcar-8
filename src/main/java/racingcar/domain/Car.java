@@ -45,6 +45,10 @@ public class Car implements Comparable<Car> {
         return ++mileage;
     }
 
+    public boolean hasSameMileage(Car other) {
+        return this.mileage == other.mileage;
+    }
+
     @Override
     public boolean equals(Object object) {
         if (!(object instanceof Car car)) return false;
@@ -67,7 +71,7 @@ public class Car implements Comparable<Car> {
         return name;
     }
 
-    public boolean hasSameMileage(Car other) {
-        return this.mileage == other.mileage;
+    public int getMileage() {
+        return mileage;
     }
 }

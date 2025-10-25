@@ -2,6 +2,7 @@ package racingcar.domain;
 
 import racingcar.exception.UserInputException;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -41,5 +42,9 @@ public class RacingCars {
                 .filter(maxMileageCar::hasSameMileage)
                 .toList();
     }
-    
+
+    public List<Car> getRacingCars() {
+        return Collections.unmodifiableList(racingCars);
+    }
+
 }

@@ -47,7 +47,7 @@ public class RacingCarsTest {
 
     @ParameterizedTest
     @MethodSource("provideRacingCars")
-    @DisplayName("주행거리가 가장 긴 우승자를 결정한다. 우승자는 한 명 이상일 수 있다.")
+    @DisplayName("자동차들 중에서 주행거리가 가장 긴 우승자를 결정한다.")
     void determineWinners(String description, List<Car> cars, List<Car> expectedWinners) {
         // given
         RacingCars racingCars = new RacingCars(cars);
