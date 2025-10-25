@@ -10,6 +10,6 @@ public class Car {
     }
 
     public static Car create(String name) {
-        return new Car(new CarName(name), new Position());
+        return new Car(new CarName(name), Position.init());
     }
 }
