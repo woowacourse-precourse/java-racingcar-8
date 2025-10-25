@@ -16,5 +16,4 @@ public class CarStatus {
     public int getPosition() {
         return position;
     }
-
 }

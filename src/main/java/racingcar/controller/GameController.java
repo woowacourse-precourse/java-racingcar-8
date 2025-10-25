@@ -22,5 +22,4 @@ public class GameController {
         }
         OutputView.printGameWinner(cars);
     }
-
 }
