@@ -7,4 +7,9 @@ public class CarService {
     public int getRandomNumber(){
         return Randoms.pickNumberInRange(0, 9);
     }
+
+    public void moveCarPosition(int randomNumber, RacingCar racingCar){
+        if(randomNumber >= 4)
+            racingCar.increaseCarPosition();
+    }
 }
