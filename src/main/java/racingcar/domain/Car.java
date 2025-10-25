@@ -35,11 +35,12 @@ public class Car {
         return name + " : " + "-".repeat(distance);
     }
 
-    // TODO 이동 조건은 Engine 구현에 위임되어 있음. 향후 Rule 또는 전략 객체로 분리 가능성 고려
-    public void move() {
+    public boolean move() {
         if (engine.isMovable()) {
             distance++;
+            return true;
         }
+        return false;
     }
 
     // Private methods

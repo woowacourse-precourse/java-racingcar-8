@@ -11,50 +11,80 @@ public class RacingGame {
     // Fields
     private final Track track;
     private final int attempts;
-    private final List<CarState> states;
+    private final List<LapRecord> records;
 
     // Public constructor
     public RacingGame(List<Car> providedParticipants, Track providedTrack, int providedAttempts) {
         validateAttemptsIsPositive(providedAttempts);
         this.track = Objects.requireNonNull(providedTrack, "Track은 null일 수 없습니다.");
-        this.states = wrapAsStates(providedParticipants);
+        this.records = wrapAsRecords(providedParticipants);
         this.attempts = providedAttempts;
     }
 
     // Public methods
     public void ready() {
-        // TODO 이름 중복 체크, 시도 횟수 유효성 검증 (1 이상), lap, distance 초기화
+        for (LapRecord record : records) {
+            record.initialize();
+        }
     }
 
     public void play() {
-        // TODO 레이싱 게임 업데이터
-    }
-
-    public void finish() {
-        // TODO 우승자 계산
+        for (int i = 0; i <= attempts - 1; i++) {
+            for (LapRecord record : records) {
+                if (record.car.move()) {
+                    record.syncFromCar(track.getLength());
+                }
+            }
+        }
     }
 
     public int getLapOf(String carName) {
-        // TODO 해당 이름의 차의 lap 리턴
-        return 0;
+        for (LapRecord record : records) {
+            if (record.getName().equals(carName)) {
+                return record.getLap();
+            }
+        }
+        throw new IllegalArgumentException("해당 이름의 자동차가 없습니다: " + carName);
     }
 
     public int getDistanceOf(String carName) {
-        // TODO 해당 이름의 차의 distance 리턴
-        return 0;
+        for (LapRecord record : records) {
+            if (record.getName().equals(carName)) {
+                return record.getSegment();
+            }
+        }
+        throw new IllegalArgumentException("해당 이름의 자동차가 없습니다: " + carName);
     }
 
     public List<String> getWinners() {
-        // TODO 현재 lap 최댓값을 가진 name들을 입력 순으로 추출
-        return null;
+        List<LapRecord> snapshot = new ArrayList<>(records);
+        if (snapshot.isEmpty()) {
+            return List.of();
+        }
+        snapshot.sort((a, b) -> {
+            int aScore = a.getLap() + a.getSegment();
+            int bScore = b.getLap() + b.getSegment();
+            return Integer.compare(bScore, aScore);
+        });
+
+        int topScore = snapshot.getFirst().getLap() + snapshot.getFirst().getSegment();
+        List<String> winners = new ArrayList<>();
+        for (LapRecord record : snapshot) {
+            int score = record.getLap() + record.getSegment();
+            if (topScore != score) {
+                break;
+            }
+            winners.add(record.getName());
+        }
+        return  winners;
     }
 
     // Private methods
-    private List<CarState> wrapAsStates(List<Car> participants) {
+    private List<LapRecord> wrapAsRecords(List<Car> participants) {
         validateNoDuplicateNames(participants);
-        List<CarState> list = new ArrayList<>();
+        List<LapRecord> list = new ArrayList<>();
         for (Car car : participants) {
-            list.add(new CarState(car, 0, 0));
+            list.add(new LapRecord(car, 0, 0));
         }
         return list;
     }
@@ -78,19 +108,52 @@ public class RacingGame {
     }
 
     // Inner types
-    private static class CarState {
+    private static class LapRecord {
         // Constants
 
         // Fields
         private final Car car;
+        private int baselineDistance;
         private int lap;
-        private int distance;
+        private int segment;
 
         // Public constructor
-        private CarState(Car providedCar, int providedCarLap, int providedCarDistance) {
+        private LapRecord(Car providedCar, int providedCarLap, int providedCarDistance) {
             this.car = providedCar;
             this.lap = providedCarLap;
-            this.distance = providedCarDistance;
+            this.segment = providedCarDistance;
+            this.baselineDistance = this.car.getDistance();
+        }
+
+        private void initialize() {
+            this.baselineDistance = this.car.getDistance();
+            this.lap = 0;
+            this.segment = 0;
+        }
+
+        private void syncFromCar(int trackLength) {
+            int raceProgress = car.getDistance() - baselineDistance;
+            if (raceProgress < 0) {
+                raceProgress = 0;
+            }
+            this.lap = raceProgress / trackLength;
+            this.segment = raceProgress % trackLength;
+        }
+
+        private int getLap() {
+            return lap;
+        }
+
+        private int getSegment() {
+            return segment;
+        }
+
+        private String getName() {
+            return car.getName();
+        }
+
+        private int getRaceProgress() {
+            return car.getDistance() - baselineDistance;
         }
     }
 }
