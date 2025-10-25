@@ -40,13 +40,17 @@ public class Application {
             throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         }
 
+        System.out.println("실행 결과");
+
         for (int i = 0; i < attempts; i++) {
             for (Car car : cars) {
                 int randomNumber = Randoms.pickNumberInRange(0, 9);
                 if (randomNumber >= 4) {
                     car.move();
                 }
+                System.out.println(car.getName() + " : " + car.getPositionBar());
             }
+            System.out.println();
         }
     }
 }
@@ -70,5 +74,9 @@ class Car {
 
     public void move() {
         position++;
+    }
+
+    public String getPositionBar() {
+        return "-".repeat(position);
     }
 }
