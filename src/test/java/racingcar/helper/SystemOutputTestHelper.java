@@ -22,7 +22,7 @@ public class SystemOutputTestHelper {
     }
 
     public static String output() {
-        return captor.toString().trim();
+        return captor.toString();
     }
 
 }
