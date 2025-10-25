@@ -1,7 +1,7 @@
 package racingcar.input;
 
-import org.junit.platform.commons.util.StringUtils;
 import racingcar.constant.ErrorMessage;
+import racingcar.util.StringUtils;
 
 public class InputValidator {
 
