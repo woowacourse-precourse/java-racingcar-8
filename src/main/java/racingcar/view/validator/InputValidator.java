@@ -30,4 +30,20 @@ public class InputValidator {
 
         return names;
     }
+
+    public int validateTryCount(String input) {
+        if (!input.matches("\\d+")) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+
+        try {
+            int count = Integer.parseInt(input);
+            if (count <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+            }
+            return count;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("입력한 숫자가 너무 큽니다.");
+        }
+    }
 }

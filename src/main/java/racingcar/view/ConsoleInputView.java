@@ -18,4 +18,11 @@ public class ConsoleInputView implements InputView {
         String input = Console.readLine();
         return validator.validateCarNames(input);
     }
+
+    @Override
+    public int readTryCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = Console.readLine();
+        return validator.validateTryCount(input);
+    }
 }
