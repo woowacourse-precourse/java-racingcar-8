@@ -60,3 +60,22 @@
 ### 잘못된 값 예외 처리
 
 - 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException` 발생
+
+
+## 2. 파일 구조
+
+```jsx
+racingcar
+ ┣ controller
+ ┃ ┗ RacingController.java
+ ┣ view
+ ┃ ┣ InputView.java
+ ┃ ┗ OutputView.java
+ ┣ domain
+ ┃ ┣ Car.java
+ ┃ ┣ Cars.java
+ ┃ ┣ GameResult.java
+ ┃ ┣ RacingGame.java
+ ┃ ┗ RandomMoveStrategy.java
+ ┗ Application.java
+```
