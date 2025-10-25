@@ -8,13 +8,21 @@ import racingcar.hexagon.domain.Names;
 import racingcar.hexagon.domain.Rounds;
 import racingcar.hexagon.outbound.RaceInitializationReader;
 
-public class SystemInputReader implements RaceInitializationReader {
+public class RaceSystemInputReader implements RaceInitializationReader {
 
     @Override
-    public RaceInitialization read() {
+    public RaceInitialization getInit() {
+        displayInstructionForNames();
         Names names = readNames();
+
+        displayInstructionForRounds();
         Rounds rounds = readRounds();
+
         return new RaceInitialization(names, rounds);
+    }
+
+    private static void displayInstructionForNames() {
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
     }
 
     private Names readNames() {
@@ -38,6 +46,10 @@ public class SystemInputReader implements RaceInitializationReader {
         } catch (NoSuchElementException e) {
             return "";
         }
+    }
+
+    private static void displayInstructionForRounds() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
     }
 
     private Rounds readRounds() {
