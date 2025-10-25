@@ -29,4 +29,10 @@ public class Round {
                 .collect(Collectors.joining(System.lineSeparator()));
     }
 
+    public Car findTopRacer() {
+        return carGroup.stream()
+                .max(Car::compareTo)
+                .orElse(carGroup.getFirst());
+    }
+
 }
