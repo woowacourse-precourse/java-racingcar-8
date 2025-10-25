@@ -77,42 +77,44 @@ jun  : ---
 - 모든 입력 예외 상황을 처리하고 프로그램을 종료한다.
 
 ## 구현 체크리스트
-- [x] 자동차 이름은 1~5자이며 중복/공백/빈 값은 허용하지 않는다.
-- [ ] 시도 횟수는 정수이며 1 이상이어야 한다.
+- [x] 자동차 이름은 1~5자이며, 중복/공백/빈 값은 허용하지 않는다.
+- [ ] 시도 횟수는 정수이며, 1 이상이어야 한다.
 - [x] Car는 Engine에 의해 이동 여부를 결정한다.
-- [ ] Engine은 `Randoms.pickNumberInRange(0, 9)`로 전진 조건을 판단한다.
-- [ ] Track은 전체 자동차를 보관하며 매 라운드마다 이동 명령을 내린다.
-- [ ] RacingGame은 시도 횟수만큼 게임을 반복하고 각 라운드마다 RaceDirector에 상태를 전달한다.
-- [ ] RaceDirector는 자동차의 이름과 위치를 기반으로 출력 형식을 구성한다.
-- [ ] RaceDirector는 최대 위치 기준 우승자를 판단하고 출력한다.
-- [ ] 입력값이 잘못된 경우 IllegalArgumentException을 발생시킨다.
-- [ ] 프로그램 종료 시 System.exit()는 호출하지 않는다.
+- [x] Engine은 Rule을 주입받아 전진 조건을 판단한다.
+- [x] Rule은 난수 기반으로 전진 조건을 정의한다.
+- [ ] Track은 경기의 한 바퀴 기준이 되는 길이(length)를 갖는다.
+- [ ] RacingGame은 시도 횟수만큼 경기를 반복하며, 각 라운드마다 Track 기준에 따라 Lap 결과를 기록한다.
+- [ ] RaceDirector는 각 라운드마다 Lap 상태를 출력하고, 마지막 결과 기준으로 우승자를 판단하여 출력한다.
+- [ ] 잘못된 입력값이 주어지면 `IllegalArgumentException`을 발생시킨다.
+- [ ] 프로그램 종료 시 `System.exit()`는 호출하지 않는다.
 
 ## 테스트 시나리오 목록
 ### CarTest
 - [x] 이름이 1자 미만 또는 5자 초과이면 예외가 발생한다.
+- [x] 공백/빈 문자열이면 예외가 발생한다.
 - [x] 유효한 이름이면 자동차 객체가 생성된다.
 - [x] Engine의 `isMovable()`이 `true`일 때 위치가 1 증가한다.
 - [x] Engine의 `isMovable()`이 `false`일 때 위치는 유지된다.
 
 ### EngineTest
-- [ ] 난수가 4 이상이면 `true`, 미만이면 `false`를 반환한다.
-- [ ] `Randoms.pickNumberInRange(0, 9)` 호출 결과가 0~9 범위인지 검증한다.
+- [x] 난수가 4 이상이면 `true`, 미만이면 `false`를 반환한다.
+- [x] `Randoms.pickNumberInRange(0, 9)` 호출 결과가 0~9 범위인지 검증한다.
 
-### InputViewTest
-- [ ] `"pobi,jun"` → 이름 리스트 2개로 정상 분리된다.
-- [ ] `"pobi,pobi"` → 중복 예외 발생한다.
-- [ ] 빈 문자열, 공백, 6자 초과 → 예외 발생한다.
-- [ ] `"5"` → 5 반환된다.
-- [ ] `"0"`, `"-3"`, `"abc"` → 예외 발생한다.
+### RuleTest
+- [x] 입력값이 4 이상이면 `true`, 미만이면 `false`를 반환한다.
 
-### TrackTest
-- [ ] 시도 횟수만큼 `Car.move()`가 반복 호출된다.
-- [ ] 자동차들의 위치를 기반으로 우승자를 추출할 수 있다.
+### AttemptsValidatorTest
+- [ ] `"5"` → `5` 반환된다.
+- [ ] `"0", "-3", "abc", ""` → `IllegalArgumentException` 발생한다.
 
-### RaceJudgeTest
-- [ ] `[pobi:3, jun:3]` → 공동 우승자가 반환된다.
-- [ ] `[pobi:5, jun:2]` → 단독 우승자가 반환된다.
+### RacingGameTest
+- [ ] 시도 횟수만큼 각 Car.move()가 실행되며, 트랙 길이를 기준으로 distance와 lap 값이 올바르게 갱신된다.
+- [ ] 트랙 길이를 초과하면 lap가 1 증가하고 distance는 나머지로 정규화된다.
+- [ ] lap의 최대값이 가장 큰 자동차만 우승자로 반환한다.
+- [ ] lap의 최대값이 같은 경우 입력 순서를 유지한 공동 우승자를 반환한다.
+- [ ] `"pobi,pobi"`와 같이 중복된 이름의 자동차들이 등록되면 RacingGame 초기화 시 `IllegalArgumentException`이 발생한다.
 
-### RaceObserverTest
-- [ ] 상태 출력 형식이 `이름 : ---` 형태로 표현된다.
+### RaceDirectorTest
+- [ ] 한 라운드 시점의 각 자동차 상태를 받아, lap만큼 `-`를 붙인 `"이름 : ---"` 문자열을 생성한다.
+- [ ] 여러 자동차 상태를 입력 순서대로 조합하여 한 라운드 출력 블록을 생성한다.
+- [ ] 최종 우승자 리스트를 `pobi,jun` 형식으로 변환하여 출력한다.
