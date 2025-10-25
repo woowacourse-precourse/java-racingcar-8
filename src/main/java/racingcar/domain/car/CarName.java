@@ -17,9 +17,6 @@ public class CarName {
         if (name.length() > 5) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_LENGTH.toString());
         }
-        if (name.contains(",")) {
-            throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_CONTAINS_COMMA.toString());
-        }
     }
 
     @Override
