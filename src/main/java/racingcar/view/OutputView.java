@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * 출력을 담당하는 뷰 클래스
  */
-public class OutputView {
+public final class OutputView {
 
     private static final String OUTPUT_GUIDE_PROMPT = "\n실행결과";
     private static final String RACING_CAR_POSITION_MARKER = "-";
