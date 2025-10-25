@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class CarNameParserTest {
 
     @Test
-    public void 쉼표_구분자를_통해_자동차_이름을_파싱한다() {
+    void Should_ParseCorrectly_When_InputContainsComma() {
         // given
         String carNames = "aaa,bbb,ccc";
 
@@ -21,7 +21,7 @@ class CarNameParserTest {
     }
 
     @Test
-    public void 공백이_들어와도_구분자가_있으면_파싱한다() {
+    void Should_ParseCorrectly_When_InputContainsCommaAndBlank() {
         // given
         String carNames = "a a,b  b,c c";
 
@@ -33,7 +33,7 @@ class CarNameParserTest {
     }
 
     @Test
-    public void 구분자가_연달아_나오는_경우_공백으로_파싱한다() {
+    void Should_ParseBlanks_When_DelimitersAreConsecutive() {
         // given
         String carNames = "aaa,,,bbb";
 
@@ -45,7 +45,7 @@ class CarNameParserTest {
     }
 
     @Test
-    public void 맨_뒤에_문자열도_공백으로_파싱한다() {
+    void Should_ParseBlanks_When_DelimitersAreAtTheEnd() {
         // given
         String carNames = "aaa,bbb,ccc,";
 
@@ -57,7 +57,7 @@ class CarNameParserTest {
     }
 
     @Test
-    public void 구분자가_아니면_일반_문자로_간주한다() {
+    void Should_TreatAsLiteral_When_NotDelimiter() {
         // given
         String carNames = "!@#,$%^,&*(";
 

@@ -38,7 +38,7 @@ class ApplicationTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(strings = {" ", "\t", "\n"})
-    void inputCarNamesBlank(String carNames) {
+    void Should_ThrowException_When_InputCarNamesBlank(String carNames) {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException(carNames, "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -48,7 +48,7 @@ class ApplicationTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"aaa,bbb,", "aaa,,ccc", ",bbb,ccc", "aaa, ,ccc"})
-    void carNameBlank(String carNames) {
+    void Should_ThrowException_When_CarNameBlank(String carNames) {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException(carNames, "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -58,7 +58,7 @@ class ApplicationTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"abcabc", "a,abcabc,b"})
-    void carNameTooLong(String carNames) {
+    void Should_ThrowException_When_CarNameTooLong(String carNames) {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException(carNames, "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -68,7 +68,7 @@ class ApplicationTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"aaa,aaa,bbb"})
-    void carNameDuplicate(String carNames) {
+    void Should_ThrowException_When_CarNameDuplicate(String carNames) {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException(carNames, "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -78,7 +78,7 @@ class ApplicationTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(strings = {" ", "\t", "\n"})
-    void inputAttemptsBlank(String attempts) {
+    void Should_ThrowException_When_InputAttemptsBlank(String attempts) {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("aaa,bbb,ccc", attempts))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -88,7 +88,7 @@ class ApplicationTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"111111111111111", "1.1", "a"})
-    void attemptsNotInteger(String attempts) {
+    void Should_ThrowException_When_AttemptsNotInteger(String attempts) {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("aaa,bbb,ccc", attempts))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -98,7 +98,7 @@ class ApplicationTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"0", "-1"})
-    void attemptsNotPositive(String attempts) {
+    void Should_ThrowException_When_AttemptsNotPositive(String attempts) {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("aaa,bbb,ccc", attempts))
                         .isInstanceOf(IllegalArgumentException.class)

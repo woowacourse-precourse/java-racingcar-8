@@ -11,7 +11,7 @@ class RacingServiceTest {
     RacingService racingService = new RacingService();
 
     @Test
-    void initCarList_getCarList_Test() {
+    void Should_ReturnCarListCorrectly_When_InitAndGetCarList() {
         // given
         List<String> carNameList = List.of("aaa", "bbb", "ccc");
 
@@ -25,7 +25,7 @@ class RacingServiceTest {
     }
 
     @Test
-    void race_Test() {
+    void Should_ForwardOrStayIndividually_When_Race() {
         // given
         List<Car> carList = List.of(
                 new Car("aaa"),
@@ -46,7 +46,7 @@ class RacingServiceTest {
     }
 
     @Test
-    void findMaxForwardCount_Test() {
+    void Should_ReturnMaxForwardCountCorrectly_When_FindMaxForwardCount() {
         // given
         List<Car> carList = List.of(
                 new Car("aaa", 1),
@@ -63,7 +63,7 @@ class RacingServiceTest {
     }
 
     @Test
-    void findWinners_우승자_한명_Test() {
+    void Should_ReturnOneWinnerExactly_When_FindWinners() {
         // given
         List<Car> carList = List.of(
                 new Car("aaa", 3), // 우승자
@@ -80,7 +80,7 @@ class RacingServiceTest {
     }
 
     @Test
-    void findWinners_우승자_여러명_Test() {
+    void Should_ReturnAllOfWinners_When_FindWinners() {
         // given
         List<Car> carList = List.of(
                 new Car("aaa", 1),
