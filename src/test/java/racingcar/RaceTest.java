@@ -3,20 +3,23 @@ package racingcar;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import racingcar.car.NoOpMockCar;
+import racingcar.car.TestCar;
 
 import java.util.List;
 
 public class RaceTest {
-    private NoOpMockCar car_1, car_2;
+    private TestCar car_1, car_2;
     private MockCliWriter writer;
     private Race race;
 
+    /**
+     * shouldMove가 false이기 때문에 레이스 도중 움직이지 않는다.
+     */
     @BeforeEach
     void setup() {
         writer = new MockCliWriter();
-        car_1 = new NoOpMockCar("woni", 0);
-        car_2 = new NoOpMockCar("pobi", 0);
+        car_1 = new TestCar("woni", 0, false);
+        car_2 = new TestCar("pobi", 0, false);
         race = Race.builder()
                 .addCars(List.of(car_1, car_2))
                 .setWriter(writer)
@@ -27,7 +30,7 @@ public class RaceTest {
     void 레이스_종료사_결과가_출력된다() {
         car_1.setPosition(5);
         car_2.setPosition(2);
-        race.start(); //noop car라서 움직이지 않는다.
+        race.start();
         WriterAssertions.assertThat(writer).printedRaceResult(List.of("woni"));
     }
 
