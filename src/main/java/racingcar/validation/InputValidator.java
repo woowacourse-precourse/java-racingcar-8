@@ -9,4 +9,10 @@ public class InputValidator {
             ExceptionThrower.illegalArgument(ExceptionMessage.EMPTY_INPUT.getMessage());
         }
     }
+
+    public static void lengthLimit(String input) {
+        if (input.length() > 5) {
+            ExceptionThrower.illegalArgument(ExceptionMessage.INVALID_NAME_LENGTH.getMessage());
+        }
+    }
 }
