@@ -44,7 +44,7 @@ public class RacingController {
     }
 
     private List<String> parseParticipantNames(String names) {
-        return carNameDelimiter.parseName(names);
+        return carNameDelimiter.parseCarNames(names);
     }
 
     private Cars generateParticipants(List<String> names) {
