@@ -57,6 +57,16 @@ public class ValidatorTest {
         );
     }
 
+    @DisplayName("공백인 자동차 이름 입력에 오류를 발생한다.")
+    @Test
+    void 중복된_자동차_이름_입력() {
+        String names = "pobi,minju,pobi";
+
+        assertThatThrownBy(() -> testValidator.validateNames(names))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+
     @DisplayName("양의 정수가 아닌 라운드 횟수 입력은 오류를 발생한다.")
     @Test
     void 라운드횟수_음수입력() {
