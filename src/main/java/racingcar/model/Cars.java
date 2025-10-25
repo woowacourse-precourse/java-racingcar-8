@@ -1,7 +1,6 @@
 package racingcar.model;
 
 import java.util.List;
-import java.util.Objects;
 
 public class Cars {
 
@@ -10,10 +9,14 @@ public class Cars {
 
     private final List<Car> cars;
 
-    public Cars(List<Car> cars) {
+    private Cars(List<Car> cars) {
         validateSize(cars);
         validateNull(cars);
         this.cars = List.copyOf(cars);
+    }
+
+    public static Cars of(List<Car> cars) {
+        return new Cars(cars);
     }
 
     public void moveAll(RandomNumber randomNumber) {
@@ -31,21 +34,8 @@ public class Cars {
                 .toList();
     }
 
-    public List<Car> toList() {
-        return cars;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (!(o instanceof Cars cars1)) {
-            return false;
-        }
-        return Objects.equals(cars, cars1.cars);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(cars);
+    public List<Car> asList() {
+        return List.copyOf(cars);
     }
 
     private int getMaxPosition() {

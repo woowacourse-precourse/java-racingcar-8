@@ -8,9 +8,13 @@ public class Car {
     private final String name;
     private int position;
 
-    public Car(String name) {
+    private Car(String name) {
         validation(name);
         this.name = name;
+    }
+
+    public static Car of(String name) {
+        return new Car(name);
     }
 
     public void move(RandomNumber randomNumber) {

@@ -1,5 +1,6 @@
 package racingcar.service;
 
+import java.util.stream.IntStream;
 import racingcar.model.Cars;
 import racingcar.model.RandomNumber;
 import racingcar.view.ConsoleOutput;
@@ -15,11 +16,10 @@ public class RacingService {
     }
 
     public void range(Cars cars, int count) {
-        for (int i = 0; i < count; i++) {
+        IntStream.range(0, count).forEach(i -> {
             cars.moveAll(randomNumber);
-
             consoleOutput.printResult(cars);
             System.out.println();
-        }
+        });
     }
 }

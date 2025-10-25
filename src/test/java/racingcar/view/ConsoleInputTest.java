@@ -52,7 +52,7 @@ class ConsoleInputTest {
 
         // then
         assertThat(cars).isNotNull();
-        assertThat(cars.toList()).extracting(Car::getName)
+        assertThat(cars.asList()).extracting(Car::getName)
                 .containsExactly("pobi", "woni", "jun");
     }
 

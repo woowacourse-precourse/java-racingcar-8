@@ -9,16 +9,16 @@ class RandomNumberTest {
 
     private record RandomNumberGenerator(int number) implements RandomNumber {
         @Override
-            public boolean canMove() {
-                return number >= 4;
-            }
+        public boolean canMove() {
+            return number >= 4;
         }
+    }
 
     @Test
     @DisplayName("0~3 사이의 숫자에서는 전진하지 않는다")
     void doesNotMove() throws Exception {
         //given
-        Car car = new Car("test");
+        Car car = Car.of("test");
 
         //when
         for (int i = 0; i <= 3; i++) {
@@ -33,7 +33,7 @@ class RandomNumberTest {
     @DisplayName("4~9 사이의 숫자에서는 전진한다")
     void move() throws Exception {
         //given
-        Car car = new Car("test");
+        Car car = Car.of("test");
 
         //when
         for (int i = 4; i <= 9; i++) {

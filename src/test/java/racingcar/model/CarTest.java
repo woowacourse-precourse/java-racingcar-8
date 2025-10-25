@@ -10,7 +10,7 @@ class CarTest {
     @Test
     void move() throws Exception {
         //given
-        Car car = new Car("zzzzz");
+        Car car = Car.of("zzzzz");
 
         //when
         car.move(() -> true);
@@ -22,7 +22,7 @@ class CarTest {
     @Test
     void notMove() throws Exception {
         //given
-        Car car = new Car("zzzzz");
+        Car car = Car.of("zzzzz");
 
         //when
         car.move(() -> false);
@@ -36,7 +36,7 @@ class CarTest {
         //given
 
         //expect
-        assertThatThrownBy(() -> new Car("zzzzzzzzzz"))
+        assertThatThrownBy(() -> Car.of("zzzzzzzzzz"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 1~5자여야 합니다.");
 

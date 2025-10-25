@@ -18,7 +18,7 @@ public class ConsoleOutput {
     }
 
     public void printResult(Cars cars) {
-        for (Car car : cars.toList()) {
+        for (Car car : cars.asList()) {
             System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
         }
     }

@@ -12,8 +12,8 @@ class ConsoleOutputTest {
     @DisplayName("전진한 만큼 '-'가 출력된다")
     void printResultToList() throws Exception {
         //given
-        Car car1 = new Car("zmz");
-        Cars cars = new Cars(List.of(car1));
+        Car car1 = Car.of("zmz");
+        Cars cars = Cars.of(List.of(car1));
         ConsoleOutput consoleOutput = new ConsoleOutput();
 
         //when & then

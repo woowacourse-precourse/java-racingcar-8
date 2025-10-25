@@ -44,8 +44,8 @@ public class ConsoleInput {
         validateDuplicateNames(carNames);
         validateNullNames(carNames);
 
-        return new Cars(carNames.stream()
-                .map(Car::new)
+        return Cars.of(carNames.stream()
+                .map(Car::of)
                 .toList());
     }
 

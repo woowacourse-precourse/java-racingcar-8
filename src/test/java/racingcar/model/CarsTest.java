@@ -11,13 +11,13 @@ class CarsTest {
     @Test
     void createCars() throws Exception {
         //given
-        Car car1 = new Car("zmz");
-        Car car2 = new Car("hi");
-        Car car3 = new Car("sisi");
-        Cars cars = new Cars(List.of(car1, car2, car3));
+        Car car1 = Car.of("zmz");
+        Car car2 = Car.of("hi");
+        Car car3 = Car.of("sisi");
+        Cars cars = Cars.of(List.of(car1, car2, car3));
 
         //when
-        List<Car> carList = cars.toList();
+        List<Car> carList = cars.asList();
 
         //then
         assertThat(carList).containsExactly(car1, car2, car3);
@@ -27,10 +27,10 @@ class CarsTest {
     @DisplayName("전체 다 움직인다.")
     void moveAll() throws Exception {
         //given
-        Car car1 = new Car("zmz");
-        Car car2 = new Car("hi");
-        Car car3 = new Car("sisi");
-        Cars cars = new Cars(List.of(car1, car2, car3));
+        Car car1 = Car.of("zmz");
+        Car car2 = Car.of("hi");
+        Car car3 = Car.of("sisi");
+        Cars cars = Cars.of(List.of(car1, car2, car3));
 
         //when
         cars.moveAll(() -> true);
@@ -45,10 +45,10 @@ class CarsTest {
     @DisplayName("가장 많이 움직인 자동차를 리스트에 넣는다")
     void findWinner() throws Exception {
         //given
-        Car car1 = new Car("zmz");
-        Car car2 = new Car("hi");
-        Car car3 = new Car("sisi");
-        Cars cars = new Cars(List.of(car1, car2, car3));
+        Car car1 = Car.of("zmz");
+        Car car2 = Car.of("hi");
+        Car car3 = Car.of("sisi");
+        Cars cars = Cars.of(List.of(car1, car2, car3));
 
         car2.move(() -> true);
 
