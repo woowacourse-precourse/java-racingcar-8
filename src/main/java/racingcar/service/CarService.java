@@ -26,7 +26,7 @@ public class CarService {
             invalidArgument();
         }
         String regex = "[^a-zA-Z0-9가-힣ㄱ-ㅎㅏ-ㅣ]";
-        if (!carName.matches(regex)) {
+        if (carName.matches(regex)) {
             invalidArgument();
         }
     }
