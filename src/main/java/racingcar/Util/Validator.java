@@ -5,6 +5,8 @@ public class Validator {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
         }
-
+        if (name.length() > 5) {
+            throw new IllegalArgumentException("자동차 이름은 최대 5자 까지 입력 가능합니다.");
+        }
     }
 }
