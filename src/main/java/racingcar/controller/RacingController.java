@@ -2,7 +2,7 @@ package racingcar.controller;
 
 import java.util.List;
 import racingcar.domain.Car;
-import racingcar.domain.CarNameDelimiter;
+import racingcar.util.CarNameParser;
 import racingcar.domain.Cars;
 import racingcar.domain.Race;
 import racingcar.domain.RaceRecorder;
@@ -14,15 +14,10 @@ public class RacingController {
 
     private final ConsoleInputView inputView;
     private final ConsoleOutputView outputView;
-    private final CarNameDelimiter carNameDelimiter;
 
-    public RacingController(ConsoleInputView inputView,
-                            ConsoleOutputView outputView,
-                            CarNameDelimiter carNameDelimiter
-    ) {
+    public RacingController(ConsoleInputView inputView, ConsoleOutputView outputView) {
         this.inputView = inputView;
         this.outputView = outputView;
-        this.carNameDelimiter = carNameDelimiter;
     }
 
     public void run() {
@@ -49,12 +44,12 @@ public class RacingController {
     }
 
     private String readCarNames() {
-        outputView.printEnterCarNames(carNameDelimiter);
+        outputView.printEnterCarNames();
         return inputView.readCarNames();
     }
 
     private List<String> parseParticipantNames(String names) {
-        return carNameDelimiter.parseCarNames(names);
+        return CarNameParser.parseCarNames(names);
     }
 
     private Cars generateParticipants(List<String> names) {
