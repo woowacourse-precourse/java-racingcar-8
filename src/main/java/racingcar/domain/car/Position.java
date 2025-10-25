@@ -4,6 +4,7 @@ public class Position {
 
     public static final int START_POSITION = 0;
     public static final int FORWARD = 1;
+    public static final String DISPLAY_POSITION = "-";
 
     private final int value;
 
@@ -25,6 +26,11 @@ public class Position {
 
     public Position move() {
         return new Position(value + FORWARD);
+    }
+
+    @Override
+    public String toString() {
+        return DISPLAY_POSITION.repeat(value);
     }
 
 }
