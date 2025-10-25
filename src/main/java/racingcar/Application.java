@@ -29,5 +29,7 @@ public class Application {
             cars.raceOnce();
             outputView.printRound(cars);
         }
+
+        outputView.printWinners(cars);
     }
 }
