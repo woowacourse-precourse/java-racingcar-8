@@ -25,7 +25,7 @@ public class ClientConfig {
     }
 
     public Client getClient(CommonConfig config) {
-        try(CustomConsole customConsole = getConsole();){
+        try (CustomConsole customConsole = getConsole()) {
             return new Client(getTaskRunnable(customConsole,config));
         }
     }
