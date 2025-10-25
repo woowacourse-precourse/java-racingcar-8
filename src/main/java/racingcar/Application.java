@@ -18,7 +18,7 @@ public class Application {
 
         List<Car> ars = createCars(carNames);
 
-        // TODO: 레이스 실행, 결과 출력
+        // TODO: tryCount 만큼 raceOnce 호출하고 출력하기
     }
 
     private static List<String> parseCarNames(String input) {
