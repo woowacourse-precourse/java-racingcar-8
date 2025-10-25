@@ -219,7 +219,7 @@ public class RacingGameTest {
             List<String> winners = game.getWinners();
 
             // Then: 모두 공동 우승자가 되고, 등록된 순서(alpha → bravo → charlie)를 유지한다
-            assertThat(winners).containsExactly("alpha", "bravo", "charl");
+            assertThat(winners).containsExactly("alpha", "beta", "charl");
         }
     }
 }
