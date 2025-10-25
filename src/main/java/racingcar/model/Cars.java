@@ -1,12 +1,15 @@
 package racingcar.model;
 
 import racingcar.model.exception.CarNamesDuplicatedException;
+import racingcar.model.exception.CarNamesEmptyException;
 import racingcar.model.vo.CarName;
 
 import java.util.List;
 
 public class Cars {
     public static final String DUPLICATE_CAR_NAME_ERROR_MESSAGE = "자동차의 이름은 중복될 수 없습니다";
+    public static final String EMPTY_CAR_NAME_ERROR_MESSAGE = "자동차의 이름이 비어있습니다";
+
     private final List<Car> cars;
 
     private Cars(final List<Car> cars) {
@@ -15,12 +18,20 @@ public class Cars {
     }
 
     public static Cars of(final List<String> rawCarNames) {
+        validateEmpty(rawCarNames);
         List<CarName> carNames = getRawNamesToCarNames(rawCarNames);
         return new Cars(carNames.stream().map(Car::of).toList());
     }
 
+    private static void validateEmpty(List<String> rawCarNames) {
+        if (rawCarNames.isEmpty())
+            throw new CarNamesEmptyException(EMPTY_CAR_NAME_ERROR_MESSAGE);
+    }
+
     private static List<CarName> getRawNamesToCarNames(final List<String> rawCarNames) {
-        return rawCarNames.stream().map(CarName::of).toList();
+        return rawCarNames.stream()
+                .map(CarName::of)
+                .toList();
     }
 
     private static void validateDuplicated(final List<Car> cars) {

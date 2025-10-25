@@ -3,8 +3,10 @@ package racingcar.model;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.model.exception.CarNamesDuplicatedException;
+import racingcar.model.exception.CarNamesEmptyException;
 import racingcar.model.vo.CarName;
 
+import java.util.Collections;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -33,5 +35,15 @@ class CarsTest {
         // when // then
         assertThatThrownBy(() -> Cars.of(rawCarNames))
                 .isInstanceOf(CarNamesDuplicatedException.class);
+    }
+
+    @Test
+    @DisplayName("빈 리스트의 경우 CarNamesEmptyException을 던진단")
+    void CarsTest() {
+        // given
+        List<String> rawCarNames = Collections.emptyList();
+        // when// then
+        assertThatThrownBy(() -> Cars.of(rawCarNames))
+                .isInstanceOf(CarNamesEmptyException.class);
     }
 }
