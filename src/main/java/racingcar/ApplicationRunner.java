@@ -5,6 +5,8 @@ import racingcar.common.CommonConfig;
 import racingcar.server.ServerConfig;
 
 public class ApplicationRunner {
+    private ApplicationRunner() {
+    }
     static void run() {
         CommonConfig commonConfig = new CommonConfig();
         ServerConfig serverConfig = new ServerConfig();
