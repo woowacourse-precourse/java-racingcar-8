@@ -1,10 +1,19 @@
 package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.output.RacingTracePrinter;
 
 public class RacingGame {
 
+    private final RacingTracePrinter racingTracePrinter;
+
+    public RacingGame() {
+        racingTracePrinter = new RacingTracePrinter();
+    }
+
     public void play(Cars cars, Integer tryCount) {
+
+        racingTracePrinter.printHeader();
 
         while (tryCount > 0) {
 
@@ -14,6 +23,7 @@ public class RacingGame {
                 checkNumberAndGo(car, randomNumber);
             }
 
+            racingTracePrinter.print(cars);
             tryCount--;
         }
     }

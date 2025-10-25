@@ -20,4 +20,8 @@ public class Car {
     public void go() {
         position++;
     }
+
+    public String toString() {
+        return name + ":" + "-".repeat(position);
+    }
 }
