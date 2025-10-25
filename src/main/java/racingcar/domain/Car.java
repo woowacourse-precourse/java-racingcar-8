@@ -13,7 +13,7 @@ public class Car {
     }
 
     private String validate(String name) {
-        if (name.length() > MAX_NAME_LENGTH) {
+        if (name.isBlank() || name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException();
         }
         return name;
