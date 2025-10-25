@@ -1,16 +1,16 @@
 package racingcar.domain;
 
 public class Round {
-    private int totalRound;
+    private final int totalRound;
 
     private Round(int totalRound) {
+        validateRange(totalRound);
         this.totalRound = totalRound;
-        validate();
     }
 
     public static Round from(String inputText) {
-        validate(inputText);
-        return new Round(Integer.parseInt(inputText));
+        validateFormat(inputText);
+        return new Round(tryParseInt(inputText));
     }
 
     private static int tryParseInt(String inputText) {
@@ -21,16 +21,13 @@ public class Round {
         }
     }
 
-    private static void validate(String inputText) {
-        if (inputText == null) {
-            throw new IllegalArgumentException();
-        }
-        if (inputText.isBlank()) {
+    private static void validateFormat(String inputText) {
+        if (inputText == null || inputText.isBlank()) {
             throw new IllegalArgumentException();
         }
     }
 
-    private void validate() {
+    private void validateRange(int totalRound) {
         if (totalRound < 0) {
             throw new IllegalArgumentException();
         }
