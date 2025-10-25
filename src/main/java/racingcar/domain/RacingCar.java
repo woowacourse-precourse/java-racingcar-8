@@ -24,16 +24,4 @@ public final class RacingCar {
     public void move() {
         position++;
     }
-
-    public String getRacingCarInfo() {
-        return name + " : " + "-".repeat(position);
-    }
-
-    @Override
-    public String toString() {
-        return "RacingCar{" +
-                "name='" + name + '\'' +
-                ", position=" + position +
-                '}';
-    }
 }
