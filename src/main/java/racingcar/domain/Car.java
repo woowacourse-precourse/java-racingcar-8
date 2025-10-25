@@ -28,4 +28,16 @@ public class Car {
         return num >= 4;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
+
+    public String getStatus() {
+        return name + " : " + "-".repeat(position);
+    }
+
 }
