@@ -9,7 +9,7 @@ public class Cars {
     private final List<Car> value;
 
     public Cars(final String carNames) {
-        this.value = splitCarNames(carNames);;
+        this.value = splitCarNames(carNames);
     }
 
     private List<Car> splitCarNames(final String carNames) {
