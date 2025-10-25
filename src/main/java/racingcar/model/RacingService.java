@@ -10,6 +10,7 @@ public class RacingService {
     private List<Car> carList;
 
     public void initCarList(List<String> carNameList) {
+        validate(carNameList);
         carList = carNameList.stream()
                 .map(Car::new)
                 .toList();
@@ -42,6 +43,12 @@ public class RacingService {
                 .filter(car -> car.getForwardCount().equals(maxForwardCount))
                 .map(Car::getName)
                 .toList();
+    }
+
+    private void validate(List<String> carNameList) {
+        if (carNameList.size() != carNameList.stream().distinct().count()) {
+            throw new IllegalArgumentException(ExceptionMessage.CAR_NAME_DUPLICATE);
+        }
     }
 
     private static Comparator<Car> compareByForwardCount() {
