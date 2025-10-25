@@ -45,8 +45,10 @@ public class RacingGameController {
         String rawNames = inputView.readCarNames();
         String rawAttemptCount = inputView.readAttemptCount();
 
-        this.validatedCarNames = ValidationUtils.parseAndValidateNames(rawNames);
-        this.validatedAttemptCount = ValidationUtils.parseAndValidateAttemptCount(rawAttemptCount);
+        List<String> carNames = ValidationUtils.parseAndValidateNames(rawNames);
+        int attemptCount = ValidationUtils.parseAndValidateAttemptCount(rawAttemptCount);
+        this.validatedCarNames = carNames;
+        this.validatedAttemptCount = attemptCount;
 
         // 2. 시도 횟수 입력 & 검증
         // 3. Race 생성 및 실행
