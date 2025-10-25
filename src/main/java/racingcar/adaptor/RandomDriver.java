@@ -10,7 +10,7 @@ public class RandomDriver implements Driver {
     public void drive(Vehicle vehicle) {
         int number = Randoms.pickNumberInRange(0, 9);
 
-        if (number > 4) {
+        if (number >= 4) {
             vehicle.move();
             return;
         }

@@ -1,6 +1,7 @@
 package racingcar.adaptor;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.data.Offset.offset;
 
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.Test;
@@ -10,12 +11,10 @@ public class RandomDriverTest {
     private final RandomDriver randomDriver = new RandomDriver();
 
     @Test
-    void 확률_5할_검증() {
+    void 확률_6할_검증() {
         final long drivenCount = 1_000_000;
         final AtomicLong moveCount = new AtomicLong(0);
-        final AtomicLong stopCount = new AtomicLong(0);
-
-        double tolerance = 1.0;
+        final double tolerancePercent = 1.0;
 
         Vehicle vehicle = new Vehicle() {
             @Override
@@ -25,7 +24,6 @@ public class RandomDriverTest {
 
             @Override
             public void stop() {
-                stopCount.incrementAndGet();
             }
         };
 
@@ -33,10 +31,9 @@ public class RandomDriverTest {
             randomDriver.drive(vehicle);
         }
 
-        long error = Math.abs(moveCount.get() - stopCount.get());
-        double rate = (double) error / drivenCount * 100;
+        double moveRate = (double) moveCount.get() / drivenCount * 100;
 
-        assertThat(rate).isLessThan(tolerance);
+        assertThat(moveRate).isCloseTo(60.0, offset(tolerancePercent));
     }
 
 }
