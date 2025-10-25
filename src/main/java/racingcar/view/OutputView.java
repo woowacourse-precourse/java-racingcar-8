@@ -1,6 +1,8 @@
 package racingcar.view;
 
 import racingcar.domain.Car;
+import racingcar.domain.RoundSnapshot;
+
 import java.util.List;
 
 public class OutputView {
@@ -9,9 +11,11 @@ public class OutputView {
         System.out.println("실행 결과");
     }
 
-//    라운드 중간중간 보여줄 자동차 상태들, 나중에 값 추가
-    public void printRound() {
-
+    public void printRound(RoundSnapshot snapshot) {
+        for (Car car : snapshot.getCars()) {
+            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+        }
+        System.out.println();
     }
 
     public void printWinners(List<Car> winners) {
