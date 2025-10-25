@@ -31,7 +31,7 @@ public class CarRepository {
     }
 
 
-    public int findAllMaxCars() {
+    public int findMaxDistance() {
 
         int maxValue = carDistances.values().stream()
                 .mapToInt(car -> car.getDistance())
@@ -43,7 +43,7 @@ public class CarRepository {
 
     public List<String> findAllMaxCarName() {
 
-        int maxValue = findAllMaxCars();
+        int maxValue = findMaxDistance();
 
         return carDistances.values()
                 .stream()
