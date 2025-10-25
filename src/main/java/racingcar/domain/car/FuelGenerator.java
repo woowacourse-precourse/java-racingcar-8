@@ -2,9 +2,9 @@ package racingcar.domain.car;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-public class NumberGenerator {
+public class FuelGenerator {
 
-    public int generateNumber() {
+    public int generateFuel() {
         return Randoms.pickNumberInRange(0, 9);
     }
 
