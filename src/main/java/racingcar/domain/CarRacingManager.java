@@ -1,7 +1,5 @@
 package racingcar.domain;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -15,9 +13,9 @@ public class CarRacingManager {
                 .toList();
     }
 
-    public void playRound() {
+    public void playRound(RandomNumberGenerator generator) {
         for (Car car : cars) {
-            car.addMove(getRandomValue());
+            car.addMove(generator.generate());
         }
     }
 
@@ -36,9 +34,4 @@ public class CarRacingManager {
     public List<Car> getCars() {
         return Collections.unmodifiableList(cars);
     }
-
-    private int getRandomValue() {
-        return Randoms.pickNumberInRange(1, 9);
-    }
-
 }
