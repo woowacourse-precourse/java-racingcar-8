@@ -15,9 +15,9 @@ public class RacingController {
     public void run() {
         List<Car> cars = createCars();
         int attemptCount = getAttemptCount();
-        RacingGame game = new RacingGame();
+        RacingGame game = new RacingGame(cars, attemptCount);
 
-        playByAttemptCount(cars, attemptCount, game);
+        playGame(game);
     }
 
     private List<Car> createCars() {
@@ -48,12 +48,12 @@ public class RacingController {
         return Integer.parseInt(attemptCount);
     }
 
-    private void playByAttemptCount(List<Car> cars, int attemptCount, RacingGame game) {
+    private void playGame(RacingGame game) {
         outputView.printStartMessage();
 
-        for (int i = 0; i < attemptCount; i++) {
-            game.playRound(cars);
-            outputView.printRoundResult(cars);
+        while (!game.isFinished()) {
+            game.playRound();
+            outputView.printRoundResult(game.getCars());
         }
     }
 }
