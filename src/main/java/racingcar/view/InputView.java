@@ -11,8 +11,8 @@ public class InputView {
         return Console.readLine();
     }
 
-    public static int inputAttemptCount() {
+    public static String inputAttemptCount() {
         System.out.println(INPUT_ATTEMPT_COUNT_MESSAGE);
-        return Integer.parseInt(Console.readLine());
+        return Console.readLine();
     }
 }
