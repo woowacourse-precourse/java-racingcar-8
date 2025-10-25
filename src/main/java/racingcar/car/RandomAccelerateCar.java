@@ -2,6 +2,8 @@ package racingcar.car;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
+import java.util.Objects;
+
 public class RandomAccelerateCar implements Car {
     private static final int ACCELERATION_THRESHOLD = 4;
     private static final int CAR_NAME_LENGTH_LIMIT = 5;
@@ -44,5 +46,18 @@ public class RandomAccelerateCar implements Car {
             throw new IllegalArgumentException("자동차 이름은 공백일 수 없습니다.");
         if(carName.length() > CAR_NAME_LENGTH_LIMIT)
             throw new IllegalArgumentException("자동차 이름은 5자 이상이여야 합니다.");
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        RandomAccelerateCar that = (RandomAccelerateCar) o;
+        return Objects.equals(name, that.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(name);
     }
 }
