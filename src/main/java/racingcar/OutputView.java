@@ -7,6 +7,7 @@ public class OutputView {
     private static final String ATTEMPT_COUNT_PROMPT = "시도할 횟수는 몇 회인가요?";
     private static final String GAME_START_MESSAGE = "실행 결과";
     private static final String NEW_LINE = "\n";
+    private static final String WINNER_MESSAGE_PREFIX = "최종 우승자 : ";
 
     public void printCarNamePrompt() {
         System.out.println(CAR_NAME_PROMPT);
@@ -31,5 +32,9 @@ public class OutputView {
         }
 
         System.out.println(sb);
+    }
+
+    public void printWinners(List<String> winnerNames) {
+        System.out.println(WINNER_MESSAGE_PREFIX + String.join(", ", winnerNames));
     }
 }

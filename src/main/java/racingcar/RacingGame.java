@@ -37,25 +37,25 @@ public class RacingGame {
         }
     }
 
-    private List<Car> findWinners() {
-        List<Car> winners = new ArrayList<>();
+    private List<String> findWinnerNames() {
+        List<String> winnerNames = new ArrayList<>();
 
         for (Car car : cars) {
             if (car.getMoveCount() == maxMoveCount) {
-                winners.add(car);
+                winnerNames.add(car.getName());
             }
         }
 
-        return winners;
+        return winnerNames;
     }
 
     public List<Car> getCars() {
         return cars;
     }
 
-    public List<Car> getWinners() {
+    public List<String> getWinnerNames() {
         calculateMaxMoveCount();
-        return findWinners();
+        return findWinnerNames();
     }
 }
 

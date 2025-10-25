@@ -18,6 +18,7 @@ public class RacingController {
         RacingGame game = new RacingGame(cars, attemptCount);
 
         playGame(game);
+        announceWinners(game);
     }
 
     private List<Car> createCars() {
@@ -55,5 +56,9 @@ public class RacingController {
             game.playRound();
             outputView.printRoundResult(game.getCars());
         }
+    }
+
+    private void announceWinners(RacingGame game) {
+        outputView.printWinners(game.getWinnerNames());
     }
 }

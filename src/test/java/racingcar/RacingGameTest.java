@@ -48,10 +48,9 @@ class RacingGameTest {
         cars.get(0).moveForward();
         cars.get(1).moveForward();
 
-        List<Car> winners = game.getWinners();
+        List<String> winners = game.getWinnerNames();
 
-        assertThat(winners).hasSize(1);
-        assertThat(winners.get(0).getName()).isEqualTo("pobi");
+        assertThat(winners).containsExactly("pobi");
     }
 
     @Test
@@ -59,10 +58,8 @@ class RacingGameTest {
         var cars = List.of(new Car("pobi"), new Car("woni"));
         RacingGame game = new RacingGame(cars, 1);
 
-        List<Car> winners = game.getWinners();
+        List<String> winners = game.getWinnerNames();
 
-        assertThat(winners).hasSize(2);
-        assertThat(winners.get(0).getName()).isEqualTo("pobi");
-        assertThat(winners.get(1).getName()).isEqualTo("woni");
+        assertThat(winners).containsExactly("pobi", "woni");
     }
 }
