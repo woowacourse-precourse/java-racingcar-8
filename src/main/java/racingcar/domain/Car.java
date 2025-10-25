@@ -9,6 +9,7 @@ public class Car {
 
     private Car(String name){
         validate(name);
+        this.name = name;
     }
 
     // 정적 팩토리 메서드
