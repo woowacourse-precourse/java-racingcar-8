@@ -28,5 +28,4 @@ public class GameTest {
         assertThatThrownBy(() -> Game.buildGame(List.of("pobi","woni","pobi")))
                 .isInstanceOf(IllegalArgumentException.class);
     }
-
 }

@@ -2,12 +2,15 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
-import racingcar.controller.RacingController;
-import racingcar.controller.View;
+
+import racingcar.service.RacingDto;
 import racingcar.service.RacingService;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
-import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class RacingServiceTest  extends NsTest {
@@ -17,33 +20,24 @@ public class RacingServiceTest  extends NsTest {
 
     @Test
     void 게임_기록_기능_테스트() {
-        assertRandomNumberInRangeTest(
+        RacingService racingService=new RacingService();
+                assertRandomNumberInRangeTest(
                 () -> {
-                    run("pobi,woni", "3");
-                    assertThat(output()).contains("pobi : -", "woni : ");
+                    RacingDto result = racingService.getAllRoundGameResult(List.of("pobi","woni"),2);
+                    Map<String,Integer> expectedHistory = new LinkedHashMap<>();
+                    expectedHistory.put("pobi", 1);
+                    expectedHistory.put("woni", 0);
+                    List<String> expectedWinners = List.of("pobi");
+//                    System.out.println(result);
+                    assertThat(result.getGameHistory().get(0)).containsExactlyEntriesOf(expectedHistory);
+                    assertThat(result.getWinners()).containsExactlyElementsOf(expectedWinners);
                 },
                 MOVING_FORWARD, STOP
         );
     }
-
-    @Test
-    void 최종_우승자_테스트() {
-        assertRandomNumberInRangeTest(
-                () -> {
-                    run("woni,pobi", "3");
-                    assertThat(output()).contains("최종 우승자 : woni");
-                },
-                MOVING_FORWARD, STOP
-        );
-    }
-
 
     @Override
     public void runMain(){
-        View view=new View();
-        RacingService racingService=new RacingService();
-        RacingController racingController = new RacingController(view,racingService);
-        racingController.doRacingGame();
+        RacingService racingService = new RacingService();
     }
-
 }

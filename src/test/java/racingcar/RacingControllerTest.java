@@ -2,6 +2,8 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import racingcar.controller.RacingController;
 import racingcar.controller.View;
 import racingcar.service.RacingService;
@@ -19,7 +21,7 @@ public class RacingControllerTest  extends NsTest {
         assertSimpleTest(
                 () -> {
                     // given & when
-                    run("pobi", "1"); // 입력값 (자동차 이름, 시도 횟수)
+                    run("pobi,woni", "1"); // 입력값 (자동차 이름, 시도 횟수)
 
                     // then
                     assertThat(output())
@@ -45,21 +47,25 @@ public class RacingControllerTest  extends NsTest {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi", ""))
                         .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("입력이 비어있습니다.")
         );
     }
 
-    @Test
-    void doRacingGame_쉼표시작_예외_테스트() {
+    @ParameterizedTest
+    @ValueSource(strings = {" ", " 1", "1 "})
+    void doRacingGame_시도횟수_공백_예외_테스트(String text) {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException(",pobi", "1"))
+                assertThatThrownBy(() -> runException("pobi", text))
                         .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("시도 횟수는 범위 내의 자연수여야합니다.")
         );
     }
 
-    @Test
-    void doRacingGame_쉼표끝남_예외_테스트() {
+    @ParameterizedTest
+    @ValueSource(strings = {",pobi", "pobi,"})
+    void doRacingGame_쉼표_예외_테스트(String text) {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("pobi,", "1"))
+                assertThatThrownBy(() -> runException(text, "1"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
@@ -69,6 +75,25 @@ public class RacingControllerTest  extends NsTest {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi", "s"))
                         .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void doRacingGame_시도횟수_정수최대값초과_예외_테스트() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi", "2147483648"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("시도 횟수는 범위 내의 자연수여야합니다.")
+        );
+    }
+
+    @ParameterizedTest()
+    @ValueSource(strings = {"-1", "0"})
+    void doRacingGame_시도횟수_자연수아님_예외_테스트(String text) {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi", text))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("시도 횟수는 범위 내의 자연수여야합니다.")
         );
     }
 
