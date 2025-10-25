@@ -1,8 +1,11 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
@@ -13,5 +16,33 @@ public class Application {
 
         List<String> carList = new ArrayList<>(List.of(carNameString.split(",")));
         int tryCount = Integer.parseInt(tryCountString);
+    }
+}
+
+class RacingGame {
+    private final List<String> carList;
+    private final int tryCount;
+    private final Map<String, Integer> carPointsMap;
+
+    public RacingGame(List<String> carList, int tryCount) {
+        this.carList = carList;
+        this.tryCount = tryCount;
+        this.carPointsMap = carList.stream()
+                .collect(Collectors.toMap(carName -> carName, carName -> 0));
+    }
+
+    public void run() {
+        for (int i = 0; i < tryCount; i++) {
+            runRound();
+        }
+    }
+
+    public void runRound() {
+        for (String carName : carList) {
+            int randomValue = Randoms.pickNumberInRange(0, 9);
+            if (randomValue >= 4) {
+                carPointsMap.merge(carName, 1, Integer::sum);
+            }
+        }
     }
 }
