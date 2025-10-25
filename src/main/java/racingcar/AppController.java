@@ -21,8 +21,8 @@ public class AppController {
 
         List<String> carNames = Parse.splitByDelimiter(carNamesInput);
 
-        // 입력값이 구분자로만 이루어질 경우 -> 리스트가 empty 예외 처리
-        InputValidator.notEmpty(carNames, ExceptionMessage.INVALID_CHARACTER.getMessage());
+        // 자동차가 2대 이상인지
+        CarValidator.carCount(carNames);
 
         CarValidator.carNameFormat(carNames);
 
