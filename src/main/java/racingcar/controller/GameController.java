@@ -32,7 +32,9 @@ public class GameController {
 
     // 사용자로부터 시도할 횟수를 입력받습니다.
     private int getTryCount() {
-        return 0;
+        String tryCountInput = InputView.readTryCount();
+        InputView.validateTryCount(tryCountInput);
+        return Integer.parseInt(tryCountInput);
     }
 
     // 주어진 횟수만큼 경주 라운드를 진행합니다.

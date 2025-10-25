@@ -17,24 +17,19 @@ public class Car {
         this.name = name;
     }
 
-
     // 자동차 이름이 5자 이하인지 검증합니다.
     private void validateNameLength(String name) {
         // 1. name이 null이거나, name.length()가 MAX_NAME_LENGTH 보다 크면
         // 2. IllegalArgumentException 발생
     }
 
-    /**
-     * 무작위 값을 기준으로 전진 또는 정지합니다.
-     */
+    // 무작위 값을 기준으로 전진 또는 정지합니다.
     public void move() {
         int randomNumber = Randoms.pickNumberInRange(RANDOM_MIN_NUMBER, RANDOM_MAX_NUMBER);
         moveForward(randomNumber);
     }
 
-    /**
-     * 값이 4 이상이면 전진합니다.
-     */
+    // 값이 4 이상이면 전진합니다.
     private void moveForward(int number) {
         // 1. number가 MOVE_THRESHOLD 이상이면 position 1 증가 (3항 연산자 X)
     }

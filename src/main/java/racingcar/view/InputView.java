@@ -28,12 +28,12 @@ public class InputView {
      */
     public static void validateTryCount(String input) {
         if (input == null || input.isEmpty()) {
-            throw new IllegalArgumentException("ERROR: " + INVALID_TRY_COUNT_MESSAGE);
+            throw new IllegalArgumentException(INVALID_TRY_COUNT_MESSAGE);
         }
 
         boolean isNotNumeric = input.chars().anyMatch(c -> !Character.isDigit(c));
         if (isNotNumeric) {
-            throw new IllegalArgumentException("ERROR: " + INVALID_TRY_COUNT_MESSAGE);
+            throw new IllegalArgumentException(INVALID_TRY_COUNT_MESSAGE);
         }
     }
 }
