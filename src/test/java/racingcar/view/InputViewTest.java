@@ -4,6 +4,8 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 class InputViewTest {
 
     private final InputView inputView = new InputView();
@@ -15,10 +17,10 @@ class InputViewTest {
         String names = "pobi,woni,jun";
 
         // when
-        String[] results = inputView.validateNames(names);
+        List<String> results = inputView.validateNames(names);
 
         // then
-        Assertions.assertThat(results).isEqualTo(new String[]{"pobi", "woni", "jun"});
+        Assertions.assertThat(results).isEqualTo(List.of("pobi", "woni", "jun"));
     }
 
     @Test
@@ -29,7 +31,7 @@ class InputViewTest {
 
         // when & then
         Assertions.assertThatThrownBy(() -> inputView.validateNames(names))
-                .hasMessageContaining("[ERROR] 이름은 최대 5까지만 가능합니다. 다시 입력해주세요.")
+                .hasMessageContaining("[ERROR] 이름은 최대 다섯 글자까지만 가능합니다. 다시 입력해주세요.")
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -43,6 +45,7 @@ class InputViewTest {
         // when & then
         Assertions.assertThatThrownBy(() -> inputView.validateNames(names))
                 .hasMessageContaining("[ERROR] 이름은 공백일 수 없습니다. 다시 입력해주세요.")
-                .isInstanceOf(IllegalArgumentException.class); }
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
 }
