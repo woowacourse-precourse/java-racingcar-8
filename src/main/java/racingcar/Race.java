@@ -80,13 +80,14 @@ public class Race {
         }
 
         public Builder addCars(Collection<? extends Car> cars) {
-            this.cars.addAll(cars);
+            cars.forEach(this::addCar);
             return this;
         }
 
-        public Builder addCar(Car car) {
-            cars.add(car);
-            return this;
+        private void addCar(Car carToAdd) {
+            boolean isDuplicate = cars.stream().anyMatch(car -> car.equals(carToAdd));
+            if(isDuplicate) throw new IllegalArgumentException("이미 동일 명의 자동차가 등록되었습니다.");
+            cars.add(carToAdd);
         }
 
         public Builder setWriter(Writer writer) {
