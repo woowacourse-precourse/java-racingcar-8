@@ -10,47 +10,30 @@ import java.util.List;
  */
 public final class RacingGame {
 
-    private final List<RacingCar> racingCars;
+    private static final int RANDOM_MIN = 0;
+    private static final int RANDOM_MAX = 9;
+    private static final int MOVE_THRESHOLD = 4;
 
-    public RacingGame(List<String> names) {
-        this.racingCars = names.stream()
-                .map(RacingCar::new)
-                .toList();
+    private final RacingCars racingCars;
+    private final OutputView outputView;
+
+    public RacingGame(List<String> names, OutputView outputView) {
+        this.racingCars = new RacingCars(names);
+        this.outputView = outputView;
     }
 
     /**
      * 주어진 라운드 수만큼 경주 진행
      */
     public void run(final int round) {
-        OutputView.printOutputGuidePrompt();
+        outputView.printOutputGuidePrompt();
 
         for (int i = 0; i < round; i++) {
-            move(racingCars);
-            OutputView.printRacingCars(racingCars);
+            racingCars.move(() -> Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX) >= MOVE_THRESHOLD);
+
+            outputView.printRacingCars(racingCars.snapshot());
         }
 
-        OutputView.printWinners(racingCars);
-    }
-
-    /**
-     * 자동차들에 대해 전진 조건을 충족하면 전진
-     *
-     * @param racingCars
-     */
-    private void move(List<RacingCar> racingCars) {
-        for (RacingCar racingCar : racingCars) {
-            if (canMove()) {
-                racingCar.move();
-            }
-        }
-    }
-
-    /**
-     * 랜덤 숫자를 통해 전진할 수 있는지 판단
-     *
-     * @return
-     */
-    private boolean canMove() {
-        return Randoms.pickNumberInRange(0, 9) >= 4;
+        outputView.printWinners(racingCars.getWinners());
     }
 }
