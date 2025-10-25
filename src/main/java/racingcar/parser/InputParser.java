@@ -1,4 +1,4 @@
-package racingcar.common.parser;
+package racingcar.parser;
 
 import java.util.Arrays;
 import java.util.List;

@@ -1,6 +1,6 @@
 package racingcar;
 
-import racingcar.common.config.AppConfig;
+import racingcar.config.AppConfig;
 import racingcar.controller.RacingCarController;
 
 public class Application {

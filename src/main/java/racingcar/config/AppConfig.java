@@ -1,8 +1,7 @@
-package racingcar.common.config;
+package racingcar.config;
 
+import racingcar.application.RacingGame;
 import racingcar.controller.RacingCarController;
-import racingcar.domain.RacingGame;
-import racingcar.service.RacingCarService;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -19,7 +18,7 @@ public class AppConfig {
     }
 
     public RacingCarController raceCarController() {
-        return new RacingCarController(inputView(), racingCarService());
+        return new RacingCarController(inputView(), racingGame());
     }
 
     private InputView inputView() {
@@ -30,9 +29,6 @@ public class AppConfig {
         return new OutputView();
     }
 
-    private RacingCarService racingCarService() {
-        return new RacingCarService(racingGame());
-    }
 
     private RacingGame racingGame() {
         return new RacingGame(outputView());

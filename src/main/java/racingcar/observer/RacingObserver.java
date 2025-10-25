@@ -1,4 +1,4 @@
-package racingcar.common.observer;
+package racingcar.observer;
 
 import java.util.List;
 import racingcar.domain.Car;

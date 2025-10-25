@@ -1,8 +1,8 @@
 package racingcar.view;
 
 import java.util.List;
-import racingcar.common.observer.RacingObserver;
 import racingcar.domain.Car;
+import racingcar.observer.RacingObserver;
 
 public class OutputView implements RacingObserver {
 

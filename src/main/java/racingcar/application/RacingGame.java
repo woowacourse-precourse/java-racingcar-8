@@ -1,6 +1,7 @@
-package racingcar.domain;
+package racingcar.application;
 
-import racingcar.common.observer.RacingObserver;
+import racingcar.domain.Cars;
+import racingcar.observer.RacingObserver;
 
 public class RacingGame {
 
