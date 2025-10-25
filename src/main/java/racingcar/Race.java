@@ -7,6 +7,8 @@ import racingcar.io.Writer;
 import java.util.*;
 
 public class Race {
+    private static final int MIN_CARS_REQUIRED = 2;
+
     private final List<Car> cars;
     private final int tryCount;
     private final Writer writer;
@@ -103,7 +105,7 @@ public class Race {
         private void validateRaceCondition() {
             if(tryCount == null) throw new IllegalStateException("시도 할 횟수를 지정하지 않았습니다.");
             if(writer == null) throw new IllegalStateException("writer가 등록되지 않았습니다.");
-            if(cars.size() < 2) throw new IllegalStateException("최소 2대의 자동차가 등록되어야 레이스를 진행할 수 있습니다.");
+            if(cars.size() < MIN_CARS_REQUIRED) throw new IllegalStateException("최소 2대의 자동차가 등록되어야 레이스를 진행할 수 있습니다.");
         }
     }
 }
