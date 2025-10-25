@@ -3,7 +3,7 @@ package racingcar.domain;
 public class RacingCar {
     private static final int MOVE_CONDITION = 4;
 
-    private String carName;
+    private final String carName;
     private StringBuilder position;
 
     public RacingCar(String carName) {
