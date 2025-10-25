@@ -34,9 +34,9 @@ public class CarService {
 
         List<Car> cars = CarFactory.makeCars(carNames);
 
-        carRepository.updateDistance(cars);
+        carRepository.saveAll(cars);
 
-        PrintUtil.printResultTitle();// 실행 결과 출력
+        PrintUtil.printResultTitle();// "실행 결과" 출력
 
         startRace(attemptCount);
     }
@@ -70,12 +70,12 @@ public class CarService {
             int random = Randoms.pickNumberInRange(0, 9);
             if (random < 4) continue; // 4이하면 작업수행 X
 
-            carRepository.get
+            carRepository.updateDistance(name);
         }
     }
 
     public List<String> findMaxDistanceCars() {
-        return carRepository.findAllMaxCar();
+        return carRepository.findAllMaxCarName();
     }
 
 

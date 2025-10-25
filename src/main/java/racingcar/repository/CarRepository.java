@@ -6,56 +6,51 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class CarRepository {
 
 
-    Map<String, Integer> carDistances = new HashMap<>();
+    Map<String, Car> carDistances = new HashMap<>();
 
-
-    public void updateDistance(String name) {
-        carDistances.put(name, carDistances.getOrDefault(name, 0) + 1);
-    }
-
-    public int findDistanceByName(String name) {
+    public Car findDistanceByName(String name) {
         return carDistances.get(name);
     }
-
 
     public Set<String> findAllName() {
         return carDistances.keySet();
     }
 
-    public void init(String name) {
-        carDistances.put(name, 0);
+    public void save(String name, Car car) {
+        carDistances.put(name, car);
+    }
+
+    public void saveAll(List<Car> cars) {
+
+        cars.stream()
+                .forEach(car -> carDistances.put(car.getName(), car));
     }
 
 
-    public int findMaxValue() {
+    public int findAllMaxCars() {
 
         int maxValue = carDistances.values().stream()
-                .mapToInt(i -> i)
+                .mapToInt(car -> car.getDistance())
                 .max()
                 .getAsInt();
 
         return maxValue;
     }
 
-    public List<String> findAllMaxCar() {
+    public List<String> findAllMaxCarName() {
 
-        int maxValue = findMaxValue();
+        int maxValue = findAllMaxCars();
 
-        return carDistances.entrySet()
+        return carDistances.values()
                 .stream()
-                .filter(i -> i.getValue() == maxValue)
-                .map(i -> i.getKey())
+                .filter(car -> car.getDistance() == maxValue)
+                .map(car -> car.getName())
                 .toList();
     }
 
-
-
-    public void updateDistance(List<Car> cars) {
-        cars.stream()
-                .forEach(car -> carDistances.put(car.getName(), car.getDistance()));
-    }
 }
