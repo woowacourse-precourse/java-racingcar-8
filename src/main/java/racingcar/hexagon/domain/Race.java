@@ -50,7 +50,14 @@ public class Race {
 
     private static void assertReady(Rounds rounds, Cars cars) {
         assertNotStarted(rounds);
+        assertEnough(cars);
         cars.forEach(Race::assertNotMoved);
+    }
+
+    private static void assertEnough(Cars cars) {
+        if (cars.size() < 2) {
+            throw new IllegalArgumentException("2대 이상의 차량이 있어야합니다. 입력 수: " + cars.size());
+        }
     }
 
     private static void assertNotStarted(Rounds rounds) {
