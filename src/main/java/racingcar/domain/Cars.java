@@ -23,4 +23,8 @@ public class Cars {
     public void roundProcess() {
         cars.forEach(car -> car.goOrStop(RandomNumberFactory.createRandomNumber()));
     }
+
+    public void printCurrent() {
+        cars.forEach(Car::printNow);
+    }
 }

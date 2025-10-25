@@ -11,14 +11,9 @@ public class InputView {
     }
 
     public List<String> getNames() {
-        while (true) {
-            try {
-                String input = Console.readLine();
-                return validateNames(input);
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        String input = Console.readLine();
+        return validateNames(input);
     }
 
     public List<String> validateNames(String rawInput) {
@@ -41,14 +36,9 @@ public class InputView {
     }
 
     public Integer getMoveNum() {
-        while (true) {
-            try {
-                String input = Console.readLine();
-                return validateMoveNum(input);
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        }
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = Console.readLine();
+        return validateMoveNum(input);
     }
 
     public Integer validateMoveNum(String rawInput) {

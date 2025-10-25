@@ -1,11 +1,6 @@
 package racingcar.domain;
 
-import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
-
 public class Car {
-    public Integer getNow() {
-        return now;
-    }
 
     private Integer now;
     private final String name;
@@ -15,10 +10,21 @@ public class Car {
         this.now = 0;
     }
 
+    public Integer getNow() {
+        return now;
+    }
 
     public void goOrStop(Integer randomNum) {
         if (randomNum >= 4) {
             now++;
         }
+    }
+
+    public void printNow() {
+        System.out.print(name + " : ");
+        for (int i = 0; i < now; i++) {
+            System.out.print("-");
+        }
+        System.out.println();
     }
 }
