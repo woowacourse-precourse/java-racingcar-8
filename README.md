@@ -65,6 +65,34 @@ jun : -----
 최종 우승자 : pobi, jun
 ```
 
+## Clean Architecture 구조
+
+### 계층별 역할
+```
+📁 domain/           # 도메인 계층 (비즈니스 로직)
+  ├── Car.java       # 자동차 엔티티
+  ├── Position.java  # 위치 값 객체
+  ├── Winner.java    # 우승자 값 객체
+  └── RacingGame.java # 경주 게임 도메인 서비스
+
+📁 application/      # 애플리케이션 계층 (유스케이스)
+  ├── RacingService.java    # 경주 서비스
+  └── InputValidator.java   # 입력 검증
+
+📁 infrastructure/   # 인프라 계층 (외부 의존성)
+  ├── ConsoleInputView.java   # 콘솔 입력
+  ├── ConsoleOutputView.java  # 콘솔 출력
+  └── RandomMoveStrategy.java # 랜덤 이동 전략
+
+📁 presentation/     # 프레젠테이션 계층 (UI)
+  └── Application.java        # 메인 컨트롤러
+```
+
+### 의존성 방향
+- 외부 계층 → 내부 계층 (의존성 역전)
+- 도메인 계층은 다른 계층에 의존하지 않음
+- 인터페이스를 통한 의존성 주입
+
 ## 프로그래밍 요구사항
 - JDK 21 버전에서 실행 가능
 - 프로그램 실행의 시작점은 Application의 main()
