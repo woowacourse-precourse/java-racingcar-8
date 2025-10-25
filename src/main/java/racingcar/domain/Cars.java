@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Cars {
 
-    private List<Car> value;
+    private final List<Car> value;
 
     public Cars(List<Car> value) {
         this.value = value;
