@@ -7,6 +7,7 @@ import racingcar.repository.CarRepository;
 import racingcar.util.InputParser;
 import racingcar.util.Validator;
 import racingcar.util.PrintUtil;
+import racingcar.view.ConsoleOutput;
 
 import java.util.Arrays;
 import java.util.List;
@@ -54,7 +55,7 @@ public class CarService {
             if (random >= 4) {
                 car.move(); // 4이상인 경우 전진
             }
-            PrintUtil.makeCarDistance(car.getName(), car.getDistance());// 자동차이름 , 거리 출력
+            ConsoleOutput.printCarDistance(car.getName(), car.getDistance());// 자동차이름 , 거리 출력
             carRepository.save(name, car);// 변경된 거리 다시 저장
         }
     }

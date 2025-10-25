@@ -4,6 +4,8 @@ import camp.nextstep.edu.missionutils.Console;
 import racingcar.Messages;
 import racingcar.service.CarService;
 import racingcar.util.PrintUtil;
+import racingcar.view.ConsoleInput;
+import racingcar.view.ConsoleOutput;
 
 public class CarController {
 
@@ -18,10 +20,10 @@ public class CarController {
 
     public void run() {
 
-        System.out.println(Messages.PROMPT_NAMES);
-        String input = Console.readLine();
-        System.out.println(Messages.ATTEMPTS);
-        int attemptCount = Integer.parseInt(Console.readLine());
+        ConsoleOutput.printNameInputPrompt();
+        String input = ConsoleInput.readCarNames();
+        ConsoleOutput.printAttemp();
+        int attemptCount = ConsoleInput.readAttempt();
 
         // 서비스 로직 시작
         carService.initCars(input, attemptCount);

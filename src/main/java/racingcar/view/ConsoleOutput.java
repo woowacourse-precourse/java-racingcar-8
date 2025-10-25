@@ -1,11 +1,24 @@
 package racingcar.view;
 
+import camp.nextstep.edu.missionutils.Console;
+import racingcar.Messages;
 import racingcar.util.PrintUtil;
 
-public class ConsoleOutput {
+public class ConsoleOutput{
 
 
-    public void printCarDistance(String name, int distance) {
+    public static void printCarDistance(String name, int distance) {
         System.out.println(PrintUtil.makeCarDistance(name, distance));
     }
+
+
+    public static void printNameInputPrompt() {
+        System.out.println(Messages.PROMPT_NAMES);
+    }
+
+    public static void printAttemp() {
+        System.out.println(Messages.ATTEMPTS);
+    }
+
 }
+
