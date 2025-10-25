@@ -1,5 +1,8 @@
 package racingcar.support;
 
+import racingcar.support.error.BadInputs;
+import racingcar.support.error.ErrorCode;
+
 import java.util.*;
 import java.util.regex.Pattern;
 
@@ -15,7 +18,7 @@ public class Validators {
                 .toList();
 
         if (tokens.isEmpty()) {
-            badInput();
+            BadInputs.throwError(ErrorCode.EMPTY_INPUT);
         }
 
         return validateNameDuplication(tokens);
@@ -27,7 +30,7 @@ public class Validators {
         for (String token : tokens) {
             validateNamePattern(token);
             if (!names.add(token)) {
-                badInput();
+                BadInputs.throwError(ErrorCode.DUPLICATE_NAME);
             }
         }
         return List.copyOf(names);
@@ -35,7 +38,7 @@ public class Validators {
 
     private static void validateNamePattern(String t) {
         if (!NAME_PATTERN.matcher(t).matches()) {
-            badInput();
+            BadInputs.throwError(ErrorCode.INVALID_NAME_RULE);
         }
     }
 
@@ -47,28 +50,28 @@ public class Validators {
 
     private static String trimOrFail(String attempts) {
         String attempt = attempts.trim();
-        if (attempt.isEmpty()) badInput();
+        if (attempt.isEmpty()) BadInputs.throwError(ErrorCode.EMPTY_INPUT);
         return attempt;
     }
 
     private static int validatePositiveInteger(String attempts) {
-        try{
+        try {
             int num = Integer.parseInt(attempts);
             validateAttemptsRange(num);
             return num;
-        }catch (NumberFormatException e) {
-            badInput();
+        } catch (NumberFormatException e) {
+            BadInputs.throwError(ErrorCode.INVALID_ATTEMPTS_FORMAT);
             return 0;
         }
     }
 
     private static void validateAttemptsRange(int n) {
-        if (n < 1) badInput();
+        if (n < 1) BadInputs.throwError(ErrorCode.INVALID_ATTEMPTS_RANGE);
     }
 
     private static void checkInputNotNull(String input) {
         if (input == null) {
-            badInput();
+            BadInputs.throwError(ErrorCode.NULL_INPUT);
         }
     }
 
