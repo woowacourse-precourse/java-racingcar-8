@@ -1,6 +1,7 @@
 package racingcar.model;
 
 public class Car implements Comparable<Car> {
+    public final static int NAME_MAX_LENGTH = 5;
     private final static int REQ_MIN_POWER = 4;
     private final String name;
     private int dashStatus = 0;

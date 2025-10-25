@@ -1,7 +1,6 @@
 package racingcar.model;
 
 public class Validator {
-    public final static int CAR_NAME_MAX_LENGTH = 5;
     public final static int TOTAL_TURN_MINIMUM = 0;
 
     public static void validateRacingRequest(RacingRequest request) {
@@ -19,7 +18,7 @@ public class Validator {
         String[] carNameArray = carNames.split(Delimiter.SYMBOL);
 
         for (String carName : carNameArray) {
-            if (carName.length() > CAR_NAME_MAX_LENGTH)
+            if (carName.length() > Car.NAME_MAX_LENGTH)
                 throw new IllegalArgumentException(ExceptionMessage.INVALID_LENGTH_CAR_NAME.getMessage());
             if (carName.isBlank())
                 throw new IllegalArgumentException(ExceptionMessage.INVALID_CAR_LIST.getMessage());
