@@ -84,19 +84,19 @@
 
 **테스트)**
 
-- [ ]  한 개 이름만 입력했을 때 예외가 발생한다.
-    - input: `"pobi"` → `IllegalArgumentException`
-- [ ]  쉼표로 구분된 여러 이름이 정상적으로 파싱된다.
+- [x]  쉼표로 구분된 여러 이름이 정상적으로 파싱된다.
     - input: `"pobi,woni,jun"` → `["pobi","woni","jun"]`
-- [ ]  이름에 공백이 포함돼도 그대로 유지된다.
+- [x]  이름에 공백이 포함돼도 그대로 유지된다.
     - input: `"po bi,we we"` → 파싱 결과가 `["po bi", "we we"]`로 저장된다. (trim 안 함)
-- [ ]  길이가 6자인 이름이면 예외가 발생한다.
+- [x]  한 개 이름만 입력했을 때 예외가 발생한다.
+    - input: `"pobi"` → `IllegalArgumentException`
+- [x]  길이가 6자인 이름이면 예외가 발생한다.
     - input: `"pobiii,woni"` → `IllegalArgumentException`
-- [ ]  공백만으로 이루어진 이름은 예외가 발생한다.
+- [x]  공백만으로 이루어진 이름은 예외가 발생한다.
     - input: `" ,pobi"` → `IllegalArgumentException`
-- [ ]  빈 문자열 이름(예: `",pobi"`에서 첫 이름이 "")은 예외가 발생한다.
+- [x]  빈 문자열 이름(예: `",pobi"`에서 첫 이름이 "")은 예외가 발생한다.
     - input: `",pobi"` → 첫 이름 `""` 길이 0 → `IllegalArgumentException`
-- [ ]  중복 이름이 들어오면 예외가 발생한다.
+- [x]  중복 이름이 들어오면 예외가 발생한다.
     - input: `"pobi,pobi,jun"` → `IllegalArgumentException`
 - [ ]  정상 입력이면 Car 목록이 생성된다.
     - input: `"pobi,woni,jun"` → Cars.size == 3, 각각 name 유지
@@ -118,11 +118,11 @@
 
 **테스트)**
 
-- [ ]  `"5"`를 입력하면 정수 5로 잘 변환된다.
-- [ ]  `"0"`을 입력하면 `IllegalArgumentException`.
-- [ ]  `"-3"`을 입력하면 `IllegalArgumentException`.
-- [ ]  `"abc"` 같은 비정수 입력은 `IllegalArgumentException`.
-- [ ]  `"1.5"` 같은 소수 입력은 `IllegalArgumentException`.
+- [x]  `"5"`를 입력하면 정수 5로 잘 변환된다.
+- [x]  `"0"`을 입력하면 `IllegalArgumentException`.
+- [x]  `"-3"`을 입력하면 `IllegalArgumentException`.
+- [x]  `"abc"` 같은 비정수 입력은 `IllegalArgumentException`.
+- [x]  `"1.5"` 같은 소수 입력은 `IllegalArgumentException`.
 
 ---
 
