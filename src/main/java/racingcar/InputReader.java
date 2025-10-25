@@ -40,7 +40,7 @@ public class InputReader {
         }
     }
 
-    // 2. 시도 횟수 파싱 및 유효성 검사 (숫자, 양수)
+    // 시도 횟수 파싱 및 유효성 검사 (숫자, 양수)
     private int parseAndValidateCount(String input) {
         try {
             int count = Integer.parseInt(input.trim());

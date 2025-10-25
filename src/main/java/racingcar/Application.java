@@ -29,6 +29,7 @@ public class Application {
 
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage());
+            throw e;
 
         } finally {
             Console.close();
