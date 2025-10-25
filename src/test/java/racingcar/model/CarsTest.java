@@ -1,6 +1,7 @@
 package racingcar.model;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import racingcar.model.exception.CarNamesDuplicatedException;
 import racingcar.model.exception.CarNamesEmptyException;
@@ -38,12 +39,47 @@ class CarsTest {
     }
 
     @Test
-    @DisplayName("빈 리스트의 경우 CarNamesEmptyException을 던진단")
-    void CarsTest() {
+    @DisplayName("빈 리스트의 경우 CarNamesEmptyException을 던진다")
+    void carNamesEmptyTest() {
         // given
         List<String> rawCarNames = Collections.emptyList();
         // when// then
         assertThatThrownBy(() -> Cars.from(rawCarNames))
                 .isInstanceOf(CarNamesEmptyException.class);
+    }
+
+    @Nested
+    @DisplayName("raceRound(moveStrategy)")
+    class RaceRoundTest {
+        @Test
+        @DisplayName("자동차들이 모두 이동 가능한 상황이라면 위치가 1증가한다")
+        void carsAlwaysMoveTest() {
+            // given
+            Cars cars = Cars.from(List.of("a", "b", "c"));
+            MoveStrategy moveStrategy = () -> true;
+
+            // when
+            cars.raceRound(moveStrategy);
+
+            // then
+            assertThat(cars.asList())
+                    .extracting(Car::positionValue)
+                    .containsExactlyInAnyOrder(1, 1, 1);
+        }
+
+        @Test
+        @DisplayName("자동차들이 모두 이동 불가능한 상황이라면 위치가 고정이다")
+        void carsNeverMoveTest() {
+            // given
+            Cars cars = Cars.from(List.of("a", "b", "c"));
+            MoveStrategy moveStrategy = () -> false;
+            // when
+            cars.raceRound(moveStrategy);
+
+            // then
+            assertThat(cars.asList())
+                    .extracting(Car::positionValue)
+                    .containsExactlyInAnyOrder(0, 0, 0);
+        }
     }
 }

@@ -52,6 +52,10 @@ public class Cars {
         return distinctCount != cars.size();
     }
 
+    public void raceRound(final MoveStrategy moveStrategy) {
+        cars.forEach(car -> car.moveIfPossible(moveStrategy));
+    }
+
     public List<Car> asList() {
         return cars;
     }
@@ -61,5 +65,4 @@ public class Cars {
             return 0;
         return cars.size();
     }
-
 }

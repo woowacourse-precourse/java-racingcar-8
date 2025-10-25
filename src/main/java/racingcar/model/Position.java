@@ -14,4 +14,8 @@ public final class Position {
     public void increase() {
         value++;
     }
+
+    public int value() {
+        return value;
+    }
 }
