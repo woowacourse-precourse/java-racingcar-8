@@ -7,8 +7,12 @@ public class PrintUtil {
 
     private static final String MOVE = "-";
 
-    public static void moveDistance(int distance) {
-        System.out.println(MOVE.repeat(distance));
+    public static String moveDistance(int distance) {
+        return MOVE.repeat(distance);
+    }
+
+    public static void printCarDistance(String name, int distance) {
+        System.out.println(name + " : " + PrintUtil.moveDistance(distance));
     }
 
     public static void printResultTitle() {
