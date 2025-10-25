@@ -1,0 +1,35 @@
+package racingcar;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class RacingGame {
+
+    public List<Car> createCars(List<String> names) {
+        List<Car> cars = new ArrayList<>();
+        for (String name : names) {
+            cars.add(new Car(name));
+        }
+        return cars;
+    }
+
+    public void runOneRound(List<Car> cars) {
+        for (Car car : cars) {
+            car.moveIfPossible();
+        }
+    }
+
+    public List<String> findWinners(List<Car> cars) {
+        int maxPos = cars.stream()
+                .map(Car::getPosition)
+                .max(Comparator.naturalOrder())
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPos)
+                .map(Car::getName)
+                .collect(Collectors.toList());
+    }
+}
