@@ -7,7 +7,7 @@ import racingcar.enums.Hint;
 public class ConsoleInputUtils {
 
     public static String readInputWithHint(Hint hint) {
-        ConsoleOutputUtils.print(hint);
+        ConsoleOutputUtils.println(hint);
         try {
             return Console.readLine();
         } catch (NoSuchElementException e) {
