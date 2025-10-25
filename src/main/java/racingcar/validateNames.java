@@ -10,14 +10,14 @@ public class ValidateNames {
         // 추가적인 고민
         // 1. 이름에 공백이 있는 경우 공백도 하나의 글자로 볼 경우 (하나의 글자로 보고 있다.)
         // 2. 이름에 대소문자로 이루어져 있는 경우 (대소문자를 구분하고 있다.)
-        // 3. 마지막에 ,로 끝나서 마지막 이름이 공백으로 생각해서 예외처리를 해야 할 경우 (마지막,다음을 버리고 있다.)
 
-        if (names == null) {
-            throw new IllegalArgumentException("자동차 이름이 null 입니다.");
-        }
         String s = names.trim();
         if (s.isEmpty()) {
             throw new IllegalArgumentException("자동차 이름이 비어 있습니다.");
+        }
+
+        if (s.endsWith(",")) {
+            throw new IllegalArgumentException("마지막에 쉼표(,)가 올 수 없습니다.");
         }
 
         String[] tokens = s.split(","); // 마지막 ,다음은 버려진다.
@@ -27,6 +27,7 @@ public class ValidateNames {
 
         for (String token : tokens) {
             String name = token.trim();
+
             if (name.isEmpty()) {
                 throw new IllegalArgumentException("자동차 이름에 공백만 있는 항목이 있습니다.");
             }
