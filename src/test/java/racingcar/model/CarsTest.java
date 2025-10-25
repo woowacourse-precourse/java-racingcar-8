@@ -16,7 +16,7 @@ class CarsTest {
     void setUp() {
         List<Car> carList = List.of(new Car.Builder().name("하하").build(), new Car.Builder().name("호호").build(),
                 new Car.Builder().name("히히").build());
-        cars = new Cars.Builder().build(carList);
+        cars = new Cars.Builder().cars(carList);
     }
 
     @Test
@@ -45,7 +45,7 @@ class CarsTest {
         car2.move();
 
         List<Car> carsList = List.of(car1, car2, car3);
-        Cars cars = new Cars.Builder().build(carsList);
+        Cars cars = new Cars.Builder().cars(carsList);
 
         List<Car> winners = cars.getWinners();
 

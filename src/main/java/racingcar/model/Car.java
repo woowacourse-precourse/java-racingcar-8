@@ -1,6 +1,5 @@
 package racingcar.model;
 
-import racingcar.validator.CarValidators;
 
 public class Car {
     private final String name;
@@ -18,6 +17,11 @@ public class Car {
         public Builder name(String name) {
             this.name = name;
             this.score = 0;
+            return this;
+        }
+
+        public Builder score(int score) {
+            this.score = score;
             return this;
         }
 

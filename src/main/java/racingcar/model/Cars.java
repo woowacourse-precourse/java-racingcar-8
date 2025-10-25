@@ -5,22 +5,33 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 import racingcar.constant.Constants;
 import racingcar.validator.CarValidators;
 
 public class Cars {
     private final List<Car> cars;
+    private final int playCount;
 
     public Cars(Builder builder) {
         this.cars = builder.cars;
+        this.playCount = builder.playCount;
     }
 
     public static class Builder {
         private List<Car> cars = new ArrayList<>();
+        private int playCount;
 
-        public Cars build(List<Car> cars) {
+        public Builder cars(List<Car> cars) {
             this.cars = cars;
+            return this;
+        }
+
+        public Builder playCount(int playCount) {
+            this.playCount = playCount;
+            return this;
+        }
+
+        public Cars build() {
             return new Cars(this);
         }
     }
@@ -34,12 +45,27 @@ public class Cars {
         return sorted.stream().filter(car -> car.getScore() == winnerScore).toList();
     }
 
-    public void gamePlay(int plays) {
+    public List<List<Car>> gamePlay(int plays) {
+        List<List<Car>> snapShots = new ArrayList<>(plays);
         if (CarValidators.checkPlayCount(plays)) {
             for (int i = 0; i < plays; i++) {
                 allMoveTry();
+                snapShots.add(this.snapshot());
             }
         }
+        return snapShots;
+    }
+
+    public List<Car> snapshot() {
+        return cars.stream().map(car -> new Car.Builder().name(car.getName()).score(car.getScore()).build()).toList();
+    }
+
+    public List<Car> getCars() {
+        return cars;
+    }
+
+    public int getPlayCount() {
+        return playCount;
     }
 
     private void allMoveTry() {

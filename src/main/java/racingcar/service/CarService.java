@@ -18,7 +18,7 @@ public class CarService {
         for (String name : names) {
             cars.add(createCar(name));
         }
-        return new Cars.Builder().build(cars);
+        return new Cars.Builder().cars(cars).build();
     }
 
     private Car createCar(String name) {
