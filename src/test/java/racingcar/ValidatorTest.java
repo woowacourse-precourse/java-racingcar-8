@@ -60,7 +60,7 @@ public class ValidatorTest {
     @DisplayName("공백인 자동차 이름 입력에 오류를 발생한다.")
     @Test
     void 중복된_자동차_이름_입력() {
-        String names = "pobi,minju,pobi";
+        String[] names = new String[]{"pobi", "minju", "pobi"};
 
         assertThatThrownBy(() -> testValidator.validateNames(names))
                 .isInstanceOf(IllegalArgumentException.class);
