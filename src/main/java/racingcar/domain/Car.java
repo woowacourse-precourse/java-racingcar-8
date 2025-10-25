@@ -19,6 +19,14 @@ public class Car {
     }
 
     // Public methods
+    public String getName() {
+        return name;
+    }
+
+    public Engine getEngine() {
+        return engine;
+    }
+
     public int getDistance() {
         return distance;
     }
