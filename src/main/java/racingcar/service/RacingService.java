@@ -11,7 +11,7 @@ import racingcar.model.RacingRequest;
 
 public class RacingService {
     private final Racing racing;
-    private List<Racing> racingContainer;
+    private final List<Racing> racingContainer;
 
     private RacingService(Racing racing) {
         this.racingContainer = new ArrayList<>();
@@ -30,7 +30,6 @@ public class RacingService {
         while(racing.getNowTurn() < racing.getLastTurn()) {
             processTurn();
             addRacingContainer();
-            racing.completeTurn();
         }
     }
 
@@ -41,6 +40,8 @@ public class RacingService {
             int power = Randoms.pickNumberInRange(0, 9);
             car.injectPower(power);
         }
+
+        racing.completeTurn();
     }
 
     public void addRacingContainer() {
