@@ -28,6 +28,7 @@ public class RacingGame {
             Output.printResult(result, cars.getWinners());
         } catch (IllegalArgumentException e) {
             System.err.println(e.getMessage());
+            throw e;
         }
     }
 }

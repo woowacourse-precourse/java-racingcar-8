@@ -6,7 +6,7 @@ import racingcar.constant.Constants;
 public class CarValidators {
     public static boolean checkOverLength(String carName) {
         if (carName.length() > Constants.MAX_NAME_LENGTH) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("길어");
         }
         return true;
     }
@@ -33,9 +33,10 @@ public class CarValidators {
         return true;
     }
 
-    public static void checkDuplication(List<String> carNames) {
+    public static boolean checkDuplication(List<String> carNames) {
         if (carNames.size() != carNames.stream().distinct().count()) {
             throw new IllegalArgumentException();
         }
+        return true;
     }
 }

@@ -42,4 +42,13 @@ class CarValidatorsTest {
         assertThat(CarValidators.checkCarCount(carNames1)).isTrue();
         assertThatThrownBy(() -> CarValidators.checkCarCount(carNames2)).isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void checkDuplication() {
+        List<String> carNames1 = List.of("후후", "히히", "하하");
+        List<String> carNames2 = List.of("후후", "히히", "후후");
+        assertThat(CarValidators.checkDuplication(carNames1)).isTrue();
+        assertThatThrownBy(() -> CarValidators.checkDuplication(carNames2))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
