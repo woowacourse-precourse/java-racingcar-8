@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import static java.util.stream.Collectors.toList;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,9 +18,9 @@ public class Cars {
         }
     }
 
-    public List<String> getGameStatus() {
+    public List<CarStatus> getGameStatus() {
         return cars.stream()
-                .map(car -> car.getName() + " : " + "-".repeat(car.getPosition()))
+                .map(car -> new CarStatus(car.getName(), car.getPosition()))
                 .toList();
     }
 

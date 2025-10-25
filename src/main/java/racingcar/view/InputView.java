@@ -18,6 +18,7 @@ public class InputView {
     public static int readGameCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input = readLine();
+        validateInput(input);
 
         int gameCount = Integer.parseInt(input);
         return gameCount;

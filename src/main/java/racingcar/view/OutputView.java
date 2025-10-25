@@ -1,13 +1,14 @@
 package racingcar.view;
 
 import java.util.List;
+import racingcar.domain.CarStatus;
 import racingcar.domain.Cars;
 
 public class OutputView {
 
     public static void printGameResult(Cars cars) {
-        for (String status : cars.getGameStatus()) {
-            System.out.println(status);
+        for (CarStatus status : cars.getGameStatus()) {
+            System.out.println(status.getName() + " : " + "-".repeat(status.getPosition()));
         }
         System.out.println();
     }
