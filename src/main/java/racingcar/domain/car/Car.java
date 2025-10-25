@@ -29,6 +29,10 @@ public class Car {
         position = position.move();
     }
 
+    public String toCarName() {
+        return name.toString();
+    }
+
     @Override
     public String toString() {
         return String.format(CAR_INFORMATION_FORMAT, name, position);
