@@ -17,7 +17,7 @@ public class Cars {
         this.cars = List.copyOf(cars);
     }
 
-    public static Cars of(final List<String> rawCarNames) {
+    public static Cars from(final List<String> rawCarNames) {
         validateEmpty(rawCarNames);
         List<CarName> carNames = getRawNamesToCarNames(rawCarNames);
         return new Cars(carNames.stream().map(Car::of).toList());
@@ -54,10 +54,6 @@ public class Cars {
 
     public List<Car> asList() {
         return cars;
-    }
-
-    public boolean containCarName(final CarName name) {
-        return cars.stream().anyMatch(car -> car.getName().equals(name));
     }
 
     public int count() {

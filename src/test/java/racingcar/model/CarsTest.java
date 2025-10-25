@@ -15,11 +15,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class CarsTest {
     @Test
     @DisplayName(",로 구분된 자동차 이름들을 입력하면 Cars에 등록된다")
-    void carsOfTest() {
+    void carsFromTest() {
         // given
         List<String> rawCarNames = List.of("a", "b", "c");
         // when
-        Cars cars = Cars.of(rawCarNames);
+        Cars cars = Cars.from(rawCarNames);
         // then
         assertThat(cars.count()).isEqualTo(rawCarNames.size());
         assertThat(cars.asList())
@@ -33,7 +33,7 @@ class CarsTest {
         // given
         List<String> rawCarNames = List.of("a", "b", "a");
         // when // then
-        assertThatThrownBy(() -> Cars.of(rawCarNames))
+        assertThatThrownBy(() -> Cars.from(rawCarNames))
                 .isInstanceOf(CarNamesDuplicatedException.class);
     }
 
@@ -43,7 +43,7 @@ class CarsTest {
         // given
         List<String> rawCarNames = Collections.emptyList();
         // when// then
-        assertThatThrownBy(() -> Cars.of(rawCarNames))
+        assertThatThrownBy(() -> Cars.from(rawCarNames))
                 .isInstanceOf(CarNamesEmptyException.class);
     }
 }
