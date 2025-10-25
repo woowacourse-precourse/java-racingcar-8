@@ -15,6 +15,9 @@ public class RacingController {
     public void run() {
         List<Car> cars = createCars();
         int attemptCount = getAttemptCount();
+        RacingGame game = new RacingGame();
+
+        playByAttemptCount(cars, attemptCount, game);
     }
 
     private List<Car> createCars() {
@@ -41,5 +44,11 @@ public class RacingController {
         String attemptCount = inputView.readAttemptCountString();
         Validator.validateAttemptCount(attemptCount);
         return Integer.parseInt(attemptCount);
+    }
+
+    private void playByAttemptCount(List<Car> cars, int attemptCount, RacingGame game) {
+        for (int i = 0; i < attemptCount; i++) {
+            game.playRound(cars);
+        }
     }
 }
