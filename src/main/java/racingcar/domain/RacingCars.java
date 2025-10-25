@@ -21,6 +21,20 @@ public class RacingCars {
         cars.forEach(Car::move);
     }
 
+    public List<String> findWinners() {
+        Car farthest = findFarthestCar();
+        return cars.stream()
+                .filter(car -> car.isSamePositionAs(farthest))
+                .map(Car::getName)
+                .toList();
+    }
+
+    private Car findFarthestCar() {
+        return cars.stream()
+                .reduce(Car::fartherCar)
+                .orElseThrow();
+    }
+
     @Override
     public String toString() {
         return cars.stream()

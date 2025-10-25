@@ -20,6 +20,21 @@ public class Car {
         }
     }
 
+    public Car fartherCar(Car other) {
+        if (this.distance > other.distance) {
+            return this;
+        }
+        return other;
+    }
+
+    public boolean isSamePositionAs(Car other) {
+        return this.distance == other.distance;
+    }
+
+    public String getName() {
+        return name;
+    }
+
     @Override
     public String toString() {
         return name + " : " + "-".repeat(distance);
