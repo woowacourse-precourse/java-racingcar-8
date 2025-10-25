@@ -1,0 +1,16 @@
+package racingcar;
+
+public class Car {
+	private String name;
+	private int position;
+
+	public Car(String name) {
+		if (name == null || name.isBlank() || name.length() > 20) {
+			throw new IllegalArgumentException("Car name must be between 1 and 20 characters.");
+		}
+		this.name = name;
+		this.position = 0;
+	}
+
+
+}
