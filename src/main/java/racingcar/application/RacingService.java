@@ -19,7 +19,6 @@ public class RacingService {
     }
 
     public RacingGame createRacingGame(List<String> carNames, int attemptCount) {
-        InputValidator.validateCarNames(carNames);
         return new RacingGame(carNames, attemptCount);
     }
 

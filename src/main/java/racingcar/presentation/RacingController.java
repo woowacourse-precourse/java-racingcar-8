@@ -39,6 +39,7 @@ public class RacingController {
             
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+            throw e; // 예외를 다시 던져서 애플리케이션이 종료되도록 함
         }
     }
 }
