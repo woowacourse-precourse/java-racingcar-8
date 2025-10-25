@@ -5,45 +5,35 @@ import racingcar.domain.RacingCar;
 import java.util.List;
 
 /**
- * 출력을 담당하는 유틸리티 클래스
+ * 출력을 담당하는 뷰 클래스
  */
 public class OutputView {
 
-    /**
-     * 객체 생성 및 상속 방지
-     */
-    private OutputView() {
-        throw new AssertionError();
+    private static final String OUTPUT_GUIDE_PROMPT = "\n실행결과";
+    private static final String RACING_CAR_POSITION_MARKER = "-";
+    private static final String RACING_CAR_DELIMITER = " : ";
+    private static final String WINNER_INTRO_PROMPT = "최종 우승자 : ";
+    private static final String WINNER_SEPARATOR = ", ";
+
+    public void printOutputGuidePrompt() {
+        System.out.println(OUTPUT_GUIDE_PROMPT);
     }
 
-    public static void printOutputGuidePrompt() {
-        System.out.println();
-        System.out.println("실행 결과");
-    }
+    public void printRacingCars(List<RacingCar> racingCars) {
+        StringBuilder message = new StringBuilder();
 
-    public static void printRacingCars(List<RacingCar> racingCars) {
-        racingCars.forEach(c -> System.out.println(c.getRacingCarInfo()));
-        System.out.println();
-    }
-
-    public static void printWinners(List<RacingCar> racingCars) {
-        int max = getMaxPosition(racingCars);
-        List<String> winners = getWinners(racingCars, max);
-        System.out.println("최종 우승자 : " + String.join(", ", winners));
-    }
-
-    private static int getMaxPosition(List<RacingCar> racingCars) {
-        int max = 0;
         for (RacingCar racingCar : racingCars) {
-            max = Math.max(max, racingCar.getPosition());
+            message.append(formatRacingCar(racingCar)).append("\n");
         }
-        return max;
+
+        System.out.println(message);
     }
 
-    private static List<String> getWinners(List<RacingCar> racingCars, int maxPosition) {
-        return racingCars.stream()
-                .filter(c -> c.getPosition() == maxPosition)
-                .map(RacingCar::getName)
-                .toList();
+    private String formatRacingCar(RacingCar racingCar) {
+        return racingCar.getName() + RACING_CAR_DELIMITER + RACING_CAR_POSITION_MARKER.repeat(racingCar.getPosition());
+    }
+
+    public void printWinners(List<String> winners) {
+        System.out.println(WINNER_INTRO_PROMPT + String.join(WINNER_SEPARATOR, winners));
     }
 }
