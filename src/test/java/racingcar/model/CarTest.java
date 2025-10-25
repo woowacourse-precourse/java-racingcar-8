@@ -11,7 +11,7 @@ class CarTest {
     @Test
     void 차는_4이상부터_움직임() {
         Car car = new Car("유어진");
-        car.injectPower(4);
+        car.tryDash(4);
         assertThat(car.getDashStatus())
                 .isEqualTo(1);
     }
@@ -19,7 +19,7 @@ class CarTest {
     @Test
     void 차는_4미만부터_안움직임() {
         Car car = new Car("유어진");
-        car.injectPower(3);
+        car.tryDash(3);
         assertThat(car.getDashStatus())
                 .isEqualTo(0);
     }
@@ -29,9 +29,9 @@ class CarTest {
         Car car1 = new Car("유어진");
         Car car2 = new Car("오찬욱");
 
-        car1.injectPower(5);
-        car1.injectPower(5);
-        car2.injectPower(5);
+        car1.tryDash(5);
+        car1.tryDash(5);
+        car2.tryDash(5);
 
         List<Car> cars = List.of(car1, car2);
 
@@ -46,8 +46,8 @@ class CarTest {
         Car car1 = new Car("유어진");
         Car car2 = new Car("오찬욱");
 
-        car1.injectPower(5);
-        car2.injectPower(5);
+        car1.tryDash(5);
+        car2.tryDash(5);
 
         List<Car> cars = List.of(car1, car2);
 

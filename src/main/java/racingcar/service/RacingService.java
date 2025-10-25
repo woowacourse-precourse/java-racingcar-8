@@ -38,7 +38,7 @@ public class RacingService {
 
         for (Car car : cars) {
             int power = Randoms.pickNumberInRange(0, 9);
-            car.injectPower(power);
+            car.tryDash(power);
         }
 
         racing.completeTurn();
