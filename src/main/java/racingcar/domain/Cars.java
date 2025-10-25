@@ -5,11 +5,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class Cars {
-//    만들어야할 기능
-//    자동차 목록 저장
-//    이름 중복 확인
-//    전체 이동 수행(따로 이동시키는 로직 호출해서 사용)
-//    우승자 계산
 
     private final List<Car> cars;
 
@@ -28,9 +23,8 @@ public class Cars {
         }
     }
 
-//    이동시키는 로직 호출 후 결과 값을 car.move()에 넣어서 실행
-    public void moveAll() {
-
+    public void moveAll(RandomMoveStrategy strategy) {
+        cars.forEach(car -> car.move(strategy.canMove()));
     }
 
     public List<Car> findWinners() {
