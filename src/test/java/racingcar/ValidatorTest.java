@@ -89,4 +89,12 @@ public class ValidatorTest {
         assertThatThrownBy(() -> testValidator.validateRoundNumber(roundNumber))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void 라운드횟수_int범위초과_입력() {
+        String roundNumber = "2147483648";
+
+        assertThatThrownBy(() -> testValidator.validateRoundNumber(roundNumber))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
