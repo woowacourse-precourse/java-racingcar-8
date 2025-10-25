@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import racingcar.constant.Constants;
-import racingcar.util.Separators;
 import racingcar.validator.CarValidators;
 
 public class Cars {
@@ -19,11 +18,8 @@ public class Cars {
     public static class Builder {
         private List<Car> cars = new ArrayList<>();
 
-        public Cars build(String carNames) {
-            List<Car> cars = Separators.Car(Separators.deleteEmpty(carNames));
-            if (CarValidators.checkCarCount(cars)) {
-                this.cars = cars;
-            }
+        public Cars build(List<Car> cars) {
+            this.cars = cars;
             return new Cars(this);
         }
     }
@@ -36,7 +32,7 @@ public class Cars {
     }
 
     public void gamePlay(int plays) {
-        if (CarValidators.checkCarCount(cars)) {
+        if (CarValidators.checkPlayCount(plays)) {
             for (int i = 0; i < plays; i++) {
                 allMoveTry();
             }

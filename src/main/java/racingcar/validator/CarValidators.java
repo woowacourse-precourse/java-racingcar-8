@@ -2,7 +2,6 @@ package racingcar.validator;
 
 import java.util.List;
 import racingcar.constant.Constants;
-import racingcar.model.Car;
 
 public class CarValidators {
     public static boolean checkOverLength(String carName) {
@@ -27,8 +26,8 @@ public class CarValidators {
         return true;
     }
 
-    public static boolean checkCarCount(List<Car> cars) {
-        if (cars.size() > Constants.MAX_CAR_COUNT || cars.size() < Constants.MIN_CAR_COUNT) {
+    public static boolean checkCarCount(List<String> carNames) {
+        if (carNames.size() > Constants.MAX_CAR_COUNT || carNames.size() < Constants.MIN_CAR_COUNT) {
             throw new IllegalArgumentException();
         }
         return true;
