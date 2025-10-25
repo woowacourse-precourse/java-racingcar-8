@@ -30,5 +30,9 @@ public class RacingCarNameValidator {
         if (names.stream().anyMatch(name -> name.length() > MAX_LEN)) {
             throw new IllegalArgumentException("이름은 " + MAX_LEN + "자 이하만 가능합니다.");
         }
+
+        if (names.stream().distinct().count() != names.size()) {
+            throw new IllegalArgumentException(DUPLICATED_NAME_MASSAGE);
+        }
     }
 }
