@@ -6,7 +6,9 @@ import org.junit.jupiter.api.Test;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 public class ValidatorTest {
     Validator testValidator = new Validator();
@@ -18,5 +20,40 @@ public class ValidatorTest {
 
         assertThatThrownBy(() -> testValidator.validateName(name))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("공백인 자동차 이름 입력에 오류를 발생한다.")
+    @Test
+    void 자동차이름_공백_테스트() {
+        String name = "[3]+";
+
+        assertThatThrownBy(() -> testValidator.validateName(name))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 자동차이름_스페이스_테스트() {
+        String name = " ";
+
+        assertThatThrownBy(() -> testValidator.validateName(name))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 자동차이름_탈출문자_테스트() {
+        String name = "\\n";
+
+        assertDoesNotThrow(
+                () -> testValidator.validateName(name)
+        );
+    }
+
+    @Test
+    void 자동차이름_정규식표현_테스트() {
+        String name = "[0-9]";
+
+        assertDoesNotThrow(
+                () -> testValidator.validateName(name)
+        );
     }
 }
