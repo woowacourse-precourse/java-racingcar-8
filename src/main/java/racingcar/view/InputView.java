@@ -30,4 +30,17 @@ public class InputView {
 
         return names;
     }
+
+    public static int inputTryCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = scanner.nextLine().trim();
+
+        try {
+            int count = Integer.parseInt(input);
+            if (count <= 0) throw new IllegalArgumentException("시도 횟수는 양수여야 합니다.");
+            return count;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+    }
 }
