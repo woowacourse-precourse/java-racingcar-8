@@ -69,4 +69,41 @@ class InputViewTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("중복");
     }
+
+    @Test
+    @DisplayName("시도 횟수가 1 이상의 숫자면 정상적으로 파싱된다.")
+    void givenValidNumber_whenParseTryCount_thenReturnInteger() {
+        // given
+        String input = "5";
+
+        // when
+        int result = InputView.parseTryCount(input);
+
+        // then
+        assertThat(result).isEqualTo(5);
+    }
+
+    @Test
+    @DisplayName("시도 횟수가 0 이하이면 예외가 발생한다.")
+    void givenZeroOrNegative_whenParseTryCount_thenThrowException() {
+        // given
+        String input = "0";
+
+        // when & then
+        assertThatThrownBy(() -> InputView.parseTryCount(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("1 이상의 정수");
+    }
+
+    @Test
+    @DisplayName("시도 횟수가 숫자가 아니면 예외가 발생한다.")
+    void givenNonNumber_whenParseTryCount_thenThrowException() {
+        // given
+        String input = "abc";
+
+        // when & then
+        assertThatThrownBy(() -> InputView.parseTryCount(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("숫자만 입력");
+    }
 }
