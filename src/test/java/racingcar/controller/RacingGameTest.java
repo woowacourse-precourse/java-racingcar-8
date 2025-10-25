@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import racingcar.domain.Car;
 import racingcar.domain.Engine;
@@ -12,6 +13,7 @@ import racingcar.domain.Track;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class RacingGameTest {
@@ -34,7 +36,10 @@ public class RacingGameTest {
 
             // When / Then
             assertThatThrownBy(() ->
-                    new RacingGame(List.of(VALID_CAR), VALID_TRACK, invalidAttempts)
+                    new RacingGame(List.of(VALID_CAR),
+                            VALID_TRACK,
+                            invalidAttempts
+                    )
             ).isInstanceOf(IllegalArgumentException.class);
         }
 
@@ -47,7 +52,11 @@ public class RacingGameTest {
 
             // When / Then
             assertThatThrownBy(() ->
-                    new RacingGame(List.of(carWithDuplicateName1, carWithDuplicateName2), VALID_TRACK, VALID_ATTEMPTS)
+                    new RacingGame(
+                            List.of(carWithDuplicateName1, carWithDuplicateName2),
+                            VALID_TRACK,
+                            VALID_ATTEMPTS
+                    )
             ).isInstanceOf(IllegalArgumentException.class);
         }
     }
@@ -56,28 +65,110 @@ public class RacingGameTest {
     @DisplayName("진행 규칙")
     class PlayBehavior {
 
-        @Test
+        @ParameterizedTest
+        @CsvSource( value = {"1, 1", "1, 5", "5, 1"})
         @DisplayName("ready()는 모든 참가자의 lap과 distance를 0으로 초기화한다")
-        void ready_resetsAllCarsProgress() {
+        void ready_resetsAllCarsProgress(int validTrackLength, int validAttempts) {
+            // Given: 항상 이동하는 자동차로 게임을 준비하고 1차 ready/play를 통해 변경된 상태 기록을 남긴다
+            Car car = new Car(VALID_CAR_NAME, ALWAYS_MOVE_ENGINE); // 항상 이동
+            Track track = new FixedLengthTrack(validTrackLength);
+            RacingGame game = new RacingGame(
+                    List.of(car),
+                    track,
+                    validAttempts
+            );
 
+            game.ready();
+            game.play(); // 의도적으로 lap/distance를 0에서 벗어나게 만든다
+
+            int lapAfterPlay = game.getLapOf(VALID_CAR_NAME);
+            int distanceAfterPlay = game.getDistanceOf(VALID_CAR_NAME);
+            assertThat(lapAfterPlay + distanceAfterPlay).isGreaterThan(0);
+
+            // When: 다시 ready() 호출 (재경기 초기화)
+            game.ready();
+
+            // Then: lap/distance가 0으로 돌아와야 한다
+            assertThat(game.getLapOf(VALID_CAR_NAME)).isZero();
+            assertThat(game.getDistanceOf(VALID_CAR_NAME)).isZero();
         }
 
-        @Test
+        @ParameterizedTest
+        @CsvSource( value = {"3, 5", "5, 3", "7, 10", "10, 7"})
         @DisplayName("항상 이동하는 자동차는 attempts 횟수만큼 전진하고, lap/distance는 트랙 길이에 맞게 갱신된다")
-        void play_updatesLapAndDistance_perTrackLength() {
+        void play_updatesLapAndDistance_perTrackLength(int validTrackLength, int validAttempts) {
+            // Given: 항상 전진하는 자동차와 주어진 트랙/시도 횟수로 게임을 준비한다
+            Car car = new Car(VALID_CAR_NAME, ALWAYS_MOVE_ENGINE); // 항상 이동
+            Track track = new FixedLengthTrack(validTrackLength);
+            RacingGame game = new RacingGame(
+                    List.of(car),
+                    track,
+                    validAttempts
+            );
+            game.ready();
 
+            // When: 게임을 진행한다 (attempts만큼 이동)
+            game.play();
+
+            // Then: 누적 이동 결과가 트랙 길이에 따라 lap/distance로 정규화되어야 한다
+            int expectedLap = validAttempts / validTrackLength;
+            int expectedDistance = validAttempts % validTrackLength;
+
+            int lapAfterPlay = game.getLapOf(VALID_CAR_NAME);
+            int distanceAfterPlay = game.getDistanceOf(VALID_CAR_NAME);
+
+            assertThat(lapAfterPlay).isEqualTo(expectedLap);
+            assertThat(distanceAfterPlay).isEqualTo(expectedDistance);
         }
 
-        @Test
+        @ParameterizedTest
+        @CsvSource( value = {"3, 5", "5, 3", "7, 10", "10, 7"})
         @DisplayName("움직이지 않는 자동차는 attempts가 몇 번이든 lap과 distance가 그대로 유지된다")
-        void play_doesNotMoveCarIfEngineBlocks() {
+        void play_doesNotMoveCarIfEngineBlocks(int validTrackLength, int validAttempts) {
+            // Given: 항상 멈춰있는 자동차와 주어진 트랙/시도 횟수로 게임을 준비한다
+            Car car = new Car(VALID_CAR_NAME, NEVER_MOVE_ENGINE); // 항상 이동 x
+            Track track = new FixedLengthTrack(validTrackLength);
+            RacingGame game = new RacingGame(
+                    List.of(car),
+                    track,
+                    validAttempts
+            );
+            game.ready();
 
+            // When: 게임을 진행한다 (attempts번 이동 시도하더라도 실제 이동 x)
+            game.play();
+
+            // Then: lap/distance가 여전히 0이어야 한다
+            assertThat(game.getLapOf(VALID_CAR_NAME)).isZero();
+            assertThat(game.getDistanceOf(VALID_CAR_NAME)).isZero();
         }
 
+        // 같은 규칙을 검증하지만, lap이 누적 증가하고 distance가 나머지로 정규화되는 예시를 명시적으로 보여주기 위한 테스트
         @Test
         @DisplayName("트랙 길이를 초과할 때마다 lap이 증가하고 distance는 나머지로 정규화된다")
         void play_wrapsDistanceIntoLap() {
+            // Given: 트랙 길이 4, 항상 이동하는 자동차, 총 9번 이동 시도
+            int trackLength = 4;
+            int attempts = 9;
+            Car car = new Car(VALID_CAR_NAME, ALWAYS_MOVE_ENGINE); // 항상 이동
+            Track track = new FixedLengthTrack(trackLength);
 
+            RacingGame game = new RacingGame(
+                    List.of(car),
+                    track,
+                    attempts
+            );
+            game.ready();
+
+            // When: 게임 진행
+            game.play();
+
+            // Then: lap은 누적 완주 수(몫), distance는 마지막 바퀴 내 위치(나머지)
+            int lapAfterPlay = game.getLapOf(VALID_CAR_NAME);        // 기대: 2
+            int distanceAfterPlay = game.getDistanceOf(VALID_CAR_NAME); // 기대: 1
+
+            assertThat(lapAfterPlay).isEqualTo(2);
+            assertThat(distanceAfterPlay).isEqualTo(1);
         }
 
     }
