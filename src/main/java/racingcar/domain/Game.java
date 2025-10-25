@@ -9,7 +9,7 @@ public class Game {
     private List<String> winners;
 
     private Game(List<String> carNameList){
-        Validator.validateCarNameIsUnique(carNameList);
+        Validator.validateCarNameList(carNameList);
         this.cars=new ArrayList<>();
         this.winners=new ArrayList<>();
     }

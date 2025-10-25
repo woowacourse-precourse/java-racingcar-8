@@ -22,7 +22,7 @@ public class View {
     public Integer requestTryNumber(){
         printMessage(Message.REQUEST_TRY_NUMBER);
         String inputTryNumber = getNotNullInputMessage();
-        Validator.validateIsInteger(inputTryNumber);
+        Validator.validateIsNaturalNumber(inputTryNumber);
         return Integer.parseInt(inputTryNumber);
     }
 
@@ -46,7 +46,7 @@ public class View {
     }
 
     public String getInputMessage(){
-        String inputMessage = Console.readLine().trim();
+        String inputMessage = Console.readLine();
         return inputMessage;
     }
 
