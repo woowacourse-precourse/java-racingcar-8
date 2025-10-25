@@ -20,7 +20,10 @@ public class Delimiter {
         return switch (value) {
             case "," -> "쉼표(,)";
             case ":" -> "콜론(:)";
-            default -> "\"" + value + "\"";
+            case ";" -> "세미콜론(;)";
+            case " " -> "공백( )";
+            case "|" -> "파이프(|)";
+            default -> "커스텀 구분자(\"" + value + "\")";
         };
     }
 
@@ -30,6 +33,18 @@ public class Delimiter {
 
     public static Delimiter colon() {
         return Delimiter.of(":");
+    }
+
+    public static Delimiter semicolon() {
+        return Delimiter.of(";");
+    }
+
+    public static Delimiter space() {
+        return Delimiter.of(" ");
+    }
+
+    public static Delimiter pipe() {
+        return Delimiter.of("|");
     }
 
 }
