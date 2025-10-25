@@ -10,9 +10,13 @@ public class Validator {
         }
     }
     public static void trialCount(String count) {
-        int trialCount = Integer.parseInt(count);
-        if(trialCount < 1) {
-            throw new IllegalArgumentException("시도 횟수는 1회 이상 이어야 합니다.");
+        try {
+            int trialCount = Integer.parseInt(count);
+            if(trialCount < 1) {
+                throw new IllegalArgumentException("시도 횟수는 1회 이상 이어야 합니다.");
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("잘못된 이동 횟수를 입력하셨습니다.");
         }
     }
 }
