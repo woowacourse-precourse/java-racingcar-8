@@ -10,12 +10,12 @@ public class Cars {
     private final List<Car> cars;
 
     private Cars(final List<Car> cars) {
+        validateDuplicated(cars);
         this.cars = List.copyOf(cars);
     }
 
     public static Cars of(final List<String> rawCarNames) {
         List<CarName> carNames = getRawNamesToCarNames(rawCarNames);
-        validateDuplicatedCarNames(carNames);
         return new Cars(carNames.stream().map(Car::of).toList());
     }
 
@@ -23,21 +23,22 @@ public class Cars {
         return rawCarNames.stream().map(CarName::of).toList();
     }
 
-    private static void validateDuplicatedCarNames(final List<CarName> carNames) {
-        long distinctCount = getDistinctCount(carNames);
-        if (isNotSameSize(carNames, distinctCount)) {
+    private static void validateDuplicated(final List<Car> cars) {
+        long distinctCount = getDistinctCount(cars);
+        if (isNotSameSize(cars, distinctCount)) {
             throw new CarNamesDuplicatedException(DUPLICATE_CAR_NAME_ERROR_MESSAGE);
         }
     }
 
-    private static long getDistinctCount(final List<CarName> carNames) {
-        return carNames.stream()
+    private static long getDistinctCount(final List<Car> cars) {
+        return cars.stream()
+                .map(Car::getName)
                 .distinct()
                 .count();
     }
 
-    private static boolean isNotSameSize(final List<CarName> carNames, final long distinctCount) {
-        return distinctCount != carNames.size();
+    private static boolean isNotSameSize(final List<Car> cars, final long distinctCount) {
+        return distinctCount != cars.size();
     }
 
     public List<Car> asList() {
