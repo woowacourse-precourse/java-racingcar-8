@@ -51,7 +51,7 @@ class ValidationUtilsTest {
         @Test
         @DisplayName("각 이름은 길이 1~5자여야 한다 (6자 이상이면 예외)")
         void parse_tooLongName_throws() {
-            String input = "pobiii,woni"; // "pobiii" = 6글자
+            String input = "pobiii,woni";
 
             assertThatThrownBy(() -> ValidationUtils.parseAndValidateNames(input))
                     .isInstanceOf(IllegalArgumentException.class)
@@ -96,24 +96,19 @@ class ValidationUtilsTest {
         @Test
         @DisplayName("정상적인 정수 문자열은 int로 반환된다")
         void parse_validNumber_returnsInt() {
-            // given
             String input = "5";
 
-            // when
             int attemptCount = ValidationUtils.parseAndValidateAttemptCount(input);
 
-            // then
             assertThat(attemptCount).isEqualTo(5);
         }
 
         @Test
         @DisplayName("0 이하인 값이면 예외를 던진다 (예: 0, -3)")
         void parse_notPositive_throws() {
-            // given
             String input0 = "0";
             String inputNegative = "-3";
 
-            // expect
             assertThatThrownBy(() -> ValidationUtils.parseAndValidateAttemptCount(input0))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining(ErrorMessage.ATTEMPT_NOT_POSITIVE);
@@ -126,11 +121,9 @@ class ValidationUtilsTest {
         @Test
         @DisplayName("정수가 아닌 값이면 예외를 던진다 (예: abc, 1.5)")
         void parse_notInteger_throws() {
-            // given
             String input1 = "abc";
             String input2 = "1.5";
 
-            // expect
             assertThatThrownBy(() -> ValidationUtils.parseAndValidateAttemptCount(input1))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessageContaining(ErrorMessage.ATTEMPT_NOT_A_NUMBER);

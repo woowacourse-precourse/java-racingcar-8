@@ -8,10 +8,9 @@ import java.util.Set;
 public final class ValidationUtils {
 
     private static final int MAX_NAME_LENGTH = 5;
+    private static final int MINIMUM_CAR_COUNT = 2;
 
-    private ValidationUtils() {
-        // 유틸 클래스이므로 인스턴스화 방지
-    }
+    private ValidationUtils() {}
 
     /**
      * 사용자 입력의 자동차 이름 목록을 파싱하고 검증한다.
@@ -29,40 +28,62 @@ public final class ValidationUtils {
     public static List<String> parseAndValidateNames(String rawInput) {
         String[] tokens = rawInput.split(",");
 
-        // 1. 최소 2대 확인
-        if (tokens.length < 2) {
+        checkMinimumCarCount(tokens);
+        checkEachNameValid(tokens);
+        checkNoDuplicate(tokens);
+
+        return copyToList(tokens);
+    }
+
+    private static void checkMinimumCarCount(String[] tokens) {
+        if (tokens.length < MINIMUM_CAR_COUNT) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NAME_MINIMUM_COUNT);
         }
+    }
 
-        // 2. 각 이름 검증 + 중복 확인
-        Set<String> seen = new HashSet<>();
-        List<String> result = new ArrayList<>();
-
+    private static void checkEachNameValid(String[] tokens) {
         for (String name : tokens) {
             validateSingleName(name);
+        }
+    }
 
+    private static void checkNoDuplicate(String[] tokens) {
+        Set<String> seen = new HashSet<>();
+        for (String name : tokens) {
             if (seen.contains(name)) {
                 throw new IllegalArgumentException(ErrorMessage.CAR_NAME_DUPLICATED);
             }
             seen.add(name);
-            result.add(name); // trim 하지 않고 그대로 저장
         }
+    }
 
+    private static List<String> copyToList(String[] tokens) {
+        List<String> result = new ArrayList<>(tokens.length);
+        for (String token : tokens) {
+            result.add(token);
+        }
         return result;
     }
 
     private static void validateSingleName(String name) {
-        // 빈 문자열 "" 금지
+        checkEmptyName(name);
+        checkWhitespaceOnly(name);
+        checkNameLength(name);
+    }
+
+    private static void checkEmptyName(String name) {
         if (name.length() == 0) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NAME_EMPTY);
         }
+    }
 
-        // 공백만으로만 이루어진 문자열 금지
+    private static void checkWhitespaceOnly(String name) {
         if (isAllWhitespace(name)) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NAME_ONLY_WHITESPACE);
         }
+    }
 
-        // 길이 제한: 1~5자
+    private static void checkNameLength(String name) {
         if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NAME_TOO_LONG);
         }
@@ -87,18 +108,22 @@ public final class ValidationUtils {
      * 유효하지 않으면 IllegalArgumentException 발생
      */
     public static int parseAndValidateAttemptCount(String rawInput) {
-        final int attemptCount;
+        int attemptCount = parseIntStrict(rawInput);
+        checkPositiveAttempt(attemptCount);
+        return attemptCount;
+    }
 
+    private static int parseIntStrict(String rawInput) {
         try {
-            attemptCount = Integer.parseInt(rawInput);
+            return Integer.parseInt(rawInput);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessage.ATTEMPT_NOT_A_NUMBER);
         }
+    }
 
+    private static void checkPositiveAttempt(int attemptCount) {
         if (attemptCount < 1) {
             throw new IllegalArgumentException(ErrorMessage.ATTEMPT_NOT_POSITIVE);
         }
-
-        return attemptCount;
     }
 }
