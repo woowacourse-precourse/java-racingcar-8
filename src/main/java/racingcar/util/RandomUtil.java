@@ -1,11 +1,11 @@
 package racingcar.util;
 
-import java.util.Random;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class RandomUtil {
-    private static final Random random = new Random();
+    private RandomUtil() {}
 
     public static int nextInt() {
-        return random.nextInt(10);
+        return Randoms.pickNumberInRange(0, 9); // 내부적으로 missionutils 호출
     }
 }
