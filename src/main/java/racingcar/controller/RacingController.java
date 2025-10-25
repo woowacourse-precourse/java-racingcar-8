@@ -4,8 +4,8 @@ import java.util.List;
 import racingcar.domain.Car;
 import racingcar.domain.CarNameDelimiter;
 import racingcar.domain.Cars;
+import racingcar.domain.Race;
 import racingcar.domain.strategy.RandomMoveStrategy;
-import racingcar.exception.ErrorCode;
 import racingcar.view.input.ConsoleInputView;
 import racingcar.view.output.ConsoleOutputView;
 
@@ -28,16 +28,23 @@ public class RacingController {
         String names = readCarNames();
 
         List<String> nameList = parseParticipantNames(names);
+
         Cars participants = generateParticipants(nameList);
-
         int maxRound = readMaxRound();
-        validateMaxRound(maxRound);
 
-        startRace(participants, maxRound);
+        Race race = new Race(participants, maxRound);
+        race.start();
+
+        StringBuilder result = race.getResult();
+        printResult(result);
 
         Cars winner = determineWinner(participants);
 
         printWinner(winner);
+    }
+
+    private void printResult(StringBuilder result) {
+        outputView.printRoundResult(result);
     }
 
     private String readCarNames() {
@@ -63,20 +70,6 @@ public class RacingController {
     private int readMaxRound() {
         outputView.printEnterMaxRound();
         return inputView.readMaxRound();
-    }
-
-    private void validateMaxRound(int maxRound) {
-        if (maxRound < 1) {
-            throw new IllegalArgumentException(ErrorCode.INVALID_MAX_ROUND.message());
-        }
-    }
-
-    private void startRace(Cars participants, int maxRound) {
-        outputView.printExecutionResult();
-        for (int round = 0; round < maxRound; round++) {
-            participants.tryToMoveForEach();
-            outputView.printRoundResult(participants);
-        }
     }
 
     private Cars determineWinner(Cars participants) {

@@ -17,8 +17,8 @@ public class ConsoleOutputView {
         System.out.println("실행 결과");
     }
 
-    public void printRoundResult(Cars participants) {
-        System.out.println(participants);
+    public void printRoundResult(StringBuilder result) {
+        System.out.println(result);
     }
 
     public void printWinner(Cars winner) {
