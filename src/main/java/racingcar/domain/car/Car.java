@@ -2,6 +2,8 @@ package racingcar.domain.car;
 
 public class Car {
 
+    public static final String CAR_INFORMATION_FORMAT = "%s : %s";
+
     private final CarName name;
     private final Engine engine;
     private Position position;
@@ -25,6 +27,11 @@ public class Car {
 
     private void drive() {
         position = position.move();
+    }
+
+    @Override
+    public String toString() {
+        return String.format(CAR_INFORMATION_FORMAT, name, position);
     }
 
 }
