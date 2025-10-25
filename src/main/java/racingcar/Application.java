@@ -18,12 +18,6 @@ public class Application {
         List<Car> cars = new ArrayList<>();
         for (String token : nameTokens) {
             String name = token.trim();
-            if (name.isEmpty()) {
-                throw new IllegalArgumentException("빈 이름은 허용되지 않습니다.");
-            }
-            if (name.length() > 5) {
-                throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + name);
-            }
             cars.add(new Car(name));
         }
 
