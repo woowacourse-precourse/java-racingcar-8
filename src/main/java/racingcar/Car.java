@@ -4,22 +4,21 @@ import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 
 public class Car {
 
-    private String name;
+    private final String name;
+    private int position;
+    private final MoveNumberGenerator moveNumberGenerator;
 
-    private Integer position;
-
-    public Car(String name) {
-        this.position = 0;
+    public Car(String name, MoveNumberGenerator moveNumberGenerator) {
         this.name = name;
+        this.moveNumberGenerator = moveNumberGenerator;
+        this.position = 0;
     }
 
     public void moveIfPossible() {
-        int picked = pickNumberInRange(0, 9);
-
-        if (picked >= 4) {
+        int number = moveNumberGenerator.generate();
+        if (number >= 4) {
             position++;
         }
-
     }
 
     public String getName() {

@@ -7,10 +7,10 @@ import java.util.stream.Collectors;
 
 public class RacingGame {
 
-    public List<Car> createCars(List<String> names) {
+    public List<Car> createCars(List<String> names, MoveNumberGenerator generator) {
         List<Car> cars = new ArrayList<>();
         for (String name : names) {
-            cars.add(new Car(name));
+            cars.add(new Car(name, generator));
         }
         return cars;
     }
