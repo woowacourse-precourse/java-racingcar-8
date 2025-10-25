@@ -174,19 +174,16 @@
 
 ### 6. 난수 생성기 (RandomNumberGenerator)
 
-- [ ]  `Randoms.pickNumberInRange(0, 9)`를 호출해 0~9 정수를 반환한다.
-- [ ]  테스트 가능성을 위해 인터페이스 또는 주입 가능한 형태로 감싼다.
+- [x]  `Randoms.pickNumberInRange(0, 9)`를 호출해 0~9 정수를 반환한다.
+- [x]  테스트 가능성을 위해 인터페이스 또는 주입 가능한 형태로 감싼다.
     - 예: `RandomNumberGenerator` 인터페이스 + `MissionRandomNumberGenerator` 구현
     - 테스트에서는 고정 시퀀스를 반환하는 fake/stub을 쓸 수 있도록.
 
 **테스트)**
 
-- [ ]  MissionRandomNumberGenerator가 `0 이상 9 이하` 값을 반환하는지 확인한다.
+- [x]  MissionRandomNumberGenerator가 `0 이상 9 이하` 값을 반환하는지 확인한다.
 
   (이건 경계 테스트 / 반복 호출로 assert 범위 체크)
-
-- [ ]  FakeRandomNumberGenerator를 써서
-    - [4, 4, 3]처럼 원하는 시퀀스를 반환하도록 만들 수 있다.
 
 ---
 
