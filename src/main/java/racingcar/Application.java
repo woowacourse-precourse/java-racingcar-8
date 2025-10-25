@@ -16,6 +16,9 @@ public class Application {
 
         List<String> carList = new ArrayList<>(List.of(carNameString.split(",")));
         int tryCount = Integer.parseInt(tryCountString);
+
+        RacingGame racingGame = new RacingGame(carList, tryCount);
+        racingGame.run();
     }
 }
 
@@ -40,7 +43,7 @@ class RacingGame {
         findWinnerAndPrint();
     }
 
-    public void runRound() {
+    private void runRound() {
         for (String carName : carList) {
             int randomValue = Randoms.pickNumberInRange(0, 9);
             if (randomValue >= 4) {
@@ -49,7 +52,7 @@ class RacingGame {
         }
     }
 
-    public void printRoundResult() {
+    private void printRoundResult() {
         carPointsMap.forEach((carName, carPoints) -> {
             String dashes = "-".repeat(carPoints);
             System.out.println(carName + " : " + dashes);
@@ -57,7 +60,7 @@ class RacingGame {
         System.out.println();
     }
 
-    public void findWinnerAndPrint() {
+    private void findWinnerAndPrint() {
         int maxScore = carPointsMap.values().stream()
                 .mapToInt(Integer::intValue)
                 .max()
