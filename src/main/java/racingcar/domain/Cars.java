@@ -2,6 +2,7 @@ package racingcar.domain;
 
 import java.util.Arrays;
 import java.util.List;
+import racingcar.dto.CarStatusDto;
 
 public class Cars {
     private final List<Car> cars;
@@ -20,10 +21,6 @@ public class Cars {
         );
     }
 
-    public void tryMoveAll() {
-        cars.forEach(Car::tryMove);
-    }
-
     private static String[] splitByComma(String inputText) {
         return inputText.split(",");
     }
@@ -40,7 +37,17 @@ public class Cars {
         }
     }
 
+    public void tryMoveAll() {
+        cars.forEach(Car::tryMove);
+    }
+
     public List<Car> getCars() {
         return cars;
+    }
+
+    public List<CarStatusDto> getCarStatuses() {
+        return this.cars.stream()
+                .map(car -> new CarStatusDto(car.getName(), car.getPosition()))
+                .toList();
     }
 }
