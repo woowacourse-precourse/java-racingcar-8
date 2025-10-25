@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.domain.rule;
 
 public class CarMovementRule implements MovementRule {
     private final int threshold;

@@ -1,4 +1,7 @@
-package racingcar;
+package racingcar.domain;
+
+import racingcar.port.NumberPicker;
+import racingcar.domain.rule.MovementRule;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,8 +1,7 @@
-package racingcar;
+package racingcar.support;
 
 import java.util.*;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class Validators {
 
