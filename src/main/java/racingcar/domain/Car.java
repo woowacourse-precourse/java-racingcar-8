@@ -7,8 +7,8 @@ public class Car {
     private int position = 0;
 
     public Car(String name) {
+        validateFormat(name);
         this.name = name;
-        this.validate();
     }
 
     public void tryMove() {
@@ -17,7 +17,7 @@ public class Car {
         }
     }
 
-    private void validate() {
+    private void validateFormat(String inputText) {
         if (name.isBlank()) {
             throw new IllegalArgumentException();
         }

@@ -7,12 +7,12 @@ public class Cars {
     private final List<Car> cars;
 
     private Cars(List<Car> cars) {
+        validateDuplicated(cars);
         this.cars = cars;
-        validate();
     }
 
     public static Cars from(String inputText) {
-        validate(inputText);
+        validateFormat(inputText);
         return new Cars(Arrays.stream(splitByComma(inputText))
                 .map(String::trim)
                 .map(Car::new)
@@ -28,13 +28,13 @@ public class Cars {
         return inputText.split(",");
     }
 
-    private static void validate(String inputText) {
+    private static void validateFormat(String inputText) {
         if (inputText == null) {
             throw new IllegalArgumentException();
         }
     }
 
-    private void validate() {
+    private void validateDuplicated(List<Car> cars) {
         if (cars.stream().map(Car::getName).distinct().count() != cars.size()) {
             throw new IllegalArgumentException();
         }
