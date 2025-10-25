@@ -1,5 +1,7 @@
 package racingcar;
 
+import racingcar.view.InputView;
+
 import java.util.ArrayList;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
@@ -9,9 +11,9 @@ import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 public class Application {
     public static void main(String[] args) {
         // 2.1 경주할 자동차 이름 및 시도 횟수 입력
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        InputView inputView = new InputView();
+        String carInput = inputView.readCarNames();
 
-        String carInput = readLine();
         String[] carsName = carInput.split(",");
         int carsLength = carsName.length;
 
@@ -20,8 +22,7 @@ public class Application {
             cars[i] = new Car(carsName[i]);
         }
 
-        System.out.println("시도할 횟수는 몇 회인가요?");
-        String attemptsInput = readLine();
+        String attemptsInput = inputView.readAttempts();
         int attempts = Integer.parseInt(attemptsInput);
 
         // 2.3 시도 횟수만큼 실행 구현
