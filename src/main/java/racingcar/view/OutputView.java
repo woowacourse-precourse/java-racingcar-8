@@ -26,7 +26,7 @@ public class OutputView {
     private void resultProcess(Racing racing) {
         List<Car> cars = racing.getCars();
         cars.forEach((this::dashStatus));
-        System.out.println();
+        System.out.print("\n");
     }
 
     private void dashStatus(Car car) {
