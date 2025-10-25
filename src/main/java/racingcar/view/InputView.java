@@ -19,12 +19,14 @@ public class InputView {
 
         List<String> names = Stream.of(input.split(","))
                 .map(String::trim) // 공백 제거
-                .filter(name -> !name.isEmpty()) // 빈 문자 제거
                 .collect(Collectors.toList());
 
         // 유효성 검사
         for (String name : names) {
-            if (name.isEmpty() || name.length() > 5) {
+            if (name.isEmpty()) {
+                throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
+            }
+            if (name.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 1~5자여야 합니다.");
             }
         }
