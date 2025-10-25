@@ -12,6 +12,13 @@ public class Names implements Iterable<Name> {
         names.add(name);
     }
 
+    public void append(String literal) {
+        Name name = Name.of(literal);
+        assertNotDuplicated(name);
+
+        names.add(name);
+    }
+
     private void assertNotDuplicated(Name name) {
         if (names.contains(name)) {
             throw new IllegalArgumentException("중복된 이름입니다 : " + name);

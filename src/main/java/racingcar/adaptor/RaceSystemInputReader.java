@@ -3,7 +3,6 @@ package racingcar.adaptor;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.NoSuchElementException;
 import racingcar.hexagon.application.RaceInitialization;
-import racingcar.hexagon.domain.Name;
 import racingcar.hexagon.domain.Names;
 import racingcar.hexagon.domain.Rounds;
 import racingcar.hexagon.outbound.RaceInitializationReader;
@@ -29,7 +28,7 @@ public class RaceSystemInputReader implements RaceInitializationReader {
         Names names = new Names();
 
         for (String part : readInputParts()) {
-            names.append(new Name(part));
+            names.append(part);
         }
 
         return names;
