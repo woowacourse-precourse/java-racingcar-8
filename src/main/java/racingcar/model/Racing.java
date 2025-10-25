@@ -9,7 +9,7 @@ public class Racing {
     private final int totalTurn;
     private final List<Car> cars;
 
-    public Racing(int totalTurn, List<Car> cars) {
+    private Racing(int totalTurn, List<Car> cars) {
         this.totalTurn = totalTurn;
         this.cars = cars;
     }
@@ -18,6 +18,15 @@ public class Racing {
         this.nowTurn = nowTurn;
         this.totalTurn = totalTurn;
         this.cars = cars;
+    }
+
+    public static Racing requestOf(RacingRequest request) {
+        String totalTurn = request.totalTurn();
+        int totalTurnInt = Integer.parseInt(totalTurn);
+
+        List<Car> cars = CarFactory.create(request);
+
+        return new Racing(totalTurnInt, cars);
     }
 
     public void completeTurn() {
