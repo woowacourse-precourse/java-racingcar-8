@@ -16,4 +16,15 @@ public class Car {
         return new Car(carName, engine);
     }
 
+    public void tryToMove() {
+        engine.refuel();
+        if (engine.canRun()) {
+            drive();
+        }
+    }
+
+    private void drive() {
+        position = position.move();
+    }
+
 }
