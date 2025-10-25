@@ -9,7 +9,7 @@ import java.util.List;
  */
 public final class OutputView {
 
-    private static final String OUTPUT_GUIDE_PROMPT = "\n실행결과";
+    private static final String OUTPUT_GUIDE_PROMPT = "\n실행 결과";
     private static final String RACING_CAR_POSITION_MARKER = "-";
     private static final String RACING_CAR_DELIMITER = " : ";
     private static final String WINNER_INTRO_PROMPT = "최종 우승자 : ";
