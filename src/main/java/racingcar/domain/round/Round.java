@@ -16,4 +16,10 @@ public class Round {
         return new Round(carGroup);
     }
 
+    public void start() {
+        for(Car car : carGroup) {
+            car.tryToMove();
+        }
+    }
+
 }
