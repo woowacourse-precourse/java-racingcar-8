@@ -1,7 +1,7 @@
 package racingcar.controller;
 
 import racingcar.domain.Car;
-import racingcar.domain.RacingGameService;
+import racingcar.domain.Cars;
 import racingcar.factory.CarFactory;
 import racingcar.parser.CarNameParser;
 import racingcar.strategy.MoveStrategy;
@@ -31,8 +31,7 @@ public class RacingGameController {
         List<String> carNames = carNameParser.parse(carNamesInput);
         
         // 자동차 생성
-        List<Car> cars = carFactory.createCars(carNames);
-        RacingGameService racingGameService = new RacingGameService(cars,moveStrategy);
+        Cars cars = carFactory.createCars(carNames);
         
         // 라운드 수 입력 및 검증
         int roundCount = inputView.inputRoundCount();
@@ -43,12 +42,12 @@ public class RacingGameController {
         
         // 입력받은 라운드만큼 게임 실행
         for (int i=0; i<roundCount; i++) {
-            racingGameService.playRound();
-            outputView.printResult(racingGameService.getCars());
+            cars.playRound(moveStrategy);
+            outputView.printResult(cars.getCars());
         }
         
         // 최종 우승자 출력
-        List<String> winners = racingGameService.getWinners();
+        List<String> winners = cars.getWinners();
         outputView.printWinners(winners);
     }
 
