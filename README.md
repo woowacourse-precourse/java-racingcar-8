@@ -22,4 +22,4 @@
 
 예외처리
 - [x] 구분한 이름이 공백일 경우 IllegalArgumentException을 발생시킨다.
-- [ ] 이동횟수가 양수가 아닐 경우 IllegalArgumentException을 발생시킨다.
+- [x] 이동횟수가 양수가 아닐 경우 IllegalArgumentException을 발생시킨다.

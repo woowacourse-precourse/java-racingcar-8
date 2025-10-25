@@ -34,8 +34,9 @@ public class RacingGameController {
         List<Car> cars = carFactory.createCars(carNames);
         RacingGameService racingGameService = new RacingGameService(cars,moveStrategy);
         
-        // 라운드 수 입력
+        // 라운드 수 입력 및 검증
         int roundCount = inputView.inputRoundCount();
+        validateRoundCount(roundCount);
         
         // 실행 결과 출력
         outputView.printHead();
@@ -49,5 +50,11 @@ public class RacingGameController {
         // 최종 우승자 출력
         List<String> winners = racingGameService.getWinners();
         outputView.printWinners(winners);
+    }
+
+    private void validateRoundCount(int roundCount){
+        if(roundCount<=0){
+            throw new IllegalArgumentException("횟수는 양수여야 합니다");
+        }
     }
 }
