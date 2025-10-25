@@ -13,8 +13,11 @@ public class Separators {
         return carsNames.stream().map(carName -> new Car.Builder().name(carName).build()).toList();
     }
 
-    public static List<String> deleteEmpty(String carNames) {
-        List<String> cars = Arrays.asList(carNames.split(Constants.CAR_SEPARATOR));
-        return cars.stream().map(String::trim).filter(car -> !car.isEmpty()).toList();
+    public static List<String> deleteEmpty(List<String> carNames) {
+        return carNames.stream().map(String::trim).filter(carName -> !carName.isEmpty()).toList();
+    }
+
+    public static List<String> spiltToList(String carNames) {
+        return Arrays.asList(carNames.split(Constants.CAR_SEPARATOR));
     }
 }
