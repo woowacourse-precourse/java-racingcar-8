@@ -62,7 +62,7 @@ public class ViewTest {
         assertThat(carNames).contains("woni");
         assertThat(carNames).contains("pobi");
 
-        System.out.println(carNames);
+        System.out.println(carNames.get(1));
     }
 
 }
