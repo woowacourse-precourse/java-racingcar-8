@@ -14,8 +14,9 @@ public class Application {
         String inputTry = Console.readLine();
 
         List<String> carNames = parseCarNames(inputNames);
+        int tryCount = parseTryCount(inputTry);
 
-        // TODO: 시도 횟수 검증, 게임 실행, 결과 출력
+        // TODO: 자동차 생성, 레이스 실행, 결과 출력
     }
 
     private static List<String> parseCarNames(String input) {
@@ -32,5 +33,17 @@ public class Application {
             names.add(t);
         }
         return names;
+    }
+
+    private static int parseTryCount(String input) {
+        try {
+            int n = Integer.parseInt(input);
+            if (n <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+            }
+            return n;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
     }
 }
