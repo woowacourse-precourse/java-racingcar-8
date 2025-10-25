@@ -5,11 +5,11 @@ import static racingcar.message.ViewMessage.*;
 public class OutputWriter {
 
     public void printCarNameInputMessage() {
-        System.out.println(CAR_NAME_REQUEST_MESSAGE.getMessage());
+        System.out.println(CAR_NAME_INPUT_MESSAGE.getMessage());
     }
 
     public void printTryCountInputMessage() {
-        System.out.println(ROUND_COUNT_REQUEST_MESSAGE.getMessage());
+        System.out.println(ROUND_COUNT_INPUT_MESSAGE.getMessage());
     }
 
     public void printProcessMessage() {
