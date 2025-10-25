@@ -1,8 +1,11 @@
 package racingcar.domain;
 
 import racingcar.domain.strategy.MoveStrategy;
+import racingcar.util.StringUtil;
 
 public class Car {
+
+    private static final int MAX_NAME_LENGTH = 5;
 
     private final String name;
     private final MoveStrategy moveStrategy;
@@ -10,8 +13,18 @@ public class Car {
     private int distance = 0;
 
     public Car(String name, MoveStrategy moveStrategy) {
+        validateName(name);
         this.name = name;
         this.moveStrategy = moveStrategy;
+    }
+
+    private void validateName(String name) {
+        if (!StringUtil.hasText(name)) {
+            throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
+        }
+        if (name.length() > MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다.");
+        }
     }
 
     public void move() {

@@ -12,9 +12,19 @@ public class RacingCars {
     private final List<Car> cars;
 
     public RacingCars(List<String> names, MoveStrategy moveStrategy) {
+        validateNames(names);
         this.cars = names.stream()
                 .map(name -> new Car(name, moveStrategy))
                 .toList();
+    }
+
+    private void validateNames(List<String> names) {
+        if (names.size() < 2) {
+            throw new IllegalArgumentException("최소 2대 이상의 자동차를 입력해야 합니다.");
+        }
+        if (names.stream().distinct().count() != names.size()) {
+            throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
+        }
     }
 
     public void moveAll() {

@@ -11,21 +11,14 @@ public class InputValidator {
             throw new IllegalArgumentException("자동차 이름을 입력해야 합니다.");
         }
 
-        List<String> names = Arrays.stream(input.split(","))
+        String[] tokens = input.split(",");
+        List<String> names = Arrays.stream(tokens)
                 .map(String::trim)
                 .filter(name -> !name.isEmpty())
                 .toList();
 
-        if (names.size() < 2) {
-            throw new IllegalArgumentException("최소 2대 이상의 자동차를 입력해야 합니다.");
-        }
-
-        if (names.stream().distinct().count() != names.size()) {
-            throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
-        }
-
-        if (names.stream().anyMatch(name -> name.length() > 5)) {
-            throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다.");
+        if (names.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름을 입력해야 합니다.");
         }
 
         return names;
@@ -37,11 +30,7 @@ public class InputValidator {
         }
 
         try {
-            int count = Integer.parseInt(input);
-            if (count <= 0) {
-                throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
-            }
-            return count;
+            return Integer.parseInt(input);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("입력한 숫자가 너무 큽니다.");
         }

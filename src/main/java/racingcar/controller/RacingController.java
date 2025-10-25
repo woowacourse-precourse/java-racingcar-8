@@ -2,6 +2,7 @@ package racingcar.controller;
 
 import java.util.List;
 import racingcar.domain.RacingCars;
+import racingcar.domain.Round;
 import racingcar.domain.strategy.MoveStrategy;
 import racingcar.domain.strategy.RandomMoveStrategy;
 import racingcar.view.InputView;
@@ -23,9 +24,10 @@ public class RacingController {
         RacingCars racingCars = new RacingCars(carNames, moveStrategy);
 
         int tryCount = inputView.readTryCount();
+        Round round = new Round(tryCount);
 
         outputView.printStartMessage();
-        for (int i = 0; i < tryCount; i++) {
+        for (int i = 0; i < round.value(); i++) {
             racingCars.moveAll();
             outputView.printRoundResult(racingCars);
         }
