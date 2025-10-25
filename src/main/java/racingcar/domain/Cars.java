@@ -20,6 +20,10 @@ public class Cars {
         );
     }
 
+    public void tryMoveAll() {
+        cars.forEach(Car::tryMove);
+    }
+
     public List<Car> getCars() {
         return cars;
     }
