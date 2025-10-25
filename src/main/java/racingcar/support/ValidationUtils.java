@@ -11,18 +11,12 @@ public final class ValidationUtils {
     private static final int MAX_NAME_LENGTH = 5;
     private static final int MINIMUM_CAR_COUNT = 2;
 
-    private ValidationUtils() {}
+    private ValidationUtils() {
+    }
 
     /**
-     * 사용자 입력의 자동차 이름 목록을 파싱하고 검증한다.
-     * 요구 조건:
-     * - 쉼표(,)로 구분
-     * - 최소 2대 이상 존재
-     * - 각 이름은 길이 1~5자 (공백 포함 길이 기준)
-     * - 공백만으로 이루어진 이름 금지
-     * - 빈 이름 금지
-     * - 중복 금지
-     * 유효하지 않으면 IllegalArgumentException 발생
+     * 사용자 입력의 자동차 이름 목록을 파싱하고 검증한다. 요구 조건: - 쉼표(,)로 구분 - 최소 2대 이상 존재 - 각 이름은 길이 1~5자 (공백 포함 길이 기준) - 공백만으로 이루어진 이름 금지 -
+     * 빈 이름 금지 - 중복 금지 유효하지 않으면 IllegalArgumentException 발생
      */
     public static List<String> parseAndValidateNames(String rawInput) {
         // 1. 쉼표로 split
@@ -102,11 +96,7 @@ public final class ValidationUtils {
     }
 
     /**
-     * 시도 횟수 입력을 정수로 파싱하고 검증한다.
-     * 요구 조건:
-     * - 정수인지 확인
-     * - 1 이상의 값인지 확인
-     * 유효하지 않으면 IllegalArgumentException 발생
+     * 시도 횟수 입력을 정수로 파싱하고 검증한다. 요구 조건: - 정수인지 확인 - 1 이상의 값인지 확인 유효하지 않으면 IllegalArgumentException 발생
      */
     public static int parseAndValidateAttemptCount(String rawInput) {
         int attemptCount = parseIntStrict(rawInput);

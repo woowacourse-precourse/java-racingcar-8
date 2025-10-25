@@ -8,7 +8,8 @@ import java.util.StringJoiner;
 
 public class ResultFormatter {
 
-    private ResultFormatter() {}
+    private ResultFormatter() {
+    }
 
     public static List<String> formatRoundSnapshots(List<CarSnapshot> snapshots) {
         List<String> results = new ArrayList<>();

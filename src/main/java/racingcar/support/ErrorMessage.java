@@ -2,7 +2,8 @@ package racingcar.support;
 
 public final class ErrorMessage {
 
-    private ErrorMessage() {}
+    private ErrorMessage() {
+    }
 
     // 자동차 이름 관련 message
     public static final String CAR_NAME_MINIMUM_COUNT =

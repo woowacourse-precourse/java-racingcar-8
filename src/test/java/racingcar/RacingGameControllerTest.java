@@ -9,9 +9,7 @@ import racingcar.domain.WinnerResolver;
 import racingcar.domain.generator.NumberGenerator;
 import racingcar.io.InputView;
 import racingcar.io.OutputView;
-import racingcar.io.ResultFormatter;
 import racingcar.support.ErrorMessage;
-import racingcar.support.ValidationUtils;
 
 import java.util.List;
 

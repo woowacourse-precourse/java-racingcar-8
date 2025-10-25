@@ -12,6 +12,6 @@ public final class RoundSnapshot {
     }
 
     public List<CarSnapshot> getCars() {
-        return Collections.unmodifiableList(cars);
+        return cars;
     }
 }

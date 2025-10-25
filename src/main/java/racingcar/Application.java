@@ -3,7 +3,6 @@ package racingcar;
 import racingcar.controller.RacingGameController;
 import racingcar.io.InputView;
 import racingcar.io.OutputView;
-import racingcar.io.ResultFormatter;
 import racingcar.domain.MoveRule;
 import racingcar.domain.WinnerResolver;
 import racingcar.domain.generator.MissionNumberGenerator;

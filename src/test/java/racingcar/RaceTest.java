@@ -69,8 +69,8 @@ class RaceTest {
         Cars cars = new Cars(Arrays.asList(car1, car2, car3));
 
         FakeNumberGenerator numberGenerator = new FakeNumberGenerator(
-                4,3,4,
-                3,3,9
+                4, 3, 4,
+                3, 3, 9
         );
 
         MoveRule moveRule = new MoveRule();

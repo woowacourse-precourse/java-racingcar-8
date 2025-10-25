@@ -3,16 +3,11 @@ package racingcar;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.controller.RacingGameController;
-import racingcar.domain.Car;
-import racingcar.domain.Cars;
 import racingcar.domain.MoveRule;
-import racingcar.domain.Race;
-import racingcar.domain.RoundSnapshot;
 import racingcar.domain.WinnerResolver;
 import racingcar.domain.generator.NumberGenerator;
 import racingcar.io.InputView;
 import racingcar.io.OutputView;
-import racingcar.io.ResultFormatter;
 import racingcar.support.ErrorMessage;
 
 import java.util.ArrayList;
@@ -33,8 +28,8 @@ class RacingGameControllerIntegrationTest {
         );
         SpyOutputView outputView = new SpyOutputView();
         NumberGenerator fakeNumberGenerator = new FakeNumberGenerator(
-                4,3,4,  // round1 pobi,woni,jun
-                3,3,9   // round2 pobi,woni,jun
+                4, 3, 4,
+                3, 3, 9
         );
         MoveRule moveRule = new MoveRule();
         WinnerResolver winnerResolver = new WinnerResolver();
@@ -72,7 +67,7 @@ class RacingGameControllerIntegrationTest {
                 "2"
         );
         SpyOutputView outputView = new SpyOutputView();
-        NumberGenerator fakeNumberGenerator = new FakeNumberGenerator(4,4,4);
+        NumberGenerator fakeNumberGenerator = new FakeNumberGenerator(4, 4, 4);
         MoveRule moveRule = new MoveRule();
         WinnerResolver winnerResolver = new WinnerResolver();
 
@@ -99,7 +94,7 @@ class RacingGameControllerIntegrationTest {
                 "2"
         );
         SpyOutputView outputView = new SpyOutputView();
-        NumberGenerator fakeNumberGenerator = new FakeNumberGenerator(4,4,4);
+        NumberGenerator fakeNumberGenerator = new FakeNumberGenerator(4, 4, 4);
         MoveRule moveRule = new MoveRule();
         WinnerResolver winnerResolver = new WinnerResolver();
 
@@ -115,12 +110,9 @@ class RacingGameControllerIntegrationTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ErrorMessage.CAR_NAME_EMPTY);
 
-        // 출력은 없어야 함
         assertThat(outputView.getPrintedLines()).isEmpty();
     }
 
-
-    // -------- test fakes / spies --------
 
     private static class FakeInputView extends InputView {
 
