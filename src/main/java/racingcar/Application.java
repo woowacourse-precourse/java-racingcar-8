@@ -1,6 +1,7 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Application {
     public static void main(String[] args) {
@@ -34,6 +35,26 @@ public class Application {
         }
         catch(Exception e){
             throw new IllegalArgumentException();
+        }
+    }
+}
+
+class Car{
+    String name;
+    int curLoc = 0;
+    Car(String name){
+        this.name = name;
+    }
+
+    void print(){
+        System.out.print(this.name+" : ");
+        System.out.println("-".repeat(this.curLoc));
+    }
+
+    void move(){
+        int val = Randoms.pickNumberInRange(0, 9);
+        if(val >= 4){
+            this.curLoc++;
         }
     }
 }
