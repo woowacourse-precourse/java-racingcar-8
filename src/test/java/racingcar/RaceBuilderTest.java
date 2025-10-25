@@ -42,4 +42,12 @@ public class RaceBuilderTest {
                 .build()
         ).isInstanceOf(IllegalStateException.class);
     }
+
+    @Test
+    void 동일_이름의_자동차가_등록되었다면_예외가_발생한다() {
+        Car car_3 = new NoOpMockCar("woni", 0);
+        Assertions.assertThatThrownBy(() -> Race.builder()
+                .addCars(List.of(car_1, car_2, car_3))
+        ).isInstanceOf(IllegalArgumentException.class);
+    }
 }
