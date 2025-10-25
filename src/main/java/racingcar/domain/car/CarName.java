@@ -1,5 +1,7 @@
 package racingcar.domain.car;
 
+import racingcar.exception.ErrorMessage;
+
 public class CarName {
     private final String name;
 
@@ -10,13 +12,13 @@ public class CarName {
 
     private void validate(String name) {
         if (name == null || name.isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름은 비어있을 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_EMPTY.toString());
         }
         if (name.length() > 5) {
-            throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_LENGTH.toString());
         }
         if (name.contains(",")) {
-            throw new IllegalArgumentException("자동차 이름에는 쉼표가 포함될 수 없습니다.");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_CAR_NAME_CONTAINS_COMMA.toString());
         }
     }
 

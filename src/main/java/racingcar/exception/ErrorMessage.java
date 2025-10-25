@@ -1,0 +1,19 @@
+package racingcar.exception;
+
+public enum ErrorMessage {
+    // Car Name
+    INVALID_CAR_NAME_EMPTY("자동차 이름은 비어있을 수 없습니다."),
+    INVALID_CAR_NAME_LENGTH("자동차 이름은 5자 이하여야 합니다."),
+    INVALID_CAR_NAME_CONTAINS_COMMA("자동차 이름에는 쉼표가 포함될 수 없습니다.");
+
+    private final String message;
+
+    ErrorMessage(String message) {
+        this.message = message;
+    }
+
+    @Override
+    public String toString() {
+        return message;
+    }
+}
