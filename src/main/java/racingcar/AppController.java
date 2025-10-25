@@ -1,6 +1,7 @@
 package racingcar;
 
 import java.util.List;
+import racingcar.domain.Car;
 import racingcar.io.Input;
 import racingcar.io.Output;
 import racingcar.message.OutputMessage;
@@ -15,8 +16,10 @@ public class AppController {
         String carNamesInput = Input.readLine();
         InputValidator.notEmpty(carNamesInput);
 
-        List<String> tokens = Parse.splitByDelimiter(carNamesInput);
-        CarValidator.carNameFormat(tokens);
+        List<String> carNames = Parse.splitByDelimiter(carNamesInput);
+        CarValidator.carNameFormat(carNames);
+
+        Car car = new Car(carNames);
     }
 
 }
