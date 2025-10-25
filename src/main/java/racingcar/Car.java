@@ -4,7 +4,7 @@ package racingcar;
 public class Car {
 
     public String name;
-    public int state = 5;
+    public int state = 0;
 
     public void move() {
         this.state++;
@@ -20,5 +20,9 @@ public class Car {
 
     public int getState() {
         return this.state;
+    }
+
+    public String getName(){
+        return this.name;
     }
 }
