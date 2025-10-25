@@ -12,6 +12,10 @@ public class Car {
         moveCount++;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public int getMoveCount() {
         return moveCount;
     }

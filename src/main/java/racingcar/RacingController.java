@@ -33,9 +33,11 @@ public class RacingController {
 
     private List<Car> createCarList(List<String> parsedCarNames) {
         List<Car> cars = new ArrayList<>();
+
         for (String carName : parsedCarNames) {
             cars.add(new Car(carName));
         }
+
         return cars;
     }
 
@@ -47,8 +49,11 @@ public class RacingController {
     }
 
     private void playByAttemptCount(List<Car> cars, int attemptCount, RacingGame game) {
+        outputView.printStartMessage();
+
         for (int i = 0; i < attemptCount; i++) {
             game.playRound(cars);
+            outputView.printRoundResult(cars);
         }
     }
 }
