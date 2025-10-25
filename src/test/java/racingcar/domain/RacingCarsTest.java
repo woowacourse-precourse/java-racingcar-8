@@ -21,26 +21,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RacingCarsTest {
 
-    private RacingCars racingCarsMove;
-    private RacingCars racingCarsStop;
-
+    private RacingCars racingCars;
 
     @BeforeEach
     void setUp() {
-        racingCarsMove = new RacingCars(
-                List.of("Pobi", "woni", "jun"), new MoveNumberGenerator()
-        );
-
-        racingCarsStop = new RacingCars(
-                List.of("Pobi", "woni", "jun"), new StopNumberGenerator()
-        );
+        racingCars = new RacingCars(List.of("Pobi", "woni", "jun"));
     }
 
     @Test
     void racingCars_FailLongName() {
         List<String> longCarNames = List.of("PobiPobi", "woni", "jun");
 
-        assertThatThrownBy(() -> new RacingCars(longCarNames, new StopNumberGenerator()))
+        assertThatThrownBy(() -> new RacingCars(longCarNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("이름은 1자 이상 5자 이하여야 합니다");
     }
@@ -49,16 +41,16 @@ class RacingCarsTest {
     void racingCars_Duplicate() {
         List<String> duplicateCarNames = List.of("Pobi", "Pobi");
 
-        assertThatThrownBy(() -> new RacingCars(duplicateCarNames, new StopNumberGenerator()))
+        assertThatThrownBy(() -> new RacingCars(duplicateCarNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("자동차 이름은 중복을 허용하지 않습니다");
     }
 
     @Test
     void moveAll_Move() {
-        racingCarsMove.moveAll();
+        racingCars.moveAll(new MoveNumberGenerator());
 
-        List<CarStatusDto> allCarStatusDto = racingCarsMove.getAllCarStatusDto();
+        List<CarStatusDto> allCarStatusDto = racingCars.getAllCarStatusDto();
 
         assertThat(allCarStatusDto)
                 .extracting(CarStatusDto::position)
@@ -67,9 +59,9 @@ class RacingCarsTest {
 
     @Test
     void moveAll_Stop() {
-        racingCarsStop.moveAll();
+        racingCars.moveAll(new StopNumberGenerator());
 
-        List<CarStatusDto> allCarStatusDto = racingCarsStop.getAllCarStatusDto();
+        List<CarStatusDto> allCarStatusDto = racingCars.getAllCarStatusDto();
 
         assertThat(allCarStatusDto)
                 .hasSize(3)
@@ -79,7 +71,7 @@ class RacingCarsTest {
 
     @Test
     void getAllCarStatusDto() {
-        List<CarStatusDto> allCarStatusDto = racingCarsStop.getAllCarStatusDto();
+        List<CarStatusDto> allCarStatusDto = racingCars.getAllCarStatusDto();
 
         assertThat(allCarStatusDto)
                 .hasSize(3)

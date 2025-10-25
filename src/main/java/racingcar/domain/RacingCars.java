@@ -11,15 +11,13 @@ public class RacingCars {
 
     private final List<RacingCar> racingCars;
 
-    private final NumberGenerator numberGenerator;
-
-    public RacingCars(List<String> carNames, NumberGenerator numberGenerator) {
+    public RacingCars(List<String> carNames) {
         validateDuplicates(carNames);
         this.racingCars = carNames.stream()
                 .map(RacingCar::new)
                 .toList();
 
-        this.numberGenerator = numberGenerator;
+        //this.numberGenerator = numberGenerator;
     }
 
     private void validateDuplicates(List<String> carNames) {
@@ -29,7 +27,7 @@ public class RacingCars {
         }
     }
 
-    public void moveAll() {
+    public void moveAll(NumberGenerator numberGenerator) {
         racingCars.stream()
                 .forEach(racingCar -> racingCar.move(numberGenerator.generateNumber()));
     }
