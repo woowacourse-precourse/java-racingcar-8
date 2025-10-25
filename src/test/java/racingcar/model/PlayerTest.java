@@ -29,8 +29,8 @@ public class PlayerTest {
         @NullAndEmptySource
         @ValueSource(strings = {" ", "abcdef"})
         @DisplayName("player 이름에 공백, null, 6글자 이상이 들어올 경우 예외가 발생")
-        void invalidNamePlayerCheckTest(String name) {
-            assertThatThrownBy(() -> new Player(name))
+        void invalidNamePlayerCheckTest(String invalidName) {
+            assertThatThrownBy(() -> new Player(invalidName))
                     .isInstanceOf(IllegalArgumentException.class);
         }
     }
