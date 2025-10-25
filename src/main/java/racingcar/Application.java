@@ -3,5 +3,35 @@ package racingcar;
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        String rawNames = camp.nextstep.edu.missionutils.Console.readLine();
+
+        if (rawNames == null || rawNames.isBlank()) {
+            throw new IllegalArgumentException("자동차 이름이 비어 있습니다.");
+        }
+
+        String[] nameTokens = rawNames.split(",");
+        for (String token : nameTokens) {
+            String name = token.trim();
+            if (name.isEmpty()) {
+                throw new IllegalArgumentException("빈 이름은 허용되지 않습니다.");
+            }
+            if (name.length() > 5) {
+                throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + name);
+            }
+        }
+
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String rawAttempts = camp.nextstep.edu.missionutils.Console.readLine();
+
+        int attempts;
+        try {
+            attempts = Integer.parseInt(rawAttempts.trim());
+        } catch (Exception e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+        if (attempts <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+        }
     }
 }
