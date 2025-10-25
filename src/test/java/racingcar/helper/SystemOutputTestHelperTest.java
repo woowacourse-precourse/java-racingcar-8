@@ -22,7 +22,7 @@ public class SystemOutputTestHelperTest {
     void 출력을_확인한다() {
         System.out.println("결과 : 1");
         String recorded = SystemOutputTestHelper.output();
-        assertThat(recorded).isEqualTo("결과 : 1");
+        assertThat(recorded).isEqualTo("결과 : 1\n");
     }
 
 }

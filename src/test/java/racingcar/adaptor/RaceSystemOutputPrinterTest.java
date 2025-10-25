@@ -16,7 +16,7 @@ import racingcar.hexagon.domain.Race;
 import racingcar.hexagon.domain.Rounds;
 import racingcar.hexagon.domain.Vehicle;
 
-public class SystemRacePrinterTest {
+public class RaceSystemOutputPrinterTest {
     private Race race;
 
     @BeforeEach
@@ -31,7 +31,7 @@ public class SystemRacePrinterTest {
         cars.append(Car.of(new Name("Arya"), stopDriver));
         cars.append(Car.of(new Name("Sansa"), moveDriver));
 
-        race = Race.of(Rounds.of(3), cars);
+        race = Race.init(Rounds.of(3), cars);
     }
 
     @AfterEach
@@ -40,28 +40,49 @@ public class SystemRacePrinterTest {
     }
 
     @Test
+    void 레이스_시작() {
+
+        RaceSystemOutputPrinter printer = new RaceSystemOutputPrinter();
+
+        printer.publishStart(race);
+        assertThat(output()).contains("\n실행결과\n");
+    }
+
+    @Test
     void 레이스_중계() {
 
-        SystemRacePrinter printer = new SystemRacePrinter();
+        RaceSystemOutputPrinter printer = new RaceSystemOutputPrinter();
         StringBuilder expectedOutput = new StringBuilder();
 
         race.progressRound();
-        printer.broadcast(race);
+        printer.relayScores(race);
 
         expectedOutput.append("John : -\nArya : \nSansa : -\n\n");
         assertThat(output()).contains(expectedOutput.toString());
 
         race.progressRound();
-        printer.broadcast(race);
+        printer.relayScores(race);
 
         expectedOutput.append("John : --\nArya : \nSansa : --\n\n");
         assertThat(output()).contains(expectedOutput.toString());
 
         race.progressRound();
-        printer.broadcast(race);
+        printer.relayScores(race);
 
         expectedOutput.append("John : ---\nArya : \nSansa : ---\n\n");
         assertThat(output()).contains(expectedOutput.toString());
+    }
+
+    @Test
+    void 레이스_종료() {
+
+        RaceSystemOutputPrinter printer = new RaceSystemOutputPrinter();
+
+        race.progressRound();
+        race.progressRound();
+        race.progressRound();
+
+        printer.announceWinner(race);
         assertThat(output()).contains("최종 우승자 : John, Sansa\n");
     }
 }

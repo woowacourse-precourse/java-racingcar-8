@@ -11,15 +11,25 @@ import racingcar.hexagon.domain.Distance;
 import racingcar.hexagon.domain.Race;
 import racingcar.hexagon.outbound.RaceBroadcaster;
 
-public class SystemRacePrinter implements RaceBroadcaster {
+public class RaceSystemOutputPrinter implements RaceBroadcaster {
 
     @Override
-    public void broadcast(Race race) {
-        printScores(race.getCars());
+    public void publishStart(Race race) {
+        printStart();
+    }
 
-        if (race.isFinished()) {
-            printWinner(race.getWinners());
-        }
+    @Override
+    public void relayScores(Race race) {
+        printScores(race.getCars());
+    }
+
+    @Override
+    public void announceWinner(Race race) {
+        printWinner(race.getWinners());
+    }
+
+    private void printStart() {
+        out.println("\n실행결과");
     }
 
     private void printScores(Cars cars) {

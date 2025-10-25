@@ -3,5 +3,9 @@ package racingcar.hexagon.outbound;
 import racingcar.hexagon.domain.Race;
 
 public interface RaceBroadcaster {
-    void broadcast(Race race);
+    void publishStart(Race race);
+
+    void relayScores(Race race);
+
+    void announceWinner(Race race);
 }
