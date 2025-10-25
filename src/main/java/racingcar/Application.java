@@ -40,6 +40,7 @@ public class Application {
             throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         }
 
+        System.out.println();
         System.out.println("실행 결과");
 
         for (int i = 0; i < attempts; i++) {
@@ -53,7 +54,10 @@ public class Application {
             for (Car car : cars) {
                 System.out.println(car.getName() + " : " + car.getPositionBar());
             }
-            System.out.println();
+
+            if (i < attempts - 1) {
+                System.out.println();
+            }
         }
 
         int maxPosition = 0;
@@ -70,6 +74,7 @@ public class Application {
             }
         }
 
+        System.out.println();
         System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
