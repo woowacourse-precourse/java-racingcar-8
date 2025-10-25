@@ -4,7 +4,7 @@ import java.util.List;
 import racingcar.client.task.TaskRunnable;
 
 public class Client {
-    List<TaskRunnable> tasks;
+    private final List<TaskRunnable> tasks;
     public Client(List<TaskRunnable> tasks) {
         this.tasks = tasks;
     }

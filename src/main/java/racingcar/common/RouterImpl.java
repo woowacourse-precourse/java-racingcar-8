@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 public class RouterImpl implements Router {
-    private Map<RouterName, Function<String,Response>> routers;
+    private final Map<RouterName, Function<String, Response>> routers;
 
     public RouterImpl() {
         this(new HashMap<>());
