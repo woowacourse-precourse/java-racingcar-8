@@ -1,6 +1,7 @@
 package racingcar;
 
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 import java.util.ArrayList;
 
@@ -12,6 +13,7 @@ public class Application {
     public static void main(String[] args) {
         // 2.1 경주할 자동차 이름 및 시도 횟수 입력
         InputView inputView = new InputView();
+        OutputView outputView = new OutputView();
         String carInput = inputView.readCarNames();
 
         String[] carsName = carInput.split(",");
@@ -35,9 +37,9 @@ public class Application {
                 }
             }
             //실행 결과 출력
-            System.out.println("실행 결과");
+            outputView.printRoundHeader();
             for (Car car : cars) {
-                car.printCarLocation();
+                outputView.printCarStatus(car.getName(), car.getLocation());
             }
             System.out.println();
         }
@@ -58,6 +60,6 @@ public class Application {
         String winners =  "최종 우승자 : " +String.join(",",winnerList);
 
         //2.5 우승자 출력
-        System.out.println(winners);
+        outputView.printWinners(winners);
     }
 }
