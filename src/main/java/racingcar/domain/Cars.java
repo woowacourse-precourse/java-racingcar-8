@@ -1,13 +1,27 @@
 package racingcar.domain;
 
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import racingcar.exception.ErrorCode;
 
 public class Cars {
 
     private final List<Car> cars;
 
     public Cars(List<Car> cars) {
+        validateDuplicateName(cars);
         this.cars = cars;
+    }
+
+    private void validateDuplicateName(List<Car> cars) {
+        Set<String> nameSet = cars.stream()
+                .map(Car::getName)
+                .collect(Collectors.toSet());
+
+        if (nameSet.size() != cars.size()) {
+            throw new IllegalArgumentException(ErrorCode.INVALID_CAR_NAME.message());
+        }
     }
 
     public void tryToMoveForEach() {
