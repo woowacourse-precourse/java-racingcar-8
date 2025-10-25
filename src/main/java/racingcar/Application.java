@@ -16,9 +16,16 @@ public class Application {
         List<String> carNames = parseCarNames(inputNames);
         int tryCount = parseTryCount(inputTry);
 
-        List<Car> ars = createCars(carNames);
+        List<Car> cars = createCars(carNames);
 
-        // TODO: tryCount 만큼 raceOnce 호출하고 출력하기
+        System.out.println("\n실행 결과");
+        for (int i = 0; i < tryCount; i++){
+            raceOnce(cars);
+            printCars(cars);
+            System.out.println();
+        }
+
+        // TODO: 우승자 계산 및 출력
     }
 
     private static List<String> parseCarNames(String input) {
@@ -63,6 +70,12 @@ public class Application {
             if (r >= 4){
                 c.move();
             }
+        }
+    }
+
+    private static void printCars(List<Car> cars) {
+        for (Car c : cars) {
+            System.out.println(c.getName() + " : " + c.getPositionBar());
         }
     }
 
