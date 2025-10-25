@@ -1,8 +1,7 @@
-package racingcar;
+package racingcar.car;
 
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
-import racingcar.car.RandomAccelerateCar;
 
 public class CarCreateTest {
     @Test

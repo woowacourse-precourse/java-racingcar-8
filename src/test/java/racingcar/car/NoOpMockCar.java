@@ -1,7 +1,4 @@
-package racingcar;
-
-import racingcar.car.Car;
-import racingcar.car.RandomAccelerateCar;
+package racingcar.car;
 
 import java.util.Objects;
 
