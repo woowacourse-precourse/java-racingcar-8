@@ -1,6 +1,8 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
@@ -8,5 +10,8 @@ public class Application {
         String carNameString = Console.readLine();
         System.out.println("시도할 횟수는 몇 회인가요?");
         String tryCountString = Console.readLine();
+
+        List<String> carList = new ArrayList<>(List.of(carNameString.split(",")));
+        int tryCount = Integer.parseInt(tryCountString);
     }
 }
