@@ -6,6 +6,7 @@ import racingcar.client.task.NPlayTask;
 import racingcar.client.task.PlayTask;
 import racingcar.client.task.SaveTask;
 import racingcar.client.task.TaskRunnable;
+import racingcar.client.task.WinnerTask;
 import racingcar.common.CommonConfig;
 
 public class ClientConfig {
@@ -19,6 +20,7 @@ public class ClientConfig {
        return List.of(
                new SaveTask(customConsole,config.getClientRouter())
                ,new NPlayTask(customConsole, getPlayTask(config))
+               , new WinnerTask(config.getClientRouter())
        );
     }
 
