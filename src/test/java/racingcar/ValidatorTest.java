@@ -25,7 +25,7 @@ public class ValidatorTest {
     @DisplayName("공백인 자동차 이름 입력에 오류를 발생한다.")
     @Test
     void 자동차이름_공백_테스트() {
-        String name = "[3]+";
+        String name = "";
 
         assertThatThrownBy(() -> testValidator.validateName(name))
                 .isInstanceOf(IllegalArgumentException.class);

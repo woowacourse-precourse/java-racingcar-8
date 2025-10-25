@@ -5,5 +5,8 @@ public class Validator {
         if(name.length() > 5) {
             throw new IllegalArgumentException();
         }
+        if(name.isBlank()) {
+            throw new IllegalArgumentException();
+        }
     }
 }
