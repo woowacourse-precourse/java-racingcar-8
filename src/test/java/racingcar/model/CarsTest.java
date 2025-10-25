@@ -1,0 +1,37 @@
+package racingcar.model;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import racingcar.model.exception.CarNamesDuplicatedException;
+import racingcar.model.vo.CarName;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class CarsTest {
+    @Test
+    @DisplayName(",로 구분된 자동차 이름들을 입력하면 Cars에 등록된다")
+    void carsOfTest() {
+        // given
+        List<String> rawCarNames = List.of("a", "b", "c");
+        // when
+        Cars cars = Cars.of(rawCarNames);
+        // then
+        assertThat(cars.count()).isEqualTo(rawCarNames.size());
+        assertThat(cars.asList())
+                .extracting(Car::getName)
+                .containsExactlyInAnyOrder(CarName.of("a"), CarName.of("b"), CarName.of("c"));
+    }
+
+    @Test
+    @DisplayName("자동차들의 이름이 중복이라면 CarNamesDuplicatedException을 던진다")
+    void carNamesDuplicatedTest() {
+        // given
+        List<String> rawCarNames = List.of("a", "b", "a");
+        // when // then
+        assertThatThrownBy(() -> Cars.of(rawCarNames))
+                .isInstanceOf(CarNamesDuplicatedException.class);
+    }
+}
