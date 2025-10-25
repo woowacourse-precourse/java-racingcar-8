@@ -57,7 +57,7 @@ class CarTest {
     @Test
     void whenIncreasePosition_thenPositionIncreaseByOne() {
         //Given
-        Car car = createCar("car1");
+        final Car car = createCar("car1");
 
         //When
         car.increasePosition();
@@ -70,7 +70,7 @@ class CarTest {
     @Test
     void whenRandomNumberIsOver_thenPositionIncreaseByOne() {
         //Given
-        Car car = createCar((minRandomNumber,maxRandomNumber) -> 5, "car1");
+        final Car car = createCar((minRandomNumber,maxRandomNumber) -> 5, "car1");
 
         //When
         car.judgeMove();
@@ -83,7 +83,7 @@ class CarTest {
     @Test
     void whenRandomNumberIsNotOver_thenPositionIsNotIncreaseByOne() {
         //Given
-        Car car = createCar((minRandomNumber,maxRandomNumber) -> 2, "car1");
+        final Car car = createCar((minRandomNumber,maxRandomNumber) -> 2, "car1");
 
         //When
         car.judgeMove();
