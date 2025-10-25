@@ -3,6 +3,7 @@ package racingcar.domain.round;
 import racingcar.domain.car.Car;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Round {
 
@@ -20,6 +21,12 @@ public class Round {
         for(Car car : carGroup) {
             car.tryToMove();
         }
+    }
+
+    public String toResult() {
+        return carGroup.stream()
+                .map(Car::toString)
+                .collect(Collectors.joining(System.lineSeparator()));
     }
 
 }
