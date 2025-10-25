@@ -6,10 +6,10 @@ import java.util.Set;
 public class InputParser {
     public String[] parseCarNames(String input) {
         if (input == null || input.trim().isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름을 입력해야 합니다.");
+            throw new IllegalArgumentException("자동차 이름을 입력해야 합니다");
         }
         if (!input.contains(",")) {
-            throw new IllegalArgumentException("자동차 이름은 쉼표(,)로 구분해야 합니다.");
+            throw new IllegalArgumentException("자동차 이름은 쉼표(,)로 구분해야 합니다");
         }
         if (input.endsWith(",")) {
             throw new IllegalArgumentException("자동차 이름은 쉼표(,)로 끝날 수 없습니다");
