@@ -17,14 +17,6 @@ public class Car {
         }
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public int getPosition() {
-        return position;
-    }
-
     private void validate() {
         if (name.isBlank()) {
             throw new IllegalArgumentException();
@@ -32,5 +24,13 @@ public class Car {
         if (name.length() > 5) {
             throw new IllegalArgumentException();
         }
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
     }
 }

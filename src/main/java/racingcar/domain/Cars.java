@@ -24,10 +24,6 @@ public class Cars {
         cars.forEach(Car::tryMove);
     }
 
-    public List<Car> getCars() {
-        return cars;
-    }
-
     private static String[] splitByComma(String inputText) {
         return inputText.split(",");
     }
@@ -42,5 +38,9 @@ public class Cars {
         if (cars.stream().map(Car::getName).distinct().count() != cars.size()) {
             throw new IllegalArgumentException();
         }
+    }
+
+    public List<Car> getCars() {
+        return cars;
     }
 }
