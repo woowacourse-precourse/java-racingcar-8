@@ -92,10 +92,10 @@ class RacingGameControllerIntegrationTest {
     }
 
     @Test
-    @DisplayName("잘못된 자동차 이름 입력일 경우 컨트롤러는 IllegalArgumentException을 던지고 출력은 없다")
-    void controller_throws_on_invalid_names() {
+    @DisplayName("잘못된 자동차 이름 입력(빈 이름 포함)일 경우 컨트롤러는 IllegalArgumentException을 던지고 출력은 없다")
+    void controller_throws_on_empty_car_name() {
         FakeInputView inputView = new FakeInputView(
-                "pobi,,jun",
+                "pobi,,jun", // 쉼표 두 개 → 빈 이름 포함
                 "2"
         );
         SpyOutputView outputView = new SpyOutputView();
@@ -113,10 +113,12 @@ class RacingGameControllerIntegrationTest {
 
         assertThatThrownBy(controller::run)
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining(ErrorMessage.CAR_NAME_MINIMUM_COUNT);
+                .hasMessageContaining(ErrorMessage.CAR_NAME_EMPTY);
 
+        // 출력은 없어야 함
         assertThat(outputView.getPrintedLines()).isEmpty();
     }
+
 
     // -------- test fakes / spies --------
 

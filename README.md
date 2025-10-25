@@ -254,13 +254,13 @@
 
 ### 10. Application 전체 흐름 (통합)
 
-- [ ]  Application.main은 다음 순서로 동작한다:
+- [x]  Application.main은 다음 순서로 동작한다:
     1. 자동차 이름 입력/검증
     2. 시도 횟수 입력/검증
     3. Race 실행
     4. 라운드별 진행 상황 출력
     5. 최종 우승자 출력
-- [ ]  입력값이 잘못되면 `IllegalArgumentException`을 던지고 프로그램을 종료한다. (`System.exit()`는 사용하지 않음)
+- [x]  입력값이 잘못되면 `IllegalArgumentException`을 던지고 프로그램을 종료한다. (`System.exit()`는 사용하지 않음)
 
 **테스트)**
 
