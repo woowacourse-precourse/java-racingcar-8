@@ -2,10 +2,16 @@ package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import static racingcar.message.ErrorMessage.NUMBER_FORMAT_ERROR;
+
 public class InputReader {
 
     public int getTryNumber() {
-        return Integer.parseInt(Console.readLine()); // TODO 문자열 -> 숫자 예외 처리
+        try{
+            return Integer.parseInt(Console.readLine());
+        }catch (NumberFormatException e){
+            throw new IllegalArgumentException(NUMBER_FORMAT_ERROR.getMessage());
+        }
     }
 
     public String getCarNames() {
