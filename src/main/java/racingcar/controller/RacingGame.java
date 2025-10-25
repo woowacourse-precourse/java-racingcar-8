@@ -3,7 +3,8 @@ package racingcar.controller;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import racingcar.domain.*;
+import racingcar.domain.Car;
+import racingcar.domain.Track;
 
 public class RacingGame {
     // Constants
@@ -12,6 +13,7 @@ public class RacingGame {
     private final Track track;
     private final int attempts;
     private final List<LapRecord> records;
+    private final List<LapSnapshotGroup> historyByLap = new ArrayList<>();
 
     // Public constructor
     public RacingGame(List<Car> providedParticipants, Track providedTrack, int providedAttempts) {
@@ -26,6 +28,7 @@ public class RacingGame {
         for (LapRecord record : records) {
             record.initialize();
         }
+        historyByLap.clear();
     }
 
     public void play() {
@@ -35,6 +38,7 @@ public class RacingGame {
                     record.syncFromCar(track.getLength());
                 }
             }
+            captureLapSnapshot(i);
         }
     }
 
@@ -54,6 +58,10 @@ public class RacingGame {
             }
         }
         throw new IllegalArgumentException("해당 이름의 자동차가 없습니다: " + carName);
+    }
+
+    public List<LapSnapshotGroup> getHistory() {
+        return new ArrayList<>(historyByLap); // 방어적 복사
     }
 
     public List<String> getWinners() {
@@ -76,7 +84,7 @@ public class RacingGame {
             }
             winners.add(record.getName());
         }
-        return  winners;
+        return winners;
     }
 
     // Private methods
@@ -87,6 +95,20 @@ public class RacingGame {
             list.add(new LapRecord(car, 0, 0));
         }
         return list;
+    }
+
+    private void captureLapSnapshot(int lapIndex) {
+        List<LapSnapshot> lapView = new ArrayList<>();
+        for (LapRecord record : records) {
+            lapView.add(new LapSnapshot(
+                    lapIndex,
+                    record.getName(),
+                    record.getRaceProgress(),
+                    record.getLap(),
+                    record.getSegment()
+            ));
+        }
+        historyByLap.add(new LapSnapshotGroup(lapIndex, lapView));
     }
 
     private void validateNoDuplicateNames(List<Car> participants) {
@@ -154,6 +176,76 @@ public class RacingGame {
 
         private int getRaceProgress() {
             return car.getDistance() - baselineDistance;
+        }
+    }
+
+    public static final class LapSnapshot {
+        // Constants
+
+        // Fields
+        private final int lapIndex;
+        private final String carName;
+        private final int raceProgress;
+        private final int lap;
+        private final int segment;
+
+        // Public constructor
+        public LapSnapshot(
+                int providedLapIndex,
+                String providedCarName,
+                int providedRaceProgress,
+                int providedLap,
+                int providedSegment) {
+            this.lapIndex = providedLapIndex;
+            this.carName = providedCarName;
+            this.raceProgress = providedRaceProgress;
+            this.lap = providedLap;
+            this.segment = providedSegment;
+
+        }
+
+        // Public methods
+        public int getLapIndex() {
+            return lapIndex;
+        }
+
+        public String getCarName() {
+            return carName;
+        }
+
+        public int getRaceProgress() {
+            return raceProgress;
+        }
+
+        public int getLap() {
+            return lap;
+        }
+
+        public int getSegment() {
+            return segment;
+        }
+    }
+
+    public static final class LapSnapshotGroup {
+        // Constants
+
+        // Fields
+        private final int roundIndex;
+        private final List<LapSnapshot> snapshots;
+
+        // Public constructor
+        public LapSnapshotGroup(int roundIndex, List<LapSnapshot> snapshots) {
+            this.roundIndex = roundIndex;
+            this.snapshots = Objects.requireNonNull(snapshots, "LapSnapshot은 null일 수 없습니다.");
+        }
+
+        // Public methods
+        public int getRoundIndex() {
+            return roundIndex;
+        }
+
+        public List<LapSnapshot> getSnapshots() {
+            return snapshots;
         }
     }
 }
