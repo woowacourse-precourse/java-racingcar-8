@@ -45,7 +45,7 @@
 3. 우승자 관리 (Winners)
 4. 경주 시작 (start())
 
-## 이동 횟수 관리자 (TotalMoveCount)
+## 총 이동 횟수 관리자 (TotalMoveCount)
 
 1. 이동 횟수 관리 (Integer)
     - 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시킨 후 애플리케이션은 종료
@@ -98,3 +98,10 @@
 - 자동차 이름 양 끝에 공백이 포함 된 경우
 
     양 끝을 trim 한 문자열을 이름으로 사용, 양 끝을 trim 한 후의 최대 글자를 5자로 제한
+
+## 총 이동 횟수 관리자 (TotalMoveCount)
+
+- 총 이동 횟수가 1보다 작은 경우
+
+  `IllegalArgumentException`을 발생시킨 후 애플리케이션은 종료
+    
