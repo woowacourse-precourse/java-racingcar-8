@@ -31,7 +31,6 @@ class RacingGameControllerTest {
                     "5"
             );
             DummyOutputView outputView = new DummyOutputView();
-            DummyResultFormatter resultFormatter = new DummyResultFormatter();
             DummyNumberGenerator numberGenerator = new DummyNumberGenerator();
             MoveRule moveRule = new MoveRule();
             WinnerResolver winnerResolver = new WinnerResolver();
@@ -39,7 +38,6 @@ class RacingGameControllerTest {
             RacingGameController controller = new RacingGameController(
                     inputView,
                     outputView,
-                    resultFormatter,
                     numberGenerator,
                     moveRule,
                     winnerResolver
@@ -67,7 +65,6 @@ class RacingGameControllerTest {
                     "5"
             );
             DummyOutputView outputView = new DummyOutputView();
-            DummyResultFormatter resultFormatter = new DummyResultFormatter();
             DummyNumberGenerator numberGenerator = new DummyNumberGenerator();
             MoveRule moveRule = new MoveRule();
             WinnerResolver winnerResolver = new WinnerResolver();
@@ -75,7 +72,6 @@ class RacingGameControllerTest {
             RacingGameController controller = new RacingGameController(
                     inputView,
                     outputView,
-                    resultFormatter,
                     numberGenerator,
                     moveRule,
                     winnerResolver
@@ -94,7 +90,6 @@ class RacingGameControllerTest {
                     "0"
             );
             DummyOutputView outputView = new DummyOutputView();
-            DummyResultFormatter resultFormatter = new DummyResultFormatter();
             DummyNumberGenerator numberGenerator = new DummyNumberGenerator();
             MoveRule moveRule = new MoveRule();
             WinnerResolver winnerResolver = new WinnerResolver();
@@ -102,7 +97,6 @@ class RacingGameControllerTest {
             RacingGameController controller = new RacingGameController(
                     inputView,
                     outputView,
-                    resultFormatter,
                     numberGenerator,
                     moveRule,
                     winnerResolver
@@ -151,9 +145,6 @@ class RacingGameControllerTest {
         @Override
         public void printWinners(String winnersLine) {
         }
-    }
-
-    private static class DummyResultFormatter extends ResultFormatter {
     }
 
     private static class DummyNumberGenerator implements NumberGenerator {

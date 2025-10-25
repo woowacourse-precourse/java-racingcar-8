@@ -13,7 +13,6 @@ public class Application {
     public static void main(String[] args) {
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
-        ResultFormatter resultFormatter = new ResultFormatter();
 
         NumberGenerator numberGenerator = new MissionNumberGenerator();
         MoveRule moveRule = new MoveRule();
@@ -22,7 +21,6 @@ public class Application {
         RacingGameController controller = new RacingGameController(
                 inputView,
                 outputView,
-                resultFormatter,
                 numberGenerator,
                 moveRule,
                 winnerResolver

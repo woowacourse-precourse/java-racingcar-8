@@ -15,7 +15,6 @@ public class RacingGameController {
 
     private final InputView inputView;
     private final OutputView outputView;
-    private final ResultFormatter resultFormatter;
     private final NumberGenerator numberGenerator;
     private final MoveRule moveRule;
     private final WinnerResolver winnerResolver;
@@ -23,14 +22,12 @@ public class RacingGameController {
     public RacingGameController(
             InputView inputView,
             OutputView outputView,
-            ResultFormatter resultFormatter,
             NumberGenerator numberGenerator,
             MoveRule moveRule,
             WinnerResolver winnerResolver
     ) {
         this.inputView = inputView;
         this.outputView = outputView;
-        this.resultFormatter = resultFormatter;
         this.numberGenerator = numberGenerator;
         this.moveRule = moveRule;
         this.winnerResolver = winnerResolver;
