@@ -31,6 +31,6 @@ public class Car {
     }
 
     public String toString() {
-        return name + ":" + "-".repeat(position);
+        return name + " : " + "-".repeat(position);
     }
 }
