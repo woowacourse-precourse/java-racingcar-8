@@ -24,17 +24,24 @@
 
 ### 기능 목록
 
-| ID | 관계 ID | 카테고리 | 기능 이름 한글       | 기능 이름 영어                 | 설명                                                                  | 기존 요구사항 여부 |
-|----|-------|------|----------------|--------------------------|---------------------------------------------------------------------|------------|
-|    |       | 입력   | 경주할 자동차 이름 입력  | input car names          |                                                                     |            |
-|    |       | 처리   | 구분자로 이름 구별     | distinct car name        |                                                                     |            |
-|    |       | 입력   | 시도할 차수 입력      | input round              |                                                                     |            |
-|    |       | 처리   | 자동자 경주         | race                     |                                                                     |            |
-|    |       | 처리   | 정한 차수만큼 진행     | progress round           |                                                                     |            |
-|    |       | 처리   | 랜덤하게 이동        | move car randomly        |                                                                     |            |
-|    |       | 출력   | 차수 실행결과 출력     | output result each round |                                                                     |            |
-|    |       | 출력   | 우승자 출력         | output winner            |                                                                     |            |
-|    |       | 예외   | 잘못된 값에 대한 예외처리 | error for wrong input    | 차의 수가 미만인경우, 빈 이름을 넣은 경우, 중복된 이름을 넣은 경우, 입력된 라운드가 0이하 또는 소수, 문자인 경우 |            |
+| ID | 카테고리 | 기능 이름 한글      | 기능 이름 영어                | 설명 |
+|----|------|---------------|-------------------------|----|
+| 1  | 입력   | 경주할 자동차 이름 입력 | input names             |    |
+| 2  | 처리   | 구분자로 이름 구별    | distinct each name      |    |
+| 3  | 입력   | 시도할 차수 입력     | input turn              |    |
+| 4  | 처리   | 자동자 경주        | play race               |    |
+| 5  | 처리   | 정한 차수만큼 진행    | proceed turn            |    |
+| 6  | 처리   | 랜덤하게 자동차 이동   | move car randomly       |    |
+| 7  | 출력   | 차수별 실행결과 출력   | output result each turn |    |
+| 8  | 출력   | 우승자 출력        | output winner           |    |
+
+### 오류
+
+- 자동차 수가 2대 미만인경우
+- 빈 이름을 넣은 경우
+- 중복된 이름인 경우
+- 5자 초과의 이름인 경우
+- 입력된 차수가 1미만 또는 숫자가 아닌경우
 
 ### 도메인 모델 분석
 
@@ -42,11 +49,11 @@
 
 **값(Value)**
 
-| 이름    | 영어이름       | 설명                                |
-|-------|------------|-----------------------------------|
-| 이름    | name       | 문자열 값을 가진다. 5자 이하이고 빈 이름을 가질 수 없다 |
-| 차수(回) | round      | 0 이상의 정수의 값을 가진다                  |
-| 이동 횟수 | move count | 0 이상의 정수의 값을 가진다                  |
+| 이름    | 영어이름     | 설명                                |
+|-------|----------|-----------------------------------|
+| 이름    | name     | 문자열 값을 가진다. 5자 이하이고 빈 이름을 가질 수 없다 |
+| 차수(回) | turn     | 0 이상의 정수의 값을 가진다                  |
+| 거리    | distance | 0 이상의 정수의 값을 가진다                  |
 
 **엔티티(Entity)**
 
@@ -65,9 +72,104 @@
 
 ### 인수테스트 케이스
 
-| ID | 제목 | 재현될 상황 | 예상되는 결과 | 설명 |
-|----|----|--------|---------|----|
+| ID | 제목            | 재현될 상황                            | 예상되는 결과                          | 설명 |
+|----|---------------|-----------------------------------|----------------------------------|----|
+| 1  | 정상진행 1        | 3 대의 자동차가 5회의 차수 끝에 1대가 우승하는 시나리오 |                                  |    |
+| 2  | 정상진행 2        | 5 대의 자동차가 3회의 차수 끝에 2대가 우승하는 시나리오 |                                  |    |
+| 3  | 자동차가 2대 미만인경우 | 1대의 차량을 입력                        | IllegalArgumentException 발생 후 종료 |    |
+| 4  | 중복된 이름        | 5개의 이름 중 2개를 중복으로 입력              | IllegalArgumentException 발생 후 종료 |    |
+| 5  | 5자 초과의 이름     | 5개의 이름 중 1개를 6자로 입력               | IllegalArgumentException 발생 후 종료 |    |
+| 6  | 부적절한 차수입력     | "0" , "A" , "1.1" 입력              | IllegalArgumentException 발생 후 종료 |    |
 
 ---
 
-### 클래스 다이어그램
+### 클래스 다이어그램 (hexagon)
+
+```mermaid
+classDiagram
+    direction TB
+    class Car {
+    }
+
+    class Cars {
+    }
+
+    class Distance {
+    }
+
+    class Driver {
+        <<interface>>
+    }
+
+    class Name {
+    }
+
+    class Names {
+    }
+
+    class Race {
+    }
+
+    class turn {
+    }
+
+    class turns {
+    }
+
+    class RacingGame {
+        <<interface>>
+    }
+
+    class Vehicle {
+        <<interface>>
+    }
+
+    class CarFactory {
+        <<interface>>
+    }
+
+    class RaceInitialization {
+    }
+    class RaceInitializationReader {
+        <<interface>>
+    }
+
+    class RacingCarFactory {
+    }
+
+    class RacingGameService {
+    }
+
+    class DriverSupplier {
+        <<interface>>
+        +getDriver(): Driver
+    }
+
+    class RaceBroadcaster {
+        <<interface>>
+        +publishStart(Race race)
+        +relayScores(Race race)
+        +announceWinner(Race race)
+    }
+
+    Vehicle <|.. Car
+    Driver --* Car
+    Name --* Car
+    Distance --* Car
+    Car "0..*" --o Cars
+    Cars --* Race
+    turns --* Race
+    turn "0..*" --o turns
+    Name --o Names
+    Driver ..> Vehicle
+    Names --* RaceInitialization
+    turns --* RaceInitialization
+    RacingGameService ..> RaceInitializationReader
+    Race <.. RacingGameService
+    RacingGameService ..> RaceBroadcaster
+    RaceInitialization <.. RaceInitializationReader
+    CarFactory <|.. RacingCarFactory
+    RacingGameService ..> CarFactory
+    RacingCarFactory ..> DriverSupplier
+    RacingGameService ..|> RacingGame
+```
