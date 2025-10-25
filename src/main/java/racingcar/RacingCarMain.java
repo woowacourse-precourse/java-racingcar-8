@@ -2,10 +2,12 @@ package racingcar;
 
 import racingcar.domain.Cars;
 import racingcar.domain.RacingGame;
+import racingcar.domain.RacingWinners;
 import racingcar.input.CarNamesInputParser;
 import racingcar.input.CarNamesInputReader;
 import racingcar.input.TryCountInputParser;
 import racingcar.input.TryCountInputReader;
+import racingcar.output.RacingResultPrinter;
 
 public class RacingCarMain {
 
@@ -14,6 +16,7 @@ public class RacingCarMain {
     private final TryCountInputReader tryCountInputReader;
     private final TryCountInputParser tryCountInputParser;
     private final RacingGame racingGame;
+    private final RacingResultPrinter racingResultPrinter;
 
 
     public RacingCarMain() {
@@ -22,6 +25,7 @@ public class RacingCarMain {
         tryCountInputReader = new TryCountInputReader();
         tryCountInputParser = new TryCountInputParser();
         racingGame = new RacingGame();
+        racingResultPrinter = new RacingResultPrinter();
     }
 
     public void run() {
@@ -32,7 +36,7 @@ public class RacingCarMain {
         String tryCountRaw = tryCountInputReader.read();
         Integer tryCount = tryCountInputParser.parse(tryCountRaw);
 
-        racingGame.play(cars, tryCount);
-
+        RacingWinners winners = racingGame.play(cars, tryCount);
+        racingResultPrinter.print(winners);
     }
 }

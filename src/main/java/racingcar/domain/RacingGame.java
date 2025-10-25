@@ -11,7 +11,7 @@ public class RacingGame {
         racingTracePrinter = new RacingTracePrinter();
     }
 
-    public void play(Cars cars, Integer tryCount) {
+    public RacingWinners play(Cars cars, Integer tryCount) {
 
         racingTracePrinter.printHeader();
 
@@ -26,6 +26,8 @@ public class RacingGame {
             racingTracePrinter.print(cars);
             tryCount--;
         }
+
+        return RacingWinners.from(cars);
     }
 
     private void checkNumberAndGo(Car car, int randomNumber) {
