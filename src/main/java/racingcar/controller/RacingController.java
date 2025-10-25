@@ -1,8 +1,11 @@
 package racingcar.controller;
 
+import racingcar.domain.Game;
 import racingcar.exception.Validator;
+import racingcar.service.RacingDto;
 import racingcar.service.RacingService;
 import java.util.List;
+import java.util.Map;
 
 public class RacingController {
     private View view;
@@ -18,8 +21,11 @@ public class RacingController {
         String carNameString = view.requestCarName();
         List<String> carNameList = splitCarName(carNameString);
         Integer tryNumber = view.requestTryNumber();
-        String gameHistory = racingService.getGameHistory(carNameList, tryNumber);
-        view.printResult(gameHistory);
+        RacingDto racingDto = racingService.getAllRoundGameResult(carNameList, tryNumber);
+        List<Map<String, Integer>> gameHistory = racingDto.getGameHistory();
+        List<String> winnerList = racingDto.getWinners();
+        String finalWinner = String.join(", ",winnerList);
+        view.printResult(gameHistory,finalWinner);
     }
 
     public List<String> splitCarName(String carNameString){

@@ -2,8 +2,7 @@ package racingcar.domain;
 
 import racingcar.exception.Validator;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Game {
     private List<Car> cars;
@@ -21,7 +20,7 @@ public class Game {
         return game;
     }
     // 경주에 참여할 자동차 등록
-    public void enrollCar(List<String> carNameList){
+    private void enrollCar(List<String> carNameList){
         for (String carName : carNameList){
             cars.add(Car.buildCar(carName));
         }
@@ -30,7 +29,7 @@ public class Game {
     // 게임 진행
     public void playRound(List<Integer> randomNumbers){
         for (int i = 0; i < cars.size(); i++){
-            Car car = cars.get(0);
+            Car car = cars.get(i);
             car.updatePosition(randomNumbers.get(i));
         }
     }
@@ -44,7 +43,7 @@ public class Game {
     }
 
     // 우승자 위치 반환
-    public Integer getWinnerPosition(){
+    private Integer getWinnerPosition(){
         Integer winnerPosition = 0;
         for (Car car : cars){
             Integer position = car.getCarPosition();
@@ -54,7 +53,7 @@ public class Game {
     }
 
     // 우승자 추가
-    public void addWinner(Car car, Integer winnerPosition){
+    private void addWinner(Car car, Integer winnerPosition){
         if (car.getCarPosition() == winnerPosition){
             winners.add(car.getCarName());
         }
@@ -62,6 +61,16 @@ public class Game {
 
     // 우승자 반환
     public List<String> getWinners(){
+        calculateWinners();
         return winners;
+    }
+
+    // 게임 결과 반환
+    public Map<String,Integer> getGameResult(){
+        Map<String,Integer> gameResult = new LinkedHashMap<>();
+        for (Car car : cars){
+            gameResult.put(car.getCarName(), car.getCarPosition());
+        }
+        return gameResult;
     }
 }

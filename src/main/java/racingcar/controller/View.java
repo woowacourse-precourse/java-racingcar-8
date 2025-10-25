@@ -1,9 +1,12 @@
 package racingcar.controller;
 
 import camp.nextstep.edu.missionutils.Console;
+import racingcar.domain.Car;
 import racingcar.exception.ErrorMessage;
 import racingcar.exception.Validator;
 
+import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 
 public class View {
@@ -23,11 +26,21 @@ public class View {
         return Integer.parseInt(inputTryNumber);
     }
 
-    public void printResult(String gameHistory){
+    public void printResult(List<Map<String, Integer>> gameHistory, String finalWinner){
         printMessage(Message.PRINT_RESULT_START);
-        printMessage(gameHistory);
+        for (Map<String, Integer> history : gameHistory){
+            printOneRoundCarPosition(history);
+        }
+        printMessage("");
+        printMessage(String.format(Message.PRINT_FINAL_WINNER,finalWinner));
     }
 
+    public void printOneRoundCarPosition(Map<String, Integer> history){
+        for (String key : history.keySet()){
+            printMessage(String.format(Message.PRINT_CAR_RECORD, key, "-".repeat(history.get(key))));
+        }
+        printMessage("");
+    }
     public void printMessage(String message){
         System.out.println(message);
     }
@@ -39,7 +52,7 @@ public class View {
 
     public String getNotNullInputMessage(){
         try{
-            String inputMessage=getInputMessage();
+            String inputMessage = getInputMessage();
             Validator.validateNotEmpty(inputMessage);
             return inputMessage;
         } catch(NoSuchElementException e){
