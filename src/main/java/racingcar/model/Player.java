@@ -1,12 +1,14 @@
 package racingcar.model;
 
+import racingcar.validation.PlayerNameValidator;
+
 public class Player {
 
     private final String name;
     private int moved = 0;
 
     public Player(String name) {
-        NameValidator.validateName(name);
+        PlayerNameValidator.validateName(name);
         this.name = name;
     }
 
