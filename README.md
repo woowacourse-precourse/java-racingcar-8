@@ -35,6 +35,14 @@
 - [x] 자동차 이름이 중복되는 경우(ex. "pobi", "woni", "pobi" 등)
 - [x] 시도 횟수가 자연수가 아닌 경우 (ex. 음수, 0, 실수)
 
+## 추가한 기능 요구 사항
+
+> 기능 요구 사항에 기재되지 않은 내용은 스스로 판단하여 구현한다.
+
+- [ ] 시도 횟수의 범위는 1부터 int 타입 최대값(Integer.MAX_VALUE, 약 21억) 사이의 자연수이다.
+- [ ] 자동차의 이름은 중복될 수 없다.
+- [ ] 자동차의 이름은 문자와 숫자만 가능하다. (특수문자 불가능)
+
 ## 프로그래밍 요구사항
 
 - 자바 코드 컨벤션 지키기: [Java Style Guide](https://github.com/woowacourse/woowacourse-docs/tree/main/styleguide/java)
