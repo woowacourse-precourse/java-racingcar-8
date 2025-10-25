@@ -1,8 +1,7 @@
-package racingcar.model.util;
+package racingcar.util;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.util.Splitter;
 
 import java.util.List;
 
