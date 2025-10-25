@@ -5,20 +5,19 @@ public class Race {
     private final Rounds rounds;
 
     private Race(Rounds rounds, Cars cars) {
-        this.rounds = rounds.copy();
-        this.cars = cars.copy();
-        assertReady();
+        this.rounds = rounds;
+        this.cars = cars;
     }
 
-    public static Race of(Rounds rounds, Cars cars) {
-        return new Race(rounds, cars);
+    public static Race init(Rounds rounds, Cars cars) {
+        assertReady(rounds, cars);
+        return new Race(rounds.copy(), cars.copy());
     }
 
     public void progressRound() {
         rounds.next();
         cars.drive();
     }
-
 
     public Cars getWinners() {
         assertFinished();
@@ -49,20 +48,14 @@ public class Race {
         return new Race(rounds.copy(), cars.copy());
     }
 
-    private void assertReady() {
-        assertNotStarted();
-        cars.forEach(this::assertNotMoved);
-    }
-
-    private void assertNotStarted() {
+    private static void assertReady(Rounds rounds, Cars cars) {
         if (rounds.isStarted()) {
             throw new IllegalArgumentException("이미 시작된 라운드 입니다");
         }
-    }
-
-    private void assertNotMoved(Car car) {
-        if (car.isMoved()) {
-            throw new IllegalArgumentException("이미 움직한 차량입니다 :" + car);
+        for (Car car : cars) {
+            if (car.isMoved()) {
+                throw new IllegalArgumentException("이미 움직한 차량입니다 :" + car);
+            }
         }
     }
 

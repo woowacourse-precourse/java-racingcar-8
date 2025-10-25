@@ -18,7 +18,7 @@ public class RaceTest {
         cars.append(Car.of(Name.of("John"), moveDriver));
         cars.append(Car.of(Name.of("Arya"), stopDriver));
 
-        race = Race.of(Rounds.of(3), cars);
+        race = Race.init(Rounds.of(3), cars);
 
     }
 
@@ -102,7 +102,7 @@ public class RaceTest {
 
         Rounds rounds = Rounds.of(3);
 
-        Race race = Race.of(rounds, cars);
+        Race race = Race.init(rounds, cars);
 
         while (!race.isFinished()) {
             race.progressRound();
