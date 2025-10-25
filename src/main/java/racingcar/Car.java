@@ -12,5 +12,13 @@ public class Car {
 		this.position = 0;
 	}
 
+	public int getPosition() {
+		return position;
+	}
 
+	public void move(MoveStrategy moveStrategy) {
+		if (moveStrategy.canMove()) {
+			position++;
+		}
+	}
 }
