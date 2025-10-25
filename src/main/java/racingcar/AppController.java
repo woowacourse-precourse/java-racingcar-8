@@ -4,6 +4,7 @@ import java.util.List;
 import racingcar.domain.Car;
 import racingcar.io.Input;
 import racingcar.io.Output;
+import racingcar.message.ExceptionMessage;
 import racingcar.message.OutputMessage;
 import racingcar.parse.Parse;
 import racingcar.validation.CarValidator;
@@ -14,7 +15,7 @@ public class AppController {
     public void run() {
         Output.print(OutputMessage.INPUT_GUIDE_CAR_NAME.getMessage());
         String carNamesInput = Input.readLine();
-        InputValidator.notEmpty(carNamesInput);
+        InputValidator.notEmpty(carNamesInput, ExceptionMessage.EMPTY_INPUT.getMessage());
 
         List<String> carNames = Parse.splitByDelimiter(carNamesInput);
         CarValidator.carNameFormat(carNames);
