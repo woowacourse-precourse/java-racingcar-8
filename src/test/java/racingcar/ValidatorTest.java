@@ -16,7 +16,7 @@ public class ValidatorTest {
     void 자동차이름_글자수_테스트() {
         String name = "minjuu";
 
-        assertThatThrownBy(() -> testValidator.validateName())
+        assertThatThrownBy(() -> testValidator.validateName(name))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
