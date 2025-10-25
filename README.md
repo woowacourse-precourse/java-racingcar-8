@@ -42,7 +42,7 @@
 
 1. 이동 횟수 관리 (TotalMoveCount)
 2. 경주 참여자 관리 (Racers)
-3. 우승자 관리 (Winners)
+3. 경기현황 관리 (LeaderBoard)
 4. 경주 시작 (start())
 
 ## 총 이동 횟수 관리자 (TotalMoveCount)
@@ -54,6 +54,12 @@
 
 1. 경주 참여자 관리 (List< Car >)
 2. 참여자들에게 이동 시도 신호 알리기 (signalToMove())
+
+## 경기 현황 관리 (LeaderBoard)
+
+1. 현재 경기 현황 수집 기능 (getRaceStatus(...))
+2. 경기 기록 출력 기능 (showRaceHistory())
+3. 우승자 출력 기능 (showWinner(...))
 
 ## 우승자 관리자 (Winners)
 
