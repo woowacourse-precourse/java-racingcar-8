@@ -40,6 +40,7 @@ public class RacingController {
 
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+            throw e;
         }
     }
 }
