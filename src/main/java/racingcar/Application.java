@@ -43,6 +43,12 @@ public class Application {
             RacingGame racingGame = new RacingGame();
             racingGame.play(cars, parsedInput.getTryCount());
 
+            // 우승자 판별
+            WinnerFinder winnerFinder = new WinnerFinder();
+            List<String> winners = winnerFinder.findWinners(cars);
+
+            System.out.println("최종 우승자 : " + String.join(", ", winners));
+            
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage());
             throw e;
