@@ -1,6 +1,7 @@
 package racingcar.util;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
 import racingcar.constant.Constants;
 import racingcar.model.Car;
 
