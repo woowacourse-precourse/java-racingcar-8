@@ -12,8 +12,19 @@ public class Car {
     public int getWinCount() {
         return winCount;
     }
-
+    public void winGame() {
+        winCount++;
+    }
     public String getName() {
         return name;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder winStickBuilder = new StringBuilder();
+        for (int i = 0; i < winCount; i++) {
+            winStickBuilder.append("-");
+        }
+        return name + " : " + winStickBuilder;
     }
 }
