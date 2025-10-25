@@ -152,18 +152,10 @@
 - [x]  Cars는 여러 Car를 보유한다.
 - [x]  한 라운드에서 각 Car에 대해 전진 여부를 받아서 일괄 전진시킬 수 있어야 한다.
     - 예: [true, false, true] → 첫/셋째만 +1
-- [x]  전체 Car 중 가장 큰 위치(최대 거리)를 계산할 수 있어야 한다.
-- [ ]  우승자 목록(최대 거리를 가진 Car들 이름만)을 뽑을 수 있어야 한다.
-    - 공동 우승 가능
 
 **테스트)**
 
-- [ ]  전진 여부 목록에 따라 각 Car의 position이 예상대로 증가한다.
-- [ ]  서로 다른 position을 가진 상태에서 max distance를 정확히 계산한다.
-- [x]  단독 우승
-    - positions: [3,1,2] → winner: ["car1"]
-- [x]  공동 우승
-    - positions: [3,3,1] → winner: ["car1","car2"]
+- [x]  전진 여부 목록에 따라 각 Car의 position이 예상대로 증가한다.
 
 ---
 
@@ -219,13 +211,13 @@
 
 ### 8. 우승자 결정 기능 (WinnerResolver / Cars 책임 일부)
 
-- [ ]  WinnerResolver는 **우승자 목록(List<String>)만 반환**한다.
+- [x]  WinnerResolver는 **우승자 목록(List<String>)만 반환**한다.
     - 문자열 포맷(`"최종 우승자 : pobi, jun"`) 생성은 WinnerFormatter의 책임이다.
 
-- [ ]  레이스 종료 후 Cars는 가장 멀리 간 거리(최대 position)를 구한다.
-- [ ]  Cars는 최대 거리와 동일한 position을 가진 자동차들의 이름 목록(List<String>)을 반환한다.
-- [ ]  우승자는 1명일 수도 있고 여러 명일 수도 있다.
-- [ ]  우승자 목록의 순서는 입력된 자동차 순서를 유지한다.
+- [x]  레이스 종료 후 Cars는 가장 멀리 간 거리(최대 position)를 구한다.
+- [x]  Cars는 최대 거리와 동일한 position을 가진 자동차들의 이름 목록(List<String>)을 반환한다.
+- [x]  우승자는 1명일 수도 있고 여러 명일 수도 있다.
+- [x]  우승자 목록의 순서는 입력된 자동차 순서를 유지한다.
     - (예: 입력이 **`pobi,woni,jun`** 이었고 pobi와 jun이 공동 우승이면 **`["pobi","jun"]`**)
 
 
