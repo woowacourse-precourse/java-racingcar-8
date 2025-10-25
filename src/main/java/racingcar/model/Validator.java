@@ -3,7 +3,6 @@ package racingcar.model;
 public class Validator {
     public final static int CAR_NAME_MAX_LENGTH = 5;
     public final static int TOTAL_TURN_MINIMUM = 0;
-    public final static String OFFICIAL_DELIMITER = ",";
 
     public static void validateRacingRequest(RacingRequest request) {
         String carNames = request.carNames();
@@ -14,10 +13,10 @@ public class Validator {
     }
 
     public static void validateCarNames(String carNames) {
-        if (carNames.endsWith(OFFICIAL_DELIMITER))
+        if (carNames.endsWith(Delimiter.SYMBOL))
             throw new IllegalArgumentException(ExceptionMessage.INVALID_CAR_LIST.getMessage());
 
-        String[] carNameArray = carNames.split(OFFICIAL_DELIMITER);
+        String[] carNameArray = carNames.split(Delimiter.SYMBOL);
 
         for (String carName : carNameArray) {
             if (carName.length() > CAR_NAME_MAX_LENGTH)

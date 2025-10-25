@@ -6,7 +6,7 @@ import java.util.List;
 public class CarFactory {
     public static List<Car> create(RacingRequest request) {
         String carNames = request.carNames();
-        String[] carNameArray = carNames.split(Validator.OFFICIAL_DELIMITER);
+        String[] carNameArray = carNames.split(Delimiter.SYMBOL);
 
         return Arrays.stream(carNameArray).map(Car::new).toList();
     }
