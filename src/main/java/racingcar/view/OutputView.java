@@ -1,6 +1,5 @@
 package racingcar.view;
 
-import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 import racingcar.model.Car;
 import racingcar.model.Racing;
@@ -19,8 +18,6 @@ public class OutputView {
 
         racings.forEach((racing -> resultProcess(racing.getCars())));
         winner(winner);
-
-        Console.close();
     }
 
     public static void resultHeader() {

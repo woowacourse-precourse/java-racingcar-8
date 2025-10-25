@@ -9,6 +9,7 @@ public class InputView {
     public static RacingRequest getRacingRequest() {
         String carNames = carNames();
         String totalTurn = totalTurn();
+        Console.close();
         return new RacingRequest(totalTurn, carNames);
     }
 
