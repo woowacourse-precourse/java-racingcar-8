@@ -101,11 +101,17 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 시도_횟수_공백_예외() {
+    void 시도_횟수_null값_예외() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("pobi,jason", ""))
+                assertThatThrownBy(() -> runException("pobi,jason", null))
                         .isInstanceOf(IllegalArgumentException.class)
         );
+    }
+
+    @Test
+    void 시도_횟수_공백_문자열_예외() {
+        assertThatThrownBy(() -> runException("pobi,jason", "   123  "))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
