@@ -8,6 +8,8 @@ public class CarFactory {
         String carNames = request.carNames();
         String[] carNameArray = carNames.split(Delimiter.SYMBOL);
 
-        return Arrays.stream(carNameArray).map(Car::new).toList();
+        return Arrays.stream(carNameArray)
+                .map(Car::new)
+                .toList();
     }
 }

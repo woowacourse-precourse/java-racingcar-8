@@ -41,6 +41,7 @@ public class Car implements Comparable<Car> {
     @Override
     public String toString() {
         String visualizeStatus = VISUALIZED_DASH.repeat(dashStatus);
+
         return String.format("%s : %s", name, visualizeStatus);
     }
 }

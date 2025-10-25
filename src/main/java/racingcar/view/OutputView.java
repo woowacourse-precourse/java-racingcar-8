@@ -26,16 +26,19 @@ public class OutputView {
     private void resultProcess(Racing racing) {
         List<Car> cars = racing.getCars();
         cars.forEach((this::dashStatus));
+
         System.out.print("\n");
     }
 
     private void dashStatus(Car car) {
         String carToString = car.toString();
+
         System.out.println(carToString);
     }
 
     private void winner(List<String> winnerList) {
         String winner = String.join(", ", winnerList);
+
         System.out.println("최종 우승자 : " + winner);
     }
 }

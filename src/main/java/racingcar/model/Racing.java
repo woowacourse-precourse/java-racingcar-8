@@ -48,6 +48,7 @@ public class Racing {
 
     public Racing selfClone()  {
         List<Car> clonedCars = copyCars();
+
         return new Racing(nowTurn, totalTurn, clonedCars);
     }
 }

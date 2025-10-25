@@ -22,10 +22,13 @@ public class RacingService {
     public static RacingService requestOf(RacingRequest request) {
         Validator.validateRacingRequest(request);
 
-        int totalTurn = Integer.parseInt(request.totalTurn());
+        String totalTurn = request.totalTurn();
+        int totalTurnInt = Integer.parseInt(totalTurn);
+        
         List<Car> cars = CarFactory.create(request);
 
-        Racing racing = new Racing(totalTurn, cars);
+        Racing racing = new Racing(totalTurnInt, cars);
+
         return new RacingService(racing);
     }
 
