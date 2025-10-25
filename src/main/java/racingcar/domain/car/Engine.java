@@ -15,4 +15,8 @@ public class Engine {
         return new Engine(fuelGenerator);
     }
 
+    public void refuel() {
+        fuel = fuelGenerator.generateFuel();
+    }
+
 }
