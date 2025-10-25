@@ -32,8 +32,8 @@ public class Race {
         return rounds.isStarted();
     }
 
-    public boolean isFinished() {
-        return rounds.isFinished();
+    public boolean isNotFinished() {
+        return !rounds.isFinished();
     }
 
     public Round getTotalRound() {
@@ -60,7 +60,7 @@ public class Race {
     }
 
     private void assertFinished() {
-        if (!isFinished()) {
+        if (isNotFinished()) {
             throw new IllegalStateException("종료되지 않은 경기입니다");
         }
     }

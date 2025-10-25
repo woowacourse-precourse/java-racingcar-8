@@ -43,9 +43,10 @@ public class RacingGameService implements RacingGame {
     }
 
     private Race play(Race race, RaceBroadcaster broadcaster) {
-        while (!race.isFinished()) {
+        while (race.isNotFinished()) {
             race.progressRound();
-            broadcaster.relayScores(race.copy());
+            Race copied = race.copy();
+            broadcaster.relayScores(copied);
         }
 
         return race;

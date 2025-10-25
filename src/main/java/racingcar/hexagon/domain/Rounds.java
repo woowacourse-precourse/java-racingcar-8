@@ -7,16 +7,19 @@ import java.util.StringJoiner;
 
 public class Rounds {
     private final Round totalRound;
-    private Round roundCount = Round.ZERO;
+    private Round roundCount;
 
     public static Rounds of(long totalRound) {
         Round total = Round.of(totalRound);
-        return new Rounds(total);
+        Rounds rounds = new Rounds(total, Round.ZERO);
+        rounds.assertNonZeroTotalRound();
+
+        return rounds;
     }
 
-    public Rounds(Round totalRound) {
+    private Rounds(Round totalRound, Round roundCount) {
         this.totalRound = totalRound;
-        assertNonZeroTotalRound();
+        this.roundCount = roundCount;
     }
 
     private void assertNonZeroTotalRound() {
@@ -53,9 +56,7 @@ public class Rounds {
     }
 
     public Rounds copy() {
-        Rounds copied = new Rounds(totalRound);
-        copied.roundCount = roundCount;
-        return copied;
+        return new Rounds(totalRound, roundCount);
     }
 
     @Override

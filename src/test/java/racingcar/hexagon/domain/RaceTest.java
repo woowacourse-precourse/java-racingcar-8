@@ -76,7 +76,7 @@ public class RaceTest {
 
     @Test
     void 경기를_끝까지_진행할_수_있다() {
-        while (!race.isFinished()) {
+        while (race.isNotFinished()) {
             race.progressRound();
         }
 
@@ -104,7 +104,7 @@ public class RaceTest {
 
         Race race = Race.init(rounds, cars);
 
-        while (!race.isFinished()) {
+        while (race.isNotFinished()) {
             race.progressRound();
         }
 
