@@ -1,9 +1,17 @@
 package racingcar.validation;
 
+import java.util.List;
+
 public class InputValidator {
 
     public static void notEmpty(String input, String message) {
         if (input == null || input.isBlank()) {
+            ExceptionThrower.illegalArgument(message);
+        }
+    }
+
+    public static void notEmpty(List<String> input, String message) {
+        if (input == null || input.isEmpty()) {
             ExceptionThrower.illegalArgument(message);
         }
     }
