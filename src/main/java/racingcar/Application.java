@@ -3,6 +3,8 @@ package racingcar;
 import racingcar.domain.Car;
 import racingcar.input.* ;
 import racingcar.service.CarFactory;
+import racingcar.service.RacingGame;
+import racingcar.service.WinnerFinder;
 
 import java.util.List;
 
@@ -37,7 +39,9 @@ public class Application {
             CarFactory carFactory = new CarFactory();
             List<Car> cars = carFactory.createCars(parsedInput.getCarNames());
 
-            // 경주 실행 + 결과 출력
+            // 경주 실행
+            RacingGame racingGame = new RacingGame();
+            racingGame.play(cars, parsedInput.getTryCount());
 
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage());
