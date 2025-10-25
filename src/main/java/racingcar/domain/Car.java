@@ -1,6 +1,6 @@
-package racingcar;
+package racingcar.domain;
 
-import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
+import racingcar.strategy.MoveNumberGenerator;
 
 public class Car {
 

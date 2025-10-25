@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.strategy;
 
 public interface MoveNumberGenerator {
     int generate();
