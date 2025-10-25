@@ -48,4 +48,54 @@ class InputViewTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test
+    @DisplayName("[SUCCESS] 자동차가 이동할 횟수가 정수인 경우, 정수로 변환 후 반환한다.")
+    public void move_num_is_integer() {
+        // given
+        String num = "45";
+
+        // when
+        Integer numberOfMoves = inputView.validateMoveNum(num);
+
+        // then
+        Assertions.assertThat(numberOfMoves).isEqualTo(45);
+    }
+
+
+    @Test
+    @DisplayName("[ERROR] 자동차가 이동할 횟수가 음수인 경우, 예외가 발생한다.")
+    public void move_num_is_nagetive() {
+        // given
+        String num = "-7";
+
+        // when & then
+        Assertions.assertThatThrownBy(() -> inputView.validateMoveNum(num))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+    }
+
+    @Test
+    @DisplayName("[ERROR] 자동차가 이동할 횟수가 정수가 아닌 실수인 경우, 예외가 발생한다.")
+    public void move_num_is_float() {
+        // given
+        String num = "128.23";
+
+        // when & then
+        Assertions.assertThatThrownBy(() -> inputView.validateMoveNum(num))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+    }
+
+
+    @Test
+    @DisplayName("[ERROR] 자동차가 이동할 횟수가 숫자가 아닌 문자인 경우, 예외가 발생한다.")
+    public void move_num_is_character() {
+        // given
+        String num = "%hello&";
+
+        // when & then
+        Assertions.assertThatThrownBy(() -> inputView.validateMoveNum(num))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+    }
 }
