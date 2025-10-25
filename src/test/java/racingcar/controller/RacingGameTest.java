@@ -3,23 +3,52 @@ package racingcar.controller;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import racingcar.domain.Car;
+import racingcar.domain.Engine;
+import racingcar.domain.FixedLengthTrack;
+import racingcar.domain.Track;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class RacingGameTest {
+    private static final Engine ALWAYS_MOVE_ENGINE = () -> true;
+    private static final Engine NEVER_MOVE_ENGINE = () -> false;
+    private static final String VALID_CAR_NAME = "name";
+    private static final Car VALID_CAR = new Car(VALID_CAR_NAME, ALWAYS_MOVE_ENGINE);
+    private static final Track VALID_TRACK = new FixedLengthTrack(1);
+    private static final int VALID_ATTEMPTS = 1;
 
     @Nested
     @DisplayName("잘못된 초기 입력 검증")
     class InitializationValidation {
 
-        @Test
+        @ParameterizedTest
+        @ValueSource(ints = {0, -1, -2})
         @DisplayName("시도 횟수가 1 미만이면 RacingGame 생성 시 예외가 발생한다")
-        void attemptsLessThanOne_throwsException() {
+        void attemptsLessThanOne_throwsException(int invalidAttempts) {
+            // Given: VALID_CAR, VALID_TRACK는 정상 값
 
+            // When / Then
+            assertThatThrownBy(() ->
+                    new RacingGame(List.of(VALID_CAR), VALID_TRACK, invalidAttempts)
+            ).isInstanceOf(IllegalArgumentException.class);
         }
 
         @Test
         @DisplayName("중복된 이름의 참가자가 있으면 RacingGame 생성 시 예외가 발생한다")
         void duplicateNames_throwsException() {
+            // Given
+            Car carWithDuplicateName1 = new Car("woo", NEVER_MOVE_ENGINE);
+            Car carWithDuplicateName2 = new Car("woo", NEVER_MOVE_ENGINE);
 
+            // When / Then
+            assertThatThrownBy(() ->
+                    new RacingGame(List.of(carWithDuplicateName1, carWithDuplicateName2), VALID_TRACK, VALID_ATTEMPTS)
+            ).isInstanceOf(IllegalArgumentException.class);
         }
     }
 
