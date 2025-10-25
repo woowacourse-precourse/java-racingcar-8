@@ -46,7 +46,6 @@ camp.nextstep.edu.missionutils에서 제공하는 Randoms 및 Console API를 사
 # 구현할 기능 목록
 ### 입력 기능
 - [x] 자동차 이름 입력받기 (쉼표로 구분)
-- [x] 자동차 이름 5자 이하 검증
 - [ ] 이동 횟수 입력
 
 ### 출력 기능
