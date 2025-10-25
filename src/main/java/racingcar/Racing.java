@@ -1,3 +1,4 @@
+/*
 package racingcar;
 
 import java.util.List;
@@ -51,7 +52,7 @@ public class Racing {
     // 우승자 결정
     private int findMaxPosition() {
         int maxPosition = 0;
-        
+
         for (int i = 0; i < cars.size(); i++) {
             Car car = cars.get(i);
             if (car.getPosition() > maxPosition) {
@@ -93,4 +94,4 @@ public class Racing {
         String winners = String.join(", ", winnerNames);
         System.out.println("최종 우승자 : " + winners);
     }
-}
+}*/
