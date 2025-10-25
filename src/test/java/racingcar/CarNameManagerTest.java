@@ -40,4 +40,9 @@ public class CarNameManagerTest {
     void 쉼표_사이_공백만_있으면_예외() {
         assertIllegalArgument("pobi,  ,jun", "비어있는 이름이 있습니다.");
     }
+
+    @Test
+    void 중복_이름이_있으면_예외(){
+        assertIllegalArgument("pobi, jun, woni, pobi", "중복된 이름이 있습니다.");
+    }
 }
