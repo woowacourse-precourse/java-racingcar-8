@@ -12,9 +12,10 @@ public class RacingCarGame {
         // 2.1 경주할 자동차 이름 및 시도 횟수 입력
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
+        InputParser inputParser = new InputParser();
         String carInput = inputView.readCarNames();
 
-        String[] carsName = carInput.split(",");
+        String[] carsName = inputParser.parseCarNames(carInput);
         int carsLength = carsName.length;
 
         Car[] cars = new Car[carsLength];
