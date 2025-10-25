@@ -3,7 +3,8 @@ package racingcar.message;
 public enum ExceptionMessage {
     EMPTY_INPUT("입력값이 비어있습니다."),
     INVALID_NAME_LENGTH("길이는 5자 이하여야 합니다."),
-    INVALID_CHARACTER("이름은 영어와 숫자만 포함할 수 있습니다.");
+    INVALID_CHARACTER("이름은 영어와 숫자만 포함할 수 있습니다."),
+    INSUFFICIENT_CAR_COUNT("자동차는 2대 이상이어야 합니다.");
 
     private final String message;
 
