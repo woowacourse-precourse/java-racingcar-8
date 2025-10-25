@@ -20,7 +20,12 @@ public class RacingController {
 
     public void run() {
         String carNames = inputView.carName();
-        int count = Integer.parseInt(inputView.frequency());
+        int count = 0;
+        try {
+            count = Integer.parseInt(inputView.frequency());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자만 입력하세요.");
+        }
         cars = carService.separateCar(carNames);
         for (int i = 0; i < count; i++) {
             winCar(cars);
