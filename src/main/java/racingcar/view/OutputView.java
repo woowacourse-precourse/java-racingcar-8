@@ -18,13 +18,16 @@ public class OutputView {
 
     // 한 라운드의 실행 결과를 출력합니다. 예: pobi : -- woni : ---
     public static void printRoundResult(List<Car> cars) {
-
+        for (Car car : cars) {
+            String positionString = buildPositionString(car.getPosition());
+            System.out.println(car.getName() + NAME_POSITION_SEPARATOR + positionString);
+        }
+        System.out.println();
     }
 
     // 현재 위치만큼 "-" 문자열을 생성합니다.
     private static String buildPositionString(int position) {
-        // 1. POSITION_MARKER.repeat(position) 사용
-        return ""; // 임시 반환
+        return POSITION_MARKER.repeat(position);
     }
 
 

@@ -1,8 +1,14 @@
 package racingcar.domain;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import racingcar.view.InputView;
 
 public class Cars {
+
+    private static final String DUPLICATE_CAR_NAME_MESSAGE = "자동차 이름은 중복될 수 없습니다.";
 
     private final List<Car> cars;
 
@@ -14,28 +20,32 @@ public class Cars {
 
     // 입력받은 문자열을 쉼표 기준으로 분리합니다.
     private List<String> splitCarNames(String carNamesInput) {
-        // 1. carNamesInput.split(InputView.CAR_NAME_DELIMITER) 사용
-        // 2. Arrays.stream() 과 .map(String::trim) .toList() 로 변환
-        return List.of(); // 임시 반환
+        return Arrays.stream(carNamesInput.split(InputView.CAR_NAME_DELIMITER))
+                .map(String::trim)
+                .toList();
     }
 
     //분리된 자동차 이름 목록의 유효성을 검사합니다. (중복, 빈 이름 등)
     private void validateCarNames(List<String> carNames) {
-        // 1. 이름이 비어있는지 (e.g. "pobi,,woni")
-        // 2. 이름이 중복되는지 (Set 활용)
-        // 3. 유효하지 않으면 IllegalArgumentException 발생
+        Set<String> uniqueNames = new HashSet<>(carNames);
+
+        if (uniqueNames.size() != carNames.size()) {
+            throw new IllegalArgumentException(DUPLICATE_CAR_NAME_MESSAGE);
+        }
     }
 
     // 이름 목록으로 Car 객체 리스트를 생성합니다.
     private List<Car> createCarsFromNames(List<String> carNames) {
-        // 1. carNames.stream().map(Car::new).toList() 사용
-        // 2. (Car 생성자에서 이름 길이 5자 초과 검증이 자동으로 일어남)
-        return List.of(); // 임시 반환
+        return carNames.stream()
+                .map(Car::new)
+                .toList();
     }
 
     // 모든 자동차를 이동시킵니다.
     public void moveAll() {
-        // this.cars.forEach(Car::move) 사용
+        for (Car car : this.cars) {
+            car.move();
+        }
     }
 
     // 우승자 이름 목록을 반환합니다.

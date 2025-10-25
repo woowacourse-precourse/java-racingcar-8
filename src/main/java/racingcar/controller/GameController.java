@@ -39,6 +39,10 @@ public class GameController {
 
     // 주어진 횟수만큼 경주 라운드를 진행합니다.
     private void playRounds(int tryCount, Cars cars) {
+        for (int i = 0; i < tryCount; i++) {
+            cars.moveAll();
+            OutputView.printRoundResult(cars.getCars());
+        }
     }
 
     // 최종 우승자를 찾아 출력합니다.
