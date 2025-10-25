@@ -49,14 +49,21 @@ public class Race {
     }
 
     private static void assertReady(Rounds rounds, Cars cars) {
+        assertNotStarted(rounds);
+        cars.forEach(Race::assertNotMoved);
+    }
+
+    private static void assertNotStarted(Rounds rounds) {
         if (rounds.isStarted()) {
-            throw new IllegalArgumentException("이미 시작된 라운드 입니다");
+            throw new IllegalArgumentException("이미 시작된 라운드 입니다" + rounds);
         }
-        for (Car car : cars) {
-            if (car.isMoved()) {
-                throw new IllegalArgumentException("이미 움직한 차량입니다 :" + car);
-            }
+    }
+
+    private static void assertNotMoved(Car car) {
+        if (car.isMoved()) {
+            throw new IllegalArgumentException("이미 움직한 차량입니다 :" + car);
         }
+
     }
 
     private void assertFinished() {

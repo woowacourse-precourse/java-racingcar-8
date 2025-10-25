@@ -75,7 +75,7 @@ public class Car implements Vehicle, Comparable<Car> {
 
     @Override
     public String toString() {
-        return new StringJoiner(", ", getClass().getSimpleName() + "[", "]")
+        return new StringJoiner(", ", Car.class.getSimpleName() + "[", "]")
                 .add("name=" + name)
                 .add("distance=" + distance)
                 .toString();
