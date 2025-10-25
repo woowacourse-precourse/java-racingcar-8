@@ -5,6 +5,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 import racingcar.constant.Constants;
 import racingcar.validator.CarValidators;
 
@@ -25,10 +26,12 @@ public class Cars {
     }
 
     public List<Car> getWinners() {
-        cars.sort(Comparator.comparing(Car::getScore).reversed());
-        int winnerScore = cars.getFirst().getScore();
+        List<Car> sorted = new ArrayList<>(cars);
+        sorted.sort(Comparator.comparing(Car::getScore).reversed());
 
-        return cars.stream().filter(car -> car.getScore() == winnerScore).toList();
+        int winnerScore = sorted.getFirst().getScore();
+
+        return sorted.stream().filter(car -> car.getScore() == winnerScore).toList();
     }
 
     public void gamePlay(int plays) {

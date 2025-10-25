@@ -37,8 +37,8 @@ class CarValidatorsTest {
 
     @Test
     void checkNameCount() {
-        List<Car> carNames1 = List.of(new Car.Builder().name("후후").build(), new Car.Builder().name("히히").build());
-        List<Car> carNames2 = IntStream.range(0, 101).mapToObj(i -> new Car.Builder().name("차" + i).build()).toList();
+        List<String> carNames1 = List.of("후후", "히히");
+        List<String> carNames2 = IntStream.range(0, 101).mapToObj(i -> "차" + i).toList();
         assertThat(CarValidators.checkCarCount(carNames1)).isTrue();
         assertThatThrownBy(() -> CarValidators.checkCarCount(carNames2)).isInstanceOf(IllegalArgumentException.class);
     }

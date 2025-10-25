@@ -33,10 +33,9 @@ public class CarValidators {
         return true;
     }
 
-    public static boolean checkDuplication(List<String> carNames) {
+    public static void checkDuplication(List<String> carNames) {
         if (carNames.size() != carNames.stream().distinct().count()) {
             throw new IllegalArgumentException();
         }
-        return true;
     }
 }
