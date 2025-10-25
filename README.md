@@ -72,8 +72,8 @@
 - [ ]  ConsoleView
     - [ ]  printAndGetInput
     - [ ]  close
-    - [ ]  input
-        - [ ]  read text
+    - [X]  input
+        - [X]  read text
     - [ ]  output
         - [ ]  print text
         - [ ]  print step result
