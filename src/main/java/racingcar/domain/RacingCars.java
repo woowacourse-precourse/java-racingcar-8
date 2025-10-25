@@ -5,7 +5,9 @@ import racingcar.domain.number.NumberGenerator;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class RacingCars {
 
@@ -16,8 +18,6 @@ public class RacingCars {
         this.racingCars = carNames.stream()
                 .map(RacingCar::new)
                 .toList();
-
-        //this.numberGenerator = numberGenerator;
     }
 
     private void validateDuplicates(List<String> carNames) {
@@ -30,6 +30,18 @@ public class RacingCars {
     public void moveAll(NumberGenerator numberGenerator) {
         racingCars.stream()
                 .forEach(racingCar -> racingCar.move(numberGenerator.generateNumber()));
+    }
+
+    public List<String> findWinnersNames() {
+        Position winnerPosition = racingCars.stream()
+                .max(RacingCar::compareTo)
+                .map(RacingCar::getPosition)
+                .orElse(new Position(0));
+
+        return racingCars.stream()
+                .filter(car -> car.isSamePosition(winnerPosition))
+                .map(RacingCar::getName)
+                .toList();
     }
 
     public List<CarStatusDto> getAllCarStatusDto() {

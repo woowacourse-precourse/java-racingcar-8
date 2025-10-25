@@ -22,6 +22,18 @@ public class RacingCar implements Comparable<RacingCar> {
         return new CarStatusDto(this.carName.carName(), this.position.position());
     }
 
+    String getName() {
+        return this.carName.carName();
+    }
+
+    Position getPosition() {
+        return this.position;
+    }
+
+    boolean isSamePosition(Position winnerPosition) {
+        return this.position.equals(winnerPosition);
+    }
+
     private boolean isMoveable(int value) {
         return value >= 4;
     }
