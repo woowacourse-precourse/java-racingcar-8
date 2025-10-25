@@ -28,14 +28,14 @@ class CarTest {
     @EmptySource
     @ValueSource(strings = {" ", "   "})
     @DisplayName("자동차 이름이 null이거나 비어있으면 예외가 발생한다")
-    void invalidNames_throwException(String invalidName) {
-        assertThatThrownBy(() -> new Car(invalidName, () -> true))
+    void carNameNullOrBlank_throwsException(String invalidName) {
+        assertThatThrownBy(() -> new Car(invalidName, alwaysMoveStrategy))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("자동차 이름이 MAX_NAME_LENGTH를 초과하면 예외가 발생한다")
-    void validateNameLength() {
+    void carNameExceedsMaxLength_throwsException() {
         String longName = "x".repeat(MAX_NAME_LENGTH + 1);
 
         assertThatThrownBy(() -> new Car(longName, alwaysMoveStrategy))
@@ -43,15 +43,15 @@ class CarTest {
     }
 
     @Test
-    @DisplayName("자동차 이름이 정상적이면 생성된다")
-    void createValidCar() {
+    @DisplayName("정상적인 자동차 이름이면 생성된다")
+    void validCarName_createsCar() {
         assertThatCode(() -> new Car(CAR_NAME_1, alwaysMoveStrategy))
                 .doesNotThrowAnyException();
     }
 
     @Test
-    @DisplayName("이동 조건이 true면 distance가 1 증가한다")
-    void moveWhenCanMove() {
+    @DisplayName("이동 조건이 true이면 distance가 증가한다")
+    void moveConditionTrue_increasesDistance() {
         Car car = new Car(CAR_NAME_1, alwaysMoveStrategy);
 
         car.move();
@@ -60,8 +60,8 @@ class CarTest {
     }
 
     @Test
-    @DisplayName("이동 조건이 false면 distance가 증가하지 않는다")
-    void notMoveWhenCannotMove() {
+    @DisplayName("이동 조건이 false이면 distance가 증가하지 않는다")
+    void moveConditionFalse_distanceUnchanged() {
         Car car = new Car(CAR_NAME_1, neverMoveStrategy);
 
         car.move();
@@ -70,20 +70,20 @@ class CarTest {
     }
 
     @Test
-    @DisplayName("더 멀리 간 자동차를 반환한다")
-    void fartherCar() {
+    @DisplayName("fartherCar()는 더 멀리 간 자동차를 반환한다")
+    void fartherCar_returnsCarWithGreaterDistance() {
         Car car1 = new Car(CAR_NAME_1, alwaysMoveStrategy);
         Car car2 = new Car(CAR_NAME_2, neverMoveStrategy);
 
-        car1.move(); // car1만 이동
+        car1.move();
 
         Car farther = car1.fartherCar(car2);
         assertThat(farther.getName()).isEqualTo(CAR_NAME_1);
     }
 
     @Test
-    @DisplayName("두 자동차가 같은 위치면 isSamePositionAs()가 true를 반환한다")
-    void samePosition() {
+    @DisplayName("두 자동차가 같은 위치이면 isSamePositionAs()가 true를 반환한다")
+    void samePositionAs_returnsTrueForSameDistance() {
         Car car1 = new Car(CAR_NAME_1, alwaysMoveStrategy);
         Car car2 = new Car(CAR_NAME_2, alwaysMoveStrategy);
 
@@ -95,7 +95,7 @@ class CarTest {
 
     @Test
     @DisplayName("toString()은 자동차 이름과 이동거리(-)를 출력한다")
-    void toStringFormat() {
+    void toString_returnsNameAndDistance() {
         Car car = new Car(CAR_NAME_1, alwaysMoveStrategy);
         int moves = 2;
 
