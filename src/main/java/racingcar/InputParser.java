@@ -12,4 +12,10 @@ public class InputParser {
                 .toList();
         return carNames;
     }
+
+    public List<Car> saveCars(List<String> carNames) {
+        return carNames.stream()
+                .map(Car::new)
+                .toList();
+    }
 }
