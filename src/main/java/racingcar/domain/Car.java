@@ -17,7 +17,7 @@ public class Car {
         }
     }
 
-    private void validateFormat(String inputText) {
+    private void validateFormat(String name) {
         if (name.isBlank()) {
             throw new IllegalArgumentException();
         }
