@@ -11,10 +11,6 @@ public class OutputView {
 
     public OutputView() {}
 
-    public void resultHeader() {
-        System.out.println("\n실행 결과");
-    }
-
     public void result(RacingResponse response) {
         resultHeader();
 
@@ -25,6 +21,10 @@ public class OutputView {
         winner(winner);
 
         Console.close();
+    }
+
+    public void resultHeader() {
+        System.out.println("\n실행 결과");
     }
 
     public void resultProcess(List<Car> cars) {
