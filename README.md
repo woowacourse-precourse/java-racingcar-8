@@ -53,6 +53,7 @@
 ## 경주 참여자 관리자 (Racers)
 
 1. 경주 참여자 관리 (List< Car >)
+2. 참여자들에게 이동 시도 신호 알리기 (signalToMove())
 
 ## 우승자 관리자 (Winners)
 
