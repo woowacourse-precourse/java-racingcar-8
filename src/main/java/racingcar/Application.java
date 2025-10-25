@@ -1,7 +1,11 @@
 package racingcar;
 
+import racingcar.controller.RacingcarContoller;
+
 public class Application {
+
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        RacingcarContoller racingcarContoller = new RacingcarContoller();
+        racingcarContoller.RacingcarRun();
     }
 }
