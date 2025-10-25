@@ -9,9 +9,9 @@ import racingcar.model.RacingResponse;
 public class OutputView {
     private static final String VISUALIZED_DASH = "-";
 
-    public OutputView() {}
+    private OutputView() {}
 
-    public void result(RacingResponse response) {
+    public static void result(RacingResponse response) {
         resultHeader();
 
         List<Racing> racings = response.racingContainer();
@@ -23,16 +23,16 @@ public class OutputView {
         Console.close();
     }
 
-    public void resultHeader() {
+    public static void resultHeader() {
         System.out.println("\n실행 결과");
     }
 
-    public void resultProcess(List<Car> cars) {
-        cars.forEach((this::dashStatus));
+    public static void resultProcess(List<Car> cars) {
+        cars.forEach((OutputView::dashStatus));
         System.out.println();
     }
 
-    public void dashStatus(Car car) {
+    public static void dashStatus(Car car) {
         String name = car.getName();
         int dashStatus = car.getDashStatus();
 
@@ -42,7 +42,7 @@ public class OutputView {
         System.out.println(str);
     }
 
-    public void winner(List<String> winnerList) {
+    public static void winner(List<String> winnerList) {
         String winner = String.join(", ", winnerList);
         System.out.println("최종 우승자 : " + winner);
     }

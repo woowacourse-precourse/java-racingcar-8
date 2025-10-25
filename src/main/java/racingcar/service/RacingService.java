@@ -8,6 +8,7 @@ import racingcar.model.Car;
 import racingcar.model.CarFactory;
 import racingcar.model.Racing;
 import racingcar.model.RacingRequest;
+import racingcar.model.Validator;
 
 public class RacingService {
     private final Racing racing;
@@ -19,6 +20,8 @@ public class RacingService {
     }
 
     public static RacingService requestOf(RacingRequest request) {
+        Validator.validateRacingRequest(request);
+
         int totalTurn = Integer.parseInt(request.totalTurn());
         List<Car> cars = CarFactory.create(request);
 
