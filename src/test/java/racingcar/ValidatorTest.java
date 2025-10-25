@@ -56,4 +56,37 @@ public class ValidatorTest {
                 () -> testValidator.validateName(name)
         );
     }
+
+    @DisplayName("양의 정수가 아닌 라운드 횟수 입력은 오류를 발생한다.")
+    @Test
+    void 라운드횟수_음수입력() {
+        String roundNumber = "-1";
+
+        assertThatThrownBy(() -> testValidator.validateRoundNumber(roundNumber))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 라운드횟수_문자입력() {
+        String roundNumber = "둘";
+
+        assertThatThrownBy(() -> testValidator.validateRoundNumber(roundNumber))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 라운드횟수_공백입력() {
+        String roundNumber = "";
+
+        assertThatThrownBy(() -> testValidator.validateRoundNumber(roundNumber))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 라운드횟수_스페이스_입력() {
+        String roundNumber = " ";
+
+        assertThatThrownBy(() -> testValidator.validateRoundNumber(roundNumber))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
