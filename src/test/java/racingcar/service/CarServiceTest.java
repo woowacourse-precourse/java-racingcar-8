@@ -3,7 +3,7 @@ package racingcar.service;
 import org.junit.jupiter.api.BeforeEach;
 import racingcar.repository.CarRepository;
 import racingcar.util.Validator;
-import racingcar.view.PrintUtil;
+import racingcar.util.PrintUtil;
 
 class CarServiceTest {
 

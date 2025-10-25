@@ -3,7 +3,7 @@ package racingcar.controller;
 import camp.nextstep.edu.missionutils.Console;
 import racingcar.Messages;
 import racingcar.service.CarService;
-import racingcar.view.PrintUtil;
+import racingcar.util.PrintUtil;
 
 public class CarController {
 

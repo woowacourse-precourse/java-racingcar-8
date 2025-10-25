@@ -6,7 +6,7 @@ import racingcar.entity.Car;
 import racingcar.repository.CarRepository;
 import racingcar.util.InputParser;
 import racingcar.util.Validator;
-import racingcar.view.PrintUtil;
+import racingcar.util.PrintUtil;
 
 import java.util.Arrays;
 import java.util.List;
@@ -14,29 +14,28 @@ import java.util.List;
 public class CarService {
 
     private final CarRepository carRepository;
-    private final Validator validator;
-    private final PrintUtil printProxy;
 
 
-    public CarService(CarRepository carRepository, Validator validator, PrintUtil printProxy) {
+    public CarService(CarRepository carRepository) {
         this.carRepository = carRepository;
-        this.validator = validator;
-        this.printProxy = printProxy;
     }
 
-
     public void initCars(String input, int attemptCount) {
+        String[] carNames = validateInput(input);
 
+        List<Car> cars = CarFactory.makeCars(carNames);
+        carRepository.saveAll(cars);
+        PrintUtil.printResultTitle();// "실행 결과" 출력
+
+        startRace(attemptCount); // 자동차 경주 시작
+    }
+
+    private static String[] validateInput(String input) {
         Validator.validateInputPattern(input);// 입력패턴검증
         String[] carNames = parseToCarNames(input);
         Arrays.stream(carNames)// , 으로 파싱
                         .forEach(carName -> Validator.validateInputLength(carName));// 길이 검증
-
-        List<Car> cars = CarFactory.makeCars(carNames);
-
-        carRepository.saveAll(cars);
-        PrintUtil.printResultTitle();// "실행 결과" 출력
-        startRace(attemptCount);
+        return carNames;
     }
 
     private void startRace(int attemptCount) {
@@ -55,8 +54,8 @@ public class CarService {
             if (random >= 4) {
                 car.move(); // 4이상인 경우 전진
             }
-            PrintUtil.printCarDistance(car.getName(), car.getDistance());
-            carRepository.save(name, car);
+            PrintUtil.makeCarDistance(car.getName(), car.getDistance());// 자동차이름 , 거리 출력
+            carRepository.save(name, car);// 변경된 거리 다시 저장
         }
     }
 
