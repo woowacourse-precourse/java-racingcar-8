@@ -27,4 +27,12 @@ public class Car {
         }
         System.out.println();
     }
+
+    public int compareNow(Integer maxMove) {
+        return now.compareTo(maxMove);
+    }
+
+    public String getName() {
+        return name;
+    }
 }

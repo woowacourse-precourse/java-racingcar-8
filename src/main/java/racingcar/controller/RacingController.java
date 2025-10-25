@@ -25,5 +25,6 @@ public class RacingController {
             cars.roundProcess();
             outputView.showCurrent(cars);
         }
+        cars.judgeWinner();
     }
 }
