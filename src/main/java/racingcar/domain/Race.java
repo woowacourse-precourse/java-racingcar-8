@@ -7,12 +7,13 @@ public class Race {
 
     private final Cars participants;
     private final int maxRound;
-    private final StringBuilder recorder = new StringBuilder();
+    private final RaceRecorder raceRecorder;
 
     public Race(Cars participants, int maxRound) {
         validateRound(maxRound);
         this.participants = participants;
         this.maxRound = maxRound;
+        this.raceRecorder = new RaceRecorder();
     }
 
     private void validateRound(int round) {
@@ -29,10 +30,10 @@ public class Race {
     }
 
     private void recordResult(Cars participants) {
-        recorder.append(participants.toString());
+        raceRecorder.record(participants.toString());
     }
 
-    public StringBuilder getResult() {
-        return this.recorder;
+    public RaceRecorder getRecorder() {
+        return this.raceRecorder;
     }
 }

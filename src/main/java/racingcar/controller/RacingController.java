@@ -5,6 +5,7 @@ import racingcar.domain.Car;
 import racingcar.domain.CarNameDelimiter;
 import racingcar.domain.Cars;
 import racingcar.domain.Race;
+import racingcar.domain.RaceRecorder;
 import racingcar.domain.strategy.RandomMoveStrategy;
 import racingcar.view.input.ConsoleInputView;
 import racingcar.view.output.ConsoleOutputView;
@@ -35,15 +36,15 @@ public class RacingController {
         Race race = new Race(participants, maxRound);
         race.start();
 
-        StringBuilder result = race.getResult();
-        printResult(result);
+        RaceRecorder recorder = race.getRecorder();
+        printResult(recorder);
 
         Cars winner = determineWinner(participants);
 
         printWinner(winner);
     }
 
-    private void printResult(StringBuilder result) {
+    private void printResult(RaceRecorder result) {
         outputView.printRoundResult(result);
     }
 

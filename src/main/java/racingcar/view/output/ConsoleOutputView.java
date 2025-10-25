@@ -2,6 +2,7 @@ package racingcar.view.output;
 
 import racingcar.domain.CarNameDelimiter;
 import racingcar.domain.Cars;
+import racingcar.domain.RaceRecorder;
 
 public class ConsoleOutputView {
 
@@ -13,12 +14,10 @@ public class ConsoleOutputView {
         System.out.println("시도할 횟수는 몇 회인가요?");
     }
 
-    public void printExecutionResult() {
-        System.out.println("실행 결과");
-    }
 
-    public void printRoundResult(StringBuilder result) {
-        System.out.println(result);
+    public void printRoundResult(RaceRecorder raceRecorder) {
+        System.out.println("\n실행 결과");
+        System.out.println(raceRecorder.print());
     }
 
     public void printWinner(Cars winner) {
