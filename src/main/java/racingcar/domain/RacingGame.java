@@ -2,6 +2,8 @@ package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
+import static racingcar.exception.ErrorCode.INVALID_RANDOM_RANGE;
+
 public class RacingGame {
 
     public static final int RANDOM_RANGE_START = 0;
@@ -20,8 +22,15 @@ public class RacingGame {
 
     private void decideCarMoveOrNot(Car car) {
         int randomValue = Randoms.pickNumberInRange(RANDOM_RANGE_START, RANDOM_RANGE_END);
+        validateRandomValueRange(randomValue);
         if (randomValue >= MOVE_FORWARD_CONDITION) {
             car.moveForward();
+        }
+    }
+
+    private void validateRandomValueRange(int randomValue) {
+        if (randomValue < RANDOM_RANGE_START || randomValue > RANDOM_RANGE_END) {
+            throw new IllegalArgumentException(INVALID_RANDOM_RANGE.getMessage());
         }
     }
 
