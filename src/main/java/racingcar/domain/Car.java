@@ -10,12 +10,7 @@ public class Car {
         this.position = 0;
     }
 
-    private Car(String name, int position) {
-        this.name = name;
-        this.position = position;
-    }
-
-    public void moveIfAllowed(boolean canMove) {
+    public void move(boolean canMove) {
         if (canMove) {
             position += 1;
         }
@@ -29,7 +24,7 @@ public class Car {
         return position;
     }
 
-    public Car copySnapshot() {
-        return new Car(this.name, this.position);
+    public CarSnapshot toSnapshot() {
+        return new CarSnapshot(this.name, this.position);
     }
 }

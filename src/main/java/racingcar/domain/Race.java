@@ -3,6 +3,7 @@ package racingcar.domain;
 import racingcar.domain.generator.NumberGenerator;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Race {
@@ -12,7 +13,7 @@ public class Race {
     private final NumberGenerator numberGenerator;
     private final MoveRule moveRule;
 
-    private final List<List<Car>> roundSnapshots = new ArrayList<>();
+    private final List<RoundSnapshot> roundSnapshots = new ArrayList<>();
 
     public Race(
             Cars cars,
@@ -34,22 +35,26 @@ public class Race {
     }
 
     private void playSingleRound() {
-        List<Boolean> moveFlags = new ArrayList<>(cars.size());
+        List<Boolean> moveFlags = decideMovementsForAllCars();
+        cars.advanceAll(moveFlags);
+    }
 
+    private List<Boolean> decideMovementsForAllCars() {
+        List<Boolean> moveFlags = new ArrayList<>(cars.size());
         for (Car car : cars.getCarsView()) {
             int number = numberGenerator.next();
             boolean canMove = moveRule.canMove(number);
             moveFlags.add(canMove);
         }
-
-        cars.advanceAll(moveFlags);
+        return moveFlags;
     }
 
     private void takeSnapshot() {
-        roundSnapshots.add(cars.snapshot());
+        List<CarSnapshot> carSnapshots = cars.snapshot();
+        roundSnapshots.add(new RoundSnapshot(carSnapshots));
     }
 
-    public List<List<Car>> getRoundSnapshots() {
-        return roundSnapshots;
+    public List<RoundSnapshot> getRoundSnapshots() {
+        return Collections.unmodifiableList(roundSnapshots);
     }
 }

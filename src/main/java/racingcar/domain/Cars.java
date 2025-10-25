@@ -16,14 +16,14 @@ public class Cars {
         for (int i = 0; i < cars.size(); i++) {
             Car car = cars.get(i);
             boolean canMove = moveFlags.get(i);
-            car.moveIfAllowed(canMove);
+            car.move(canMove);
         }
     }
 
-    public List<Car> snapshot() {
-        List<Car> snapshotList = new ArrayList<>(cars.size());
+    public List<CarSnapshot> snapshot() {
+        List<CarSnapshot> snapshotList = new ArrayList<>(cars.size());
         for (Car car : cars) {
-            snapshotList.add(car.copySnapshot());
+            snapshotList.add(car.toSnapshot());
         }
         return snapshotList;
     }
