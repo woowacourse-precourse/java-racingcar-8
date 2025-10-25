@@ -60,11 +60,21 @@ public class RacingGame {
     }
 
     private void validateNoDuplicateNames(List<Car> participants) {
-        // TODO 현재 자동차 이름 중복 검증
+        int totalCount = participants.size();
+        long uniqueNameCount = participants.stream()
+                .map(Car::getName)
+                .distinct()
+                .count();
+
+        if (totalCount > uniqueNameCount) {
+            throw new IllegalArgumentException("중복된 자동차 이름이 존재합니다. 각 자동차 이름은 고유해야 합니다.");
+        }
     }
 
     private void validateAttemptsIsPositive(int providedAttempts) {
-        // TODO 시도 횟수 1 이상 검증
+        if (providedAttempts <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 0 이상 정수어야 합니다.");
+        }
     }
 
     // Inner types
