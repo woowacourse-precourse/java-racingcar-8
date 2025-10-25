@@ -33,7 +33,7 @@
 ---
 
 ### 검증 (조건)
-- [ ] 무작위 값이 4 이상일 경우 -> booelan 함수
+- [ ] 무작위 값이 4 이상일 경우 -> boolean 함수
 - [ ] 자동차들의 합계 비교 -> 가장 큰 값 (여러 대일 수 있다.)
 
 ---
@@ -48,7 +48,7 @@
 ### 예외 처리
 - [x] 입력 값이 비어있으면(`null or blank()`) -> X `IllegalArgumentException` 
 - [x] 예외 메시지는 `enum`을 통해 관리, 예외 클래스를 역할에 따라 분리하기
-- [ ] 파싱된 자동차 이름이 5자 이하이고, 영어로만 구성되어 있는지 -> X `IllegalArgumentException`
+- [x] 파싱된 자동차 이름이 5자 이하이고, `(영어, 숫자)`로만 구성되어 있는지 -> X `IllegalArgumentException`
 - [ ] 이동 횟수 입력 값이 숫자인지, 숫자라면 0이 아니고 최댓값을 넘지 않는지 -> X `IllegalArgumentException`
 
 ---
