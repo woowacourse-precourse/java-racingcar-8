@@ -1,5 +1,7 @@
 package racingcar.domain.car;
 
+import java.util.Objects;
+
 public class Position {
 
     public static final int START_POSITION = 0;
@@ -31,6 +33,18 @@ public class Position {
     @Override
     public String toString() {
         return DISPLAY_POSITION.repeat(value);
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if(this == other) return true;
+        if(other == null || getClass() != other.getClass()) return false;
+        return value == ((Position) other).value;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(value);
     }
 
 }
