@@ -14,6 +14,14 @@ public class Car {
         this.forwardCount = 0;
     }
 
+    /**
+     * Car 클래스의 필드를 직접 제어하기 위한 테스트용 생성자
+     */
+    public Car(String name, Integer forwardCount) {
+        this.name = name;
+        this.forwardCount = forwardCount;
+    }
+
     public String getName() {
         return name;
     }

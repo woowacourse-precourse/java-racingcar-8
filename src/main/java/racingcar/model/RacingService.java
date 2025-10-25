@@ -19,6 +19,13 @@ public class RacingService {
         return carList;
     }
 
+    /**
+     * Car 클래스의 필드를 직접 제어하기 위한 테스트용 메소드
+     */
+    public void setCarList(List<Car> carList) {
+        this.carList = carList;
+    }
+
     public void race() {
         carList.forEach(Car::forward);
     }
