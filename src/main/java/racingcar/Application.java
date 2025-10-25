@@ -40,7 +40,7 @@ public class Application {
                 System.out.print(", ");
             }
             
-            System.out.print(cars[winners.get(i)]);
+            System.out.print(cars[winners.get(i)].name);
         }
         System.out.println();
     }
