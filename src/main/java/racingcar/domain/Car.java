@@ -43,6 +43,11 @@ public class Car {
         }
     }
 
+    // 우승자 비교를 위해 현재 위치가 동일한지 확인하는 메서드
+    public boolean isAtSamePosition(int position) {
+        return this.position == position;
+    }
+
     // --- Getter 메서드 ---
 
     public String getName() {

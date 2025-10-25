@@ -56,15 +56,19 @@ public class Cars {
 
     //현재 자동차들 중 가장 높은 위치 값을 찾습니다.
     private int findMaxPosition() {
-        // this.cars.stream().mapToInt(Car::getPosition).max().orElse(0) 사용
-        return 0; // 임시 반환
+        return this.cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0); // 차가 없는 경우는 없지만, orElse(0)으로 기본값 처리
     }
 
 
     // 최대 위치에 도달한 자동차들의 이름 목록을 반환합니다.
     private List<String> findWinnersAt(int maxPosition) {
-
-        return List.of(); // 임시 반환
+        return this.cars.stream()
+                .filter(car -> car.isAtSamePosition(maxPosition))
+                .map(Car::getName)
+                .toList();
     }
 
     // --- Getter 메서드 ---
