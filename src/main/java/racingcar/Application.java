@@ -16,6 +16,8 @@ public class Application {
         List<String> carNames = parseCarNames(inputNames);
         int tryCount = parseTryCount(inputTry);
 
+        List<Car> ars = createCars(carNames);
+
         // TODO: 레이스 실행, 결과 출력
     }
 
@@ -44,6 +46,23 @@ public class Application {
             return n;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+    }
+
+    private static List<Car> createCars(List<String> names) {
+        List<Car> cars = new ArrayList<>();
+        for (String n : names) {
+            cars.add(new Car(n));
+        }
+        return cars;
+    }
+
+    private static void raceOnce(List<Car> cars) {
+        for(Car c : cars) {
+            int r = Randoms.pickNumberInRange(0,9);
+            if (r >= 4){
+                c.move();
+            }
         }
     }
 
