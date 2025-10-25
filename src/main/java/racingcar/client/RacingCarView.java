@@ -27,6 +27,7 @@ public class RacingCarView {
 
     public void renderRacingResult(RaceResult result){
         ioHandler.renderRoundHistory(result.roundHistory());
+        ioHandler.renderWinners(result.winners());
     }
 
 }

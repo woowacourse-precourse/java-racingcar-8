@@ -7,6 +7,7 @@ import camp.nextstep.edu.missionutils.Console;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import racingcar.dto.RacingCars;
 import racingcar.entity.RacingCar;
 import racingcar.service.dto.RoundHistory;
@@ -46,7 +47,7 @@ public class IOConsoleHandler implements IOHandler {
                 .append(processAndRenderOneRound(currentRound, moveCountByRacingCar, roundHistoryByRacingCar))
                 .append(LINE_BREAK);
         }
-        System.out.println(raceHistoryStringBuilder);
+        System.out.print(raceHistoryStringBuilder);
     }
 
     private String processAndRenderOneRound(
@@ -106,4 +107,11 @@ public class IOConsoleHandler implements IOHandler {
         return sb.toString();
     }
 
+    @Override
+    public void renderWinners(RacingCars winners) {
+        String winnerNames = winners.value().stream()
+            .map(RacingCar::getName)
+            .collect(Collectors.joining(", "));
+        System.out.println("최종 우승자: " + winnerNames);
+    }
 }
