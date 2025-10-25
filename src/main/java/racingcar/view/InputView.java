@@ -17,4 +17,13 @@ public class InputView {
         return Arrays.asList(splitNames);
     }
 
+    public int readTryCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = Console.readLine();
+        return parseTryCount(input);
+    }
+
+    public int parseTryCount(String input) {
+        return Integer.parseInt(input);
+    }
 }

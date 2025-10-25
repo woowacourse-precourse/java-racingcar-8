@@ -23,7 +23,7 @@ public class Application {
         Cars cars = new Cars(carList);
 
 
-        int rounds = 10;
+        int rounds = inputView.readTryCount();
 
         for (int i = 0; i < rounds; i++) {
             cars.raceOnce();
