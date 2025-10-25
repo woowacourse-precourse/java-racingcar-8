@@ -1,8 +1,6 @@
 package racingcar.model;
 
 public class Validator {
-    public final static int TOTAL_TURN_MINIMUM = 0;
-
     public static void validateRacingRequest(RacingRequest request) {
         String carNames = request.carNames();
         String totalTurn = request.totalTurn();
@@ -34,7 +32,7 @@ public class Validator {
             throw new IllegalArgumentException(ExceptionMessage.NOT_NUMBER_TOTAL_TURN.getMessage());
         }
 
-        if (parseTotalTurn < TOTAL_TURN_MINIMUM) {
+        if (parseTotalTurn < Racing.TOTAL_TURN_MINIMUM) {
             throw new IllegalArgumentException(ExceptionMessage.INVALID_TOTAL_TURN.getMessage());
         }
     }
