@@ -20,6 +20,32 @@ public class Application {
         System.out.println(name[index] + " : " + "-".repeat(runNum[index]));
     }
 
+    static int findMax(int[] runNum){
+        int max = 0;
+        for (int s : runNum){
+            if (s >= max){
+                max = s;
+            }
+        }
+        return max;
+    }
+
+    static void printWinner(String[] name, int[] runNum, int max){
+        int i = 0;
+        outer:
+        for (; i < name.length; i++){
+            if (runNum[i] == max){
+                System.out.print("최종 우승자 : " + name[i++]);
+                break outer;
+            }
+        }
+        for(; i < name.length; i++){
+            if (runNum[i]== max){
+                System.out.print(", " + name[i]);
+            }
+        }
+    }
+
     public static void main(String[] args) {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String temp = Console.readLine();
@@ -59,5 +85,7 @@ public class Application {
             System.out.println();
         }
 
+        int max = findMax(runNum);
+        printWinner(name, runNum, max);
     }
 }
