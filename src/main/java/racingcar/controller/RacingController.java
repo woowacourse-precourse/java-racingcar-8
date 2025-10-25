@@ -16,6 +16,7 @@ public class RacingController {
         List<Car> cars = inputView.inputCarNames().stream()
                 .map(Car::new)
                 .toList();
+        int tryCount = inputView.inputTryCount();
     }
 
 
