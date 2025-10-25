@@ -1,14 +1,17 @@
 package racingcar.service;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import racingcar.dto.RacingCars;
 import racingcar.entity.RacingCar;
 import racingcar.service.dto.RaceResult;
+import racingcar.service.dto.RoundHistory;
 
 public class RacingService {
 
@@ -26,8 +29,20 @@ public class RacingService {
         for(int i = 0; i < tryCount; i++){
             runOneRound(currentCars, roundHistory);
         }
+        List<RacingCar> winners = findWinners(currentCars);
 
-        return null;
+        return RaceResult.create(winners, roundHistory);
+    }
+
+    private List<RacingCar> findWinners(List<RacingCar> racingCars){
+        TreeMap<Integer, List<RacingCar>> racingCarRanking = racingCars.stream()
+            .collect(Collectors.groupingBy(
+                RacingCar::getMoveCount,
+                () -> new TreeMap<>(Collections.reverseOrder()),
+                Collectors.toList()
+            ));
+
+        return racingCarRanking.firstEntry().getValue();
     }
 
     private Map<RacingCar, List<Boolean>> createRoundHistory(int tryCount, List<RacingCar> racingCars){
