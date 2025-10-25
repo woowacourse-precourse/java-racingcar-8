@@ -33,7 +33,7 @@ public class Application {
         int attempts;
         try {
             attempts = Integer.parseInt(rawAttempts.trim());
-        } catch (Exception e) {
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
         }
         if (attempts <= 0) {
@@ -84,6 +84,12 @@ class Car {
     private int position;
 
     public Car(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("자동차 이름이 비어 있습니다.");
+        }
+        if (name.length() > 5) {
+            throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + name);
+        }
         this.name = name;
         this.position = 0;
     }
