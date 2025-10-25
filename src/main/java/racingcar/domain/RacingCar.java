@@ -15,6 +15,11 @@ public final class RacingCar {
         this.position = INITIAL_POSITION;
     }
 
+    public RacingCar(RacingCar racingCar) {
+        this.name = racingCar.getName();
+        this.position = racingCar.getPosition();
+    }
+
     public String getName() {
         return name;
     }
