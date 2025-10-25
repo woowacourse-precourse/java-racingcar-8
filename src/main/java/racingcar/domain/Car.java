@@ -9,6 +9,9 @@ public class Car {
     private static final int RANDOM_MIN_NUMBER = 0;
     private static final int RANDOM_MAX_NUMBER = 9;
 
+    private static final String NAME_LENGTH_ERROR_MESSAGE = "자동차 이름은 5자 이하만 가능합니다.";
+    private static final String NAME_BLANK_ERROR_MESSAGE = "자동차 이름은 공백일 수 없습니다.";
+
     private final String name;
     private int position = 0;
 
@@ -19,8 +22,12 @@ public class Car {
 
     // 자동차 이름이 5자 이하인지 검증합니다.
     private void validateNameLength(String name) {
-        // 1. name이 null이거나, name.length()가 MAX_NAME_LENGTH 보다 크면
-        // 2. IllegalArgumentException 발생
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(NAME_BLANK_ERROR_MESSAGE);
+        }
+        if (name.trim().length() > MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException(NAME_LENGTH_ERROR_MESSAGE);
+        }
     }
 
     // 무작위 값을 기준으로 전진 또는 정지합니다.
@@ -31,7 +38,9 @@ public class Car {
 
     // 값이 4 이상이면 전진합니다.
     private void moveForward(int number) {
-        // 1. number가 MOVE_THRESHOLD 이상이면 position 1 증가 (3항 연산자 X)
+        if (number >= MOVE_THRESHOLD) {
+            this.position++;
+        }
     }
 
     // --- Getter 메서드 ---
