@@ -62,28 +62,32 @@ src
 └── main
     └── java
         └── racingcar
-            ├── common
-            │   ├── config
-            │   │ └── AppConfig
-            │   └── observer
-            │     └── RacingObserver
-            ├── parser
-            │ └── Parser
+            ├── application
+            │   └── RacingGame
+            │
+            ├── config
+            │ └── AppConfig
+            │
             ├── controller
             │ ├── command
             │ │ └── Input
             │ └── RacingCarController
+            │
             ├── domain
             │ ├── Car
-            │ ├── Cars
-            │ └── RacingGame
+            │ └── Cars
+            │ 
             ├── exception
             │ └── ErrorMessage
-            ├── service
-            │ └── RacingCarService
-            └── view
+            │
+            ├── observer
+            │ └── RacingObserver
+            │
+            ├── parser
+            │ └── InputParser
+            │
+            ├── view
             │ └── InputView
             │ └── OutputView
             └── Application
 ```
-
