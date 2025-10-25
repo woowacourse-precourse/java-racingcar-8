@@ -1,5 +1,8 @@
 package racingcar;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -11,6 +14,7 @@ public class Application {
         }
 
         String[] nameTokens = rawNames.split(",");
+        List<Car> cars = new ArrayList<>();
         for (String token : nameTokens) {
             String name = token.trim();
             if (name.isEmpty()) {
@@ -19,6 +23,7 @@ public class Application {
             if (name.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + name);
             }
+            cars.add(new Car(name));
         }
 
         System.out.println("시도할 횟수는 몇 회인가요?");
@@ -33,5 +38,23 @@ public class Application {
         if (attempts <= 0) {
             throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         }
+    }
+}
+
+class Car {
+    private final String name;
+    private int position;
+
+    public Car(String name) {
+        this.name = name;
+        this.position = 0;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
     }
 }
