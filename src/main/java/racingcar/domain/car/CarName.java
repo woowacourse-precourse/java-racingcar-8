@@ -12,11 +12,11 @@ public class CarName {
     private CarName(String value) {
         validateNameIsNotBlank(value);
         validateNameLength(value);
-        this.value = value.trim();
+        this.value = value;
     }
 
     public static CarName from(String name) {
-        return new CarName(name);
+        return new CarName(name.trim());
     }
 
     public void validateNameIsNotBlank(String name) {
