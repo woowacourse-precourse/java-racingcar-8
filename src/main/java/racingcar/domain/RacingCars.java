@@ -26,18 +26,13 @@ public class RacingCars {
         }
     }
 
-    public List<Car> determineWinners() {
-        final Car maxMileageCar = findMaxMileageCar();
-        return findSameMileageCar(maxMileageCar);
-    }
-
-    private Car findMaxMileageCar() {
+    public Car findMaxMileageCar() {
         return racingCars.stream()
                 .max(Car::compareTo)
                 .orElseThrow(() -> new UserInputException(EMPTY_RACING_CARS));
     }
 
-    private List<Car> findSameMileageCar(Car maxMileageCar) {
+    public List<Car> findSameMileageCar(Car maxMileageCar) {
         return racingCars.stream()
                 .filter(maxMileageCar::hasSameMileage)
                 .toList();

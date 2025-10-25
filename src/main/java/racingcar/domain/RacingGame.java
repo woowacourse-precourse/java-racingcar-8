@@ -2,6 +2,8 @@ package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
+import java.util.List;
+
 import static racingcar.exception.ErrorCode.INVALID_RANDOM_RANGE;
 
 public class RacingGame {
@@ -32,6 +34,11 @@ public class RacingGame {
         if (randomValue < RANDOM_RANGE_START || randomValue > RANDOM_RANGE_END) {
             throw new IllegalArgumentException(INVALID_RANDOM_RANGE.getMessage());
         }
+    }
+
+    public List<Car> determineWinners() {
+        final Car maxMileageCar = racingCars.findMaxMileageCar();
+        return racingCars.findSameMileageCar(maxMileageCar);
     }
 
 }
