@@ -35,42 +35,28 @@ public class CarService {
         List<Car> cars = CarFactory.makeCars(carNames);
 
         carRepository.saveAll(cars);
-
         PrintUtil.printResultTitle();// "실행 결과" 출력
-
         startRace(attemptCount);
     }
 
     private void startRace(int attemptCount) {
         for (int i = 0; i < attemptCount; i++) {
             moveCarsOnce();
-            printResult();
+            System.out.println();
         }
     }
 
-    private static String[] parseToCarNames(String input) {
-        String[] carNames = InputParser.parse(input);
-        return carNames;
-    }
-
-    public void printResult() {
-        carRepository.findAllName()
-                .stream()
-                .forEach(name -> {
-                    System.out.print(name + " : ");
-                    int distance = carRepository.findDistanceByName(name);
-                    PrintUtil.moveDistance(distance);
-                });
-        System.out.println();
-    }
 
     private void moveCarsOnce() {
 
         for (String name : carRepository.findAllName()) {
             int random = Randoms.pickNumberInRange(0, 9);
-            if (random < 4) continue; // 4이하면 작업수행 X
-
-            carRepository.updateDistance(name);
+            Car car = carRepository.findCarByName(name);
+            if (random >= 4) {
+                car.move(); // 4이상인 경우 전진
+            }
+            PrintUtil.printCarDistance(car.getName(), car.getDistance());
+            carRepository.save(name, car);
         }
     }
 
@@ -86,6 +72,11 @@ public class CarService {
 
     public String getFinalWinners() {
         return joinWithNames(findMaxDistanceCars());
+    }
+
+    private static String[] parseToCarNames(String input) {
+        String[] carNames = InputParser.parse(input);
+        return carNames;
     }
 
 }
