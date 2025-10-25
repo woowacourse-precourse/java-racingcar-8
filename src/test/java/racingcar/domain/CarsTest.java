@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-class CarFactoryTest {
+class CarsTest {
     @Test
     @DisplayName("[SUCCESS] 이름의 개수만큼 자동차가 생성되어야 한다.")
     public void random_number_always_in_range() {
@@ -14,10 +14,10 @@ class CarFactoryTest {
         List<String> names = List.of("pobi", "woni", "jun", "young", "sun");
 
         // when
-        List<Car> cars = new CarFactory().createCars(names);
+        Cars cars = Cars.of(names);
 
         // then
-        Assertions.assertThat(cars.size()).isEqualTo(names.size());
+        Assertions.assertThat(cars.carsSize()).isEqualTo(names.size());
     }
 
 }

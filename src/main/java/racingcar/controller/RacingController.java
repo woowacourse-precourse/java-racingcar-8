@@ -1,24 +1,30 @@
 package racingcar.controller;
 
-import racingcar.domain.Car;
 import racingcar.domain.CarFactory;
+import racingcar.domain.Cars;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 import java.util.List;
 
 public class RacingController {
 
     private final InputView inputView;
-    private final CarFactory carFactory;
+    private final OutputView outputView;
 
     public RacingController() {
         this.inputView = new InputView();
-        this.carFactory = new CarFactory();
+        this.outputView = new OutputView();
     }
 
     public void run() {
         List<String> names = inputView.getNames();
         Integer numberOfMoves = inputView.getMoveNum();
-        List<Car> cars = carFactory.createCars(names);
+        Cars cars = Cars.of(names);
+
+        for (int i = 0; i < numberOfMoves; i++) {
+            cars.roundProcess();
+            outputView.showCurrent(cars);
+        }
     }
 }
