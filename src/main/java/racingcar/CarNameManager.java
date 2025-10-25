@@ -23,12 +23,12 @@ public class CarNameManager {
             throw new IllegalArgumentException("비어있는 이름이 있습니다.");
         }
 
-        validateDuplicates(names);
+        checkDuplicates(names);
 
         return names;
     }
 
-    private static void validateDuplicates(List<String> names){
+    private static void checkDuplicates(List<String> names){
         long uniqueCount = names.stream().distinct().count();
         if (uniqueCount != names.size()) {
             throw new IllegalArgumentException("중복된 이름이 있습니다.");
