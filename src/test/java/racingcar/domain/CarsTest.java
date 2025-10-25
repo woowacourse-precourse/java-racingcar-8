@@ -36,4 +36,11 @@ class CarsTest {
         assertThat(cars.getCars().get(1).getPosition()).isEqualTo(0);
         assertThat(cars.getCars().get(2).getPosition()).isEqualTo(1);
     }
+
+    @Test
+    void 우승자_반환() {
+        Cars cars = Cars.from(List.of("pobi", "woni", "jun"));
+        cars.moveAll(List.of(true, false, true));
+        assertThat(cars.getWinnerNames()).containsExactly("pobi", "jun");
+    }
 }
