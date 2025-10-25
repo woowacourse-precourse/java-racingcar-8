@@ -1,5 +1,7 @@
 package racingcar.Util;
 
+import java.util.List;
+
 public class Validator {
     public static void carName(String name) {
         if (name == null || name.trim().isEmpty()) {
@@ -18,5 +20,8 @@ public class Validator {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("잘못된 이동 횟수를 입력하셨습니다.");
         }
+    }
+    public static void validateDuplicateName(List<String> names) {
+
     }
 }
