@@ -1,5 +1,8 @@
 package racingcar;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
@@ -15,6 +18,31 @@ public class Application {
         System.out.println("실행 결과");
 
         repeatMove(cars, moveCount);
+        printWinner(cars);
+    }
+
+    public static void printWinner(Car[] cars){
+        int maxMove = -1;
+        List<Integer> winners = new ArrayList<Integer>();
+        System.out.print("최종 우승자 : ");
+        for(int i = 0;i<cars.length;i++){
+            if(maxMove < cars[i].curLoc){
+                maxMove = cars[i].curLoc;
+                winners.clear();
+                winners.add(i);
+            }
+            else if(maxMove == cars[i].curLoc){
+                winners.add(i);
+            }
+        }
+        for(int i = 0;i<winners.size();i++){
+            if(i != 0){
+                System.out.print(", ");
+            }
+            
+            System.out.print(cars[winners.get(i)]);
+        }
+        System.out.println();
     }
 
     public static void repeatMove(Car[] cars, int N){
