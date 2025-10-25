@@ -8,14 +8,14 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 
-@DisplayName("자동차 이름 입력 테스트")
-public class CarNameInputTest {
+@DisplayName("자동차 이름 목록 입력 테스트")
+public class CarNameListInputTest {
 
     InputReader inputReader = new InputReader();
 
     @Test
-    @DisplayName("좌우 빈 값이 있으면 제거한다.")
-    public void shouldTrimWhenInputHasWhitespace() {
+    @DisplayName("자동차 이름 목록에 좌우 빈 값이 있으면 제거한다.")
+    public void shouldTrimWhenCarNameListHasWhitespace() {
         command("   유저1,유저2   ");
         String carNames = inputReader.getCarNames();
         Assertions.assertThat(carNames).isEqualTo("유저1,유저2");
