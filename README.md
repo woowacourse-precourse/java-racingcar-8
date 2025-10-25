@@ -5,9 +5,7 @@
 # 🏎️ 자동차 경주 - 기능 목록
 
 ### 1. 입력
-- 입력을 2가지 기준으로 만든다
-  - [ ] 경주할 자동차 이름
-  - [ ] 시도할 횟수
+- [x] `camp.nextstep.edu.missionutils.Console.readLine()`을 활용해 사용자 입력 처리
 
 ---
 
