@@ -177,18 +177,49 @@ public class RacingGameTest {
     @DisplayName("우승자 판정")
     class WinnerBehavior {
 
-
-        @Test
+        @ParameterizedTest
+        @ValueSource(ints = {1, 3, 5, 7})
         @DisplayName("lap이 더 큰 자동차가 단독 우승자가 된다")
-        void singleWinner_whenLapIsHigher() {
+        void singleWinner_whenLapIsHigher(int validAttempts) {
+            // Given: fast는 항상 이동하고 slow는 전혀 이동하지 않는다.
+            Car fastCar = new Car("fast", ALWAYS_MOVE_ENGINE); // 매 턴 전진
+            Car slowCar = new Car("slow", NEVER_MOVE_ENGINE); // 매 턴 전진 x
+            RacingGame game = new RacingGame(
+                    List.of(fastCar, slowCar),
+                    VALID_TRACK,     // VALID_TRACK은 길이 1 트랙으로 시도 횟수만큼 lap이 누적된다.
+                    validAttempts);  // 시도 횟수
 
+            game.ready();
+            game.play();
+
+            // When
+            List<String> winners = game.getWinners();
+
+            // Then: lap이 더 큰 fast만 우승자로 반환된다
+            assertThat(winners).containsExactly("fast");
         }
 
-
-        @Test
+        @ParameterizedTest
+        @ValueSource(ints = {1, 3, 5, 7})
         @DisplayName("lap이 동일한 경우 공동 우승자를 입력 순서대로 반환한다")
-        void jointWinner_whenLapIsSame() {
+        void jointWinner_whenLapIsSame(int validAttempts) {
+            // Given: 모든 참가자가 항상 이동하는 엔진을 사용하므로 lap이 동일하게 누적된다.
+            Car firstCar = new Car("alpha", ALWAYS_MOVE_ENGINE); // 매 턴 전진
+            Car secondCar = new Car("beta", ALWAYS_MOVE_ENGINE); // 매 턴 전진
+            Car thirdCar = new Car("charl", ALWAYS_MOVE_ENGINE); // 매 턴 전진
+            RacingGame game = new RacingGame(
+                    List.of(firstCar, secondCar, thirdCar),
+                    VALID_TRACK,     // VALID_TRACK은 길이 1 트랙으로 시도 횟수만큼 lap이 누적된다.
+                    validAttempts);  // 시도 횟수
 
+            game.ready();
+            game.play();
+
+            // When
+            List<String> winners = game.getWinners();
+
+            // Then: 모두 공동 우승자가 되고, 등록된 순서(alpha → bravo → charlie)를 유지한다
+            assertThat(winners).containsExactly("alpha", "bravo", "charl");
         }
     }
 }
