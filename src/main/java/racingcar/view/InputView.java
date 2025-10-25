@@ -13,6 +13,7 @@ public class InputView {
     public int scanInputCount(){
         System.out.println("시도할 횟수는 몇 회인가요?");
         String inputCount = Console.readLine();
+        System.out.println();
         int Count = Integer.parseInt(inputCount);
         return Count;
     }

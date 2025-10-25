@@ -2,6 +2,7 @@ package racingcar.domain;
 
 public class Car {
     private final String name;
+    private int postion = 0;
 
     public Car(String name){
         checkNameLength(name);
@@ -16,5 +17,9 @@ public class Car {
 
     public String getName() {
         return name;
+    }
+
+    public int getPostion() {
+        return postion;
     }
 }
