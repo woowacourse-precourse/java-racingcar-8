@@ -40,14 +40,14 @@ classDiagram
     }
 
     class Engine {
-        +decideStartingIgnition()
+        +decideGoForwad()
         -getRandomValue() Integer
         -ignition()
     }
 
     class Car {
         -String name
-        -Integer position
+        -Integer distance
         -Engine engine
         +getName() String
         +getCurrentPosition() Integer
@@ -61,30 +61,75 @@ classDiagram
 
     class Ranker {
         <<utility>>
-        +updateRanking(List) List<Car>
-        +getWinners(List) String
+        +updateRanking(List~Car~) List~CarRankingDTO~
+        +getWinners(List~CarRankingDTO~) String
+    }
+
+    class CarRankingDTO {
+        -String name
+        -Integer rank
+        -Integer distance
     }
 
     class Game {
-        -List<Car> racingCars
-        -findWinners() List<String>
-        -notifyWinners() List<String>
+        -List~Car~ racingCars
+        -Integer circuit
+        -findWinners() List~String~
+        -notifyWinners() List~String~
+        +requestCarName()
+        +registerCar()
+        +requestRacingResult()
         +play()
     }
 
+    class InputView {
+        <<utility>>
+        +printInputDialogue()
+        +requestCarName()
+    }
+
+    class OutputView {
+        <<utility>>
+        +displayMileage()
+        +displayWinners()
+    }
+
     Game "1" --o "*" Car: has
-    Car "1" *-- "1" Engine: has
+    Car "1" --* "1" Engine: has
     Game ..> WinnerAnnouncementNotifier: uses
     Game ..> Ranker: uses
     Engine ..> RandomValueMaker: uses
+
 ```
 
-움직임의 경우 **Engine**이라는 클래스에 그 역할을 위임하였습니다.
 
-## 구현
+## TODO LIST
 
-구현은 TDD를 통하여 유틸리티 클래스부터 우선적으로 생성하였습니다.
+### View
+- [ ] 입력을 받는 InputView 객체 생성
+    - 경주 참가자 명단 입력
+    - 레이싱 경주 라운드 입력
+- [ ] 출력 담당하는 OutputView 객체 생성
+    - 현재 이동 거리 출력
+    - 우승자 출력
 
-- [] 램덤값 생성기 테스트 코드 작성
-    - [] Integer 난수 생성 테스트
-    - [] Integer 범위 0~9 테스트
+### Model
+- [ ] RacingGame 객체 생성
+    - 상태: 현재 참가자, 라운드 정보
+    - 행동: 차에게 현재 위치 요청, 각 차량 정보 요청, 한 라운드마다 위치 정보 요청, 위치 정보 제공
+- [ ] Car 객체 생성
+    - 상태: 이름, 현재 위치, 엔진
+    - 행동: 엔진에게 점화 요청, 엔진이 점화되었으면 거리만큼 이동, 현재 위치 리턴
+- [ ] Engine 객체 생성
+    - 상태: missionutils.Random
+    - 행동: 랜덤한 수를 통해 엔진의 점화 여부를 결정
+
+### Controller
+- [ ] RacingGameController 객체 생성
+    - 상태: RacingGame, InputView, OutputView
+    - 행동: 입력받은 라운드별로 각 자동차 레이싱 시작
+- [ ] Ranker 객체 생성
+    - 행동: 모든 자동차의 순위를 결정
+- [ ] Notifier 객체 생성
+    - 행동: 우승자 정보를 OutputView에 제공
+
