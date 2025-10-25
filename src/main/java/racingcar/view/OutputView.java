@@ -33,7 +33,7 @@ public class OutputView {
 
     // 최종 우승자 목록을 출력합니다. 예: 최종 우승자 : pobi, jun
     public static void printWinners(List<String> winnerNames) {
-        // 1. String.join(WINNER_DELIMITER, winnerNames) 사용
-        // 2. WINNER_PREFIX와 조합하여 출력
+        String winners = String.join(WINNER_DELIMITER, winnerNames);
+        System.out.println(WINNER_PREFIX + winners);
     }
 }

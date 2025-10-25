@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import java.util.List;
 import racingcar.domain.Cars;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -47,5 +48,7 @@ public class GameController {
 
     // 최종 우승자를 찾아 출력합니다.
     private void showWinners(Cars cars) {
+        List<String> winnerNames = cars.findWinners();
+        OutputView.printWinners(winnerNames);
     }
 }
