@@ -1,5 +1,6 @@
 package racingcar;
 
+import static java.lang.Integer.getInteger;
 import static java.lang.Integer.parseInt;
 
 import camp.nextstep.edu.missionutils.Randoms;
@@ -11,16 +12,17 @@ public class CarOperate {
     OutputView view = new OutputView();
     public int tryCount;
 
-    public void Simulator() {
-        InitGame();
-        rungame();
-
+    public void simulator() {
+        initGame();
+        runGame();
     }
 
-    public void InitGame() {
+    public void initGame() {
         System.out.println("  경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String CarName = Console.readLine();
-        String[] names = CarName.split(",");
+        String carName = Console.readLine();
+
+        String[] names = carName.split(",");
+        validateCarNames(names);
         for (String name : names) {
             Car car = new Car();
             car.setName(name);
@@ -31,12 +33,13 @@ public class CarOperate {
         System.out.println("실행결과");
     }
 
-    public void rungame() {
+    public void runGame() {
         for (int i = 0; i < tryCount; i++) {
             for (Car car : cars) {
                 onceSimulator(car);
             }
             view.printlnCarState(cars);
+            view.printlnWinner(cars);
         }
     }
 
@@ -44,6 +47,15 @@ public class CarOperate {
         int random = Randoms.pickNumberInRange(0, 9);
         if (random >= 4) {
             car.move();
+        }
+    }
+    public void validateCarNames(String[] names) {
+        for (String name : names) {
+            name = name.trim(); // 공백 제거
+
+            if (name.isEmpty() || name.length() > 5 || !name.matches("^[a-zA-Z]+$")) {
+                throw new IllegalArgumentException();
+            }
         }
     }
 
