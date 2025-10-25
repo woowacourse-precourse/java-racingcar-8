@@ -1,13 +1,21 @@
 package racingcar;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class InputParser {
     public String[] parseCarNames(String input) {
         if (input == null || input.trim().isEmpty()) {
             throw new IllegalArgumentException("자동차 이름을 입력해야 합니다.");
         }
         String[] names = input.split(",");
+
+        Set<String> uniqueNames = new HashSet<>();
         for (String name : names) {
             validateName(name);
+            if (!uniqueNames.add(name)) {
+                throw new IllegalArgumentException("자동차 이름이 중복되었습니다");
+            }
         }
         return names;
     }
