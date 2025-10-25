@@ -82,7 +82,7 @@ jun  : ---
 - [x] Car는 Engine에 의해 이동 여부를 결정한다.
 - [x] Engine은 Rule을 주입받아 전진 조건을 판단한다.
 - [x] Rule은 난수 기반으로 전진 조건을 정의한다.
-- [ ] Track은 경기의 한 바퀴 기준이 되는 길이(length)를 갖는다.
+ - [x] Track은 경기의 한 바퀴 기준이 되는 길이(length)를 갖는다.
 - [ ] RacingGame은 시도 횟수만큼 경기를 반복하며, 각 라운드마다 Track 기준에 따라 Lap 결과를 기록한다.
 - [ ] RaceDirector는 각 라운드마다 Lap 상태를 출력하고, 마지막 결과 기준으로 우승자를 판단하여 출력한다.
 - [ ] 잘못된 입력값이 주어지면 `IllegalArgumentException`을 발생시킨다.
@@ -108,11 +108,11 @@ jun  : ---
 - [ ] `"0", "-3", "abc", ""` → `IllegalArgumentException` 발생한다.
 
 ### RacingGameTest
-- [ ] 시도 횟수만큼 각 Car.move()가 실행되며, 트랙 길이를 기준으로 distance와 lap 값이 올바르게 갱신된다.
-- [ ] 트랙 길이를 초과하면 lap가 1 증가하고 distance는 나머지로 정규화된다.
-- [ ] lap의 최대값이 가장 큰 자동차만 우승자로 반환한다.
-- [ ] lap의 최대값이 같은 경우 입력 순서를 유지한 공동 우승자를 반환한다.
-- [ ] `"pobi,pobi"`와 같이 중복된 이름의 자동차들이 등록되면 RacingGame 초기화 시 `IllegalArgumentException`이 발생한다.
+- [x] 시도 횟수만큼 각 Car.move()가 실행되며, 트랙 길이를 기준으로 distance와 lap 값이 올바르게 갱신된다.
+- [x] 트랙 길이를 초과하면 lap가 1 증가하고 distance는 나머지로 정규화된다.
+- [x] lap의 최대값이 가장 큰 자동차만 우승자로 반환한다.
+- [x] lap의 최대값이 같은 경우 입력 순서를 유지한 공동 우승자를 반환한다.
+- [x] `"pobi,pobi"`와 같이 중복된 이름의 자동차들이 등록되면 RacingGame 초기화 시 `IllegalArgumentException`이 발생한다.
 
 ### RaceDirectorTest
 - [ ] 한 라운드 시점의 각 자동차 상태를 받아, lap만큼 `-`를 붙인 `"이름 : ---"` 문자열을 생성한다.
