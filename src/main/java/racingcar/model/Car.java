@@ -1,6 +1,7 @@
 package racingcar.model;
 
 public class Car implements Comparable<Car> {
+    private static final String VISUALIZED_DASH = "-";
     public final static int NAME_MAX_LENGTH = 5;
     private final static int REQ_MIN_POWER = 4;
     private final String name;
@@ -35,5 +36,11 @@ public class Car implements Comparable<Car> {
     @Override
     public int compareTo(Car car) {
         return Integer.compare(this.getDashStatus(), car.getDashStatus());
+    }
+
+    @Override
+    public String toString() {
+        String visualizeStatus = VISUALIZED_DASH.repeat(dashStatus);
+        return String.format("%s : %s", name, visualizeStatus);
     }
 }

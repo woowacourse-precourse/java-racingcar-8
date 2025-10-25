@@ -6,7 +6,6 @@ import racingcar.model.Racing;
 import racingcar.model.RacingResponse;
 
 public class OutputView {
-    private static final String VISUALIZED_DASH = "-";
 
     public OutputView() {}
 
@@ -31,13 +30,8 @@ public class OutputView {
     }
 
     private void dashStatus(Car car) {
-        String name = car.getName();
-        int dashStatus = car.getDashStatus();
-
-        String visualizeStatus = VISUALIZED_DASH.repeat(dashStatus);
-        String str = String.format("%s : %s", name, visualizeStatus);
-
-        System.out.println(str);
+        String carToString = car.toString();
+        System.out.println(carToString);
     }
 
     private void winner(List<String> winnerList) {
