@@ -5,32 +5,21 @@ import racingcar.exception.ErrorCode;
 
 public class Car {
 
-    private static final int MAXIMUM_NAME_LENGTH = 5;
+    private static final String CAR_NAME_CONVENTION = "\\w{1,5}";
 
     private final MoveStrategy moveStrategy;
     private final String name;
     private int distance;
 
     public Car(MoveStrategy moveStrategy, String name) {
-        validateName(name);
+        validateNameConvention(name);
         this.moveStrategy = moveStrategy;
         this.name = name;
         this.distance = 0;
     }
 
-    private void validateName(String name) {
-        validateNameIsNullOrBlank(name);
-        validateLengthOfName(name);
-    }
-
-    private void validateNameIsNullOrBlank(String name) {
-        if(name == null || name.isBlank()) {
-            throw new IllegalArgumentException(ErrorCode.INVALID_CAR_NAME.message());
-        }
-    }
-
-    private void validateLengthOfName(String name) {
-        if(name.length() > MAXIMUM_NAME_LENGTH) {
+    private void validateNameConvention(String name) {
+        if (!name.matches(CAR_NAME_CONVENTION)) {
             throw new IllegalArgumentException(ErrorCode.INVALID_CAR_NAME.message());
         }
     }
