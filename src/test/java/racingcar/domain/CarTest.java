@@ -44,4 +44,10 @@ public class CarTest {
 
         assertThat(car.getMove()).isEqualTo(0);
     }
+
+    @Test
+    void 이름이_공백이면_안된다() {
+        assertThatThrownBy(() -> new Car(" "))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
