@@ -35,5 +35,19 @@ public class GameController {
 
         // call service
         Game game = gameService.gameStart(carNameList, attemptCount);
+
+        // output view
+        OutputView.printHistoryHeader();
+
+        for (List<CarSnapshot> carSnapshots : game.getHistory()) {
+            carSnapshots.forEach(carSnapshot -> {
+                OutputView.printHistory(carSnapshot.getName(), carSnapshot.progress());
+            });
+            OutputView.printLineBreak();
+        }
+
+        String winnerNames = String.join(", ", game.winnerNameList());
+
+        OutputView.printWinner(winnerNames);
     }
 }
