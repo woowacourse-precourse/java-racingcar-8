@@ -62,11 +62,28 @@ public class Application {
 
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String rawCarNames = readLine();  // 경주할 자동차 이름
-        System.out.println("시도할 횟수는 몇 회인가요?");
-        int count = Integer.parseInt(readLine()); // 시도할 횟수 입력
 
         String[] carNames = rawCarNames.split(","); // 자동차 string 배열
+
+        // 자동차 이름이 5글자 이하인지 확인
+        for(int i=0;i< carNames.length;i++){
+            if(carNames[i].length() > 5){
+                throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+            }
+        }
+
         int[] move = new int[carNames.length];  // 자동차 개수와 같은 크기의 int 배열
+
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        int count = 0;
+        try{
+            count = Integer.parseInt(readLine()); // 시도할 횟수 입력
+            if(count < 0){
+                throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("정수형 변환 실패");
+        }
 
         tryMove(carNames, move, count);
 
