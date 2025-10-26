@@ -3,10 +3,6 @@ package racingcar;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
-import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
@@ -16,44 +12,44 @@ public class ValidatorTest {
     @DisplayName("5글자 이상의 자동차 이름 입력에 오류를 발생한다.")
     @Test
     void 자동차이름_글자수_테스트() {
-        String name = "minjuu";
+        String[] names = new String[]{"minjuu", "pobi"};
 
-        assertThatThrownBy(() -> testValidator.validateName(name))
+        assertThatThrownBy(() -> testValidator.validateCars(names))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @DisplayName("공백인 자동차 이름 입력에 오류를 발생한다.")
     @Test
     void 자동차이름_공백_테스트() {
-        String name = "";
+        String[] names = new String[]{"", "pobi"};
 
-        assertThatThrownBy(() -> testValidator.validateName(name))
+        assertThatThrownBy(() -> testValidator.validateCars(names))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 자동차이름_스페이스_테스트() {
-        String name = " ";
+        String[] names = new String[]{" ", "pobi"};
 
-        assertThatThrownBy(() -> testValidator.validateName(name))
+        assertThatThrownBy(() -> testValidator.validateCars(names))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 자동차이름_탈출문자_테스트() {
-        String name = "\\n";
+        String[] names = new String[]{"\\n", "pobi"};
 
         assertDoesNotThrow(
-                () -> testValidator.validateName(name)
+                () -> testValidator.validateCars(names)
         );
     }
 
     @Test
     void 자동차이름_정규식표현_테스트() {
-        String name = "[0-9]";
+        String[] names = new String[]{"[0-9]", "pobi"};
 
         assertDoesNotThrow(
-                () -> testValidator.validateName(name)
+                () -> testValidator.validateCars(names)
         );
     }
 
@@ -62,7 +58,7 @@ public class ValidatorTest {
     void 중복된_자동차_이름_입력() {
         String[] names = new String[]{"pobi", "minju", "pobi"};
 
-        assertThatThrownBy(() -> testValidator.validateNames(names))
+        assertThatThrownBy(() -> testValidator.validateCars(names))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

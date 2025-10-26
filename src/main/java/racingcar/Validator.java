@@ -5,7 +5,14 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Validator {
-    public void validateNames(String[] names) {
+    public void validateCars(String[] names) {
+        validateDistinct(names);
+        for(String name : names) {
+            validateName(name);
+        }
+    }
+
+    private void validateDistinct(String[] names) {
         List<String> namesToList = new ArrayList<>(Arrays.asList(names));
         long distinctCount = namesToList.stream().distinct().count();
         if(namesToList.size() != distinctCount) {
@@ -13,7 +20,7 @@ public class Validator {
         }
     }
 
-    public void validateName(String name) {
+    private void validateName(String name) {
         if (name.length() > 5) {
             throw new IllegalArgumentException();
         }
