@@ -6,28 +6,30 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
     }
-    public String InputCarNames() {
+
+    public String inputCarNames() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         return Console.readLine();
     }
 
-    public int InputCount() {
+    public int inputCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         return Integer.parseInt(Console.readLine());
     }
 
-    public List<String> ParseCarNames(String carNames) {
+    public List<String> parseCarNames(String carNames) {
         String[] parseCarNameArray = carNames.split(",");
         List<String> result = Arrays.stream(parseCarNameArray).toList();
         return result;
     }
 
-    public void ValidateCarNameLength(List<String> carNamesArray) {
+    public void validateCarNameLength(List<String> carNamesArray) {
         for (String carName : carNamesArray) {
             if (carName.length() > 5) {
                 throw new IllegalArgumentException("5자 이하인 이름만 가능합니다.");
@@ -35,8 +37,16 @@ public class Application {
         }
     }
 
-    public int GenerateRandomNumbers() {
+    public int generateRandomNumbers() {
         return Randoms.pickNumberInRange(0, 9);
+    }
+
+//    public Map<String,Integer> initializeCarPositions(List<String> carNamesArray) {
+//        return
+//    }
+
+    public void moveForward() {
+
     }
 
 }
