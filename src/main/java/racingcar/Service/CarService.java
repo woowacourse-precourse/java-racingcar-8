@@ -37,4 +37,12 @@ public class CarService {
             racingCarList.add(createRacingCar(racingCarName));
         }
     }
+
+    public void doRace(List<RacingCar> racingCarList, int gameNumbers){
+        while(gameNumbers-- > 0){
+            for(RacingCar racingCar: racingCarList){
+                moveCarPosition(getRandomNumber(), racingCar);
+            }
+        }
+    }
 }
