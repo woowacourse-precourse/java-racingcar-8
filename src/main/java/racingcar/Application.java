@@ -35,4 +35,24 @@ public class Application {
         }
     }
 
+    // 2. 시도 횟수 입력 및 검증
+    private static int validateTryCount(String tryCount) {
+        if (tryCount == null || tryCount.trim().isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수를 입력해주세요.");
+        }
+
+        int count;
+        try {
+            count = Integer.parseInt(tryCount.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+
+        if (count <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+        }
+
+        return count;
+    }
+
 }
