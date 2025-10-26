@@ -94,5 +94,19 @@ public class Application {
         return winnerPositions;
     }
 
+    public void printWinners(List<String> winners) {
+        StringBuilder winnerString = new StringBuilder();
+        winnerString.append("최종 우승자 : ");
+        for (String winner: winners) {
+            winnerString.append(winner);
+            winnerString.append(", ");
+        }
+        String result = winnerString.toString();
+        if(!winners.isEmpty()) {
+            result.substring(0, result.length() - 2);
+        }
+        System.out.println(result);
+    }
+
 
 }
