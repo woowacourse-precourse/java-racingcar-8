@@ -13,21 +13,23 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class CarTest {
 
     @Nested
-    @DisplayName("자동차 이름 유효성 검사")
+    @DisplayName("자동차 이름")
     public class NameValidation {
 
         @ParameterizedTest
         @ValueSource(strings = {"", " ", "Rolls-Royce", "Lamborghini"})
-        @DisplayName("이름이 1자 미만 또는 5자 초과이면 예외가 발생한다")
-        public void nameLengthInvalid_createCar_throwsException(String invalidName) {
+        @DisplayName("1자 미만 또는 5자 초과면 예외가 발생한다")
+        void invalidLength_throwsException(String invalidName) {
+            // When & Then
             assertThatThrownBy(() -> new Car(invalidName, () -> true))
                     .isInstanceOf(IllegalArgumentException.class);
         }
 
         @ParameterizedTest
         @ValueSource(strings = {"Kia", "Tesla", "Volvo", "Audi"})
-        @DisplayName("유효한 이름이면 자동차 객체가 생성된다")
-        public void nameValid_createCar_succeeds(String validName) {
+        @DisplayName("이름이 5자 이하면 생성에 성공한다")
+        void validLength_createsCar(String validName) {
+            // When & Then: 정상 생성
             assertThatCode(() -> new Car(validName, () -> true))
                     .doesNotThrowAnyException();
         }
@@ -38,21 +40,29 @@ public class CarTest {
     public class Movement {
 
         @Test
-        @DisplayName("이동 조건을 만족하면 전진하여 거리 +1 증가한다")
-        public void movableCondition_move_increasesDistance() {
+        @DisplayName("이동 조건을 만족하면 거리 +1 증가한다")
+        void movesIfConditionMet() {
+            // Given: 항상 이동하는 자동차
             Car car = new Car("woo", () -> true);
+
+            // When
             car.move();
 
+            // Then
             assertThat(car.getDistance()).isEqualTo(1);
         }
 
         @Test
-        @DisplayName("이동 조건을 만족하지 않으면 거리 변화가 없다")
-        public void immovableCondition_move_keepsDistance() {
+        @DisplayName("조건 불만족 시 거리를 유지한다")
+        void doesNotMoveIfBlocked() {
+            // Given: 절대 이동하지 않는 자동차
             Car car = new Car("woo", () -> false);
+
+            // When
             car.move();
 
-            assertThat(car.getDistance()).isEqualTo(0);
+            // Then
+            assertThat(car.getDistance()).isZero();
         }
     }
 }
