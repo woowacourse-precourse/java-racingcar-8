@@ -6,7 +6,8 @@ import java.util.List;
 public class Validator {
 
     private static final String CARNAMES_DELIMITER = ",";
-    private static final String CARNAMES_PATTERN = "^[a-z]+$";
+    private static final String CARNAMES_PATTERN = "\\d+";
+    private static final String ATTEMPT_COUNT_PATTERN = "^[/d]$";
 
     public static List<String> validateCarNames(String carNames) {
         validateEmptyOrNull(carNames);
@@ -19,7 +20,7 @@ public class Validator {
 
     public static int validateAttemptCount(String attemptCount) {
         validateEmptyOrNull(attemptCount);
-
+        validateIsNumeric(attemptCount);
         return 0;
     }
 
@@ -48,6 +49,12 @@ public class Validator {
     private static void validateCarNamesLength(List<String> carEntry) {
         if (carEntry.stream().anyMatch(name -> name.length() > 5)) {
             throw new IllegalArgumentException("자동차 이름의 길이는 5자 이하로 작성해주세요.");
+        }
+    }
+
+    private static void validateIsNumeric(String attemptCount) {
+        if (!attemptCount.matches(ATTEMPT_COUNT_PATTERN)) {
+            throw new IllegalArgumentException("시도 횟수로 정수를 입력해주세요.");
         }
     }
 }
