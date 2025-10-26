@@ -36,7 +36,45 @@ public class Application {
     }
 }
 
+/**
+ * 자동차 객체를 표현하는 클래스.
+ * 각 자동차는 이름(name)과 현재 위치(position)를 가진다.
+ */
+class Car {
 
+    private final String name; // 자동차 이름
+    private int position = 0;  // 이동 횟수(위치)
+    private static final int MOVE_THRESHOLD = 4; // 이동 기준 랜덤 값
+
+    /**
+     * 자동차 생성자. 이름 유효성 검증 포함.
+     */
+    public Car(String name) {
+        validateName(name);
+        this.name = name;
+    }
+
+
+
+    /**
+     * 난수(Random)에 따라 자동차를 전진시킨다.
+     * 난수가 4 이상이면 position +1.
+     */
+    public void move(Random random) {
+        int randomNumber = random.nextInt(10);
+        if (randomNumber >= MOVE_THRESHOLD) {
+            position++;
+        }
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
+}
 
 /**
  * 사용자 입력을 담당하는 클래스.
