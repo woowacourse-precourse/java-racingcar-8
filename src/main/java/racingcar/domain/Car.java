@@ -21,7 +21,7 @@ public class Car {
     }
 
     public void drive() {
-        if (pickNumberInRange(1, 6) >= 4) {
+        if (pickNumberInRange(0, 9) >= 4) {
             this.position += 1;
         }
     }
