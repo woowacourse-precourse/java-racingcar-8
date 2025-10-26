@@ -4,7 +4,6 @@ import java.util.List;
 
 public class StringRacingCar {
     public List<String> runRace(String inputNames, String inputTryCount) {
-
         List<String> names = new ValidateNames().parse(inputNames);
         int tryCount = new ValidateTryCount().parse(inputTryCount);
 
@@ -12,7 +11,7 @@ public class StringRacingCar {
 
         // RacePrinter 클래스 객체를 메모리에 새로 만듬. 실행x
         RacePrinter printer = new RacePrinter();
-
+        System.out.println("실행 결과");
         // 시도 횟수만큼 반복
         for (int i = 0; i < tryCount; i++) {
             cars.raceOnce();
