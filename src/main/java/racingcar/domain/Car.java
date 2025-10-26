@@ -13,12 +13,6 @@ public class Car {
         this.name = name;
     }
 
-    public void tryMove() {
-        if ( Randoms.pickNumberInRange(0, 9) >= 4) {
-            position ++;
-        }
-    }
-
     private void validateFormat(String name) {
         if (name.isBlank()) {
             throw new IllegalArgumentException();
@@ -27,6 +21,13 @@ public class Car {
             throw new IllegalArgumentException();
         }
     }
+
+    public void tryMove() {
+        if (Randoms.pickNumberInRange(0, 9) >= 4) {
+            position++;
+        }
+    }
+
 
     @Override
     public boolean equals(Object o) {
