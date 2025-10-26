@@ -27,7 +27,7 @@
 
 *View*
 
-- [ ] 사용자 입출력(view) 구현
+- [x] 사용자 입출력(view) 구현
 
 *Controller*
 
@@ -38,8 +38,12 @@
 *Model*
 
 - [ ] 각 자동차에 대해 전진 여부 검사
-    - [ ] 자동차들의 상태를 가지는 domain
+    - [x] 자동차들의 상태를 가지는 domain
     - [ ] 난수를 관리하는 domain
+    - [x] 입력값을 검증하는 domain
+        - [x] carname의 길이 5자 이하만 가능
+        - [x] carname에는 알파벳, 숫자, 공백만 포함 가능
+        - [x] try count는 양의 정수만 가능
 
 ***
 
