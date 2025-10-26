@@ -1,4 +1,6 @@
+
 package racingcar.policy;
 
-public class MovePolicy {
+public interface MovePolicy {
+    boolean movable(int number);
 }

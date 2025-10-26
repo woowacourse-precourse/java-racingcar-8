@@ -1,4 +1,5 @@
 package racingcar.policy;
 
-public class RandomNumberGenerator {
+public final class RandomNumberGenerator implements NumberGenerator {
+    @Override public int next() { return (int)(Math.random() * 10);}
 }

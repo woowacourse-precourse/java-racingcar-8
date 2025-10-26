@@ -1,4 +1,5 @@
 package racingcar.policy;
 
-public class NumberGenerator {
+public interface NumberGenerator {
+    int next();
 }
