@@ -16,4 +16,14 @@ public class WoowaCarRace extends Games {
     private boolean isMovingCondition(final int randomValue) {
         return randomValue >= MOVING_CONDITION_BOUNDARY;
     }
+
+    /**
+     * StringBuilder 객체에 적어도 하나 이상의 문자열이 있는지 확인한다.
+     *
+     * @param stringBuilder StringBuilder 객체
+     * @return 적어도 하나 이상의 문자열이 있는 경우 true, 그렇지 않으면 false를 반환한다.
+     */
+    public boolean isAtLeastOneString(StringBuilder stringBuilder) {
+        return !stringBuilder.isEmpty();
+    }
 }
