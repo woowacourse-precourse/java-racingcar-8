@@ -13,8 +13,13 @@ public class RaceTest {
     @DisplayName("문자열 배열을 받아서 자동차 리스트로 저장한다.")
     @Test
     void 레이스게임_생성_테스트() {
-        Race constructorTest = new Race(new String[]{"pobi"});
+        String[] testEntry = new String[]{"pobi", "minju"};
+        Race constructorTest = new Race(testEntry);
 
-        assertThat(constructorTest.lineUp()).contains("pobi");
+        for (int i = 0; i < testEntry.length; i++) {
+            String carName = constructorTest.lineUp().get(i).name();
+            String entryName = testEntry[i];
+            assertThat(carName).isEqualTo(entryName);
+        }
     }
 }
