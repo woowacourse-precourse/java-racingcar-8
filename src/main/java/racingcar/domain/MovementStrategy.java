@@ -1,4 +1,7 @@
 package racingcar.domain;
 
-public class MovementStrategy {
+@FunctionalInterface
+public interface MovementStrategy {
+
+    boolean isMovable();
 }
