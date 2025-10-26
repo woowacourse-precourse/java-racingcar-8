@@ -16,18 +16,13 @@ public class RacingCarGame {
         InputView inputView = new InputView();
         OutputView outputView = new OutputView();
         InputParser inputParser = new InputParser();
-        String carInput = inputView.readCarNames();
 
-        String[] carsName = inputParser.parseCarNames(carInput);
-
+        String[] carsName = inputParser.parseCarNames(inputView.readCarNames());
         Car[] cars = toCars(carsName);
 
-        String attemptsInput = inputView.readAttempts();
-        Attempts attempts = Attempts.of(attemptsInput);
+        Attempts attempts = Attempts.of(inputView.readAttempts());
 
         runRounds(attempts, cars, outputView);
-
-        // 2.4 우승자 판단
         printWinners(cars, outputView);
     }
 
