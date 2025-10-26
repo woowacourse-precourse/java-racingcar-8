@@ -2,15 +2,21 @@ package service;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import constant.NumberConstant;
 import constant.StringConstant;
 import domain.RacingCar;
 import java.util.Arrays;
 import java.util.List;
+import validation.CarValidation;
 
 public class CarService {
+
+    private final CarValidation carValidation = new CarValidation();
+
     public List<RacingCar> createCarList() {
         List<String> names = getCarNames();
         return names.stream()
+                .filter(carValidation::isValidName)
                 .map(name -> new RacingCar(name.trim()))
                 .toList();
     }
@@ -28,7 +34,7 @@ public class CarService {
 
     private int tryMove() {
         int randInt = Randoms.pickNumberInRange(0,9);
-        if (randInt >= 4) {
+        if (randInt >= NumberConstant.MOVE_WEIGHT) {
             return 1;
         }
         return 0;
