@@ -12,7 +12,6 @@ public class CarValidators {
         return true;
     }
 
-
     public static boolean checkName(String name) {
         if (!name.matches(Constants.NAME_REGEX)) {
             throw new IllegalArgumentException(Error.BREAK_NAME_REGULAR.getMessage());

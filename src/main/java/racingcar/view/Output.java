@@ -12,7 +12,6 @@ public class Output {
         printWinners(winners);
     }
 
-
     private static void printSnapShot(List<List<Car>> snapShot) {
         for (List<Car> cars : snapShot) {
             for (Car car : cars) {

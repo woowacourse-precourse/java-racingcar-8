@@ -1,6 +1,5 @@
 package racingcar.validator;
 
-
 import racingcar.constant.Constants;
 import racingcar.error.Error;
 
