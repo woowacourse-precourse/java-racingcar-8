@@ -20,4 +20,5 @@
 # 예외 사항:
     1. userName이 5글자 초과로 들어온 경우
     2. 시행횟수가 양의 정수가 아닌 경우
-    3. userInput 이 null 인경우
+    3. userInput이 null 인경우
+    4. userInput에 중복된 이름이 있는 경우
