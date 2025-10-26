@@ -4,6 +4,8 @@ import java.util.List;
 
 public class InputValidator {
 
+    private final static String NUMERIC_PATTERN = "\\d+";
+
     public static void notEmpty(String input, String message) {
         if (input == null || input.isBlank()) {
             ExceptionThrower.illegalArgument(message);
@@ -24,6 +26,12 @@ public class InputValidator {
 
     public static void minimumCount(List<String> input, int min_count, String message) {
         if (input.size() < min_count) {
+            ExceptionThrower.illegalArgument(message);
+        }
+    }
+
+    public static void isNumeric(String input, String message) {
+        if (!input.matches(NUMERIC_PATTERN)) {
             ExceptionThrower.illegalArgument(message);
         }
     }
