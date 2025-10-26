@@ -47,6 +47,19 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void When_NumericInput_Expect_WellDone() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("1234,56789,00000", "3");
+                    assertThat(output()).contains("1234 : ---", "56789 : --", "00000 : -" ,"최종 우승자 : 1234");
+                },
+                MOVING_FORWARD, MOVING_FORWARD, MOVING_FORWARD,
+                MOVING_FORWARD, MOVING_FORWARD, STOP,
+                MOVING_FORWARD, STOP, STOP
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
