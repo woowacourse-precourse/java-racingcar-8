@@ -50,7 +50,7 @@ public class RacingCarGame {
     private static void printRound(Car[] cars, OutputView outputView) {
         outputView.printRoundHeader();
         for (Car car : cars) {
-            outputView.printCarStatus(car.getName(), car.getLocation());
+            outputView.printCarStatus(car.printStatus());
         }
         System.out.println();
     }

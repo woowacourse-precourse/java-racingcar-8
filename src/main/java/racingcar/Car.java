@@ -16,6 +16,10 @@ public class Car {
             location++;
         }
     }
+
+    public String printStatus() {
+        return name + " : " + "-".repeat(location);
+    }
     
 
     public int getLocation(){
