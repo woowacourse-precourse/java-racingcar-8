@@ -49,12 +49,16 @@ public class RacingCarGame {
     private static void runRounds(Attempts attempts, Car[] cars, OutputView outputView) {
         for(int i = 0; i < attempts.toInt(); i++){
             playRound(cars);
-            outputView.printRoundHeader();
-            for (Car car : cars) {
-                outputView.printCarStatus(car.getName(), car.getLocation());
-            }
-            System.out.println();
+            printRound(cars, outputView);
         }
+    }
+
+    private static void printRound(Car[] cars, OutputView outputView) {
+        outputView.printRoundHeader();
+        for (Car car : cars) {
+            outputView.printCarStatus(car.getName(), car.getLocation());
+        }
+        System.out.println();
     }
 
     private static void playRound(Car[] cars) {
