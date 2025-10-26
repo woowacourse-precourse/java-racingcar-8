@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 public class CarTest {
+    
     @DisplayName("4 이상이 값이 들어올 경우 한 칸 전진한다.")
     @Test
     void car_moveOverFour() {
