@@ -23,13 +23,12 @@ public class OutputView {
             }
             System.out.println();
         }
-        System.out.println();
     }
 
     private void printWinners(List<Player> winners) {
         String winner = winners.stream().
                 map(Player::getName).
-                collect(Collectors.joining(","));
+                collect(Collectors.joining(", "));
 
         System.out.println("최종 우승자 : " + winner);
     }

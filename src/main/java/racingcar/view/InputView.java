@@ -13,6 +13,9 @@ public class InputView {
     public int readAttempts() {
         System.out.println("시도할 횟수는 몇 회인가요?");
 
-        return Integer.parseInt(Console.readLine());
+        int attempts = Integer.parseInt(Console.readLine());
+        System.out.println();
+
+        return attempts;
     }
 }
