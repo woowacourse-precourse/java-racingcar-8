@@ -1,7 +1,6 @@
 package racingcar;
 
 import java.util.List;
-import racingcar.domain.Car;
 import racingcar.domain.Cars;
 import racingcar.io.Input;
 import racingcar.io.Output;
@@ -31,6 +30,8 @@ public class AppController {
 
         Output.print("\n" + OutputMessage.OUTPUT_RESULT_TITLE.getMessage());
         cars.race(tryCount);
+
+        Output.printFinalWinners(cars.getWinners());
     }
 
 }
