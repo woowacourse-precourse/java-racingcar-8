@@ -59,6 +59,12 @@
 
       → **Commit:** `refactor(main): 중복 검사 HashMap 사용, 성능 최적화 및 상수 분리`
 
+- [x] **9. main() 메서드 분리 및 String.repeat() 활용**]
+    - main() 메서드의 기능을 여러 메서드로 분리
+    - String.repeat() 메서드를 활용하여 코드 간결화
+
+      → **Commit:** `refactor(main): main 함수 분리, 대시 출력 String.repeat 사용`
+
 ---
 
 <details> 

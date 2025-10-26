@@ -12,7 +12,15 @@ public class Application {
     private static final int MOVE_THRESHOLD = 4;
 
     public static void main(String[] args) {
-        // 자동차 이름 입력
+        Map<String, Integer> carMap = readCarNames();
+        int tryCount = readTryCount();
+        runRace(carMap, tryCount);
+        List<String> winners = calculateWinners(carMap);
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
+    }
+
+    // 자동차 이름 입력 및 검증
+    private static Map<String, Integer> readCarNames() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String inputNames = Console.readLine();
         if (inputNames.trim().isEmpty()) {
@@ -21,7 +29,6 @@ public class Application {
 
         String[] names = inputNames.split(",");
         Map<String, Integer> carMap = new LinkedHashMap<>();
-
         for (String name : names) {
             name = name.trim();
             if (name.isEmpty() || name.length() > 5) {
@@ -32,32 +39,38 @@ public class Application {
             }
             carMap.put(name, 0);
         }
+        return carMap;
+    }
 
-        // 시도 횟수 입력
+    // 시도 횟수 입력 및 검증
+    private static int readTryCount() {
         System.out.println("시도할 회수는 몇회인가요?");
         String inputTry = Console.readLine();
-        int tryCount;
         try {
-            tryCount = Integer.parseInt(inputTry);
+            int tryCount = Integer.parseInt(inputTry);
             if (tryCount <= 0) {
                 throw new IllegalArgumentException("시도 횟수는 1회 이상이어야 합니다.");
             }
+            return tryCount;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("자연수만 입력 가능합니다.");
         }
+    }
 
-        // 경기 진행
+    // 경기 진행
+    private static void runRace(Map<String, Integer> carMap, int tryCount) {
         for (int i = 0; i < tryCount; i++) {
             for (String name : carMap.keySet()) {
-                int moved = moveStep();
-                int distance = carMap.get(name) + moved;
+                int distance = carMap.get(name) + moveStep();
                 carMap.put(name, distance);
                 printDash(name, distance);
             }
             System.out.println();
         }
+    }
 
-        // 결과 계산 및 출력
+    // 우승자 계산
+    private static List<String> calculateWinners(Map<String, Integer> carMap) {
         int maxDistance = -1;
         List<String> nameWinner = new ArrayList<>();
         for (String name : carMap.keySet()) {
@@ -69,7 +82,7 @@ public class Application {
                 nameWinner.add(name);
             }
         }
-        System.out.println("최종 우승자 : " + String.join(", ", nameWinner));
+        return nameWinner;
     }
 
     // 이동 결정 메서드
@@ -83,10 +96,7 @@ public class Application {
 
     // 출력 메서드
     public static void printDash(String name, int count) {
-        System.out.print(name + " : ");
-        for (int i = 0; i < count; i++) {
-            System.out.print("-");
-        }
+        System.out.print(name + " : " + "-".repeat(count));
         System.out.println();
     }
 }
