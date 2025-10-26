@@ -12,9 +12,6 @@ import racingcar.util.NumberParser;
 
 public class RacingService {
 
-    public RacingService() {
-    }
-
     public Race createRace(String rawNames, String rawRounds) {
         List<String> names = NameParser.parseCommaSeparated(rawNames);
         List<Car> cars = names.stream().map(CarName::new).map(Car::new).toList();
