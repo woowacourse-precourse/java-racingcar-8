@@ -15,10 +15,14 @@ public class RacingController {
         RacingGame game = new RacingGame(cars);
 
         System.out.println("실행 결과");
+        playGame(game, rounds);
+        OutputView.printWinners(game.getWinners());
+    }
+
+    private void playGame(RacingGame game, int rounds) {
         for (int i = 0; i < rounds; i++) {
             game.playRound();
             OutputView.printRoundResult(game.getCars());
         }
-        OutputView.printWinners(game.getWinners());
     }
 }
