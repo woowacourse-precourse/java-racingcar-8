@@ -21,6 +21,6 @@ public class ConsoleOutputView {
     }
 
     public void printWinner(Winners winners) {
-        System.out.println("최종 우승자 : " + winners.names());
+        System.out.println("최종 우승자 : " + winners.toString());
     }
 }

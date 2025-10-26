@@ -19,7 +19,8 @@ public class Winners {
         }
     }
 
-    public String names() {
+    @Override
+    public String toString() {
         List<String> names = winners.stream()
                 .map(Car::getName)
                 .toList();
