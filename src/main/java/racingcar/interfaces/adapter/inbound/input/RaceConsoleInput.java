@@ -1,29 +1,29 @@
 package racingcar.interfaces.adapter.inbound.input;
 
+import racingcar.domain.car.Name;
+import racingcar.domain.race.TryCount;
 import racingcar.interfaces.adapter.inbound.reader.RequestReader;
 import racingcar.interfaces.adapter.inbound.parse.Parser;
 
 import java.util.List;
 
-public class RaceConsoleInput implements RaceInput {
+public class RaceConsoleInput {
     private final RequestReader requestReader;
-    private final Parser<List<String>> carNamesParser;
-    private final Parser<Integer> tryCountParser;
+    private final Parser<List<Name>> carNamesParser;
+    private final Parser<TryCount> tryCountParser;
 
-    public RaceConsoleInput(RequestReader requestReader, Parser<List<String>> carNamesParser, Parser<Integer> tryCountParser) {
+    public RaceConsoleInput(RequestReader requestReader, Parser<List<Name>> carNamesParser, Parser<TryCount> tryCountParser) {
         this.requestReader = requestReader;
         this.carNamesParser = carNamesParser;
         this.tryCountParser = tryCountParser;
     }
 
-    @Override
-    public List<String> carsData() {
+    public List<Name> carsData() {
         String prompt = requestReader.prompt();
         return carNamesParser.parse(prompt);
     }
 
-    @Override
-    public int tryCountData() {
+    public TryCount tryCountData() {
         String prompt = requestReader.prompt();
         return tryCountParser.parse(prompt);
     }

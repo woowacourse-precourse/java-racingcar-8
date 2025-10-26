@@ -6,8 +6,8 @@ public class Car {
     private final Name name;
     private MoveCount moveCount;
 
-    public Car(String name) {
-        this.name = new Name(name);
+    public Car(Name name) {
+        this.name = name;
         this.moveCount = new MoveCount(0);
     }
 

@@ -3,14 +3,14 @@ package racingcar.bootstrap;
 import racingcar.application.port.inbound.CreateCarUseCase;
 import racingcar.application.port.inbound.RacingUseCase;
 import racingcar.application.port.outbound.MoveGenerator;
+import racingcar.domain.car.Name;
+import racingcar.domain.race.TryCount;
 import racingcar.interfaces.adapter.inbound.controller.RacingCarController;
 import racingcar.interfaces.adapter.inbound.input.RaceConsoleInput;
-import racingcar.interfaces.adapter.inbound.input.RaceInput;
 import racingcar.interfaces.adapter.inbound.reader.ConsoleRequestReader;
 import racingcar.interfaces.adapter.inbound.reader.RequestReader;
 import racingcar.interfaces.adapter.inbound.parse.Parser;
 import racingcar.interfaces.adapter.inbound.parse.TryCountParser;
-import racingcar.interfaces.adapter.outbound.output.RacePresenter;
 import racingcar.application.service.CreateCarService;
 import racingcar.application.service.RacingService;
 import racingcar.domain.car.MovePolicy;
@@ -33,14 +33,14 @@ public class AppConfig {
 
     // adapter inbound
     private static final RequestReader requestReader = new ConsoleRequestReader();
-    private static final Parser<List<String>> carNamesParser = new CarNamesParser();
-    private static final Parser<Integer> tryCountParser = new TryCountParser();
-    private static final RaceInput raceInput = new RaceConsoleInput(requestReader, carNamesParser, tryCountParser);
+    private static final Parser<List<Name>> carNamesParser = new CarNamesParser();
+    private static final Parser<TryCount> tryCountParser = new TryCountParser();
+    private static final RaceConsoleInput raceConsoleInput = new RaceConsoleInput(requestReader, carNamesParser, tryCountParser);
 
 
     // adapter outbound
     private static final WinnersFormatter winnersFormatter = new WinnersFormatter();
-    private static final RacePresenter consoleRacePresenter = new ConsoleRacePresenter(winnersFormatter);
+    private static final ConsoleRacePresenter consoleRacePresenter = new ConsoleRacePresenter(winnersFormatter);
 
     // UseCase
     private static final CreateCarUseCase createCarUseCase = new CreateCarService();
@@ -48,6 +48,6 @@ public class AppConfig {
 
 
     public static RacingCarController racingCarController() {
-        return new RacingCarController(raceInput, createCarUseCase, racingUseCase, consoleRacePresenter);
+        return new RacingCarController(raceConsoleInput, createCarUseCase, racingUseCase, consoleRacePresenter);
     }
 }

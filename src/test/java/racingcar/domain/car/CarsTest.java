@@ -6,6 +6,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import racingcar.domain.race.Snapshot;
 import racingcar.domain.race.TryCount;
+import racingcar.interfaces.adapter.inbound.parse.CarNamesParser;
+import racingcar.interfaces.adapter.inbound.parse.Parser;
 import racingcar.interfaces.adapter.outbound.ErrorMessages;
 
 import java.util.Comparator;
@@ -18,6 +20,7 @@ import static org.assertj.core.api.Assertions.*;
 class CarsTest {
     private static final IntSupplier ALWAYS_MOVE_FIXED_5 = () -> 5;
     private static final MovePolicy MOVE_POLICY = new ThresholdMovePolicy();
+    private static final Parser<List<Name>> nameParser = new CarNamesParser();
     private static final int START = 4;
     private static final int STOP = 3;
 
@@ -26,7 +29,7 @@ class CarsTest {
     @DisplayName("중복이_있을_경우")
     void 중복된_이름이_있을_경우() {
         // give
-        List<String> carsData = List.of("pobi", "woni", "jun", "pobi");
+        List<Name> carsData = nameParser.parse("pobi,woni,jun,pobi");
 
         // then
         assertThatThrownBy(() -> Cars.fromNames(carsData))
@@ -39,7 +42,8 @@ class CarsTest {
     @DisplayName("전진_스냅샷_테스트")
     void 전진_스냅샷_테스트(int n) {
         // give
-        Cars cars = Cars.fromNames(List.of("pobi", "woni", "jun"));
+        List<Name> names = nameParser.parse("pobi,woni,jun");
+        Cars cars = Cars.fromNames(names);
         TryCount tryCount = new TryCount(n);
 
         // when
@@ -54,7 +58,8 @@ class CarsTest {
     @DisplayName("특정_자동차_전진_테스트")
     void 특정_자동차_전진_테스트() {
         // give
-        Cars cars = Cars.fromNames(List.of("pobi", "woni", "jun"));
+        List<Name> names = nameParser.parse("pobi,woni,jun");
+        Cars cars = Cars.fromNames(names);
         TryCount tryCount = new TryCount(5);
         IntSupplier moveGenerator = new ArrayPatternSupplier(STOP, START, STOP);
 
@@ -72,7 +77,8 @@ class CarsTest {
     @DisplayName("특정_자동차_전진_테스트_V2")
     void 특정_자동차_전진_테스트_V2() {
         // give
-        Cars cars = Cars.fromNames(List.of("pobi", "woni", "jun"));
+        List<Name> names = nameParser.parse("pobi,woni,jun");
+        Cars cars = Cars.fromNames(names);
         TryCount tryCount = new TryCount(3);
         IntSupplier moveGenerator = new GraphPatternSupplier(new int[][]{
                 {STOP, START, STOP},
@@ -94,7 +100,8 @@ class CarsTest {
     @DisplayName("특정_자동차_전진_테스트_V3")
     void 특정_자동차_전진_테스트_V3() {
         // give
-        Cars cars = Cars.fromNames(List.of("pobi", "woni", "jun"));
+        List<Name> names = nameParser.parse("pobi,woni,jun");
+        Cars cars = Cars.fromNames(names);
         TryCount tryCount = new TryCount(5);
         IntSupplier moveGenerator = new GraphPatternSupplier(
                 new int[][]{

@@ -16,7 +16,7 @@ public class Cars {
         duplicateValidate(cars);
         this.cars = cars;
     }
-    public static Cars fromNames(List<String> namesData) {
+    public static Cars fromNames(List<Name> namesData) {
         return namesData.stream()
                 .map(Car::new)
                 .collect(Collectors.collectingAndThen(Collectors.toList(), Cars::new));

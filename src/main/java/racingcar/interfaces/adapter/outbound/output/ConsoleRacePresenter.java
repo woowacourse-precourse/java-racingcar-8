@@ -7,24 +7,21 @@ import racingcar.interfaces.adapter.outbound.WinnersFormatter;
 
 import java.util.List;
 
-public class ConsoleRacePresenter implements RacePresenter {
+public class ConsoleRacePresenter {
     private final WinnersFormatter winnersFormatter;
 
     public ConsoleRacePresenter(WinnersFormatter winnersFormatter) {
         this.winnersFormatter = winnersFormatter;
     }
 
-    @Override
     public void carNamePrompt() {
         System.out.println(OutputMessages.RACING_CAR_NAME_PROMPT.formatObject());
     }
 
-    @Override
     public void tryCountPrompt() {
         System.out.println(OutputMessages.RACING_CAR_MOVE_PROMPT.formatObject());
     }
 
-    @Override
     public void racingResult(RaceResult raceResult) {
         System.out.print(OutputMessages.RACING_DISPLAY_HEADER.formatObject());
         raceResult.snapshots().forEach(this::displaySnapshot);
