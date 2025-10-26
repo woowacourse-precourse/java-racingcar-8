@@ -32,7 +32,7 @@ public class RacingGame {
     }
 
     // 우승자 리스트로 반환
-    public List<String> winners() {
+    public List<String> findWinners() {
 
         int maxPosition = findMaxPosition();
 
@@ -40,5 +40,10 @@ public class RacingGame {
                 .filter(car -> car.getPosition() == maxPosition)
                 .map(Car::getName)
                 .collect(Collectors.toList());
+    }
+
+    // getter, 현재 명단 상의 자동차 상태 전달
+    public List<Car> getCars() {
+        return cars;
     }
 }
