@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 public class RacingGameController {
-    public static void run() {
+    public void run() {
         List<Car> cars = readCars();
         int tryCount = InputView.readTryCount();
 
