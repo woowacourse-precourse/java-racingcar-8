@@ -21,13 +21,13 @@ public class RacingService {
         }
     }
 
-    public List<Car> createCars(List<String> carNames) {
+    private List<Car> createCars(List<String> carNames) {
         return carNames.stream()
                 .map(Car::new)
                 .toList();
     }
 
-    public void playRound(List<Car> cars){
+    private void playRound(List<Car> cars){
         for(Car car : cars){
             int randomNumber = Randoms.pickNumberInRange(0,9);
             car.move(randomNumber);
