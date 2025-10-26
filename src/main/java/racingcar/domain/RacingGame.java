@@ -8,6 +8,7 @@ public class RacingGame {
     // 선수 명단 저장용
     private final List<Car> cars;
 
+    // 입력받은 명단대로 cars에 저장
     // 입력값은 이미 Validator에서 검증 완료
     public RacingGame(String carNamesInput) {
         this.cars = Arrays.stream(carNamesInput.split(","))
@@ -20,5 +21,24 @@ public class RacingGame {
         for (Car car : cars) {
             car.move();
         }
+    }
+
+    // cars 중에서 가장 멀리 간 차의 포지션 반환
+    public int findMaxPosition() {
+        return cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+    }
+
+    // 우승자 리스트로 반환
+    public List<String> winners() {
+
+        int maxPosition = findMaxPosition();
+
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .collect(Collectors.toList());
     }
 }
