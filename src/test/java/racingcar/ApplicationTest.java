@@ -5,12 +5,27 @@ import org.junit.jupiter.api.Test;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 
 class ApplicationTest extends NsTest {
     private static final int MOVING_FORWARD = 4;
     private static final int STOP = 3;
+
+    @Test
+    void NameException_Test(){
+        String name = "abcdef";
+        assertThatThrownBy(() -> new RacingCar(name))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void Name_Test(){
+        String name = "abcdef";
+        RacingCar car = new RacingCar(name);
+        String res = car.GetName();
+        assertThat(res).isEqualTo(name);
+    }
+
 
     @Test
     void 기능_테스트() {
