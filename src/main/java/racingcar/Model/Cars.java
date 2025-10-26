@@ -65,12 +65,12 @@ public class Cars {
             }
         }
 
-        if (isZero == 1){
-            return true;
-        } else {
-            return false;
-        }
+        return isZero == 1;
 
+    }
+
+    public boolean isThereOnlyOneCar(){
+        return carList.size() == 1;
     }
 
 }

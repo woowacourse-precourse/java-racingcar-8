@@ -29,6 +29,10 @@ public class RacingController {
 
     public void startRace(){
 
+        if (cars.isThereOnlyOneCar()){
+            throw new IllegalArgumentException("출전 자동차가 2대 이상이어야 경주가 가능합니다.");
+        }
+
         List<Car> carList = cars.getCarList();
 
         System.out.println("\n" + "실행 결과");
