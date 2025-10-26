@@ -1,5 +1,6 @@
 package racingcar.domain;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -20,11 +21,15 @@ public class Participants {
     }
 
     private void validateNullOrEmpty(List<Car> cars) {
-        if(cars == null || cars.isEmpty()) {
+        if (cars == null || cars.isEmpty()) {
             throw new IllegalArgumentException(ErrorCode.NULL_OR_EMPTY_CARS.message());
         }
     }
 
+    /**
+     * cars의 이름으로 집합을 만들었을 때, 이름 집합의 크기와 cars 크기가 다르면, 이름 중복 존재
+     * @param cars 참가자 Car 리스트
+     */
     private void validateDuplicateName(List<Car> cars) {
         Set<String> nameSet = cars.stream()
                 .map(Car::getName)
@@ -38,19 +43,15 @@ public class Participants {
         cars.forEach(Car::tryToMove);
     }
 
-    public List<Car> frontRunner() {
-        int furthestDistance = calculateFurthest();
+    /**
+     * 가장 멀리 간 차를 구하고, 해당 차와 거리가 동일한 모든 차의 리스트를 구하는 함수
+     * @return 가장 멀리 간 Car 리스트
+     */
+    public List<Car> frontRunners() {
+        Car furthest = Collections.max(cars);
         return cars.stream()
-                .filter(car -> car.getDistance() == furthestDistance)
+                .filter(car -> car.compareTo(furthest) == 0)
                 .toList();
-    }
-
-    private int calculateFurthest() {
-        int furthest = 0;
-        for (Car car : cars) {
-            furthest = Math.max(furthest, car.getDistance());
-        }
-        return furthest;
     }
 
     @Override

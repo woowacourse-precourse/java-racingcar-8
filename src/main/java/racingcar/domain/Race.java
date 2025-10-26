@@ -33,7 +33,7 @@ public class Race {
     }
 
     public Winners winners() {
-        return new Winners(participants.frontRunner());
+        return new Winners(participants.frontRunners());
     }
 
     public RaceRecorder getRecorder() {

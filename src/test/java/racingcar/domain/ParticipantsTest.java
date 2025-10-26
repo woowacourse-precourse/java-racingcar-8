@@ -69,7 +69,7 @@ class ParticipantsTest {
         participants1.tryToMoveForEach();
 
         // when
-        List<Car> frontRunner = participants1.frontRunner();
+        List<Car> frontRunner = participants1.frontRunners();
 
         // then
         assertThat(frontRunner.size()).isEqualTo(1);
@@ -83,7 +83,7 @@ class ParticipantsTest {
         participants2.tryToMoveForEach();
 
         // when
-        List<Car> frontRunner = participants2.frontRunner();
+        List<Car> frontRunner = participants2.frontRunners();
 
         // then
         assertThat(frontRunner.size()).isEqualTo(2);
