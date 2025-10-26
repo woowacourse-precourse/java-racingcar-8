@@ -2,6 +2,7 @@ package racingcar.validator;
 
 
 import racingcar.constant.Constants;
+import racingcar.error.Error;
 
 public class InputValidator {
     private final String value;
@@ -16,14 +17,14 @@ public class InputValidator {
 
     public InputValidator checkEmpty() {
         if (value.isEmpty()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(Error.EMPTY.getMessage());
         }
         return new InputValidator(value);
     }
 
     public InputValidator checkNumeric() {
         if (!value.matches(Constants.NUMERIC_REGEX)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(Error.NONE_NUMERIC.getMessage());
         }
         return this;
     }
