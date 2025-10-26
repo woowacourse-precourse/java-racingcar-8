@@ -36,6 +36,7 @@
 - [x] 자동차 이름 올바르게 추출, 잘못된 값 입력시 IllegalArgumentException 
 - [x] 자동차 이름 6자 이상일 경우, IllegalArgumentException
 - [x] 시도할 횟수가 0일때 실행결과 없음
+- [x] 총 전진값 =< 시도한 횟수 
 
 ## 프로그래밍 요구 사항 1
 - [] JDK 21 버전에서 실행 가능해야 한다.
