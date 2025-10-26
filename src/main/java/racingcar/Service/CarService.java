@@ -25,4 +25,11 @@ public class CarService {
     public RacingCar createRacingCar(String racingCarName){
         return new RacingCar(racingCarName);
     }
+
+    public void createRacingCars(String racingCarInput){
+        String[] racingCarNames = parseCarNames(racingCarInput);
+        for(String racingCarName : racingCarNames){
+            racingCarList.add(createRacingCar(racingCarName));
+        }
+    }
 }
