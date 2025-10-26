@@ -23,6 +23,10 @@ public class Car {
         return moveCount;
     }
 
+    public boolean isMoveCountEqualTo(MoveCount other) {
+        return this.moveCount.equals(other);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Car car)) return false;

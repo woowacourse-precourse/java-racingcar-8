@@ -3,6 +3,7 @@ package racingcar.domain.car;
 import racingcar.domain.race.Snapshot;
 import racingcar.interfaces.adapter.outbound.ErrorMessages;
 
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -35,19 +36,18 @@ public class Cars {
     }
 
     public List<Name> winners() {
-        int maxCount = calculateMaxCount();
+        MoveCount maxCount = findMaxCount();
         return cars.stream()
-                .filter(car -> car.getMoveCount().getCount() == maxCount)
+                .filter(car -> car.isMoveCountEqualTo(maxCount))
                 .map(Car::getName)
                 .toList();
     }
 
-    private int calculateMaxCount() {
+    private MoveCount findMaxCount() {
         return cars.stream()
                 .map(Car::getMoveCount)
-                .mapToInt(MoveCount::getCount)
-                .max()
-                .orElse(0);
+                .max(Comparator.naturalOrder())
+                .orElse(MoveCount.zero());
     }
 
     private void duplicateValidate(List<Car> cars) {
