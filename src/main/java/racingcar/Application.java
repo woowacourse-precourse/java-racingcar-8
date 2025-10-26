@@ -3,6 +3,7 @@ package racingcar;
 import static camp.nextstep.edu.missionutils.Console.readLine;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Application {
     public static void main(String[] args) {
@@ -80,7 +81,7 @@ public class Application {
     private static ArrayList<String> getCarsWithMaxMovedDistance(ArrayList<Car> cars, Integer maxMovedDistance) {
         ArrayList<String> winners = new ArrayList<>();
         for (Car car : cars) {
-            if (car.getMovedDistance() == maxMovedDistance) {
+            if (Objects.equals(car.getMovedDistance(), maxMovedDistance)) {
                 winners.add(car.getName());
             }
         }
