@@ -1,8 +1,14 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
+
+import java.util.HashMap;
+import java.util.Map;
 import java.util.HashSet;
 import java.util.Set;
+
+import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 
 public class Application {
     public static void main(String[] args) {
@@ -15,7 +21,7 @@ public class Application {
         if (nameInput == null || nameInput.trim().isEmpty()) {
             throw new IllegalArgumentException("이름을 입력해주세요."); // 입력 자체가 비었을 때
         }
-        String[] carNames = nameInput.split(","); //trim 하나?
+        String[] carNames = nameInput.split(",");
         //입력 예외 처리
         //입력 전체에 대한 예외 처리
         if(carNames.length >10) {
@@ -26,31 +32,30 @@ public class Application {
         }
         //이름 중복되면 안됨->HashSet
         // pobi, tom, mat, pobi
-        Set<String> carNameSet = new HashSet<>();
+        Map<String, Integer> carNameMap = new HashMap<>();
         Set<String> duplicateNameSet = new HashSet<>();
         //각각의 이름에 대한 예외 처리
         for(String carName : carNames) {
-            String trimCarName = carName.trim();
+            carName = carName.trim();
 
-            if(trimCarName.isEmpty()) {
+            if(carName.isEmpty()) {
                 throw new IllegalArgumentException("이름을 입력하지 않은 곳이 있습니다.");
             }
-            if(trimCarName.length() > 5) {
+            if(carName.length() > 5) {
                 throw new IllegalArgumentException("이름은 5자 이하여야 합니다.");
             }
-            if(trimCarName.contains(" ")){
+            if(carName.contains(" ")){
                 throw new IllegalArgumentException("이름에 공백이 포함되면 안됩니다.");
             }
 
-            if(!trimCarName.matches("^[a-z]+$")) { //*보다 + 쓰는 게 나음
+            if(!carName.matches("^[a-z]+$")) { //*보다 + 쓰는 게 나음
                 throw new IllegalArgumentException("이름은 영어 소문자만 가능합니다.");
             }
-            carNameSet.add(trimCarName);
-            if(!carNameSet.add(trimCarName)){
-                duplicateNameSet.add(trimCarName);
 
+            if(carNameMap.containsKey(carName)){
+                duplicateNameSet.add(carName);
             }
-
+            carNameMap.put(carName,0);
         }
         if(!duplicateNameSet.isEmpty()) {
             throw new IllegalArgumentException("중복된 이름이 있습니다: "+duplicateNameSet);
@@ -63,8 +68,20 @@ public class Application {
         if(tryInput < 1) {
             throw new IllegalArgumentException("시도할 횟수를 입력하세요(1 이상)");
         }
-
-
+        /// //////////////////
+        //실행
+        //map은 인덱스x->for-each문 사용
+        System.out.println("실행 결과");
+        for(int i =0;i<tryInput;i++) {
+            for(String carName : carNameMap.keySet()) {
+                if(Randoms.pickNumberInRange(0,9)>=4){
+                    carNameMap.replace(carName, carNameMap.get(carName)+1);
+                }
+                System.out.println(carName+" : "+"-".repeat(carNameMap.get(carName)));
+            }
+            System.out.println();
+        }
+        System.out.println();
 
     }
 }
