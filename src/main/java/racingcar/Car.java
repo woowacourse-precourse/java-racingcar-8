@@ -3,10 +3,21 @@ package racingcar;
 public class Car {
 
     private final String name;
-    private int position;
+    private int position = 0;
+    private static final String HYPHEN = "-";
 
     public Car(String name) {
         this.name = name;
+    }
+
+    public void moveIfPossible(int randomNumber) {
+        if (randomNumber >= 4) {
+            position++;
+        }
+    }
+
+    public String currentStatus() {
+        return name + " : " + HYPHEN.repeat(position);
     }
 
     public String getName() { // 테스트에서만 사용
@@ -15,11 +26,5 @@ public class Car {
 
     public int getPosition() { // 테스트에서만 사용
         return position;
-    }
-
-    public void moveIfPossible(int randomNumber) {
-        if (randomNumber >= 4) {
-            position++;
-        }
     }
 }

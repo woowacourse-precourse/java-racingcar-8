@@ -6,9 +6,8 @@ public class CarService {
 
     RandomNumbers randomNumbers = new RandomNumbers();
 
-    public void moveCars(List<Car> cars) {
-        int size = cars.size();
-        for (Car car : cars) {
+    public void moveCars(Cars cars) {
+        for (Car car : cars.getCars()) {
             car.moveIfPossible(randomNumbers
                     .getRandomNumber());
         }

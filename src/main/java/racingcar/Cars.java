@@ -12,6 +12,10 @@ public class Cars {
         this.cars = saveCars(carNames);
     }
 
+    public List<Car> getCars() {
+        return List.copyOf(cars);
+    }
+
     public List<String> parserCarNames(String input) {
         List<String> carNames = Arrays.stream(input.split(DELIMITER))
                 .toList();
