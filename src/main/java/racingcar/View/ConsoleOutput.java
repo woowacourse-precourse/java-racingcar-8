@@ -26,4 +26,10 @@ public class ConsoleOutput {
     private String getPositionString(Integer position) {
         return "-".repeat(Math.max(0, position));
     }
+
+    public void printGameResult(List<String> winnerNames) {
+        String winners = String.join(", ", winnerNames);
+        String message = "최종 우승자 : " + winners + System.lineSeparator();
+        printText(message);
+    }
 }

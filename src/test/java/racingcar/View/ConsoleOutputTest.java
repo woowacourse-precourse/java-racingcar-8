@@ -59,4 +59,16 @@ public class ConsoleOutputTest {
         System.setOut(System.out);
         Assertions.assertEquals(expectedInputPrintText, actualOutputStream.toString());
     }
+
+    @Test
+    void ConsoleOutput_printGameResult() {
+        String expectedInputPrintText = "최종 우승자 : test, test2" + System.lineSeparator();
+
+        List<String> winners = List.of("test", "test2");
+
+        output.printGameResult(winners);
+
+        System.setOut(System.out);
+        Assertions.assertEquals(expectedInputPrintText, actualOutputStream.toString());
+    }
 }

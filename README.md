@@ -74,10 +74,10 @@
     - [X]  close
     - [X]  input
         - [X]  read text
-    - [ ]  output
+    - [X]  output
         - [X]  print text
         - [X]  print step result
-        - [ ]  print game result
+        - [X]  print game result
 - [X]  Model
     - [X]  Car
         - [X]  getName
