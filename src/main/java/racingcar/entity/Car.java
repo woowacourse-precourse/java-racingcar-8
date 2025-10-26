@@ -1,9 +1,40 @@
 package racingcar.entity;
 
+import java.util.Objects;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
 public class Car {
     private final String name;
+    private final Position position;
 
-    public Car (String name) {
+    public Car(String name, Position position) {
         this.name = name;
+        this.position = position;
+    }
+
+    public Car tryMove(Predicate<Car> condition) {
+        if (condition.test(this)) {
+            return move();
+        }
+        return this;
+    }
+
+    private Car move() {
+        return new Car(name, position.moveForward());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Car car = (Car) o;
+        return Objects.equals(name, car.name) && Objects.equals(position, car.position);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, position);
     }
 }

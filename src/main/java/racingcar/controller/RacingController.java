@@ -3,6 +3,8 @@ package racingcar.controller;
 import java.util.ArrayList;
 import java.util.List;
 import racingcar.entity.Car;
+import racingcar.entity.Cars;
+import racingcar.entity.Position;
 import racingcar.view.InputView;
 
 public class RacingController {
@@ -13,10 +15,14 @@ public class RacingController {
     }
 
     public void run() {
-        List<Car> cars = inputView.inputCarNames().stream()
-                .map(Car::new)
-                .toList();
+        Cars cars = new Cars(readCarNames());
         int tryCount = inputView.inputTryCount();
+    }
+
+    private List<Car> readCarNames() {
+        return inputView.inputCarNames().stream()
+                .map(h -> new Car(h, Position.ZERO))
+                .toList();
     }
 
 
