@@ -3,7 +3,7 @@ package racingcar;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 
@@ -17,7 +17,7 @@ public class RacingCarGame {
         InputParser inputParser = new InputParser();
 
         String[] carsName = inputParser.parseCarNames(inputView.readCarNames());
-        Car[] cars = toCars(carsName);
+        Cars cars = Cars.from(carsName);
 
         Attempts attempts = Attempts.of(inputView.readAttempts());
 
@@ -25,48 +25,26 @@ public class RacingCarGame {
         printWinners(cars, outputView);
     }
 
-    private Car[] toCars(String[] carsName) {
-        Car[] cars = new Car[carsName.length];
-        for (int i = 0; i < carsName.length; i++) {
-            cars[i] = new Car(carsName[i]);
-        }
-        return cars;
-    }
 
-    private static void runRounds(Attempts attempts, Car[] cars, OutputView outputView) {
+    private static void runRounds(Attempts attempts, Cars cars, OutputView outputView) {
         for(int i = 0; i < attempts.toInt(); i++){
-            playRound(cars);
+            cars.playSingleRound();
             printRound(cars, outputView);
         }
     }
 
-    private static void playRound(Car[] cars) {
-        for(Car car : cars){
-            int randomNumber =pickNumberInRange(RANDOM_MIN,RANDOM_MAX);
-            car.moveIf(randomNumber);
-        }
-    }
-
-    private static void printRound(Car[] cars, OutputView outputView) {
+    private static void printRound(Cars cars, OutputView outputView) {
         outputView.printRoundHeader();
-        for (Car car : cars) {
-            outputView.printCarStatus(car.printStatus());
+
+        List<String> carStatuses = cars.getCarStatuses();
+        for (String status : carStatuses) {
+            outputView.printCarStatus(status);
         }
         System.out.println();
     }
 
-    private static void printWinners(Car[] cars, OutputView outputView) {
-        int max=0;
-        for (Car car : cars) {
-            max = Math.max(car.getLocation(),max);
-        }
-
-        ArrayList<String> winnerList = new ArrayList<>();
-        for (Car car : cars) {
-            if(car.getLocation()==max){
-                winnerList.add(car.getName());
-            }
-        }
+    private static void printWinners(Cars cars, OutputView outputView) {
+        List<String> winnerList = cars.getWinnerNames();
 
         String winners =  "최종 우승자 : " +String.join(",",winnerList);
 
