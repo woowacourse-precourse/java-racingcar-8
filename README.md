@@ -16,8 +16,9 @@
 ---
 
 ## 2. 구현할 기능 목록
--[ ] MVC 골격 세팅
+-[x] MVC 골격 세팅
     - Main, InputView, OutputView, Car, RacingGameController
+  
 -[ ] 자동차 이름 입력 기능 구현
  `InputView`에서 이름 받기
     - `Car` 객체 리스트로 변환
