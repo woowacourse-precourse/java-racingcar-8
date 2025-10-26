@@ -1,5 +1,8 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
@@ -7,12 +10,11 @@ public class Game {
     private int carCount;
 
     private int maxDist;
-    private int simulationCount;
 
     private Game(){};
-    public Game(List<String> carNames, int simulationCountInput){
+    public Game(List<String> carNames){
         maxDist = 0;
-        simulationCount = simulationCountInput;
+        carList = new ArrayList<Car>();
 
         carCount = carNames.size();
         for (String newCarName: carNames) {
@@ -20,4 +22,6 @@ public class Game {
             carList.add(newCar);
         }
     }
+
+
 }
