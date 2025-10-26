@@ -5,7 +5,7 @@
 Factory Method 패턴 2단계를 적용하여 객체지향적 설계를 목표로 한다.
 
 - [x] CarRaceInputEntered: '자동차 경주' 게임의 입력 DTO 정의
-- [ ] CarRaceInputView: 사용자 입력 처리
+- [x] CarRaceInputView: 사용자 입력 처리
 - [ ] CarRaceOutputView: 화면(console) 출력 처리
 - [ ] CarRaceError: '자동차 경주' 게임의 에러 메시지 정의
 - [ ] Games: 게임의 표준을 정의 (모든 게임은 이 클래스를 상속 받아서 구현해야한다.)
