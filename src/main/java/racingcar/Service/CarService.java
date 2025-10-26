@@ -7,7 +7,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CarService {
+
     private final List<RacingCar> racingCarList = new ArrayList<>();
+
+    public List<RacingCar> getRacingCarList() {
+        return racingCarList;
+    }
 
     public int getRandomNumber(){
         return Randoms.pickNumberInRange(0, 9);
