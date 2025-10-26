@@ -17,11 +17,12 @@ public class RacingGame {
     }
 
     public void run() {
+        int gameRound;
         consoleService.printInputCarNames();
         List<RacingCar> cars = carService.createCarList();
 
         consoleService.printInputGameRound();
-        int gameRound = Integer.parseInt(Console.readLine());
+        gameRound = carService.getGameRound(Console.readLine());
 
         consoleService.printGameResult();
         while (gameRound > 0) {

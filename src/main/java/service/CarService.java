@@ -8,10 +8,12 @@ import domain.RacingCar;
 import java.util.Arrays;
 import java.util.List;
 import validation.CarValidation;
+import validation.GameValidation;
 
 public class CarService {
 
     private final CarValidation carValidation = new CarValidation();
+    private final GameValidation gameValidation = new GameValidation();
 
     public List<RacingCar> createCarList() {
         List<String> names = getCarNames();
@@ -53,5 +55,10 @@ public class CarService {
                 .mapToInt(RacingCar::getForwardDistance)
                 .max()
                 .orElse(0);
+    }
+
+    public int getGameRound(String inputString) {
+        gameValidation.isPossibleRound(inputString);
+        return Integer.parseInt(inputString);
     }
 }
