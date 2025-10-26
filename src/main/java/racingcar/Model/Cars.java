@@ -13,6 +13,11 @@ public class Cars {
     public Cars(InputView inputView){
 
         List<String> nameOfCars = inputView.getNameOfCars();
+        for (String name : nameOfCars){
+            if (name.length() > 5){
+                throw new IllegalArgumentException("이름이 5자가 초과되었습니다.");
+            }
+        }
 
         for (String nameOfCar : nameOfCars) {
             Car car = new Car(nameOfCar);

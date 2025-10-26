@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class InputView {
 
@@ -16,8 +17,6 @@ public class InputView {
         this.nameOfCars = Console.readLine();
         if (nameOfCars.contains(" ")){
             throw new IllegalArgumentException("입력값에 공백이 포함되어 있습니다.");
-        } else if (nameOfCars.length() > 5){
-            throw new IllegalArgumentException("이름이 5자 초과되었습니다.");
         }
 
         System.out.println("시도할 횟수는 몇 회인가요?");
