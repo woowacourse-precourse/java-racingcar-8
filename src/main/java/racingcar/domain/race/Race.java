@@ -42,7 +42,7 @@ public class Race {
                 .toList());
     }
 
-    public RoundResult playRound() {
+    public Race playRound() {
         List<Car> movedCars = cars.stream()
                 .map(car -> {
                     int number = numberProvider.generate();
@@ -50,7 +50,11 @@ public class Race {
                     return car.movePosition(movement);
                 })
                 .toList();
-        return new RoundResult(movedCars.stream()
+        return new Race(movedCars, winnerJudge, numberProvider, moveStrategy);
+    }
+
+    public RoundResult toRoundResult() {
+        return new RoundResult(cars.stream()
                 .map(car -> new CarStatus(car.carName().toString(), car.position().value()))
                 .toList());
     }

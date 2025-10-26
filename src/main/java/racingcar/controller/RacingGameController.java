@@ -6,7 +6,6 @@ import racingcar.domain.race.AttemptCount;
 import racingcar.domain.race.Race;
 import racingcar.domain.race.judge.WinnerJudge;
 import racingcar.domain.race.strategy.MoveStrategy;
-import racingcar.dto.RoundResult;
 import racingcar.provider.NumberProvider;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -33,7 +32,7 @@ public class RacingGameController {
 
     public void run() {
         Race race = initializeRace();
-        playRounds(race, getAttemptCount().getValue());
+        race = playRounds(race, getAttemptCount());
         printWinners(race);
     }
 
@@ -47,11 +46,13 @@ public class RacingGameController {
         return AttemptCount.create(inputView.readAttemptCount());
     }
 
-    private void playRounds(Race race, int attemptCount) {
-        for (int i = 0; i < attemptCount; i++) {
-            RoundResult roundResult = race.playRound();
-            outputView.printRoundResult(roundResult);
+    private Race playRounds(Race race, AttemptCount attemptCount) {
+        Race currentRace = race;
+        for (int i = 0; i < attemptCount.getValue(); i++) {
+            currentRace = currentRace.playRound();
+            outputView.printRoundResult(currentRace.toRoundResult());
         }
+        return currentRace;
     }
 
     private void printWinners(Race race) {
