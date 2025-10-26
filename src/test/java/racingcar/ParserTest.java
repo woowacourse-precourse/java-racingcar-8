@@ -1,15 +1,15 @@
 package racingcar;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
-import static racingcar.InputView.carNameParser;
-import static racingcar.InputView.numberParser;
+import static racingcar.Parser.carNameParser;
+import static racingcar.Parser.numberParser;
 
 import java.util.List;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class InputViewTest {
+class ParserTest {
 
     @Test
     @DisplayName("이름 정상 입력")
