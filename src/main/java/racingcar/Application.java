@@ -1,5 +1,6 @@
 package racingcar;
 
+import racingcar.domain.Cars;
 import racingcar.validator.InputValidator;
 import racingcar.view.InputView;
 import java.util.List;
@@ -14,5 +15,7 @@ public class Application {
 
         int attemptCount = inputView.readAttemptCount();
         inputValidator.validateAttemptCount(attemptCount);
+
+        Cars cars = new Cars(carNames);
     }
 }
