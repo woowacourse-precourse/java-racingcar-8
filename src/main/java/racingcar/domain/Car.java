@@ -9,7 +9,7 @@ public class Car {
         this.name = name;
     }
 
-    private void move(int randomNumber) {
+    public void move(int randomNumber) {
         if (randomNumber >= MOVE_THRESHOLD) {
             position++;
         }

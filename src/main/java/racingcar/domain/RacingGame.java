@@ -1,6 +1,9 @@
 package racingcar.domain;
 
+import racingcar.utils.RandomUtils;
+
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class RacingGame {
@@ -18,5 +21,14 @@ public class RacingGame {
         return cars;
     }
 
+    public void raceOnce() {
+        for (Car car : cars) {
+            int randomNumber = RandomUtils.getRandomNumber();
+            car.move(randomNumber);
+        }
+    }
 
+    public List<Car> getCars() {
+        return cars;
+    }
 }
