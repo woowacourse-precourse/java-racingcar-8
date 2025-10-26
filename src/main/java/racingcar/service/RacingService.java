@@ -1,6 +1,7 @@
 package racingcar.service;
 
 import java.util.List;
+import racingcar.common.exception.ErrorMessage;
 import racingcar.common.policy.MovePolicy;
 import racingcar.model.Car;
 import racingcar.model.CarName;
@@ -13,10 +14,41 @@ import racingcar.util.NumberParser;
 public class RacingService {
 
     public Race createRace(String rawNames, String rawRounds) {
-        List<String> names = NameParser.parseCommaSeparated(rawNames);
-        List<Car> cars = names.stream().map(CarName::new).map(Car::new).toList();
-        int rounds = NumberParser.parsePositiveInt(rawRounds);
-        return new Race(new Participants(cars), rounds);
+        final List<String> names = parseNames(rawNames);
+        final int rounds = NumberParser.parsePositiveInt(rawRounds);
+        final Participants participants = toParticipants(names);
+        return Race.of(participants, rounds);
+    }
+
+    private List<String> parseNames(String rawNames) {
+        validateRawNames(rawNames);
+        final List<String> names = NameParser.parseCommaSeparated(rawNames);
+        validateParsedNames(names);
+        return names;
+    }
+
+    private void validateRawNames(final String rawNames) {
+        if (isEmptyInput(rawNames)) {
+            throw new IllegalArgumentException(ErrorMessage.NAME_LIST_EMPTY.getMessage());
+        }
+    }
+
+    private boolean isEmptyInput(final String value) {
+        return value == null || value.isBlank();
+    }
+
+    private void validateParsedNames(final List<String> names) {
+        if (names.isEmpty()) {
+            throw new IllegalArgumentException(ErrorMessage.NAME_LIST_EMPTY.getMessage());
+        }
+    }
+
+    private Participants toParticipants(final List<String> names) {
+        final var cars = names.stream()
+                .map(CarName::new)
+                .map(Car::new)
+                .toList();
+        return new Participants(cars);
     }
 
     public boolean hasNextRound(Race race) {
