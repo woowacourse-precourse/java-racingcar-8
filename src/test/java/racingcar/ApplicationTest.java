@@ -300,6 +300,28 @@ class ApplicationTest extends NsTest {
         assertThat(result).contains("pobi");
     }
 
+    @Test
+    @DisplayName("승리자 배열을 출력하는 함수 구현")
+    void printWinnersTest() {
+        //Given
+        List<String> winners = new ArrayList<>();
+        winners.add("pobi");
+        winners.add("wodi");
+
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStream));
+
+        //When
+        Application app = new Application();
+        app.printWinners(winners);
+
+        //Then
+        String output = outputStream.toString();
+        assertThat(output).contains("pobi");
+        assertThat(output).contains("wodi");
+        System.setOut(System.out);
+    }
+
 
 
 
