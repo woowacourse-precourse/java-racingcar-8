@@ -1,0 +1,18 @@
+package racingcar.view;
+
+import racingcar.domain.Car;
+
+import java.util.List;
+
+import static racingcar.domain.ViewMessage.WINNER_INFO;
+
+public class OutputView {
+
+    private static final String WINNER_NAME_DELIMITER = ", ";
+
+    public void printWinnerNames(List<Car> winners) {
+        String winnerNames = String.join(WINNER_NAME_DELIMITER, winners.stream().map(Object::toString).toList());
+        System.out.println(WINNER_INFO + winnerNames);
+    }
+
+}
