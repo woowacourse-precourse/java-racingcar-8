@@ -25,4 +25,8 @@ public class Attempts {
 
         return new Attempts(count);
     }
+
+    public int toInt() {
+        return attemptCount;
+    }
 }
