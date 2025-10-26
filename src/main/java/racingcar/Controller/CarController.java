@@ -1,8 +1,12 @@
 package racingcar.Controller;
 
 import camp.nextstep.edu.missionutils.Console;
+import racingcar.DTO.RacingCarListDTO;
+import racingcar.Domain.RacingCar;
 import racingcar.Service.CarService;
 import racingcar.Service.InputValidation;
+
+import java.util.List;
 
 public class CarController {
     private final CarService carService;
@@ -15,5 +19,12 @@ public class CarController {
         String carNames = Console.readLine();
         InputValidation.checkIsEmpty(carNames);
         return carNames;
+    }
+
+    public void createRacingCarList(String racingCarNames){
+        carService.createRacingCars(racingCarNames);
+        RacingCarListDTO racingCarListDTO = new RacingCarListDTO();
+        racingCarListDTO.setRacingCarListDTO(carService.getRacingCarList());
+        InputValidation.racingCarInputValidation(racingCarListDTO.getRacingCarListDTO());
     }
 }
