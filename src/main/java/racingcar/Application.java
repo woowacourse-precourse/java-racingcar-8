@@ -6,15 +6,16 @@ import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
+        var inputParser= new InputParser();
+
         String carNameInput = Console.readLine();
-        var test= new InputParser();
-        List<String> x = test.parseCarName(carNameInput);
+        List<String> x = inputParser.parseCarName(carNameInput);
+        int roundCount = Integer.parseInt(Console.readLine());
 
         var game = new Game(x);
 
-        int roundCount= Integer.parseInt(Console.readLine());
         for (int i = 0; i < roundCount; i ++){
-//            game.simulateSingleRound();
+            game.simulateSingleRound();
         }
         Console.close();
     }
