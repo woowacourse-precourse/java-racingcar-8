@@ -46,7 +46,7 @@ public class RacingGameTest {
                     Car car1 = new Car("pobi", 0); // 무작위값 4가 나온다고 가정
                     Car car2 = new Car("jun", 0); // 무작위값 3이 나온다고 가정
                     RacingCars racingCars = new RacingCars(List.of(car1, car2));
-                    RacingGame racingGame = new RacingGame(racingCars);
+                    RacingGame racingGame = new RacingGame(racingCars, 1);
 
                     // when
                     racingGame.decideRacingCarsMoveOrNot();
@@ -68,7 +68,7 @@ public class RacingGameTest {
                     Car car1 = new Car("pobi", 0);
                     Car car2 = new Car("jun", 0);
                     RacingCars racingCars = new RacingCars(List.of(car1, car2));
-                    RacingGame racingGame = new RacingGame(racingCars);
+                    RacingGame racingGame = new RacingGame(racingCars, 1);
 
                     // when, then
                     assertThrows(IllegalArgumentException.class, racingGame::decideRacingCarsMoveOrNot);
@@ -83,7 +83,7 @@ public class RacingGameTest {
     void determineWinners(String description, List<Car> cars, List<Car> expectedWinners) {
         // given
         RacingCars racingCars = new RacingCars(cars);
-        RacingGame racingGame = new RacingGame(racingCars);
+        RacingGame racingGame = new RacingGame(racingCars, 1);
 
         // when
         List<Car> winners = racingGame.determineWinners();

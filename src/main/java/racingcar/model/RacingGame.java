@@ -13,9 +13,11 @@ public class RacingGame {
     public static final int MOVE_FORWARD_CONDITION = 4;
 
     private final RacingCars racingCars;
+    private final int tryCount;
 
-    public RacingGame(RacingCars racingCars) {
+    public RacingGame(RacingCars racingCars, int tryCount) {
         this.racingCars = racingCars;
+        this.tryCount = tryCount;
     }
 
     public void decideRacingCarsMoveOrNot() {
@@ -39,6 +41,14 @@ public class RacingGame {
     public List<Car> determineWinners() {
         final Car maxMileageCar = racingCars.findMaxMileageCar();
         return racingCars.findSameMileageCar(maxMileageCar);
+    }
+
+    public String play() {
+        StringBuilder gameResult = new StringBuilder();
+        for (int i = 0; i < tryCount; i++) {
+
+        }
+        return gameResult.toString();
     }
 
 }

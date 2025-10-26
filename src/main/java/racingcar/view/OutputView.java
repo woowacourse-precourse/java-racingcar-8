@@ -12,7 +12,7 @@ public class OutputView {
 
     public void printWinnerNames(List<Car> winners) {
         String winnerNames = String.join(WINNER_NAME_DELIMITER, winners.stream().map(Object::toString).toList());
-        System.out.println(WINNER_INFO + winnerNames);
+        System.out.println(WINNER_INFO.getMessage() + winnerNames);
     }
 
 }
