@@ -9,23 +9,23 @@ import java.util.List;
 public class CarRacingService {
 
     public void run(List<Car> cars, int trialCount) {
-        System.out.println("실행 결과");
+        System.out.println("\n실행 결과");
         repeatRace(cars, trialCount);
         printWinners(cars);
     }
 
     private void repeatRace(List<Car> cars, int trialCount) {
         for (int i = 0; i < trialCount; i++) {
-            List<Integer> randomNumbers = RandomNumberGenerator.generate(cars.size());
-            moveCars(cars, randomNumbers);
+            for (int j = 0; j < cars.size(); j++) {
+                Integer randomNumber = RandomNumberGenerator.generateSingle();
+                moveCars(cars.get(j), randomNumber);
+            }
             Printer.printAllCarStatus(cars);
         }
     }
 
-    private void moveCars(List<Car> cars, List<Integer> randomNumbers) {
-        for (int i = 0; i < cars.size(); i++) {
-            moveIfPossible(cars.get(i), randomNumbers.get(i));
-        }
+    private void moveCars(Car car, Integer randomNumber) {
+        moveIfPossible(car, randomNumber);
     }
 
     private void moveIfPossible(Car car, int randomNumber) {

@@ -13,14 +13,7 @@ public class RandomNumberGenerator {
         // 유틸 클래스이므로 인스턴스화 방지
     }
 
-    public static List<Integer> generate(int size) {
-        return IntStream.range(0, size)
-                .map(i -> generateSingle())
-                .boxed()
-                .toList();
-    }
-
-    private static int generateSingle() {
+    public static int generateSingle() {
         return Randoms.pickNumberInRange(RANDOM_START, RANDOM_END);
     }
 }
