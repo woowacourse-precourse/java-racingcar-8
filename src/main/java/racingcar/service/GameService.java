@@ -1,10 +1,14 @@
 package racingcar.service;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
 import racingcar.model.Car;
 
 public class GameService {
+    private final static int MIN_RANDOM_RANGE = 0;
+    private final static int MAX_RANDOM_RANGE = 9;
+
     private final List<Car> cars;
 
     public GameService() {
@@ -17,4 +21,11 @@ public class GameService {
             cars.add(new Car(name));
         }
     }
+
+    public void playOneRound() {
+        for (Car car : cars) {
+            car.moveIfPossible(Randoms.pickNumberInRange(MIN_RANDOM_RANGE, MAX_RANDOM_RANGE));
+        }
+    }
+
 }
