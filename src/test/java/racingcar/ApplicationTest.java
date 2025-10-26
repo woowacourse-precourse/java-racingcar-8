@@ -6,7 +6,9 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -122,4 +124,31 @@ class ApplicationTest extends NsTest {
                 .hasMessageContaining("5자 이하인 이름만 가능합니다.");
 
     }
+
+    @Test
+    @DisplayName("시도 횟수만큼 0-9까지의 값 중 무작위 값을 구하는 함수 구현")
+    void GenerateRandomNumbersTest() {
+        //When
+        Application app = new Application();
+        int randomNumber = app.GenerateRandomNumbers();
+
+        //Then
+            assertThat(randomNumber).isBetween(0, 9);
+    }
+
+    @Test
+    @DisplayName("GenerateRandomNumbers()에서 여러번 실행 시 범위 내 값만 반환 여부 확인")
+    void GenerateRandomNumbersReturnsValueBetween0And9() {
+        //When
+        Application app = new Application();
+
+        //Then
+        for(int i = 0; i < 100; i++) {
+            int randomNumber = app.GenerateRandomNumbers();
+            assertThat(randomNumber).isBetween(0, 9);
+        }
+
+    }
+
+
 }
