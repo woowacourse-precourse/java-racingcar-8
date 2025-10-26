@@ -13,7 +13,7 @@ public class Cars {
 
     public static Cars of(List<String> names) {
         return new Cars(names.stream()
-                .map(Car::new)
+                .map(name -> new Car(name, 0))
                 .toList());
     }
 

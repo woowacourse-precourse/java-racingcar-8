@@ -5,9 +5,9 @@ public class Car {
     private Integer now;
     private final String name;
 
-    public Car(String name) {
+    public Car(String name, int now) {
         this.name = name;
-        this.now = 0;
+        this.now = now;
     }
 
     public Integer getNow() {

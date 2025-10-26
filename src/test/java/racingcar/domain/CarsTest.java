@@ -20,5 +20,20 @@ class CarsTest {
         Assertions.assertThat(cars.carsSize()).isEqualTo(names.size());
     }
 
+    @Test
+    @DisplayName("[SUCCESS] 우승자는 1명 이상이어야 한다.")
+    public void winner_is_more_than_one() {
+        // given
+        Cars cars = Cars.of(List.of("pobi", "woni", "jun"));
+
+        // when
+        cars.roundProcess();
+        cars.roundProcess();
+        cars.roundProcess();
+        cars.roundProcess();
+
+        // then
+        Assertions.assertThat(cars.judgeWinner().size()).isGreaterThan(0);
+    }
 
 }
