@@ -45,13 +45,13 @@ public class InputValidatorTest {
 
     @Test
     void 시도_횟수가_양수가_아니면_예외가_발생해야_한다() {
-        assertThatThrownBy(() -> InputValidator.validateTryCount("0"))
+        assertThatThrownBy(() -> InputValidator.validateTotalRounds("0"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 시도_횟수가_숫자_형식이_아니면_예외가_발생해야_한다() {
-        assertThatThrownBy(() -> InputValidator.validateTryCount("abc"))
+        assertThatThrownBy(() -> InputValidator.validateTotalRounds("abc"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

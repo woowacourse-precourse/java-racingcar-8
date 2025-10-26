@@ -24,10 +24,10 @@ public class InputValidator {
         }
     }
 
-    public static void validateTryCount(String input) {
+    public static void validateTotalRounds(String input) {
         try {
-            int count = Integer.parseInt(input);
-            if (count <= 0) {
+            int Rounds = Integer.parseInt(input);
+            if (Rounds <= 0) {
                 throw new IllegalArgumentException();
             }
         } catch (NumberFormatException e) {
