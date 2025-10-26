@@ -50,4 +50,9 @@ public class Car {
     private boolean canMove(int number) {
         return number >= MOVE_THRESHOLD;
     }
+
+    @Override
+    public String toString() {
+        return name  + " : " + "-".repeat(position);
+    }
 }
