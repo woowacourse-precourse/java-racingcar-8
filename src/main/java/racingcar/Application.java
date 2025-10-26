@@ -52,18 +52,18 @@ public class Application {
     }
 
     static int validateRounds(String num){
-        if (num == null) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+        if (num == null || num.trim().isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수는 비어 있을 수 없습니다.");
         }
         final String s = num.trim();
         final int n;
         try{
             n = Integer.parseInt(s);
         }catch (NumberFormatException e){
-            throw new IllegalArgumentException("시도 횟수는 1 이상 5 이하의 정수여야 합니다.");
+            throw new IllegalArgumentException("시도 횟수는 정수 형태여야 합니다.");
         }
-        if (n < 1 || n > 5) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상 5 이하의 정수여야 합니다.");
+        if (n < 1) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         }
         return n;
     }
