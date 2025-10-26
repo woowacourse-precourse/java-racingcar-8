@@ -1,6 +1,8 @@
 package racingcar.race;
 
 import racingcar.car.CarScoreInfo;
+import racingcar.car.Cars;
+import racingcar.consoleIO.RaceView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +17,14 @@ public class Race {
     public Race(String inputRaceCount) {
         recentScore=new ArrayList<>();
         validateRaceCount(inputRaceCount);
+    }
+
+    public void racing(Cars cars) {
+        RaceView.showRaceProcessing();
+        while (raceCount --> 0) {
+            recentScore = cars.racingOneChapter();
+            RaceView.showRacing(recentScore);
+        }
     }
 
     private void validateRaceCount(String raceCountInput) {
@@ -35,6 +45,5 @@ public class Race {
             throw new IllegalArgumentException(String.format(INVALID_RACING_COUNT_LEAST, LEAST_RACE_COUNT));
         }
     }
-
 
 }
