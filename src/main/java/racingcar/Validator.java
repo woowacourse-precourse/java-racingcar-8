@@ -1,6 +1,5 @@
 package racingcar;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -12,9 +11,10 @@ public class Validator {
     public static List<String> validateCarNames(String carNames) {
         validateEmptyOrNull(carNames);
         List<String> carEntry = validateInvalidCharacters(carNames);
+        validateCarNamesCount(carEntry);
         validateCarNamesLength(carEntry);
 
-        return new ArrayList<>();
+        return carEntry;
     }
 
     private static void validateEmptyOrNull(String carNames) {
@@ -31,6 +31,12 @@ public class Validator {
         }
 
         return carEntry;
+    }
+
+    private static void validateCarNamesCount(List<String> carEntry) {
+        if (carEntry.size() > 20) {
+            throw new IllegalArgumentException("참가 가능한 자동차는 1대 이상 20대 이하입니다.");
+        }
     }
 
     private static void validateCarNamesLength(List<String> carEntry) {
