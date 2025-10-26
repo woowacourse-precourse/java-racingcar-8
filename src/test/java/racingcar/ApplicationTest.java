@@ -204,6 +204,20 @@ class ApplicationTest extends NsTest {
         assertThat(result).isTrue();
     }
 
+    @Test
+    @DisplayName("IsGreaterThanOrEqualFour()에 대해 4보다 작은 값일 경우")
+    void IsGreaterThanOrEqualFour_WhenLessThanFour_ReturnsFalse() {
+        //Given
+        int randomNumber = 3;
+
+        //When
+        Application app = new Application();
+        boolean result = app.IsGreaterThanOrEqualFour(randomNumber);
+
+        //Then
+        assertThat(result).isFalse();
+    }
+
 
 
 
