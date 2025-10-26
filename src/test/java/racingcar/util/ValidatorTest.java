@@ -53,4 +53,45 @@ class ValidatorTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(COUNT_NOT_POSITIVE.getMessage());
     }
+
+    @Test
+    void 정상_이름의_자동차인_경우() {
+        String carName = "pobi";
+
+        Validator.validateCarName(carName);
+    }
+
+    @Test
+    void 자동차_이름은_5자_이하여야_한다() {
+        String carName = "12345";
+
+        Validator.validateCarName(carName);
+    }
+
+    @Test
+    void 자동차_이름이_5자를_초과하면_예외() {
+        String carName = "123456";
+
+        assertThatThrownBy(() -> Validator.validateCarName(carName))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(NAME_TOO_LONG.getMessage());
+    }
+
+    @Test
+    void 이름이_빈값인_자동차인_경우() {
+        String carName = "   ";
+
+        assertThatThrownBy(() -> Validator.validateCarName(carName))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(NAME_IS_BLANK.getMessage());
+    }
+
+    @Test
+    void 자동차_이름이_null인_경우() {
+        String carName = null;
+
+        assertThatThrownBy(() -> Validator.validateCarName(carName))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(NAME_IS_BLANK.getMessage());
+    }
 }
