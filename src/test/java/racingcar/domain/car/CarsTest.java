@@ -4,6 +4,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import racingcar.domain.race.Race;
+import racingcar.domain.race.RaceResult;
 import racingcar.domain.race.Snapshot;
 import racingcar.domain.race.RaceExecutor;
 import racingcar.interfaces.adapter.inbound.parse.CarNamesParser;
@@ -42,34 +44,37 @@ class CarsTest {
     @DisplayName("전진_스냅샷_테스트")
     void 전진_스냅샷_테스트(int n) {
         // give
-        List<Name> names = nameParser.parse("pobi,woni,jun");
-        Cars cars = Cars.fromNames(names);
+        Cars cars = Cars.fromNames(nameParser.parse("pobi,woni,jun"));
         RaceExecutor raceExecutor = new RaceExecutor(n);
+        Race race = new Race(cars, MOVE_POLICY, raceExecutor);
 
         // when
-        raceExecutor.execute(() -> cars.move(MOVE_POLICY, ALWAYS_MOVE_FIXED_5));
+        race.run(ALWAYS_MOVE_FIXED_5);
 
         // then
-        assertThat(cars.snapshot()).allSatisfy(s -> assertThat(s.moveCount()).isEqualTo(n));
-        assertThat(cars.winners()).isEqualTo(List.of("pobi", "woni", "jun"));
+        assertThat(cars.snapshot()).allSatisfy(s -> assertThat(s.moveCount().getCount()).isEqualTo(n));
+        assertThat(cars.winners()).isEqualTo(List.of(new Name("pobi"), new Name("woni"), new Name("jun")));
     }
 
     @Test
     @DisplayName("특정_자동차_전진_테스트")
     void 특정_자동차_전진_테스트() {
         // give
-        List<Name> names = nameParser.parse("pobi,woni,jun");
-        Cars cars = Cars.fromNames(names);
+        Cars cars = Cars.fromNames(nameParser.parse("pobi,woni,jun"));
         RaceExecutor raceExecutor = new RaceExecutor(5);
         IntSupplier moveGenerator = new ArrayPatternSupplier(STOP, START, STOP);
+        Race race = new Race(cars, MOVE_POLICY, raceExecutor);
 
         // when
-        raceExecutor.execute(() -> cars.move(MOVE_POLICY, moveGenerator));
-        List<Integer> actual = cars.snapshot().stream().map(Snapshot::moveCount).toList();
+        race.run(moveGenerator);
+        List<Integer> actual = cars.snapshot().stream()
+                .map(Snapshot::moveCount)
+                .map(MoveCount::getCount)
+                .toList();
 
         // then
         assertThat(actual).isEqualTo(List.of(0, 5, 0));
-        assertThat(cars.winners()).isEqualTo(List.of("woni"));
+        assertThat(cars.winners()).isEqualTo(List.of(new Name("woni")));
 
     }
 
@@ -77,57 +82,57 @@ class CarsTest {
     @DisplayName("특정_자동차_전진_테스트_V2")
     void 특정_자동차_전진_테스트_V2() {
         // give
-        List<Name> names = nameParser.parse("pobi,woni,jun");
-        Cars cars = Cars.fromNames(names);
+        Cars cars = Cars.fromNames(nameParser.parse("pobi,woni,jun"));
         RaceExecutor raceExecutor = new RaceExecutor(3);
-        IntSupplier moveGenerator = new GraphPatternSupplier(new int[][]{
-                {STOP, START, STOP},
-                {STOP, STOP, STOP},
-                {STOP, STOP, START}});
+        IntSupplier moveGenerator = new GraphPatternSupplier(new int[][]{{STOP, START, STOP},
+                                                                            {STOP, STOP, STOP},
+                                                                            {STOP, STOP, START}}
+        );
+        Race race = new Race(cars, MOVE_POLICY, raceExecutor);
 
         // when
-        raceExecutor.execute(() -> cars.move(MOVE_POLICY, moveGenerator));
+        race.run(moveGenerator);
         List<Integer> actual = cars.snapshot().stream()
                 .map(Snapshot::moveCount)
+                .map(MoveCount::getCount)
                 .toList();
 
         // then
         assertThat(actual).isEqualTo(List.of(0, 1, 1));
-        assertThat(cars.winners()).isEqualTo(List.of("woni", "jun"));
+        assertThat(cars.winners()).isEqualTo(List.of(new Name("woni"), new Name("jun")));
     }
 
     @Test
     @DisplayName("특정_자동차_전진_테스트_V3")
     void 특정_자동차_전진_테스트_V3() {
         // give
-        List<Name> names = nameParser.parse("pobi,woni,jun");
-        Cars cars = Cars.fromNames(names);
+        Cars cars = Cars.fromNames( nameParser.parse("pobi,woni,jun"));
         RaceExecutor raceExecutor = new RaceExecutor(5);
-        IntSupplier moveGenerator = new GraphPatternSupplier(
-                new int[][]{
-                        {START, STOP, START},
-                        {START, START, START},
-                        {STOP, START, START},
-                        {START, STOP, START},
-                        {START, STOP, START}});
+        IntSupplier moveGenerator = new GraphPatternSupplier(new int[][]{{START, STOP, START},
+                                                                {START, START, START},
+                                                                {STOP, START, START},
+                                                                {START, STOP, START},
+                                                                {START, STOP, START}});
+        Race race = new Race(cars, MOVE_POLICY, raceExecutor);
 
         // when
-        raceExecutor.execute(() -> cars.move(MOVE_POLICY, moveGenerator));
+        race.run(moveGenerator);
         List<Snapshot> snap = cars.snapshot();
 
         List<Integer> actual = snap.stream()
                 .map(Snapshot::moveCount)
+                .map(MoveCount::getCount)
                 .toList();
 
-        String lastPlaceCarName = snap.stream()
+        Name lastPlaceCarName = snap.stream()
                 .min(Comparator.comparing(Snapshot::moveCount))
                 .map(Snapshot::name)
                 .get();
 
         // then
         assertThat(actual).isEqualTo(List.of(4, 2, 5));
-        assertThat(lastPlaceCarName).isEqualTo("woni");
-        assertThat(cars.winners()).isEqualTo(List.of("jun"));
+        assertThat(lastPlaceCarName).isEqualTo(new Name("woni"));
+        assertThat(cars.winners()).isEqualTo(List.of(new Name("jun")));
     }
 
     private static final class ArrayPatternSupplier implements IntSupplier {

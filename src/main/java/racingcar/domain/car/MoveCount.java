@@ -2,7 +2,7 @@ package racingcar.domain.car;
 
 import java.util.Objects;
 
-public class MoveCount {
+public class MoveCount implements Comparable<MoveCount>{
     private static final int FIXED_MOVE = 1;
     private final int count;
 
@@ -27,5 +27,10 @@ public class MoveCount {
     @Override
     public int hashCode() {
         return Objects.hashCode(count);
+    }
+
+    @Override
+    public int compareTo(MoveCount o) {
+        return Integer.compare(this.count, o.count);
     }
 }

@@ -20,7 +20,7 @@ class MoveCountTest {
         }
 
         // then
-        assertThat(moveCount.getCount()).isEqualTo(n);
+        assertThat(moveCount).isEqualTo(new MoveCount(n));
 
 
     }

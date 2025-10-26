@@ -1,4 +1,7 @@
 package racingcar.domain.race;
 
-public record Snapshot(String name, int moveCount) {
+import racingcar.domain.car.MoveCount;
+import racingcar.domain.car.Name;
+
+public record Snapshot(Name name, MoveCount moveCount) {
 }

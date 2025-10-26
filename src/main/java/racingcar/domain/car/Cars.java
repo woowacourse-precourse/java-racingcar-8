@@ -30,21 +30,22 @@ public class Cars {
 
     public List<Snapshot> snapshot() {
         return cars.stream()
-                .map(car -> new Snapshot(car.name(), car.moveCount()))
+                .map(car -> new Snapshot(car.getName(), car.getMoveCount()))
                 .toList();
     }
 
-    public List<String> winners() {
+    public List<Name> winners() {
         int maxCount = calculateMaxCount();
         return cars.stream()
-                .filter(car -> car.moveCount() == maxCount)
-                .map(Car::name)
+                .filter(car -> car.getMoveCount().getCount() == maxCount)
+                .map(Car::getName)
                 .toList();
     }
 
     private int calculateMaxCount() {
         return cars.stream()
-                .mapToInt(Car::moveCount)
+                .map(Car::getMoveCount)
+                .mapToInt(MoveCount::getCount)
                 .max()
                 .orElse(0);
     }

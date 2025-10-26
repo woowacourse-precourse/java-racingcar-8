@@ -22,12 +22,6 @@ public class Car {
     public MoveCount getMoveCount() {
         return moveCount;
     }
-    public String name() {
-        return getName().getName();
-    }
-    public int moveCount() {
-        return getMoveCount().getCount();
-    }
 
     @Override
     public boolean equals(Object o) {
