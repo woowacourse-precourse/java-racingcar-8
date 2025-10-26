@@ -32,4 +32,21 @@ class RacingGameServiceTest {
         boolean anyMoved = cars.stream().anyMatch(car -> car.getPosition() > 0);
         assertThat(anyMoved).isTrue();
     }
+
+    @Test
+    void 우승자_이름이_정상적으로_반환된다() {
+        RacingGameService service = new RacingGameService();
+
+        // 자동차 생성
+        List<Car> cars = service.createCars("pobi,woni");
+
+        // 직접 position 조작해서 우승자 확정 (랜덤성 제거)
+        cars.get(0).move(4); // pobi 전진
+        cars.get(1).move(2); // woni 멈춤
+
+        RacingGame game = new RacingGame(cars, 1);
+        List<String> winners = service.getWinners(game);
+
+        assertThat(winners).containsExactly("pobi");
+    }
 }
