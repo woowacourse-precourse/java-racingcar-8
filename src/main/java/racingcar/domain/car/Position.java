@@ -1,6 +1,6 @@
 package racingcar.domain.car;
 
-public class Position {
+public class Position implements Comparable<Position> {
     private final int value;
 
     private Position(int position) {
@@ -15,7 +15,8 @@ public class Position {
         return new Position(value + movement);
     }
 
-    public int getValue() {
-        return value;
+    @Override
+    public int compareTo(Position other) {
+        return Integer.compare(this.value, other.value);
     }
 }

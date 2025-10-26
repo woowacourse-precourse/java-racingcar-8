@@ -19,7 +19,8 @@ public class DistanceBasedWinnerJudge implements WinnerJudge {
     public static Position findMaxPosition(List<Car> cars) {
         return cars.stream()
                 .map(Car::position)
-                .max(Position::compareTo);
+                .max(Position::compareTo)
+                .orElse(Position.init());
     }
 
 }

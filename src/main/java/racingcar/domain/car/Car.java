@@ -12,4 +12,8 @@ public class Car {
     public static Car create(String name) {
         return new Car(new CarName(name), Position.init());
     }
+
+    public Position position() {
+        return position;
+    }
 }
