@@ -5,6 +5,7 @@ import racingcar.util.RandomGenerator;
 import static racingcar.util.InputNameValidator.validateCarNameInput;
 
 public class Car {
+    private static final int MOVE_CONDITION = 4;
 
     private final String name;
     private int distance = 0;
@@ -16,6 +17,9 @@ public class Car {
 
     public void move() {
         int number = RandomGenerator.generate();
+        if(number >= MOVE_CONDITION){
+            distance++;
+        }
     }
 
     public String getName(){

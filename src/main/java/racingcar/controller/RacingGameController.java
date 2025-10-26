@@ -15,6 +15,10 @@ public class RacingGameController {
 
         int tryCount = InputView.readTryCount();
 
+        for(Car car : cars){
+            car.move();
+            System.out.println(car.getName()+ " : " + car.getDistance());
+        }
         System.out.println(tryCount);
     }
 }
