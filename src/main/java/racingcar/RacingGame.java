@@ -9,6 +9,7 @@ public class RacingGame {
 
     public void run() {
         setupGame();
+        playRounds();
     }
 
     private void setupGame() {
@@ -31,5 +32,17 @@ public class RacingGame {
             carList.add(new Car(name.trim()));
         }
         return carList;
+    }
+
+    private void playRounds() {
+        for (int i = 0; i < this.attemptCount; i++) {
+            playRound();
+        }
+    }
+
+    private void playRound() {
+        for (Car car : this.cars) {
+            car.move();
+        }
     }
 }
