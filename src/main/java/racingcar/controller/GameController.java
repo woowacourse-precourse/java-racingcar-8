@@ -16,6 +16,7 @@ public class GameController {
     }
 
     public void run() {
+        gameService.makeCars(inputView.getCarName());
         play(inputView.getTryCount());
     }
 
