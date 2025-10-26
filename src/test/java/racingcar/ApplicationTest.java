@@ -81,6 +81,21 @@ class ApplicationTest extends NsTest {
         assertThat(winner.getFirst()).isEqualTo("pobi");
     }
 
+    @Test
+    void 우승한_자동차가_여러개() {
+        Map<String, Integer> carMap = new HashMap<>();
+
+        carMap.put("pobi", 3);
+        carMap.put("woni", 1);
+        carMap.put("jason", 3);
+
+        Output output = new Output(carMap);
+        List<String> finalWinner = output.getWinner();
+        var result = String.join(", ", finalWinner);
+        assertThat("최종 우승자 : " + result)
+                .isEqualTo("최종 우승자 : pobi, jason");
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
