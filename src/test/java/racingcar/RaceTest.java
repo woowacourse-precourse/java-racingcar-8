@@ -60,6 +60,7 @@ public class RaceTest {
     @Test
     void 우승자결정_단독우승_테스트() {
         testGenerator.setForwardOnlyOne();
+        testRace.doRound(testGenerator);
         List<Car> winners = testRace.winners();
         for(Car car : winners) {
             assertThat(car.name()).isEqualTo("pobi");
@@ -69,6 +70,7 @@ public class RaceTest {
     @Test
     void 우승자결정_공동우승_테스트() {
         testGenerator.setForward();
+        testRace.doRound(testGenerator);
         List<Car> winners = testRace.winners();
         for(int i = 0; i < testEntry.length; i++) {
             assertThat(winners.get(i).name()).isEqualTo(testEntry[i]);

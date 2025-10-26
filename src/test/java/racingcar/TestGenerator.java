@@ -1,19 +1,29 @@
 package racingcar;
 
-public class TestGenerator implements NumberGenerator {
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
 
-    private int directionNumber = 0;
+public class TestGenerator implements NumberGenerator {
+    Queue<Integer> directions = new LinkedList<>();
 
     public void setForward() {
-        this.directionNumber = 4;
+        this.directions.clear();
+        this.directions.addAll(List.of(5,5));
     }
 
     public void setStop() {
-        this.directionNumber = 0;
+        this.directions.clear();
+        this.directions.addAll(List.of(1,1));
+    }
+
+    public void setForwardOnlyOne() {
+        this.directions.clear();
+        this.directions.addAll(List.of(5,1));
     }
 
     @Override
     public int generate() {
-        return directionNumber;
+        return this.directions.poll();
     }
 }
