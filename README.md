@@ -124,8 +124,3 @@ jun : -----
 
     * 난수 추출: `Randoms.pickNumberInRange(0, 9)`
     * 사용자 입력: `Console.readLine()`
-
----
-
-이 버전은 링크, HTML, 코드 하이라이트 전부 제거해서
-그냥 복사하면 마크다운으로 완벽하게 동작한다.
