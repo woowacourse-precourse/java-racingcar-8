@@ -6,8 +6,9 @@ import racingcar.exception.ErrorCode;
 public class Car implements Comparable<Car> {
 
     private static final String CAR_NAME_CONVENTION = "\\w{1,5}";
-    private static final String COLON = " : ";
+    private static final String NAME_DISTANCE_SEPARATOR = " : ";
     private static final String DISTANCE_MARK = "-";
+    private static final int INITIAL_DISTANCE = 0;
 
     private final MoveStrategy moveStrategy;
     private final String name;
@@ -17,7 +18,7 @@ public class Car implements Comparable<Car> {
         validateNameConvention(name);
         this.moveStrategy = moveStrategy;
         this.name = name;
-        this.distance = 0;
+        this.distance = INITIAL_DISTANCE;
     }
 
     private void validateNameConvention(String name) {
@@ -32,10 +33,6 @@ public class Car implements Comparable<Car> {
         }
     }
 
-    public int getDistance() {
-        return distance;
-    }
-
     public String getName() {
         return name;
     }
@@ -47,6 +44,6 @@ public class Car implements Comparable<Car> {
 
     @Override
     public String toString() {
-        return name + COLON + DISTANCE_MARK.repeat(distance);
+        return name + NAME_DISTANCE_SEPARATOR + DISTANCE_MARK.repeat(distance);
     }
 }
