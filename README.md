@@ -49,7 +49,8 @@ src/
 │           │   ├── Car.java
 │           │   ├── Cars.java
 │           │   ├── RacingGame.java
-│           │   └── MovementStrategy.java
+│           │   ├── MovementStrategy.java
+│           │   └── RandomMovementStrategy.java
 │           ├── view/
 │           │   ├── InputView.java
 │           │   └── OutputView.java
