@@ -14,5 +14,9 @@ public class Parse {
 
     public static int parseInt(String input) {
         InputValidator.notEmpty(input, ExceptionMessage.EMPTY_INPUT.getMessage());
+        InputValidator.numeric(input, ExceptionMessage.NOT_NUMERIC_INPUT.getMessage());
+
+        int number = Integer.parseInt(input);
+        InputValidator.positive(number, ExceptionMessage.NOT_POSITIVE.getMessage());
     }
 }
