@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'application'
 }
 
 group = 'camp.nextstep.edu'
@@ -9,6 +10,10 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
     }
+}
+
+application {
+    mainClass = 'racingcar.Application'
 }
 
 repositories {
@@ -22,4 +27,8 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+tasks.named('run') {
+    standardInput = System.in
 }
