@@ -12,7 +12,7 @@ public final class IntParser {
         try {
             return Integer.parseInt(string);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorCode.INVALID_INT_FORMAT.message());
+            throw new NumberFormatException(ErrorCode.INVALID_INT_FORMAT.message());
         }
     }
 }
