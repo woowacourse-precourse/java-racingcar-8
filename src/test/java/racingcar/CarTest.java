@@ -30,6 +30,7 @@ public class CarTest {
         assertThat(positionAfter - positionBefore).isEqualTo(1);
     }
 
+    @Test
     void 자동차_정지_테스트() {
         int positionBefore = testCar.position();
         testCar.move(1);
