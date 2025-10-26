@@ -10,6 +10,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import racingcar.common.policy.MovePolicy;
 import racingcar.model.Race;
 import racingcar.snapshot.CarStatus;
+import racingcar.snapshot.WinnerList;
 
 public class RacingServiceTest {
 
@@ -45,8 +46,9 @@ public class RacingServiceTest {
         while (service.hasNextRound(race)) {
             service.proceedOneRound(race, new AlwaysMoves());
         }
-        assertThat(service.hasNextRound(race)).isFalse();
-        assertThat(service.getWinners(race)).containsExactlyInAnyOrder("a", "b");
+
+        WinnerList winners = service.getWinners(race);
+        assertThat(winners.names()).containsExactlyInAnyOrder("a", "b");
     }
 
     @ParameterizedTest
@@ -95,7 +97,9 @@ public class RacingServiceTest {
     void winners_all_stopped_tie_on_zero() {
         Race race = service.createRace("x,y,z", "1");
         service.proceedOneRound(race, new NeverMoves());
-        assertThat(service.getWinners(race)).containsExactlyInAnyOrder("x", "y", "z");
+        
+        WinnerList winners = service.getWinners(race);
+        assertThat(winners.names()).containsExactlyInAnyOrder("x", "y", "z");
     }
 
     @Test
