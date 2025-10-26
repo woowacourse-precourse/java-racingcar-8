@@ -19,4 +19,11 @@ public class CarTest {
         String actualName = car.getName();
         assertEquals(expectedName, actualName);
     }
+
+    @Test
+    void Car_InitialPositionTest() {
+        int expectedPosition = 0;
+        int actualPosition = car.getCurrentPosition();
+        assertEquals(expectedPosition, actualPosition);
+    }
 }

@@ -81,7 +81,7 @@
 - [ ]  Model
     - [X]  Car
         - [X]  getName
-        - [ ]  getCurrentPosition
+        - [X]  getCurrentPosition
         - [ ]  tryMove
     - [ ]  Cars
         - [ ]  initCars
