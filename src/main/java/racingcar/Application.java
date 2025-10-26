@@ -12,7 +12,7 @@ public class Application {
         Validation.validate(carNames);
         System.out.println("시도할 횟수를 입력해 주세요.");
         int nAttempts = Integer.parseInt(Console.readLine());
-
+        Output.results(carNames,nAttempts);
 
     }
 }
