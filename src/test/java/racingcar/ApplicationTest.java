@@ -68,6 +68,17 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void When_inputContainingSpecialCharacters_Expect_WellDone() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("jun]],kim", "1");
+                    assertThat(output()).contains("jun]] : -", "kim : ", "최종 우승자 : jun]]");
+                },
+                MOVING_FORWARD, STOP
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
