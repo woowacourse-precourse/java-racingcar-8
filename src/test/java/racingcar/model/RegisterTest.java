@@ -58,4 +58,16 @@ class RegisterTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 5자 이상으로 지정할 수 없습니다.");
     }
+
+    @Test
+    @DisplayName("자동차 이름 중 중복이 존재할 경우 예외를 던진다")
+    void registerWithDuplicatedNames() {
+        // given
+        List<String> carNames = List.of("pobi", "woni", "pobi");
+
+        // when & then
+        assertThatThrownBy(() -> new Register(carNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차 이름은 중복으로 지정할 수 없습니다.");
+    }
 }
