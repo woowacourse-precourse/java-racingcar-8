@@ -76,7 +76,7 @@
         - [X]  read text
     - [ ]  output
         - [X]  print text
-        - [ ]  print step result
+        - [X]  print step result
         - [ ]  print game result
 - [X]  Model
     - [X]  Car
