@@ -20,5 +20,6 @@ public class RacingGame {
         }
 
         List<String> winners = cars.findWinners();
+        OutputView.printWinners(winners);
     }
 }
