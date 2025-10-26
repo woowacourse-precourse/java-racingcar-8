@@ -5,6 +5,7 @@ import racingcar.View.InputView;
 import racingcar.View.OutputView;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class RacingCarGameController {
@@ -14,10 +15,18 @@ public class RacingCarGameController {
 
     public void play() {
         String[] carNames = inputView.getRacingCarsName();
+        checkIfValidateNames(carNames);
         makeCarList(carNames);
         int tryCount = inputView.getTrtCount();
         playAllTurns(tryCount);
         printWinners();
+    }
+
+    void checkIfValidateNames(String[] carNames) {
+        boolean isLongerThanLimit = Arrays.stream(carNames).anyMatch(s -> s.length() > 5);
+        if (isLongerThanLimit) {
+            throw new IllegalArgumentException();
+        }
     }
 
     void makeCarList(String[] carNames) {

@@ -1,5 +1,7 @@
 package racingcar.View;
 
+import java.util.Arrays;
+
 import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class InputView {

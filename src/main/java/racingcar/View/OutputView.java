@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 public class OutputView {
 
     public void printTurnResult() {
-        System.out.println("\n실행결과");;
+        System.out.println("\n실행결과");
     }
 
     public void printMoveCounts(ArrayList<RacingCar> racingCars) {
