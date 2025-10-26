@@ -26,7 +26,7 @@ public final class NamesParser {
     }
 
     private static List<String> splitAndValidate(String s) {
-        String[] tokens = s.split(",");
+        String[] tokens = s.split(",", -1);
         List<String> names = new ArrayList<>(tokens.length);
         for (String token : tokens) {
             String name = token.trim();
