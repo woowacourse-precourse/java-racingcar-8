@@ -20,7 +20,8 @@
 4. 자동차 이름 배열을 배열의 길이만큼 순환하여 
    배열 내부의 모든 자동차 이름이 5자 이하인 지 검증하는 함수 구현(ValidateCarNameLength())
 5. 시도 횟수만큼 0-9까지의 값 중 무작위 값을 구하는 함수 구현 (GenerateRandomNumbers())
-6. 자동차의 위치값을 1씩 증가시키는 함수 구현 (MoveForward())
-5. 무작위 값이 4이상인지 판별하는 함수 구현 (IsGreaterThanOrEqualFour())
-7. 각 자동차의 위치 값을 비교하여 가장 높은 값을 가진 자동차의 이름들을 배열에 담는 함수 구현(FindWinners())
-8. 해당 배열을 출력하는 함수 구현(PrintWinners())
+6. 자동차이름 배열을 이용하여 각 자동차마다 이동거리를 딕셔너리 구조로 변환하는 함수 구현(initializeCarPositions())
+7. 자동차의 위치값을 1씩 증가시키는 함수 구현 (MoveForward())
+8. 무작위 값이 4이상인지 판별하는 함수 구현 (IsGreaterThanOrEqualFour())
+9. 각 자동차의 위치 값을 비교하여 가장 높은 값을 가진 자동차의 이름들을 배열에 담는 함수 구현(FindWinners())
+10. 해당 배열을 출력하는 함수 구현(PrintWinners())
