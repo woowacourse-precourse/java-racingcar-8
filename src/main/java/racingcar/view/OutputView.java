@@ -20,6 +20,7 @@ public class OutputView {
 
     public void printCarPosition(String carName, int position) {
         System.out.println(formatCarPosition(carName, position));
+        System.out.println();
     }
 
     // == 포맷팅 메서드들 ==
