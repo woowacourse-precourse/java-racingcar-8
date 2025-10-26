@@ -35,6 +35,21 @@ public class Cars {
         return maxPosition;
     }
 
+    public List<String> getWinnerNames() {
+        int maxPosition = getMaxPosition();
+        return findCarNamesAtPosition(maxPosition);
+    }
+
+    private List<String> findCarNamesAtPosition(int position) {
+        List<String> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == position) {
+                winners.add(car.getName());
+            }
+        }
+        return winners;
+    }
+
     public List<Car> getCars() {
         return Collections.unmodifiableList(cars); // 불변 리스트 반환
     }
