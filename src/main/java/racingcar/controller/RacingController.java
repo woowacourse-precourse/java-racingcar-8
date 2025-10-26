@@ -1,7 +1,6 @@
 package racingcar.controller;
 
 import racingcar.domain.Cars;
-import racingcar.domain.Winner;
 import racingcar.domain.RacingGame;
 import racingcar.domain.ValidateInput;
 import racingcar.view.InputHandler;

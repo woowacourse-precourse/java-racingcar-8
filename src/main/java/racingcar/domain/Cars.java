@@ -25,10 +25,6 @@ public class Cars {
             throw new IllegalArgumentException();
     }
 
-    public Car get(int index) {
-        return carList.get(index);
-    }
-
     public List<Car> getCars() {
         return carList;
     }
