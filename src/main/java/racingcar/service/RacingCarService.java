@@ -17,4 +17,22 @@ public class RacingCarService {
         players.forEach(Player::move);
         return players;
     }
+
+    public List<String> getWinners() {
+        int maxPosition = getMaxPosition();
+        return players.stream()
+                .filter(player -> player.getPosition() == maxPosition)
+                .map(Player::getName)
+                .collect(Collectors.toList());
+    }
+
+    private int getMaxPosition() {
+        int maxPosition = 0;
+        for (Player player : players) {
+            if (player.getPosition() > maxPosition) {
+                maxPosition = player.getPosition();
+            }
+        }
+        return maxPosition;
+    }
 }

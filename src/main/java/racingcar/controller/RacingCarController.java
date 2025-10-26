@@ -28,6 +28,9 @@ public class RacingCarController {
             List<Player> players = racingCarService.playRound();
             outputView.writeRoundResult(players);
         }
+
+        List<String> winners = racingCarService.getWinners();
+        outputView.writeWinners(winners);
     }
 
     private List<String> readCarNames() {
