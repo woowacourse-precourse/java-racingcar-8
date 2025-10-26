@@ -1,6 +1,9 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Application {
     static int attemptCount = 0;
@@ -15,6 +18,8 @@ public class Application {
         // 사용자로부터 시도 횟수 입력받기
         System.out.println("시도할 횟수는 몇 회인가요?");
         attemptCount = Integer.parseInt(Console.readLine());
+
+        runRacingcar();
     }
 
     public static void runRacingcar() {
@@ -34,5 +39,29 @@ public class Application {
             }
             System.out.println();
         }
+
+        announceWinner(cars);
+    }
+
+    // 우승자 판정 로직
+    private static void announceWinner(Car[] cars) {
+        // 최종 위치가 가장 큰 자동차들 찾기
+        List<Integer> carPositions = new ArrayList<>();
+        for (Car car : cars) {
+            carPositions.add(car.getPosition());
+        }
+        int maxPosition = Collections.max(carPositions);
+
+        // 우승자 목록 생성
+        List<String> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+        String winnersName = String.join(", ", winners);
+
+        // 최종 우승자 발표
+        System.out.println("최종 우승자 : " + winnersName);
     }
 }
