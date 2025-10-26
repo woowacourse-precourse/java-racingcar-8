@@ -5,6 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
@@ -176,17 +177,17 @@ class ApplicationTest extends NsTest {
     @DisplayName("자동차의 위치값을 1씩 증가시키는 함수 구현")
     void moveForwardTest() {
         //Given
-        List<String> carNamesArray = new ArrayList<>();
-        carNamesArray.add("pobi");
-        carNamesArray.add("wodi");
-        carNamesArray.add("jun");
-        int count = 3;
+        Map<String, Integer> carPositions = new HashMap<>();
+        carPositions.put("pobi", 0);
+        carPositions.put("wodi", 0);
+        carPositions.put("jun", 0);
 
         //When
         Application app = new Application();
-        app.moveForward();
+        app.moveForward(carPositions, "pobi");
 
         //Then
+        assertThat(carPositions.get("pobi")).isEqualTo(1);
     }
 
 
