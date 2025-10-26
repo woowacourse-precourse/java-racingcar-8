@@ -1,6 +1,6 @@
 package racingcar.view;
 import camp.nextstep.edu.missionutils.Console;
-import racingcar.util.InputNameValidator;
+import racingcar.util.InputCarNameValidator;
 import racingcar.util.InputTryCountValidator;
 
 import java.util.Arrays;
@@ -14,12 +14,16 @@ public class InputView {
     public static List<String> readCarNames(){
         System.out.println(CAR_NAME_PROMPT);
         String input = Console.readLine();
-        InputNameValidator.validateCarNameInput(input);
+        InputCarNameValidator.validateCarNameInput(input);
 
-        return Arrays.stream(input.split(","))
+        List<String> names = Arrays.stream(input.split(","))
                 .map(String::trim)
-                .peek(InputNameValidator::validateCarNameToken)
+                .peek(InputCarNameValidator::validateCarNameToken)
                 .collect(Collectors.toList());
+
+        InputCarNameValidator.validateDuplicateNames(names);
+
+        return names;
     }
 
     public static int readTryCount() {

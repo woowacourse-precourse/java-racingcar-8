@@ -2,7 +2,7 @@ package racingcar.domain;
 
 import racingcar.util.RandomGenerator;
 
-import static racingcar.util.InputNameValidator.validateCarNameInput;
+import static racingcar.util.InputCarNameValidator.validateCarNameInput;
 
 public class Car {
     private static final int MOVE_CONDITION = 4;

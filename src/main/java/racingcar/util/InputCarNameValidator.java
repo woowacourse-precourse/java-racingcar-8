@@ -1,6 +1,10 @@
 package racingcar.util;
 
-public class InputValidator {
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class InputCarNameValidator {
 
     public static void validateCarNameInput(String input){
         if(input == null || input.isBlank()){
@@ -12,8 +16,17 @@ public class InputValidator {
         if(token == null || token.isBlank()){
             throw new IllegalArgumentException("비어있는 자동차 이름이 존재합니다.");
         }
-        if(token.length() < 1 || token.length() > 5){
+        if(token.length() > 5){
             throw new IllegalArgumentException("자동차 이름은 1~5자이어야 합니다.");
+        }
+    }
+
+    public static void validateDuplicateNames(List<String> names){
+        Set<String> uniqueNames = new HashSet<>();
+        for(String name : names){
+            if(!uniqueNames.add(name)){
+                throw new IllegalArgumentException("중복된 자동차 이름이 존재합니다." + name);
+            }
         }
     }
 }
