@@ -4,4 +4,13 @@ public abstract class CarRaceInputParsing {
     private static final String DELIMITER_FOR_PARSING = ",";
     private static final String INITIAL_SCORE = "";
     private static final int LENGTH_OF_FIVE = 5;
+
+    /**
+     * 자동차 이름이 5자를 초과하는 지를 검사한다.
+     * @param carName 자동차 이름
+     * @return 5자를 초과하면 true, 그렇지 않으면 false 반환
+     */
+    public static boolean isLengthExceedingFive(final String carName) {
+        return carName.length() > LENGTH_OF_FIVE;
+    }
 }
