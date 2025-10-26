@@ -12,6 +12,10 @@ public class InputView {
 
     public static int readRound() {
         System.out.println("시도할 회수는 몇회인가요?");
-        return Integer.parseInt(Console.readLine());
+        int round = Integer.parseInt(Console.readLine());
+        if (round <= 0) {
+            throw new IllegalArgumentException("시도 회수는 1이상 이어야 합니다.");
+        }
+        return round;
     }
 }
