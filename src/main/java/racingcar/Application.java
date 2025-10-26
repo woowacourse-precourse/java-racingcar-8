@@ -20,8 +20,10 @@ public class Application {
 
         RacingGame game = new RacingGame(cars);
 
+        OutputView.printExecutionHeader();
         for (int i = 0; i < roundCount; i++) {
             game.playRound();
+            OutputView.printRound(game.getCars());
         }
     }
 
