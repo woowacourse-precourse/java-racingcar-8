@@ -20,7 +20,10 @@ public class RacingController {
     public void run() {
         Cars cars = new Cars(readCarNames());
         int tryCount = inputView.inputTryCount();
-        cars.runRacing(tryCount, car -> Randoms.pickNumberInRange(0, 9) >= 4);
+        for (int i = 0; i < tryCount; i++) {
+            cars = cars.run(car -> Randoms.pickNumberInRange(0, 9) >= 4);
+            outputView.printPosition(cars);
+        }
         outputView.printWinner((cars.getWinner()));
     }
 

@@ -27,6 +27,12 @@ public class Car implements Comparable<Car> {
         return name;
     }
 
+    public String position() {
+        StringBuilder sb = new StringBuilder(name).append(" : ");
+        sb.append(position.toString());
+        return sb.toString();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {

@@ -13,10 +13,10 @@ class CarsTest {
     void 자동차_전진_성공() {
         // given
         Cars value = new Cars(List.of(CAR1, CAR2));
-        Cars pred = new Cars(List.of(new Car("test1", new Position(3)), new Car("test2", new Position(2))));
+        Cars pred = new Cars(List.of(new Car("test1", new Position(2)), new Car("test2", new Position(1))));
 
         // when
-        value = value.runRacing(2, car -> true);    // 2번 전진
+        value = value.run(car -> true);    // 2번 전진
 
         // then
         assertThat(value).isEqualTo(pred);
@@ -29,7 +29,7 @@ class CarsTest {
         Cars pred = new Cars(List.of(new Car("test1", new Position(2)), new Car("test2", new Position(0))));
 
         // when
-        value = value.runRacing(2, car -> car.equals(new Car("test1", new Position(1))));   //test1 한 번만 전진
+        value = value.run(car -> car.equals(new Car("test1", new Position(1))));   //test1 한 번만 전진
 
         // then
         assertThat(value).isEqualTo(pred);
@@ -37,6 +37,7 @@ class CarsTest {
 
     @Test
     void 자동차_우승_판독() {
+        // given
         Cars value = new Cars(List.of(CAR1, CAR2));
 
         // when
@@ -44,6 +45,18 @@ class CarsTest {
         // then
         assertThat(winner).contains(CAR1);
         assertThat(winner.size()).isEqualTo(1);
+    }
+
+    @Test
+    void 문자열로_변환() {
+        // given
+        Cars cars = new Cars(List.of(CAR1, CAR2));
+
+        // when
+        String value = cars.toString();
+
+        // then
+        assertThat(value).isEqualTo("test1 : -" + '\n' + "test2 : ");
     }
 
 }

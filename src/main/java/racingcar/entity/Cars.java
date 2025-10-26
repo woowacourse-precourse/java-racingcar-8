@@ -3,6 +3,7 @@ package racingcar.entity;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public class Cars {
     private final List<Car> values;
@@ -11,17 +12,7 @@ public class Cars {
         this.values = values;
     }
 
-    public Cars runRacing(int count, Predicate<Car> condition) {
-        Cars result = new Cars(values);
-
-        for (int i = 0; i < count; i++) {
-            result = result.run(condition);
-        }
-
-        return result;
-    }
-
-    private Cars run(Predicate<Car> condition) {
+    public Cars run(Predicate<Car> condition) {
         return new Cars(values.stream()
                 .map(h -> h.tryMove(condition))
                 .toList());
@@ -39,6 +30,13 @@ public class Cars {
         return values.stream()
                 .filter(car -> car.compareTo(winner) == 0)
                 .toList();
+    }
+
+    @Override
+    public String toString() {
+        return values.stream()
+                .map(Car::position)
+                .collect(Collectors.joining("\n"));
     }
 
     @Override
