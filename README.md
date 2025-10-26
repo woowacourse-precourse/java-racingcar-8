@@ -17,5 +17,23 @@
 2. 문자열 입력 및 파싱:
    - InputHandler: 문자열 입력
    - Validator: 문자열 검증 및 파싱을 담당하는 클래스
-4. 경주 게임 실행 메서드 생성: race();
-5. 최종 우승자 출력 메서드 생성: printAnswer();
+3. 레이스를 진행하는 RacingGame 클래스 생성
+   ```java
+   public class RacingGame { 
+       private final IntSupplier rng;
+       private List<Car> cars;
+       private int attempts;
+   
+       public RacingGame(IntSupplier rng) {
+           this.rng = Objects.requireNonNull(rng);
+           this.cars = Car.generateCars(inputName());
+           this.attempts = inputNumber();
+       }
+   
+       public void playRoundAndShowDistance(List<Car> cars); // 라운드 진행 및 현재까지 나아간 거리 출력
+   
+       public void play(); // 레이싱 게임 시작
+       
+       public void getWinner(); // 우승자 출력
+   }
+   ```

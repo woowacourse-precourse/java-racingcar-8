@@ -1,10 +1,6 @@
 package racingcar;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class Car {
     private final String name;
@@ -25,7 +21,7 @@ public class Car {
         return randomInt >= 4;
     }
 
-    public void printResult() {
+    public void showDistances() {
         System.out.println(this.name + " : " + "-".repeat(this.distance));
     }
 
