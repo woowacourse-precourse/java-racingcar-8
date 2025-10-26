@@ -82,7 +82,7 @@
     - [X]  Car
         - [X]  getName
         - [X]  getCurrentPosition
-        - [ ]  tryMove
+        - [X]  tryMove
     - [ ]  Cars
         - [ ]  initCars
         - [ ]  moveAll

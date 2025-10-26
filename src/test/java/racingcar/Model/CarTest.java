@@ -26,4 +26,20 @@ public class CarTest {
         int actualPosition = car.getCurrentPosition();
         assertEquals(expectedPosition, actualPosition);
     }
+
+    @Test
+    void Car_TryMove_MoveTest() {
+        int expectedPosition = 1;
+        car.tryMove(5);
+        int actualPosition = car.getCurrentPosition();
+        assertEquals(expectedPosition, actualPosition);
+    }
+
+    @Test
+    void Car_TryMove_NoMoveTest() {
+        int expectedPosition = 0;
+        car.tryMove(3);
+        int actualPosition = car.getCurrentPosition();
+        assertEquals(expectedPosition, actualPosition);
+    }
 }

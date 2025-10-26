@@ -17,4 +17,10 @@ public class Car {
     public int getCurrentPosition() {
         return position;
     }
+
+    public void tryMove(int randomNumber) {
+        if (randomNumber >= MOVE_THRESHOLD) {
+            position++;
+        }
+    }
 }
