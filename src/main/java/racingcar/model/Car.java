@@ -6,6 +6,7 @@ public class Car {
 
     private static final String CAR_NAME_PATTERN = "^[a-zA-Z가-힣]+$";
     private static final int MAXIMUM_CAR_NAME_LENGTH = 5;
+    private static final int MOVING_THRESHOLD = 4;
 
     private final String name;
     private int position;
@@ -45,8 +46,10 @@ public class Car {
         }
     }
 
-    public void moveForward() {
-        this.position++;
+    public void tryMove(int randomNumber) {
+        if (randomNumber >= MOVING_THRESHOLD) {
+            this.position++;
+        }
     }
 
     public String getName() {
