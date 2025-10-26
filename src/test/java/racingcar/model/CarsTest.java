@@ -63,7 +63,7 @@ class CarsTest {
 
             // then
             assertThat(cars.asList())
-                    .extracting(car -> car.position().value())
+                    .extracting(Car::position)
                     .containsExactlyInAnyOrder(1, 1, 1);
         }
 
@@ -78,7 +78,7 @@ class CarsTest {
 
             // then
             assertThat(cars.asList())
-                    .extracting(car -> car.position().value())
+                    .extracting(Car::position)
                     .containsExactlyInAnyOrder(0, 0, 0);
         }
     }

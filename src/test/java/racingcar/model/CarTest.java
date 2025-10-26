@@ -17,7 +17,7 @@ class CarTest {
         car.moveIfPossible(moveStrategy);
 
         // then
-        assertThat(car.position().value()).isEqualTo(1);
+        assertThat(car.position()).isEqualTo(1);
     }
 
     @Test
@@ -30,6 +30,6 @@ class CarTest {
         car.moveIfPossible(moveStrategy);
 
         // then
-        assertThat(car.position().value()).isEqualTo(0);
+        assertThat(car.position()).isEqualTo(0);
     }
 }

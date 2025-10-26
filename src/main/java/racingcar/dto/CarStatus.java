@@ -1,11 +1,9 @@
 package racingcar.dto;
 
 import racingcar.model.Car;
-import racingcar.model.Position;
-import racingcar.model.vo.CarName;
 
-public record CarStatus(CarName name, Position position) {
+public record CarStatus(String name, int position) {
     public static CarStatus from(final Car car) {
-        return new CarStatus(car.carName(), car.position());
+        return new CarStatus(car.carName().value(), car.position());
     }
 }

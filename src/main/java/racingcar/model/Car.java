@@ -24,7 +24,7 @@ public class Car {
         return name;
     }
 
-    public Position position() {
-        return position;
+    public int position() {
+        return position.value();
     }
 }
