@@ -1,9 +1,12 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class RacingGame {
+    private static final int THRESHOLD = 4;
     private final List<Car> cars;
 
     public RacingGame(List<String> names) {
@@ -19,6 +22,15 @@ public class RacingGame {
             list.add(new Car(n));
         }
         return list;
+    }
+
+    public void moveOnce() {
+        for (Car car : cars) {
+            int r = Randoms.pickNumberInRange(0, 9);
+            if (r >= THRESHOLD) {
+                car.move();
+            }
+        }
     }
 
     public List<Car> getCars() {

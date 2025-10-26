@@ -15,6 +15,18 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String countLine = Console.readLine();
         int attemptCount = parseAttemptCount(countLine);
+
+        RacingGame game = new RacingGame(names);
+
+        System.out.println();
+        System.out.println("실행 결과");
+        for (int i = 0; i < attemptCount; i++) {
+            game.moveOnce();
+            for (Car car : game.getCars()) {
+                System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+            }
+            System.out.println();
+        }
     }
 
     static List<String> parseNames(String line) {
