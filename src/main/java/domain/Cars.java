@@ -6,12 +6,10 @@ import java.util.List;
 public class Cars {
 
     private List<Car> carList = new ArrayList<>();
-    private final MoveStartegy moveStartegy;
     public Cars(String[] carNames, MoveStartegy moveStartegy) {
         for (String name : carNames) {
-            carList.add(new Car(name));
+            carList.add(new Car(name, moveStartegy));
         }
-        this.moveStartegy = moveStartegy;
     }
 
     public List<Car> getCarList(){
@@ -19,7 +17,7 @@ public class Cars {
     }
     public void moveForward() {
         for (Car car : carList) {
-            car.forward(moveStartegy);
+            car.forward();
         }
     }
 

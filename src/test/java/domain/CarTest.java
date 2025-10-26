@@ -11,14 +11,14 @@ class CarTest {
     @DisplayName("자동차 전진 테스트")
     public void 자동차_전진_테스트() throws Exception{
         //given
-        Car pobi = new Car("pobi");
-        Car woni = new Car("woni");
         MoveStartegy alwaysTrue = () -> true;
         MoveStartegy alwaysFalse = () -> false;
 
+        Car pobi = new Car("pobi",alwaysTrue);
+        Car woni = new Car("woni", alwaysFalse);
         //when
-        pobi.forward(alwaysTrue);
-        woni.forward(alwaysFalse);
+        pobi.forward();
+        woni.forward();
         //then
         int pobiLen = pobi.getPosition();
         int woniLen = woni.getPosition();

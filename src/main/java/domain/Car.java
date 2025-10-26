@@ -6,13 +6,15 @@ public class Car {
 
     private String name;
     private int length;
+    private final MoveStartegy moveStartegy;
 
-    public Car(String carName){
+    public Car(String carName, MoveStartegy move){
         this.name = carName;
         this.length = 0;
+        this.moveStartegy = move;
     }
 
-    public void forward(MoveStartegy moveStartegy){
+    public void forward(){
         if(moveStartegy.movable()){
             this.length++;
         }
