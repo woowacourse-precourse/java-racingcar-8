@@ -24,13 +24,6 @@ public class InputView {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("자동차 이름은 공백이 될 수 없습니다.");
         }
-
-        String[] names = input.split(",");
-        for (String name : names) {
-            if (name.trim().isEmpty() || name.trim().length() > 5) {
-                throw new IllegalArgumentException("자동차 이름은 1자 이상 5자 이하여야 합니다.");
-            }
-        }
     }
 
     public static int readTrialCount() {
