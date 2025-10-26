@@ -63,9 +63,9 @@ class ApplicationTest extends NsTest {
 
         //When
         Application app = new Application();
-        String result = app.InputCount();
+        int result = app.InputCount();
 
         //Then
-        assertThat(result).isEqualTo("2");
+        assertThat(result).isEqualTo(2);
     }
 }
