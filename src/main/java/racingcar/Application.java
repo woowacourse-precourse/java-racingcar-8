@@ -64,4 +64,11 @@ class InputView {
                 .filter(name -> !name.isEmpty())
                 .collect(Collectors.toList());
     }
-}
+
+    /**
+     * 시도 횟수 입력 메서드.
+     * 숫자가 아닐 경우 예외 발생.
+     */
+    public int getAttempts() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = scanner.nextLine().trim();
