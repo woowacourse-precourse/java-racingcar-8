@@ -23,14 +23,24 @@ class CarTest {
         assertThat(car.getPosition()).isEqualTo(0);
     }
 
-    @DisplayName("자동차가 전진하면 위치가 1 증가한다")
+    @DisplayName("랜덤 값이 4 이상이면 자동차가 전진한다")
     @Test
-    void moveCarIncreasePosition() {
+    void moveCarWhenRandomValueIsGreaterOrEqualThan4() {
         Car car = new Car("pobi");
 
-        car.move();
+        car.move(4);
 
         assertThat(car.getPosition()).isEqualTo(1);
+    }
+
+    @DisplayName("랜덤 값이 4 미만이면 자동차가 정지한다")
+    @Test
+    void stopCarWhenRandomValueIsLessThan4() {
+        Car car = new Car("pobi");
+
+        car.move(3);
+
+        assertThat(car.getPosition()).isEqualTo(0);
     }
 
     @DisplayName("자동차가 여러 번 전진하면 위치가 누적된다")
@@ -38,9 +48,9 @@ class CarTest {
     void moveCarMultipleTimes() {
         Car car = new Car("pobi");
 
-        car.move();
-        car.move();
-        car.move();
+        car.move(4);
+        car.move(5);
+        car.move(9);
 
         assertThat(car.getPosition()).isEqualTo(3);
     }
