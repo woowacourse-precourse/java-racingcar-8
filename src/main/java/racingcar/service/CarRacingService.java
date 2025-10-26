@@ -1,15 +1,18 @@
-package racingcar.model;
+package racingcar.service;
 
 import racingcar.dto.CarStatus;
+import racingcar.model.Cars;
+import racingcar.model.MoveStrategy;
+import racingcar.model.Rounds;
 
 import java.util.List;
 
-public class CarRacing {
+public class CarRacingService {
     private final Cars cars;
     private final Rounds rounds;
     private final MoveStrategy moveStrategy;
 
-    public CarRacing(final Cars cars, final Rounds rounds, final MoveStrategy moveStrategy) {
+    public CarRacingService(final Cars cars, final Rounds rounds, final MoveStrategy moveStrategy) {
         this.cars = cars;
         this.rounds = rounds;
         this.moveStrategy = moveStrategy;
