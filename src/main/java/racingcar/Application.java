@@ -23,16 +23,20 @@ public class Application {
         int count = inputCount();
         Map<String, Integer> carNamesMap = initializeCarPositions(carNamesList);
         for (int i = 0; i < count; i++) {
-            for(String carName: carNamesMap.keySet()) {
-                int randomNumber= generateRandomNumbers();
-                if (isGreaterThanOrEqualFour(randomNumber)) {
-                    moveForward(carNamesMap, carName);
-                }
-            }
+            moveRacingCars(carNamesMap);
             printCarPositions(carNamesMap);
         }
         List<String> winnersList = findWinners(carNamesMap);
         printWinners(winnersList);
+    }
+
+    public void moveRacingCars(Map<String, Integer> carNamesMap) {
+        for(String carName: carNamesMap.keySet()) {
+            int randomNumber = generateRandomNumbers();
+            if (isGreaterThanOrEqualFour(randomNumber)) {
+                moveForward(carNamesMap, carName);
+            }
+        }
     }
 
     public String inputCarNames() {
