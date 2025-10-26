@@ -52,4 +52,12 @@ class ValidatorTest {
 
         assertThat(Validator.validateCarNames(validNames)).isEqualTo(carEntry);
     }
+
+    @DisplayName("시도 횟수로 빈 문자열이나 null 값을 입력할 경우 예외를 발생시킨다.")
+    @ParameterizedTest
+    @NullAndEmptySource
+    void validate_attemptCount_emptyOrNull(String input) {
+        assertThatThrownBy(() -> Validator.validateCarNames(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
