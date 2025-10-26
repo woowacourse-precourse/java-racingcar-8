@@ -12,6 +12,7 @@ public class CarName {
 
     public static List<CarName> createListFromInput(String input) {
         return Arrays.stream(input.split(","))
+                .map(String::trim)
                 .map(CarName::from)
                 .toList();
     }
