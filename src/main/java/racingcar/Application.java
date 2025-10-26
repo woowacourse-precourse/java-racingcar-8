@@ -15,9 +15,5 @@ public class Application {
 
 
         racingCarController.start();
-
-
-
-
     }
 }

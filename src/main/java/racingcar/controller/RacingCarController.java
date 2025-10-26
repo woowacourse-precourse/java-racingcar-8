@@ -30,7 +30,8 @@ public class RacingCarController {
             racingCarService.moveCars(cars);
             outputView.printProcess(cars);
         }
-
+        List<Car> winnerCandidate = racingCarService.findWinners(cars);
+        outputView.printWinner(winnerCandidate);
     }
 }
 

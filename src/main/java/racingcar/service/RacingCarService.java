@@ -31,6 +31,24 @@ public class RacingCarService {
                 car.increasePostion();
             }
         }
+    }
 
+    public List<Car> findWinners(List<Car> cars){
+
+        List<Car> winnerCandidate = new ArrayList<>();
+        int maxPosition = 0;
+        for(Car car : cars){
+            if(car.getPostion() > maxPosition){
+                maxPosition = car.getPostion();
+            }
+        }
+
+        for(Car car : cars){
+            if(car.getPostion() == maxPosition){
+                winnerCandidate.add(car);
+            }
+        }
+
+        return winnerCandidate;
     }
 }

@@ -12,4 +12,8 @@ public class OutputView {
         }
         System.out.println();
     }
+
+    public void printWinner(List<Car> cars){
+        System.out.println("최종 우승자: " + cars.get(0).getName());
+    }
 }
