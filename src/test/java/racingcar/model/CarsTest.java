@@ -23,4 +23,14 @@ public class CarsTest {
         assertThat(cars.getCars().size()).isEqualTo(3);
     }
 
+    @Test
+    @DisplayName("경주 참여 자동차가 1대 이하일 때, 예외 처리")
+    public void participantUnder1() {
+        String a = "pobi";
+        List<String> b = List.of(a.split(","));
+
+        assertThatThrownBy(() -> new Cars(b))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차는 2대 이상");
+    }
 }

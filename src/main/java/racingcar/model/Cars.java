@@ -10,9 +10,16 @@ public class Cars {
         this.cars = carNames.stream()
                 .map(Car::new)
                 .toList();
+        validate(cars);
     }
 
     public List<Car> getCars() {
         return this.cars;
+    }
+
+    private void validate(List<Car> cars) {
+        if (cars.size() <= 1) {
+            throw new IllegalArgumentException("자동차는 2대 이상");
+        }
     }
 }

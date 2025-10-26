@@ -48,16 +48,4 @@ public class WinnerTest {
         assertThat(winners).hasSize(2);
         assertThat(winners).containsExactlyInAnyOrder("woni", "jun");
     }
-
-    @Test
-    @DisplayName("경주 참여 자동차가 1대일 때, 예외 처리")
-    public void participantOnly1() {
-        List<Car> cars = new ArrayList<>();
-        Car a = new Car("pobi");
-
-        cars.add(a);
-        assertThatThrownBy(() -> new Winner(cars))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("자동차는 2대 이상");
-    }
 }
