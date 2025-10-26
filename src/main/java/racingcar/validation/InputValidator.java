@@ -30,7 +30,7 @@ public class InputValidator {
         }
     }
 
-    public static void isNumeric(String input, String message) {
+    public static void numeric(String input, String message) {
         if (!input.matches(NUMERIC_PATTERN)) {
             ExceptionThrower.illegalArgument(message);
         }
