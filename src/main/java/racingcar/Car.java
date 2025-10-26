@@ -3,7 +3,7 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class Car {
-    private String name;
+    private final String name;
     private Integer roundCount;
     private Integer movedDistance;
 
@@ -18,10 +18,17 @@ public class Car {
     }
 
     public void move() {
+        checkMovable();
         int distance = Randoms.pickNumberInRange(0, 9);
         if (distance >= 4) {
             this.movedDistance += 1;
             this.roundCount -= 1;
+        }
+    }
+
+    private void checkMovable() {
+        if (this.roundCount <= 0) {
+            throw new IllegalArgumentException();
         }
     }
 

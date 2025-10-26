@@ -15,11 +15,12 @@
     - [x]  현재 상태 출력
 - 리팩토링
     - [ ]  가독성/중복 확인
-    - [ ]  코드 컨벤션 확인
+    - [x]  코드 컨벤션 확인
 - 테스트
     - [x]  커스텀 테스트 추가
 
 # 설계
+
 ## 흐름 설계
 
 - 입력 처리
@@ -66,32 +67,32 @@
 ## 기존 테스트 코드 분석
 
 ```java
-		private static final int MOVING_FORWARD = 4;
-    private static final int STOP = 3;
+    private static final int MOVING_FORWARD = 4;
+private static final int STOP = 3;
 
-		@Test
-    void 기능_테스트() {
-        assertRandomNumberInRangeTest(
+@Test
+void 기능_테스트() {
+    assertRandomNumberInRangeTest(
             () -> {
                 run("pobi,woni", "1");
                 assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
             },
             MOVING_FORWARD, STOP
-        );
-    }
+    );
+}
 
-    @Test
-    void 예외_테스트() {
-        assertSimpleTest(() ->
+@Test
+void 예외_테스트() {
+    assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("pobi,javaji", "1"))
-                .isInstanceOf(IllegalArgumentException.class)
-        );
-    }
+                    .isInstanceOf(IllegalArgumentException.class)
+    );
+}
 
-    @Override
-    public void runMain() {
-        Application.main(new String[]{});
-    }
+@Override
+public void runMain() {
+    Application.main(new String[]{});
+}
 ```
 
 `assertRandomNumberInRangeTest`는 다음과 같다.
@@ -101,31 +102,32 @@
         final Executable executable,
         final Integer value,
         final Integer... values
-    ) {
-        assertRandomTest(
+) {
+    assertRandomTest(
             () -> Randoms.pickNumberInRange(anyInt(), anyInt()),
             executable,
             value,
             values
-        );
-    }
+    );
+}
 
-  private static <T> void assertRandomTest(
+private static <T> void assertRandomTest(
         final Verification verification,
         final Executable executable,
         final T value,
         final T... values
-    ) {
-        assertTimeoutPreemptively(RANDOM_TEST_TIMEOUT, () -> {
-            try (final MockedStatic<Randoms> mock = mockStatic(Randoms.class)) {
-                mock.when(verification).thenReturn(value, Arrays.stream(values).toArray());
-                executable.execute();
-            }
-        });
-    }
+) {
+    assertTimeoutPreemptively(RANDOM_TEST_TIMEOUT, () -> {
+        try (final MockedStatic<Randoms> mock = mockStatic(Randoms.class)) {
+            mock.when(verification).thenReturn(value, Arrays.stream(values).toArray());
+            executable.execute();
+        }
+    });
+}
 ```
 
-Randoms 클래스에서 랜덤값이 골라지면 4, 3을 반환하도록 모킹한 뒤 입력값이 `"pobi,woni", "1"`인 Application.main()을 실행한다. 그러면 내부 로직상 pobi 자동차는 전진, woni 자동차는 전진하지 못해서 pobi 자동차가 최종 우승자가 된다.
+Randoms 클래스에서 랜덤값이 골라지면 4, 3을 반환하도록 모킹한 뒤 입력값이 `"pobi,woni", "1"`인 Application.main()을 실행한다. 그러면 내부 로직상 pobi 자동차는 전진,
+woni 자동차는 전진하지 못해서 pobi 자동차가 최종 우승자가 된다.
 
 value와 values를 따로 두는 이유가 궁금해서 찾아보니까 최소한 하나의 값은 필수로 받고 그 이후부터는 옵션으로 처리하는 메서드 디자인 패턴이라고 한다.
 
