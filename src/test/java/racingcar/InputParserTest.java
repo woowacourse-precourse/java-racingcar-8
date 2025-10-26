@@ -52,4 +52,55 @@ public class InputParserTest {
             assertThrows(UserInputException.class, () -> InputParser.parseCarNames(blankInput));
         }
     }
+
+    @Nested
+    @DisplayName("시도 횟수 파싱 테스트")
+    class TryCountParsingTest {
+        @Test
+        @DisplayName("문자열로부터 시도 횟수를 생성한다.")
+        void parseTryCount() {
+            // given
+            String input = "3";
+
+            // when
+            int tryCount = InputParser.parseTryCount(input);
+
+            // then
+            assertThat(tryCount).isEqualTo(3);
+        }
+
+        @Test
+        @DisplayName("입력 문자열이 공백이거나 빈 문자열이면 예외가 발생한다.")
+        void parseBlankInput() {
+            // given
+            String emptyInput = "";
+            String blankInput = " ";
+
+            // when, then
+            assertThrows(UserInputException.class, () -> InputParser.parseTryCount(emptyInput));
+            assertThrows(UserInputException.class, () -> InputParser.parseTryCount(blankInput));
+        }
+
+        @Test
+        @DisplayName("숫자로 변환이 불가능한 값을 입력한 경우, 예외가 발생한다.")
+        void parseInvalidNumberFormat() {
+            // given
+            String notNumberFormatInput = "!3";
+
+            // when
+            assertThrows(UserInputException.class, () -> InputParser.parseTryCount(notNumberFormatInput));
+        }
+
+        @Test
+        @DisplayName("음수 또는 소수를 입력한 경우, 예외가 발생한다.")
+        void parseNegativeOrDecimalInput() {
+            // given
+            String decimalInput = "3.5";
+            String negativeInput = "-3";
+
+            // when
+            assertThrows(UserInputException.class, () -> InputParser.parseTryCount(decimalInput));
+            assertThrows(UserInputException.class, () -> InputParser.parseTryCount(negativeInput));
+        }
+    }
 }
