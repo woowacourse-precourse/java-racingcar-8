@@ -3,7 +3,11 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.*;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Application {
     public static void main(String[] args) {
@@ -46,8 +50,8 @@ public class Application {
         return carPositions;
     }
 
-    public void moveForward() {
-
+    public void moveForward(Map<String, Integer> carPositions, String carName) {
+        carPositions.put(carName,carPositions.get(carName) + 1);
     }
 
 }
