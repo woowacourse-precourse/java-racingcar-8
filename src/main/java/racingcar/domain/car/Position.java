@@ -19,4 +19,16 @@ public class Position implements Comparable<Position> {
     public int compareTo(Position other) {
         return Integer.compare(this.value, other.value);
     }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (other == null || getClass() != other.getClass()) {
+            return false;
+        }
+        Position position = (Position) other;
+        return value == position.value;
+    }
 }
