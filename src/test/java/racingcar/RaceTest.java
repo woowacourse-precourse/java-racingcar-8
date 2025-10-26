@@ -1,16 +1,11 @@
 package racingcar;
 
-import java.util.ArrayList;
 import java.util.List;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.registerCustomDateFormat;
 
 public class RaceTest {
     private Validator testValidator;
@@ -42,7 +37,7 @@ public class RaceTest {
     void 레이스게임_라운드진행_전진_테스트() {
         testGenerator.setForward();
         testRace.doRound();
-        for(Car car : testRace.lineUp()) {
+        for (Car car : testRace.lineUp()) {
             assertThat(car.position()).isEqualTo(1);
         }
     }
@@ -51,7 +46,7 @@ public class RaceTest {
     void 레이스게임_라운드진행_정지_테스트() {
         testGenerator.setStop();
         testRace.doRound();
-        for(Car car : testRace.lineUp()) {
+        for (Car car : testRace.lineUp()) {
             assertThat(car.position()).isEqualTo(0);
         }
     }
@@ -62,7 +57,7 @@ public class RaceTest {
         testGenerator.setForwardOnlyOne();
         testRace.doRound();
         List<String> winnerNames = testRace.winners();
-        for(String winnerName : winnerNames) {
+        for (String winnerName : winnerNames) {
             assertThat(winnerName).isEqualTo("pobi");
         }
     }
@@ -72,7 +67,7 @@ public class RaceTest {
         testGenerator.setForward();
         testRace.doRound();
         List<String> winnerNames = testRace.winners();
-        for(int i = 0; i < testEntry.length; i++) {
+        for (int i = 0; i < testEntry.length; i++) {
             assertThat(winnerNames.get(i)).isEqualTo(testEntry[i]);
         }
     }

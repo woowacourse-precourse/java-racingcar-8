@@ -9,17 +9,17 @@ public class TestGenerator implements NumberGenerator {
 
     public void setForward() {
         this.directions.clear();
-        this.directions.addAll(List.of(5,5));
+        this.directions.addAll(List.of(5, 5));
     }
 
     public void setStop() {
         this.directions.clear();
-        this.directions.addAll(List.of(1,1));
+        this.directions.addAll(List.of(1, 1));
     }
 
     public void setForwardOnlyOne() {
         this.directions.clear();
-        this.directions.addAll(List.of(5,1));
+        this.directions.addAll(List.of(5, 1));
     }
 
     @Override

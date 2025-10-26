@@ -7,7 +7,7 @@ import java.util.List;
 public class Validator {
     public void validateCars(String[] names) {
         validateDistinct(names);
-        for(String name : names) {
+        for (String name : names) {
             validateName(name);
         }
     }
@@ -15,7 +15,7 @@ public class Validator {
     private void validateDistinct(String[] names) {
         List<String> namesToList = new ArrayList<>(Arrays.asList(names));
         long distinctCount = namesToList.stream().distinct().count();
-        if(namesToList.size() != distinctCount) {
+        if (namesToList.size() != distinctCount) {
             throw new IllegalArgumentException();
         }
     }
@@ -39,7 +39,7 @@ public class Validator {
     }
 
     private void validatePositive(int number) {
-        if(number < 1) {
+        if (number < 1) {
             throw new IllegalArgumentException();
         }
     }

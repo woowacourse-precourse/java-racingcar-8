@@ -10,7 +10,7 @@ public class Car {
     }
 
     public void move(int number) {
-        if(number > 3) {
+        if (number > 3) {
             this.position += 1;
         }
     }
