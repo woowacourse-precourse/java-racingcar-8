@@ -23,6 +23,16 @@ public class GameController {
         String userInput = readCarName();
         Cars cars = Cars.from(userInput);
         String userInput2 = readRounds();
+        int rounds = parseStringToRounds(userInput2);
+    }
+
+    private int parseStringToRounds(String userInput) {
+        try {
+            return Integer.parseInt(userInput);
+        } catch (NumberFormatException e) {
+            String message = "시도 횟수는 자연수만 입력 가능합니다.";
+            throw new IllegalArgumentException(message);
+        }
     }
 
     private String readRounds() {
