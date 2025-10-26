@@ -1,5 +1,6 @@
 package racingcar.domain;
 
+import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -43,5 +44,18 @@ class CarTest {
 
         //then
         assertThat(car.getPosition()).isEqualTo(pastPosition + 2);
+    }
+    
+    @Test
+    @DisplayName("자동차의 toString은 이름과 현재 위치를 표현한다")
+    void 자동차_toString_이름_위치_표현() {
+        //given
+        Car car = new Car("test");
+        
+        //when
+        String carString = car.toString();
+
+        //then
+        assertThat(carString).isEqualTo("test : -");
     }
 }
