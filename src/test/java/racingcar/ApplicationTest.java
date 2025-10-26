@@ -5,10 +5,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
+import java.util.ArrayList;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -151,9 +150,26 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    @DisplayName("자동차이름 배열을 이용하여 각 자동차마다 이동거리를 딕셔너리 구조로 변환하는 함수 구현")
+    @DisplayName("자동차 이름 배열을 이용하여 각 자동차마다 이동거리를 딕셔너리 구조로 변환하는 함수 구현")
     void initializeCarPositionsTest() {
+        //Given
+        List<String> carNamesArray = new ArrayList<>();
+        carNamesArray.add("pobi");
+        carNamesArray.add("wodi");
+        carNamesArray.add("jun");
 
+        //When
+        Application app = new Application();
+        Map<String, Integer> result = app.initializeCarPositions(carNamesArray);
+
+        //Then
+        assertThat(result).hasSize(3);
+        assertThat(result).containsKey("pobi");
+        assertThat(result).containsKey("wodi");
+        assertThat(result).containsKey("jun");
+        assertThat(result.get("pobi")).isEqualTo(0);
+        assertThat(result.get("wodi")).isEqualTo(0);
+        assertThat(result.get("jun")).isEqualTo(0);
     }
 
     @Test
