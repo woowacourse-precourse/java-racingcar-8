@@ -1,7 +1,7 @@
 package racingcar.model.game;
 
-import camp.nextstep.edu.missionutils.Randoms;
 import java.util.Map;
+import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.view.CarRaceOutputView;
 
 public class WoowaCarRace extends Games {
@@ -46,5 +46,23 @@ public class WoowaCarRace extends Games {
         }
 
         CarRaceOutputView.printMiddleScore(carName, this.scoreBoard.get(carName));
+    }
+
+    /**
+     * 주어진 횟수(numberOfAttempts 또는 totalGameRound) 동안 전진 또는 멈춤을 수행한다.
+     *
+     * @param totalGameRound 총 라운드 수
+     */
+    public void moveForwardOrStop(final int totalGameRound) {
+        // 게임 시작을 알린다.
+        CarRaceOutputView.notifyGameStart();
+
+        for (int currentRound = GAME_STARTING_INDEX; currentRound <= totalGameRound; currentRound++) {
+            for (String carName : scoreBoard.keySet()) {
+                this.takeAStep(carName);
+            }
+            // 다음 라운드 진행임을 개행으로 알린다.
+            CarRaceOutputView.notifyNextRound();
+        }
     }
 }
