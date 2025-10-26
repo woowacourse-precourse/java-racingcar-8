@@ -31,6 +31,21 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 시도횟수_숫자가_아니면_예외_발생() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,java", "abc"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 시도횟수_양수가_아니면_예외_발생() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,java", "0"))
+                        .isInstanceOf(IllegalArgumentException.class));
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
