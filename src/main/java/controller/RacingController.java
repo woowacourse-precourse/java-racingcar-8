@@ -15,15 +15,19 @@ public class RacingController {
     }
 
     public void run() {
+        List<String> carNames;
+
         try {
-            List<String> carNames = consoleView.inputCarNames();
+            carNames = consoleView.inputCarNames();
             int tryCount = consoleView.inputTryCount();
             racingService.checkInputValidity(carNames, tryCount);
-            //create car instance
         } catch (RuntimeException e) {
             consoleView.printErrorMessage(e);
             throw e;
         }
+
+        //create car instance
+        racingService.saveCars(carNames);
 
         //System.print("실행 결과")
 
