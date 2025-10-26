@@ -1,7 +1,10 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayInputStream;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -34,5 +37,20 @@ class ApplicationTest extends NsTest {
     @Override
     public void runMain() {
         Application.main(new String[]{});
+    }
+
+    @Test
+    @DisplayName("자동차 이름을 문자열로 입력받는 함수")
+    void InputCarNamesTest() {
+        //Given
+        String input = "pobi,woni,jun";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        //When
+        Application app = new Application();
+        String result = app.InputCarNames();
+
+        //Then
+        assertThat(result).isEqualTo("pobi,woni,jun");
     }
 }
