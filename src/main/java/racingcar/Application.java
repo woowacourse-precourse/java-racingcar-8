@@ -13,9 +13,11 @@ public class Application {
         int roundCount = Integer.parseInt(Console.readLine());
 
         var game = new Game(x);
-
+        System.out.println("실행 결과");
         for (int i = 0; i < roundCount; i ++){
             game.simulateSingleRound();
+            game.printGameStatus();
+            System.out.println();
         }
         Console.close();
     }
