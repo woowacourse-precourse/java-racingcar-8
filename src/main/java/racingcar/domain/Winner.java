@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Winner {
 
-    private final List<String> carNameList;
+    private List<String> carNameList;
 
     public Winner(List<String> carNameList) {
         this.carNameList = carNameList;
@@ -17,10 +17,10 @@ public class Winner {
                 .orElseThrow(() -> new IllegalArgumentException("빈 차량 리스트입니다"));
     }
 
-    public List<String> winnerCarNameList(List<Car> carList) {
+    public void winnerCarNameList(List<Car> carList) {
         int maxPosition = winnerMovePosition(carList);
 
-        return carList.stream()
+        carNameList = carList.stream()
                 .filter(car -> car.getMovePosition() == maxPosition)
                 .map(Car::getName)
                 .toList();
