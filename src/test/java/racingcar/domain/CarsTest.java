@@ -59,4 +59,56 @@ class CarsTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(NAME_IS_BLANK.getMessage());
     }
+
+    @Test
+    void 자동차_여러대_이동_테스트() {
+        String carNamesInput = "pobi,woni,jun";
+        Cars cars = new Cars(carNamesInput);
+
+        cars.moveAllCars();
+
+        List<Car> carList = cars.getCarList();
+        for (Car car : carList) {
+            assertThat(car.getPosition()).isBetween(0, 1);
+        }
+    }
+
+    @Test
+    void 우승자_한명인_경우() {
+        String carNamesInput = "pobi,woni,jun";
+        Cars cars = new Cars(carNamesInput);
+        List<Car> carList = cars.getCarList();
+        carList.get(0).move(4);
+
+        List<String> winners = cars.findWinners();
+
+        assertThat(winners).hasSize(1);
+        assertThat(winners).contains("pobi");
+    }
+
+    @Test
+    void 우승자가_여러명인_경우() {
+        String carNamesInput = "pobi,woni,jun";
+        Cars cars = new Cars(carNamesInput);
+        List<Car> carList = cars.getCarList();
+        carList.get(0).move(4);
+        carList.get(1).move(4);
+
+        List<String> winners = cars.findWinners();
+
+        assertThat(winners).hasSize(2);
+        assertThat(winners).contains("pobi", "woni");
+    }
+
+    @Test
+    void 한_대의_자동차만_있을_경우_그_자동차가_우승자() {
+        String carNamesInput = "pobi";
+        Cars cars = new Cars(carNamesInput);
+
+        cars.moveAllCars();
+
+        List<String> winners = cars.findWinners();
+        assertThat(winners).hasSize(1);
+        assertThat(winners).contains("pobi");
+    }
 }
