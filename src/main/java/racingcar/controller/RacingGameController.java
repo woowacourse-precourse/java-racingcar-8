@@ -8,5 +8,9 @@ public class RacingGameController {
 
     public void run(){
         List<String> carNames = InputView.readCarNames();
+
+        int tryCount = InputView.readTryCount();
+
+        System.out.println(tryCount);
     }
 }
