@@ -5,19 +5,18 @@ import racingcar.Domain.RacingCar;
 import java.util.List;
 
 public class InputValidation {
-    public static void racingCarInputValidation(String racingCarNames, List<RacingCar> racingCarList) throws IllegalArgumentException{
-        checkIsEmpty(racingCarNames);
+    public static void racingCarInputValidation(List<RacingCar> racingCarList) throws IllegalArgumentException{
         checkRacingCarNumbers(racingCarList);
         checkRackingCarNames(racingCarList);
     }
 
-    private static void checkIsEmpty(String racingCarNames) {
+    public static void checkIsEmpty(String racingCarNames) {
         if (racingCarNames.isEmpty()) {
             throw new IllegalStateException("입력이 없습니다.");
         }
     }
 
-    private static void checkGameNumbers(int gameNumbers){
+    public static void checkGameNumbers(int gameNumbers){
         if(gameNumbers < 1){
             throw new IllegalStateException("게임 횟수는 1 이상이어야 합니다.");
         }
