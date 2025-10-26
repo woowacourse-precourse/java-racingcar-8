@@ -56,6 +56,15 @@ public class Application {
         return count;
     }
 
+    // 2-1. 자동차 이동 담당
+    private static void raceAndDisplay(List<String> carNames, Map<String, Integer> carPositions, int tryCount) {
+        for (int i = 0; i < tryCount; i++) {
+            moveAllCars(carNames, carPositions);
+            displayRaceProgress(carNames, carPositions);
+            System.out.println();
+        }
+    }
+
     // 2-2. 모든 자동차 이동
     private static void moveAllCars(List<String> carNames, Map<String, Integer> carPositions) {
         for (String carName : carNames) {
@@ -63,6 +72,14 @@ public class Application {
             if (randomValue >= 4) {
                 carPositions.put(carName, carPositions.get(carName) + 1);
             }
+        }
+    }
+
+    // 3. 실시간 경기 중계
+    private static void displayRaceProgress(List<String> carNames, Map<String, Integer> carPositions) {
+        for (String carName : carNames) {
+            int position = carPositions.get(carName);
+            System.out.println(carName + " : " + "-".repeat(position));
         }
     }
 
