@@ -3,9 +3,14 @@ package racingcar;
 import java.util.Arrays;
 import java.util.List;
 
-public class InputParser {
-
+public class Cars {
+    private List<Car> cars;
     private static final String DELIMITER = ",";
+
+    public Cars(String input) {
+        List<String> carNames = parserCarNames(input);
+        this.cars = saveCars(carNames);
+    }
 
     public List<String> parserCarNames(String input) {
         List<String> carNames = Arrays.stream(input.split(DELIMITER))
@@ -18,4 +23,5 @@ public class InputParser {
                 .map(Car::new)
                 .toList();
     }
+
 }
