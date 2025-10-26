@@ -52,8 +52,8 @@ class SaveCarTaskSpyTest {
     },delimiter = '+')
     @DisplayName("나머지는 차량이름이 된다.")
     void test4(String readLine) {
-        Assertions.assertThatThrownBy(()->getTask(readLine).run())
-                .isInstanceOf(IllegalArgumentException.class);
+        Assertions.assertThatCode(() -> getTask(readLine).run())
+                .doesNotThrowAnyException();
     }
 
     TaskRunnable getTask(String readLine) {
