@@ -31,7 +31,10 @@ public class Application {
         Map<String, Integer> carMap = new LinkedHashMap<>();
         for (String name : names) {
             name = name.trim();
-            if (name.isEmpty() || name.length() > 5) {
+            if (name.isEmpty()) {
+                continue;
+            }
+            if (name.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 1~5자만 가능합니다.");
             }
             if (carMap.containsKey(name)) {
@@ -46,6 +49,7 @@ public class Application {
     private static int readTryCount() {
         System.out.println("시도할 회수는 몇회인가요?");
         String inputTry = Console.readLine();
+        inputTry = inputTry.replaceAll("\\s+", "");
         try {
             int tryCount = Integer.parseInt(inputTry);
             if (tryCount <= 0) {

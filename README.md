@@ -65,6 +65,11 @@
 
       → **Commit:** `refactor(main): main 함수 분리, 대시 출력 String.repeat 사용`
 
+- [x] **10. 입력 유연화**
+    - 자동차 이름 입력시 공백만 있을땐 없는 이름으로 간주
+    - 시도한 횟수 입력시 공백이 있을 경우 공백을 제외하고 숫자만 인식
+      → **Commit:** `refactor(input): 공백 이름 및 시도 횟수 입력 유연화`
+
 ---
 
 <details> 
