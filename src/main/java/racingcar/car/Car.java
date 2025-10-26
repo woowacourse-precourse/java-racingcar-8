@@ -19,6 +19,11 @@ public class Car {
         score=0;
     }
 
+    public CarScoreInfo move() {
+        score += move.move();
+        return new CarScoreInfo(name, inputOrder, score);
+    }
+
     private void validateCarName(String inputCarNames){
         validateCarLength(inputCarNames);
         validateNameFormat(inputCarNames);
