@@ -19,13 +19,13 @@
 -[x] MVC 골격 세팅
     - Main, InputView, OutputView, Car, RacingGameController
   
--[ ] 자동차 이름 입력 기능 구현
+-[x] 자동차 이름 입력 기능 구현
  `InputView`에서 이름 받기
     - `Car` 객체 리스트로 변환
     - 이름 길이 검사
     - 잘못된 입력시 예외 처리
 - [ ] 시도 횟수 입력받기
-    - `InputView`에서 시도 획수 입력
+    - `InputView`에서 시도 횟수 입력
 - [ ] 자동차 전진 조건 구현
     - `Car클래스`에 `move()` 메서드 추가
     - 0~9난수 생성
