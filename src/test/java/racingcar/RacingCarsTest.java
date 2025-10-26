@@ -8,6 +8,7 @@ import racingcar.exception.UserInputException;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class RacingCarsTest {
@@ -35,5 +36,27 @@ public class RacingCarsTest {
         // when, then
         assertThrows(UserInputException.class, () -> new RacingCars(cars1));
         assertThrows(UserInputException.class, () -> new RacingCars(cars2));
+    }
+
+    @Test
+    @DisplayName("자동차들 중에서 주행거리가 가장 긴 자동차를 찾는다.")
+    void findMaxMileageCar() {
+        // given
+        Car car1 = new Car("pobi", 10);
+        Car car2 = new Car("jun", 9);
+        Car car3 = new Car("rumi", 8);
+        Car car4 = new Car("nana", 10);
+        List<Car> cars1 = List.of(car1, car2, car3);
+        List<Car> cars2 = List.of(car1, car2, car3, car4);
+        RacingCars racingCars1 = new RacingCars(cars1); // 최대 주행거리 자동차가 1대인 경우
+        RacingCars racingCars2 = new RacingCars(cars2); // 최대 주행거리 자동차가 1대 이상인 경우
+
+        // when
+        Car maxMileageCar1 = racingCars1.findMaxMileageCar();
+        Car maxMileageCar2 = racingCars2.findMaxMileageCar();
+
+        // then
+        assertThat(maxMileageCar1).isEqualTo(car1);
+        assertThat(maxMileageCar2).isEqualTo(car1); // 최대 주행거리를 가지는 차가 2대 이상인 경우, 리스트 순서대로 반환한다.
     }
 }

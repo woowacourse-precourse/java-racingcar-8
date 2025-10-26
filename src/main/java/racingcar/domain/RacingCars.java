@@ -39,9 +39,9 @@ public class RacingCars {
                 .orElseThrow(() -> new UserInputException(EMPTY_RACING_CARS));
     }
 
-    public List<Car> findSameMileageCar(Car maxMileageCar) {
+    public List<Car> findSameMileageCar(Car targetCar) {
         return racingCars.stream()
-                .filter(maxMileageCar::hasSameMileage)
+                .filter(targetCar::hasSameMileage)
                 .toList();
     }
 
