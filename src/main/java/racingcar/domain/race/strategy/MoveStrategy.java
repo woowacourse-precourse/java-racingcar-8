@@ -1,4 +1,4 @@
-package racingcar.domain.racing.strategy;
+package racingcar.domain.race.strategy;
 
 public interface MoveStrategy<T> {
     int decideMovement(T input);

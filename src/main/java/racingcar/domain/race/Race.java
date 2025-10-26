@@ -1,4 +1,4 @@
-package racingcar.domain.racing;
+package racingcar.domain.race;
 
 import racingcar.domain.car.Car;
 import racingcar.domain.car.CarName;

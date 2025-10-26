@@ -1,4 +1,4 @@
-package racingcar.domain.racing;
+package racingcar.domain.race;
 
 import racingcar.exception.ErrorMessage;
 

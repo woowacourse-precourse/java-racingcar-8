@@ -106,7 +106,7 @@ racingcar
     │   └── parser
     │       ├── Parser (interface)
     │       └── CarNameParser
-    ├── racing
+    ├── race
     │   ├── Racing
     │   ├── Race
     │   ├── AttemptCount
@@ -147,16 +147,16 @@ racingcar
 - **Parser (interface)**: 문자열 파싱을 정의하는 인터페이스
 - **CarNameParser**: 쉼표로 구분된 자동차 이름 문자열을 파싱
 
-#### Domain - Racing
+#### Domain - Race
 - **Racing**: 경주 게임의 전체 라운드 진행을 담당
 - **Race**: 경주에 참여하는 자동차들을 관리
 - **AttemptCount**: 시도 횟수의 유효성을 검증
 
-#### Domain - Racing - Strategy
+#### Domain - Race - Strategy
 - **MoveStrategy (interface)**: 자동차 이동 전략을 정의하는 인터페이스
 - **ThresholdMoveStrategy**: 임계값 기반 이동 전략 구현
 
-#### Domain - Racing - Judge
+#### Domain - Race - Judge
 - **WinnerJudge (interface)**: 우승자 판별 기준을 정의하는 인터페이스
 - **DistanceBasedWinnerJudge**: 가장 멀리 이동한 자동차를 우승자로 판별
 
