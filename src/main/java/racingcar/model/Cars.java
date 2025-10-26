@@ -1,27 +1,29 @@
 package racingcar.model;
 
-import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.dto.Winners;
 import racingcar.exception.ApplicationException;
 import racingcar.exception.CarException;
+import racingcar.model.strategy.NumberGenerator;
 
 import java.util.*;
 
 public class Cars {
 
     private final List<Car> cars;
+    private final NumberGenerator numberGenerator;
 
-    public Cars(List<Car> cars) {
+    public Cars(List<Car> cars, NumberGenerator numberGenerator) {
         this.cars = cars;
+        this.numberGenerator = numberGenerator;
     }
 
-    public static Cars of(List<String> carNames) {
+    public static Cars of(List<String> carNames, NumberGenerator numberGenerator) {
         validateDuplicateCar(carNames);
         List<Car> cars = new ArrayList<>();
         for (String carName : carNames) {
             cars.add(Car.from(carName));
         }
-        return new Cars(cars);
+        return new Cars(cars, numberGenerator);
     }
 
     private static void validateDuplicateCar(List<String> carNames) {
@@ -33,7 +35,7 @@ public class Cars {
 
     public void runRound() {
         for (Car car : cars) {
-            car.tryMove(Randoms.pickNumberInRange(0, 9));
+            car.tryMove(numberGenerator.generate());
         }
     }
 
@@ -41,7 +43,7 @@ public class Cars {
         int winningPosition = findLeadingPosition();
         return new Winners(
                 cars.stream()
-                        .filter(car -> car.getPosition() == winningPosition)
+                        .filter(car -> car.isSamePosition(winningPosition))
                         .map(Car::getName)
                         .toList()
         );

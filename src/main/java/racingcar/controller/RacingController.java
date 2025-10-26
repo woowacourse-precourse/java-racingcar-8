@@ -4,6 +4,7 @@ import racingcar.exception.ApplicationException;
 import racingcar.exception.InputException;
 import racingcar.model.Cars;
 import racingcar.model.Round;
+import racingcar.model.strategy.NumberGenerator;
 import racingcar.view.Input;
 import racingcar.view.Output;
 
@@ -15,9 +16,15 @@ public class RacingController {
     private static final String CAR_NAMES_INPUT_PATTERN = "^[^,]+(,[^,]+)*$";
     private static final String CAR_NAMES_DELIMITER = ",";
 
+    private final NumberGenerator numberGenerator;
+
+    public RacingController(NumberGenerator numberGenerator) {
+        this.numberGenerator = numberGenerator;
+    }
+
     public void run() {
         List<String> carNames = getCarNames();
-        Cars cars = Cars.of(carNames);
+        Cars cars = Cars.of(carNames, numberGenerator);
         int roundNumber = getRoundNumber();
         Round round = Round.from(roundNumber);
 
