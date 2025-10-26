@@ -115,6 +115,6 @@ jun  : ---
 - [x] `"pobi,pobi"`와 같이 중복된 이름의 자동차들이 등록되면 RacingGame 초기화 시 `IllegalArgumentException`이 발생한다.
 
 ### RaceDirectorTest
-- [ ] 주어진 자동차 목록과 시도 횟수, 트랙 길이에 따라 전체 레이스를 수행하고 RaceResult를 반환한다.
-- [ ] RaceResult에는 모든 라운드의 LapSnapshotGroup 이력과 우승자 목록이 포함된다.
-- [ ] 최종 우승자 리스트가 `"pobi,jun"` 형식으로 변환되어 OutputView에서 출력된다.
+- [x] 주어진 자동차 목록과 시도 횟수, 트랙 길이에 따라 전체 레이스를 수행하고 RaceResult를 반환한다.
+- [x] RaceResult에는 모든 라운드의 LapSnapshotGroup 이력과 우승자 목록이 포함된다.
+- [x] 최종 우승자 리스트가 `"pobi,jun"` 형식으로 변환되어 OutputView에서 출력된다.
