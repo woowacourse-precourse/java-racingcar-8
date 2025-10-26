@@ -20,6 +20,7 @@ import racingcar.domain.car.ThresholdMovePolicy;
 import racingcar.interfaces.adapter.inbound.parse.CarNamesParser;
 import racingcar.domain.race.service.RacingProcess;
 import racingcar.infrastructure.random.RandomMoveGenerator;
+import racingcar.interfaces.adapter.outbound.DtoMapper;
 import racingcar.interfaces.adapter.outbound.WinnersFormatter;
 import racingcar.interfaces.adapter.outbound.output.ConsoleRacePresenter;
 
@@ -42,7 +43,8 @@ public class AppConfig {
 
     // adapter outbound
     private static final WinnersFormatter winnersFormatter = new WinnersFormatter();
-    private static final ConsoleRacePresenter consoleRacePresenter = new ConsoleRacePresenter(winnersFormatter);
+    private static final DtoMapper dtoMapper = new DtoMapper(winnersFormatter);
+    private static final ConsoleRacePresenter consoleRacePresenter = new ConsoleRacePresenter(dtoMapper);
 
     // UseCase
     private static final CreateCarUseCase createCarUseCase = new CreateCarService();

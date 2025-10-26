@@ -2,16 +2,15 @@ package racingcar.interfaces.adapter.outbound.output;
 
 import racingcar.domain.race.RaceResult;
 import racingcar.domain.race.Snapshot;
-import racingcar.interfaces.adapter.outbound.OutputMessages;
-import racingcar.interfaces.adapter.outbound.WinnersFormatter;
+import racingcar.interfaces.adapter.outbound.*;
 
 import java.util.List;
 
 public class ConsoleRacePresenter {
-    private final WinnersFormatter winnersFormatter;
+    private final DtoMapper dtoMapper;
 
-    public ConsoleRacePresenter(WinnersFormatter winnersFormatter) {
-        this.winnersFormatter = winnersFormatter;
+    public ConsoleRacePresenter(DtoMapper dtoMapper) {
+        this.dtoMapper = dtoMapper;
     }
 
     public void carNamePrompt() {
@@ -23,21 +22,23 @@ public class ConsoleRacePresenter {
     }
 
     public void racingResult(RaceResult raceResult) {
-        System.out.print(OutputMessages.RACING_DISPLAY_HEADER.formatObject());
-        raceResult.snapshots().forEach(this::displaySnapshot);
-        String winners = winnersFormatter.format(raceResult.winners());
-        System.out.print(OutputMessages.RACING_WINNER_DISPLAY.formatObject(winners));
+        raceBody(raceResult.snapshots());
+        displayWinners(raceResult.winners());
     }
 
-    private void displaySnapshot(List<Snapshot> snapshots) {
-        snapshots.forEach(snapshot -> {
-            String hyphen = convert(snapshot.moveCount());
-            System.out.print(OutputMessages.RACING_DISPLAY_BODY.formatObject(snapshot.name(), hyphen));
-        });
+    private void raceBody(List<List<Snapshot>> snapshots) {
+        System.out.print(OutputMessages.RACING_DISPLAY_HEADER.formatObject());
+        dtoMapper.toSnapshotsDto(snapshots).forEach(this::displaySnapshot);
+
+    }
+
+    private void displaySnapshot(List<SnapshotDto> snapshots) {
+        snapshots.forEach(snapshot -> System.out.print(OutputMessages.RACING_DISPLAY_BODY.formatObject(snapshot.name(), snapshot.move())));
         System.out.println();
     }
-
-    private String convert(int count) {
-        return "-".repeat(count);
+    private void displayWinners(List<String> winners) {
+        WinnersDto winnersDto = dtoMapper.winnersDto(winners);
+        System.out.print(OutputMessages.RACING_WINNER_DISPLAY.formatObject(winnersDto.winners()));
     }
+
 }
