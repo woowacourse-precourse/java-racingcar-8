@@ -190,5 +190,21 @@ class ApplicationTest extends NsTest {
         assertThat(carPositions.get("pobi")).isEqualTo(1);
     }
 
+    @Test
+    @DisplayName("무작위 값이 4이상인지 판별하는 함수 구현")
+    void IsGreaterThanOrEqualFourTestSuccess() {
+        //Given
+        int randomNumber = 4;
+
+        //When
+        Application app = new Application();
+        boolean result = app.IsGreaterThanOrEqualFour(randomNumber);
+
+        //Then
+        assertThat(result).isTrue();
+    }
+
+
+
 
 }
