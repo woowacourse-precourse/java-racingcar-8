@@ -1,6 +1,7 @@
 package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import racingcar.util.Validator;
 
 public class InputView {
     public String[] readInput(){
@@ -10,6 +11,7 @@ public class InputView {
 
         for(int i=0;i<carNames.length;i++){
             carNames[i] = carNames[i].trim();
+            Validator.validateCarName(carNames[i]);
         }
 
         return carNames;
