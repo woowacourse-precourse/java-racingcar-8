@@ -12,7 +12,11 @@ public class InputView {
     private static final int MIN_CAR_SIZE = 2;
 
     private final Supplier<String> inputProvider;
-    
+
+    public InputView() {
+        this(Console::readLine);
+    }
+
     // 테스트 할 때 사용함
     public InputView(Supplier<String> inputProvider) {
         this.inputProvider = inputProvider;
