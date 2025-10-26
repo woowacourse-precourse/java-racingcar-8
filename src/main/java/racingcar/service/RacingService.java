@@ -8,6 +8,7 @@ import racingcar.model.CarName;
 import racingcar.model.Participants;
 import racingcar.model.Race;
 import racingcar.snapshot.CurrentRaceStatus;
+import racingcar.snapshot.WinnerList;
 import racingcar.util.NameParser;
 import racingcar.util.NumberParser;
 
@@ -63,7 +64,7 @@ public class RacingService {
         return race.getRaceStatus();
     }
 
-    public List<String> getWinners(Race race) {
-        return race.winners();
+    public WinnerList getWinners(Race race) {
+        return new WinnerList(race.winners());
     }
 }
