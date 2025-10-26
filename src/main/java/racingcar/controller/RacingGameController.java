@@ -21,6 +21,9 @@ public class RacingGameController {
             OutputView.printRoundResult(cars);
             System.out.println();
         }
+
+        List<String> winners = findWinners(cars);
+        OutputView.printWinners(winners);
     }
 
     private static List<Car> readCars() {
@@ -43,5 +46,21 @@ public class RacingGameController {
             int randomNumber = Randoms.pickNumberInRange(0, 9);
             car.move(randomNumber);
         }
+    }
+
+    private static List<String> findWinners(List<Car> cars) {
+        int maxPosition = cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+
+        List<String> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+
+        return winners;
     }
 }
