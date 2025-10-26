@@ -48,12 +48,7 @@ public class RacingCarGame {
 
     private static void runRounds(Attempts attempts, Car[] cars, OutputView outputView) {
         for(int i = 0; i < attempts.toInt(); i++){
-            for(Car car : cars){
-                int randomNumber =pickNumberInRange(RANDOM_MIN,RANDOM_MAX);
-                if(randomNumber>=MOVE_THRESHOLD){
-                    car.forward();
-                }
-            }
+            playRound(cars);
             outputView.printRoundHeader();
             for (Car car : cars) {
                 outputView.printCarStatus(car.getName(), car.getLocation());
@@ -61,6 +56,16 @@ public class RacingCarGame {
             System.out.println();
         }
     }
+
+    private static void playRound(Car[] cars) {
+        for(Car car : cars){
+            int randomNumber =pickNumberInRange(RANDOM_MIN,RANDOM_MAX);
+            if(randomNumber>=MOVE_THRESHOLD){
+                car.forward();
+            }
+        }
+    }
+
 
     private Car[] toCars(String[] carsName) {
         Car[] cars = new Car[carsName.length];
