@@ -2,6 +2,7 @@ package racingcar;
 
 import java.util.List;
 import racingcar.domain.Car;
+import racingcar.domain.Cars;
 import racingcar.io.Input;
 import racingcar.io.Output;
 import racingcar.message.ExceptionMessage;
@@ -23,10 +24,11 @@ public class AppController {
         // 자동차가 갯수, 이름 형식 검증
         CarValidator.validate(carNames);
 
-        Car car = new Car(carNames);
+        Cars cars = new Cars(carNames);
 
         Output.print(OutputMessage.INPUT_GUIDE_TRY_COUNT.getMessage());
         int tryCount = Parse.parseInt(Input.readLine());
+
     }
 
 }
