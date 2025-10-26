@@ -77,6 +77,55 @@ class Car {
 }
 
 /**
+ * 실제 게임 로직을 담당하는 클래스.
+ * 자동차 리스트를 관리하고 이동 및 우승자 계산을 수행한다.
+ */
+class RacingGame {
+
+    private final List<Car> cars;  // 경주에 참여하는 자동차 목록
+    private final Random random = new Random();
+
+    /**
+     * 자동차 이름 목록으로 게임 초기화.
+     * 각 이름으로 Car 객체를 생성한다.
+     */
+    public RacingGame(List<String> carNames) {
+        this.cars = carNames.stream()
+                .map(Car::new)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * 모든 자동차를 1회 이동시킨다.
+     */
+    public void moveAllCars() {
+        cars.forEach(car -> car.move(random));
+    }
+
+    /**
+     * 현재 자동차 리스트 반환.
+     */
+    public List<Car> getCars() {
+        return cars;
+    }
+
+    /**
+     * 가장 멀리 간 자동차(우승자) 목록 반환.
+     */
+    public List<String> getWinners() {
+        int maxPosition = cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .collect(Collectors.toList());
+    }
+}
+
+/**
  * 사용자 입력을 담당하는 클래스.
  * 자동차 이름과 시도 횟수를 입력받는다.
  */
