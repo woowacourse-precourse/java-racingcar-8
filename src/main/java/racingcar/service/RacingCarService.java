@@ -28,7 +28,7 @@ public class RacingCarService {
         for(Car car : cars){
             int number = random.nextInt(10);
             if(number >= 4){
-                car.increasePostion();
+                car.increasePosition();
             }
         }
     }
@@ -37,13 +37,13 @@ public class RacingCarService {
         List<Car> winnerCandidate = new ArrayList<>();
         int maxPosition = 0;
         for(Car car : cars){
-            if(car.getPostion() > maxPosition){
-                maxPosition = car.getPostion();
+            if(car.getPosition() > maxPosition){
+                maxPosition = car.getPosition();
             }
         }
 
         for(Car car : cars){
-            if(car.getPostion() == maxPosition){
+            if(car.getPosition() == maxPosition){
                 winnerCandidate.add(car);
             }
         }
