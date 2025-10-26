@@ -79,9 +79,10 @@
         - [ ]  print step result
         - [ ]  print game result
 - [ ]  Model
-    - [ ]  Car
+    - [X]  Car
+        - [X]  getName
+        - [ ]  getCurrentPosition
         - [ ]  tryMove
-        - [ ]  currentPosition
     - [ ]  Cars
         - [ ]  initCars
         - [ ]  moveAll
