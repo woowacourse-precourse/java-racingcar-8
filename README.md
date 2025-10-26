@@ -1,8 +1,8 @@
 # java-racingcar-precourse
 
 1. 경주할 자동차 이름을 입력받는다.
-   - [ ] `경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)`을 출력한다.
-   - [ ] `camp.nextstep.edu.missionutils.Console의 readLine()`을 이용해 사용자로부터 문자열을 입력받는다.
+   - [x] `경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)`을 출력한다.
+   - [x] `camp.nextstep.edu.missionutils.Console의 readLine()`을 이용해 사용자로부터 문자열을 입력받는다.
 2. 이동할 횟수를 입력받는다.
    - [ ] `시도할 횟수는 몇 회인가요?`를 출력한다.
    - [ ] `camp.nextstep.edu.missionutils.Console의 readLine()`을 이용해 사용자로부터 숫자를 입력받는다.
