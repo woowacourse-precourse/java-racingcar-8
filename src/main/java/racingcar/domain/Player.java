@@ -18,6 +18,16 @@ public class Player {
         }
     }
 
+    public void move() {
+        if (isMovable()) {
+            position++;
+        }
+    }
+
+    private boolean isMovable() {
+        return Randoms.pickNumberInRange(0, 9) >= 4;
+    }
+
     public String getName() {
         return name;
     }
