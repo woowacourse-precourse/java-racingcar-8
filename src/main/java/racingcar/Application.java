@@ -59,8 +59,22 @@ public class Application {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
         String names = Console.readLine();
         String[] namesArr = names.split(",");
+        for (String name : namesArr) {
+            if (name.trim().length() > 5) {
+                throw new IllegalArgumentException("[ERROR] 자동차 이름은 5자 이하만 가능합니다. (잘못된 이름: " + name.trim() + ")");
+            }
+        }
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int times = Integer.parseInt(Console.readLine());
+        String timesInput = Console.readLine(); // 입력값을 String으로 먼저 받음
+        int times;
+        try {
+            times = Integer.parseInt(timesInput);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 시도 횟수는 유효한 숫자 형식이어야 합니다.", e);
+        }
+        if (times < 1) {
+            throw new IllegalArgumentException("[ERROR] 시도 횟수는 올바르지 않습니다.");
+        }
 
         Racing racing = new Racing(namesArr, times);
         racing.gameResult();
