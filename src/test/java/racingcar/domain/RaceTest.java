@@ -72,5 +72,4 @@ class RaceTest {
         //then
         assertThat(race.getRecorder().toString()).isEqualTo(expected);
     }
-
 }
