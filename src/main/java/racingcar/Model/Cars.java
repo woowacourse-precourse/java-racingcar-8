@@ -2,9 +2,7 @@ package racingcar.Model;
 
 import racingcar.View.InputView;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class Cars {
 
@@ -13,11 +11,7 @@ public class Cars {
     public Cars(InputView inputView){
 
         List<String> nameOfCars = inputView.getNameOfCars();
-        for (String name : nameOfCars){
-            if (name.length() > 5){
-                throw new IllegalArgumentException("이름이 5자가 초과되었습니다.");
-            }
-        }
+        doExceptionHandling(nameOfCars);
 
         for (String nameOfCar : nameOfCars) {
             Car car = new Car(nameOfCar);
@@ -63,10 +57,9 @@ public class Cars {
         int isZero = 1;
 
         for (Car car : carList){
-            if (car.getScore() == 0){
-                continue;
-            } else {
+            if (car.getScore() != 0) {
                 isZero = 0;
+                break;
             }
         }
 
@@ -76,6 +69,30 @@ public class Cars {
 
     public boolean isThereOnlyOneCar(){
         return carList.size() == 1;
+    }
+
+    private void doExceptionHandling(List<String> nameOfCars){
+        isValidName(nameOfCars);
+        checkSameName(nameOfCars);
+    }
+
+    private void isValidName(List<String> nameOfCars){
+        for (String name : nameOfCars){
+            if (name.isBlank()){
+                throw new IllegalArgumentException("자동차 이름이 제대로 입력되지 않았습니다.");
+            } else if (name.contains(" ")){
+                throw new IllegalArgumentException("자동차 이름에 공백이 있습니다.");
+            } else if (name.length() > 5){
+                throw new IllegalArgumentException("자동차 이름이 5자가 초과되었습니다.");
+            }
+        }
+    }
+
+    private void checkSameName(List<String> nameOfCars){
+        Set<String> nameSet = new HashSet<>(nameOfCars);
+        if (nameSet.size() != nameOfCars.size()){
+            throw new IllegalArgumentException("중복된 자동차 이름이 있습니다.");
+        }
     }
 
 }
