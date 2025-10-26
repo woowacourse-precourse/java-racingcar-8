@@ -1,6 +1,7 @@
 package racingcar.util;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class InputParser {
@@ -11,13 +12,9 @@ public class InputParser {
     }
 
     public static List<String> parseSplitNames(String input) {
-        List<String> names = new ArrayList<>();
-
-        String[] split = input.split(DELIMITER_COMMA);
-        for (String s : split) {
-            names.add(s.trim());
-        }
-        return names;
+        return Arrays.stream(input.split(DELIMITER_COMMA))
+                .map(String::trim)
+                .toList();
     }
 
     public static int parseToPositiveInt(String input) {
