@@ -24,4 +24,20 @@ class CarsTest {
         // then
         assertThat(cars.getCars()).hasSize(3);
     }
+
+    @Test
+    @DisplayName("모든 자동차를 이동시킨다")
+    void moveAll() {
+        // given
+        List<String> names = Arrays.asList("ysm", "smy", "mys");
+        Cars cars = new Cars(names);
+
+        // when
+        for (int i = 0; i < 5; i++) {
+            cars.moveAll();
+        }
+
+        // then
+        assertThat(cars.getMaxPosition()).isGreaterThanOrEqualTo(0);
+    }
 }

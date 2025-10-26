@@ -19,6 +19,22 @@ public class Cars {
         return createdCars;
     }
 
+    public void moveAll() {
+        for (Car car : cars) {
+            car.move();
+        }
+    }
+
+    public int getMaxPosition() {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
+    }
+
     public List<Car> getCars() {
         return Collections.unmodifiableList(cars); // 불변 리스트 반환
     }
