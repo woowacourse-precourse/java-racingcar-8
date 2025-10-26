@@ -1,7 +1,18 @@
 package racingcar;
 
+import racingcar.validator.InputValidator;
+import racingcar.view.InputView;
+import java.util.List;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        InputView inputView = new InputView();
+        InputValidator inputValidator = new InputValidator();
+
+        List<String> carNames = inputView.readCarNames();
+        inputValidator.validateCarNames(carNames);
+
+        int attemptCount = inputView.readAttemptCount();
+        inputValidator.validateAttemptCount(attemptCount);
     }
 }
