@@ -1,5 +1,6 @@
 package domain;
 
+import static constants.ErrorMessages.COUNT_ERROR_MESSAGE;
 import static constants.ErrorMessages.NAME_FORMAT_ERROR_MESSAGE;
 import static constants.ErrorMessages.NAME_LENGTH_ERROR_MESSAGE;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -31,5 +32,16 @@ class InputValidatorTest {
         assertThatThrownBy(() -> validator.validateCarName(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(NAME_FORMAT_ERROR_MESSAGE);
+    }
+
+    @Test
+    void validateTryCount_TryCountIsZero_ThrowsException() {
+        //given
+        int tryCount = 0;
+
+        //then
+        assertThatThrownBy(() -> validator.validateTryCount(tryCount))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(COUNT_ERROR_MESSAGE);
     }
 }
