@@ -33,4 +33,18 @@ public class CarsTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차는 2대 이상");
     }
+
+    @Test
+    @DisplayName("각 자동차 모두 이동")
+    public void moveAllCars() {
+        String a = "pobi,woni,jun";
+        List<String> b = List.of(a.split(","));
+
+        Cars cars = new Cars(b);
+        NumberGenerator c = new FakeNumber(List.of(3, 4, 4));
+        cars.moveAll(c);
+        List<Integer> distances = cars.getAllDistance();
+        assertThat(distances).hasSize(3);
+        assertThat(distances).containsExactly(0, 1, 1);
+    }
 }
