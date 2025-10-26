@@ -63,7 +63,6 @@
 | **9. 유틸리티 (`util`)**                                      |                                           |
 | - `NameParser`: 쉼표로 분리, trim, 빈 값 제거                      | ☑                                         |
 | - `NumberParser`: 양의 정수 파싱 및 유효성 검증                       | ☑                                         |
-| - `ValidatorUtil`: 문자열 null/빈 검증(선택)                      | ☐                                         |
 | **10. 예외 처리 (`exception`)**                               |                                           |
 | - 잘못된 입력 시 `IllegalArgumentException` 발생                  | ☑                                         |
 | - 이름 중복 입력 시 `IllegalArgumentException` 발생                | ☑                                         |
