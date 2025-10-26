@@ -5,8 +5,15 @@ import java.util.List;
 import java.util.Map;
 
 public class RacingInfo {
+    private static final RacingInfo instance = new RacingInfo();
     private Map<String, Integer> carsNameMap = new HashMap<>();
     private int times;
+
+    private RacingInfo() {}
+
+    public static RacingInfo getInstance() {
+        return instance;
+    }
 
     public void saveCarNames(List<String> carNames) {
         carsNameMap.clear();

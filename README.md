@@ -21,11 +21,15 @@
     - [x]  자동차 명과 횟수 저장
     - [X]  자동차 별 무작위 값 받아 4 이상이면 전진(반복)
 - [x]  자동차 별 실행 결과 출력
-- [ ]  단독/공동 우승자  안내
+- [X]  단독/공동 우승자  안내
 
 ## ⚙️ 주요 메소드 정리
 - `inputCarsName` : 자동차 입력 로직 실행(입력 후 유효성 검증 및 저장)
 - `inputTimes` : 횟수 입력 로직 실행(입력 후 유효성 검증 및 저장)
+- `race` : 경주 실행 로직
+- `printRacingMiddleResult` : 한 턴 마다 결과 출력 메소드
+- `printRacingFinalResult` : 최종 결과 출력 메소드
+- 
 ---
 
 ## ⚠️예외 처리
@@ -46,6 +50,22 @@
 
 ---
 
-```bash
-
+```
+ racingcar
+├── controller
+│   ├── InputVariable.java
+│   └── RacingGame.java
+│
+├── repository
+│   └── RacingInfo.java
+│
+├── service
+│   ├── InputCarNamesVerification.java
+│   ├── InputTimesVerification.java
+│   └── RaceStarting.java
+│
+├── view
+│   └── RacingResult.java
+│
+└── Application.java
 ```

@@ -17,7 +17,7 @@ public class InputVariable {
         String input = Console.readLine();
         List<String> inputList = listConversion(input);
         inputCarsNameAllVerification(inputList);
-        RacingInfo racingInfo = new RacingInfo();
+        RacingInfo racingInfo = RacingInfo.getInstance();
         racingInfo.saveCarNames(inputList);
     }
 
@@ -25,7 +25,7 @@ public class InputVariable {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input = Console.readLine();
         inputTimesAllVerification(input);
-        RacingInfo racingInfo = new RacingInfo();
+        RacingInfo racingInfo = RacingInfo.getInstance();
         int number = Integer.parseInt(input);
         racingInfo.saveTimes(number);
     }

@@ -1,16 +1,21 @@
 package racingcar.controller;
 import racingcar.repository.RacingInfo;
 import racingcar.service.RaceStarting;
+import racingcar.view.RacingResult;
 
 import static racingcar.controller.InputVariable.inputCarsName;
 import static racingcar.controller.InputVariable.inputTimes;
 
 public class RacingGame {
-    private final RacingInfo racingInfo;
     private final RaceStarting raceStarting;
-    public RacingGame(RaceStarting raceStarting, RacingInfo racingInfo) {
+    private final RacingResult racingResult;
+    private final RacingInfo racingInfo;
+
+    public RacingGame(RaceStarting raceStarting, RacingResult  racingResult, RacingInfo racingInfo) {
         this.raceStarting = raceStarting;
+        this.racingResult = racingResult;
         this.racingInfo = racingInfo;
+
     }
 
     public void run(){
@@ -18,9 +23,10 @@ public class RacingGame {
             inputCarsName();
             inputTimes();
             raceStarting.race();
-            //우승자 출력
+            racingResult.printRacingFinalResult(racingInfo);
         } catch (IllegalArgumentException e) {
-            System.err.println("[오류 발생] " + e.getMessage());
+            System.err.println("[ERROR] " + e.getMessage());
+            throw e;
         }
 
     }

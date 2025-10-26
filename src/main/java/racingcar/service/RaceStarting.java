@@ -28,6 +28,7 @@ public class RaceStarting {
         for (int i = 0; i < RaceTimes; i++) {
             racing(car);
             printRacingMiddleResult(info);
+            System.out.println();
         }
     }
 

@@ -16,7 +16,7 @@ class RacingResultTest {
     @DisplayName("자동차 이름과 이동 거리만큼의 '-'가 올바르게 출력된다")
     void printRacingMiddleResult_shouldPrintCorrectOutput() {
         // given
-        RacingInfo info = new RacingInfo();
+        RacingInfo info = RacingInfo.getInstance();
         info.saveCarNames(List.of("pobi", "crong", "honux"));
         info.increasePosition("pobi");   // pobi : -
         info.increasePosition("pobi");   // pobi : --

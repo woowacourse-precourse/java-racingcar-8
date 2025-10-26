@@ -26,7 +26,7 @@ class RacingGameTest {
         InputTimesVerification.inputTimesAllVerification(timesInput);
 
         // 데이터 저장
-        RacingInfo info = new RacingInfo();
+        RacingInfo info = RacingInfo.getInstance();
         info.saveCarNames(carNames);
         info.saveTimes(Integer.parseInt(timesInput));
 
