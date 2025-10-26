@@ -36,16 +36,28 @@ public class Application {
             }
             System.out.println();
         }
+
+        StringBuilder nameWinner = new StringBuilder();
+        int maxDistance = -1;
+        for (String name : carMap.keySet()) {
+            if (carMap.get(name) > maxDistance) {
+                nameWinner = new StringBuilder(name);
+                maxDistance = carMap.get(name);
+            } else if (carMap.get(name) == maxDistance) {
+                nameWinner.append(", ").append(name);
+            }
+        }
+        System.out.println("최종 우승자 : " + nameWinner.toString());
     }
 
     private static int moveStep() {
         int randomNumber = Randoms.pickNumberInRange(0, 9);
         if (randomNumber >= 4) {
-            return 0;
+            return 1;
         }
-        return 1;
+        return 0;
     }
-    
+
     public static void PrintDash(String name, int count) {
         System.out.print(name + " : ");
         for (int i = 0; i < count; i++) {
