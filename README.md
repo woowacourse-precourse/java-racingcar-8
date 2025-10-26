@@ -51,6 +51,6 @@
 - [x] 예외 메시지는 `enum`을 통해 관리, 예외 클래스를 역할에 따라 분리하기
 - [x] 파싱된 자동차 이름이 5자 이하이고, `(영어, 숫자)`로만 구성되어 있는지 -> X `IllegalArgumentException`
 - [x] 자동차 경주이므로 자동차는 2대 이상이어야 한다.
-- [ ] 이동 횟수 입력 값이 숫자인지, 숫자라면 0이 아니고 최댓값을 넘지 않는지 -> X `IllegalArgumentException`
+- [x] 이동 횟수 입력 값이 숫자인지, 숫자라면 0보다 크고 최댓값(`Integer.MAX_VALUE`)을 넘지 않는지 -> X `IllegalArgumentException`
 
 ---
