@@ -41,7 +41,7 @@ public class Validator {
 
     private static void validateCarNamesLength(List<String> carEntry) {
         if (carEntry.stream().anyMatch(name -> name.length() > 5)) {
-            throw new IllegalArgumentException("자동차 이름의 길이는 1자 이상 5자 이하로 작성해주세요.");
+            throw new IllegalArgumentException("자동차 이름의 길이는 5자 이하로 작성해주세요.");
         }
     }
 }
