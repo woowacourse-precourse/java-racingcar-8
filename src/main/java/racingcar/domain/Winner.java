@@ -6,10 +6,6 @@ public class Winner {
 
     private List<String> carNameList;
 
-    public Winner(List<String> carNameList) {
-        this.carNameList = carNameList;
-    }
-
     private int winnerMovePosition(List<Car> carList) {
         return carList.stream()
                 .mapToInt(Car::getMovePosition)
@@ -24,5 +20,9 @@ public class Winner {
                 .filter(car -> car.getMovePosition() == maxPosition)
                 .map(Car::getName)
                 .toList();
+    }
+
+    public List<String> getCarNameList() {
+        return carNameList;
     }
 }
