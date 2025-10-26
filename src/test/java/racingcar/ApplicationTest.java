@@ -126,6 +126,20 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 단독_우승자_테스트_가장_많이_전진한_차() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni,jun", "2");
+                    assertThat(output()).contains("최종 우승자 : pobi");
+                },
+                // 1회차
+                MOVING_FORWARD, STOP, MOVING_FORWARD,
+                // 2회차
+                9, 8, STOP
+        );
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("pobi,javaji", "1"))
