@@ -16,4 +16,20 @@ public class Car {
             this.position++;
         }
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
+
+    public boolean isAtPosition(int maxPosition) {
+        return this.position == maxPosition;
+    }
+
+    public String getProgressBar() {
+        return name + " : " + "-".repeat(position);
+    }
 }
