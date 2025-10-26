@@ -10,7 +10,6 @@ import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 public class RacingCarGame {
     private static final int RANDOM_MIN = 0;
     private static final int RANDOM_MAX = 9;
-    private static final int MOVE_THRESHOLD = 4;
 
     public void run(){
         InputView inputView = new InputView();
@@ -44,9 +43,7 @@ public class RacingCarGame {
     private static void playRound(Car[] cars) {
         for(Car car : cars){
             int randomNumber =pickNumberInRange(RANDOM_MIN,RANDOM_MAX);
-            if(randomNumber>=MOVE_THRESHOLD){
-                car.forward();
-            }
+            car.moveIf(randomNumber);
         }
     }
 
