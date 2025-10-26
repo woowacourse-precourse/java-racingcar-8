@@ -26,5 +26,22 @@ public class Application {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자를 입력하세요.");
         }
+
+        for (int i = 0; i < tryCount; i++) {
+            for (String name : carMap.keySet()) {
+                int position = carMap.get(name);
+                int moved = moveStep();
+                carMap.put(name, position + moved);
+            }
+            System.out.println();
+        }
+    }
+
+    private static int moveStep() {
+        int randomNumber = Randoms.pickNumberInRange(0, 9);
+        if (randomNumber >= 4) {
+            return 0;
+        }
+        return 1;
     }
 }
