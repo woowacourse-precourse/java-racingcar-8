@@ -1,6 +1,7 @@
 package racingcar.service;
 
 import racingcar.domain.Car;
+import racingcar.domain.Printer;
 import racingcar.domain.RandomNumberGenerator;
 
 import java.util.List;
@@ -23,8 +24,23 @@ public class CarRacingService {
             List<Integer> randomNumbers = RandomNumberGenerator.generate(cars.size());
             moveCars(cars, randomNumbers);
             // Optionally, print the status of cars after each move
+
+            Printer.printAllCarStatus(cars);
         }
 
+        List<String> winners = getWinners(cars);
+        Printer.printWinners(winners);
+    }
 
+    public List<String> getWinners(List<Car> cars) {
+        int maxPosition = cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .toList();
     }
 }
