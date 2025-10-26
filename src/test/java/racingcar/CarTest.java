@@ -42,4 +42,16 @@ public class CarTest {
                 .extracting(Car::getName)
                 .containsExactly("pobi","woni");
     }
+
+    @Test
+    void 무작위_숫자_값_추출() {
+        // Given
+        int startRandomNumber = 0;
+        int endRandomNumber = 9;
+        RandomNumbers randomNumbers = new RandomNumbers();
+
+        // When
+        int number = randomNumbers.getRandomNumber();
+        assertThat(number).isBetween(startRandomNumber,endRandomNumber);
+    }
 }
