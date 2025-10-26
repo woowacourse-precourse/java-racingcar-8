@@ -10,8 +10,7 @@ import java.util.List;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 
 public class TryCountTest {
     @Test
@@ -20,5 +19,13 @@ public class TryCountTest {
         TryCount a = new TryCount("2");
         int b = a.getCount();
         assertThat(b).isEqualTo(2);
+    }
+
+    @Test
+    @DisplayName("시행 횟수 0회 이하인 경우 예외 처리")
+    public void invalidTryCount() {
+        assertThatThrownBy(() -> new TryCount("-1"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("1 미만 불가");
     }
 }
