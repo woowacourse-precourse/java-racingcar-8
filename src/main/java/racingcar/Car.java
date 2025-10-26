@@ -1,7 +1,6 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Randoms;
-import camp.nextstep.edu.missionutils.Randoms.*;
 
 public class Car {
     //name of the racing car
@@ -21,6 +20,10 @@ public class Car {
         if(rand >= 4) {
             this.distance += 1;
         }
+    }
+
+    public String getName(){
+        return name;
     }
 
     public int getDistance(){
