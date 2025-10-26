@@ -1,8 +1,10 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import racingcar.model.Car;
+import racingcar.model.RacingGame;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -55,5 +57,47 @@ class ApplicationTest extends NsTest {
         Car car = new Car("pobi");
         car.move(3);
         assertThat(car.getPosition()).isEqualTo(0);
+    }
+
+    @Test
+    void playRound_호출시_모든_자동차가_이동한다() {
+        Car car1 = new Car("pobi");
+        Car car2 = new Car("woni");
+
+        List<Car> cars = List.of(car1, car2);
+        RacingGame game = new RacingGame(cars);
+
+        game.playRound();
+
+        assertThat(car1.getPosition()).isBetween(0, 1);
+    }
+
+    @Test
+    void 우승자를_계산한다() {
+        Car car1 = new Car("pobi");
+        Car car2 = new Car("woni");
+
+        car1.move(4);
+        car2.move(5);
+        car1.move(5);
+
+        List<Car> cars = List.of(car1, car2);
+        RacingGame game = new RacingGame(cars);
+
+        assertThat(game.getWinners()).containsExactly("pobi");
+    }
+
+    @Test
+    void 공동우승자를_모두_계산한다() {
+        Car car1 = new Car("pobi");
+        Car car2 = new Car("woni");
+
+        car1.move(5);
+        car2.move(5);
+
+        List<Car> cars = List.of(car1, car2);
+        RacingGame game = new RacingGame(cars);
+
+        assertThat(game.getWinners()).containsExactlyInAnyOrder("pobi", "woni");
     }
 }
