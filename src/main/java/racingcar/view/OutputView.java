@@ -2,6 +2,7 @@ package racingcar.view;
 
 import racingcar.domain.Car;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class OutputView {
@@ -14,6 +15,15 @@ public class OutputView {
     }
 
     public void printWinner(List<Car> cars){
-        System.out.println("최종 우승자: " + cars.get(0).getName());
+        List<String> winnerName = new ArrayList<>();
+
+        for(Car car : cars){
+            winnerName.add(car.getName());
+        }
+        String winners = String.join(" ", winnerName);
+
+        System.out.println(winners);
+
     }
+
 }
