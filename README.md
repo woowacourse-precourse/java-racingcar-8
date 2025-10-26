@@ -70,7 +70,7 @@
 ## 기능 구현 목록
 
 - [ ]  ConsoleView
-    - [ ]  printAndGetInput
+    - [X]  printAndGetInput
     - [ ]  close
     - [X]  input
         - [X]  read text
