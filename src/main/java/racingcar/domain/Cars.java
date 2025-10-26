@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.util.Validator;
 
 public class Cars {
     private static final int MIN_RANDOM_VALUE = 0;
@@ -14,6 +15,7 @@ public class Cars {
 
     public Cars(String carNamesInput) {
         List<String> carNames = Arrays.asList(carNamesInput.split(","));
+        Validator.validateCarNames(carNames);
 
         this.carList = carNames.stream()
                 .map(Car::new)

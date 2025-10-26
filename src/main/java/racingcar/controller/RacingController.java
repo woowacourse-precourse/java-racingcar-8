@@ -2,6 +2,7 @@ package racingcar.controller;
 
 import java.util.List;
 import racingcar.domain.Cars;
+import racingcar.util.Validator;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -19,7 +20,7 @@ public class RacingController {
         Cars cars = new Cars(carNamesInput);
 
         String tryCountInput = inputView.readTryCount();
-        int tryCount = Integer.parseInt(tryCountInput);
+        int tryCount = Validator.validateTryCount(tryCountInput);
 
         outputView.printRoundResultHeader();
         for (int round = 0; round < tryCount; round++) {

@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import racingcar.util.Validator;
+
 public class Car {
     private static final int MOVE_CONDITION = 4;
 
@@ -7,6 +9,7 @@ public class Car {
     private int position;
 
     public Car(String name) {
+        Validator.validateCarName(name);
         this.name = name;
         this.position = 0;
     }
