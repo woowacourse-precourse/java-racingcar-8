@@ -7,9 +7,9 @@ import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
  * 이 클래스는 자동차의 이름, 현재 위치, 이동 로직을 포함합니다.
  */
 public class Car {
-    private static final int MOVE_THRESHOLD = 4;
-    private static final int MIN_RANDOM_NUMBER = 0;
-    private static final int MAX_RANDOM_NUMBER = 9;
+    private final int MOVE_THRESHOLD = 4;
+    private final int MIN_RANDOM_NUMBER = 0;
+    private final int MAX_RANDOM_NUMBER = 9;
 
     private final String name;
     private int position;

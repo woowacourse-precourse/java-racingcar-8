@@ -10,10 +10,10 @@ import racingcar.enums.ExceptionMessages;
  * 이 클래스는 자동차 이름의 길이와 중복 여부에 대한 검증 로직을 포함합니다.
  */
 public class CarNameValidator {
-    private static final String INVALID_CAR_NAME_LENGTH = ExceptionMessages.INVALID_CAR_NAME_LENGTH.getMessage();
-    private static final String DUPLICATE_CAR_NAME = ExceptionMessages.DUPLICATE_CAR_NAME.getMessage();
-    private static final int NAME_MIN_LENGTH = 1;
-    private static final int NAME_MAX_LENGTH = 5;
+    private final String INVALID_CAR_NAME_LENGTH = ExceptionMessages.INVALID_CAR_NAME_LENGTH.getMessage();
+    private final String DUPLICATE_CAR_NAME = ExceptionMessages.DUPLICATE_CAR_NAME.getMessage();
+    private final int NAME_MIN_LENGTH = 1;
+    private final int NAME_MAX_LENGTH = 5;
 
     public void validate(List<String> carNames) throws IllegalArgumentException {
         for (String name : carNames) {
