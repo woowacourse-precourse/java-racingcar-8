@@ -9,7 +9,7 @@ class DistanceTest {
 
     @Test
     void 음수_오류발생() {
-        assertThatThrownBy(() -> Distance.of(-1))
+        assertThatThrownBy(() -> new Distance(-1))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

@@ -2,10 +2,6 @@ package racingcar.hexagon.domain;
 
 public record Name(String value) {
 
-    public static Name of(String value) {
-        return new Name(value);
-    }
-
     public Name {
         assertNotBlank(value);
         assertNotExcessLength(value);

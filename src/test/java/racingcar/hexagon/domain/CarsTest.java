@@ -1,7 +1,6 @@
 package racingcar.hexagon.domain;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static racingcar.hexagon.domain.Name.of;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,15 +13,15 @@ public class CarsTest {
         Driver moveDriver = Vehicle::move;
         Driver stopDriver = Vehicle::stop;
 
-        cars.append(Car.of(of("John"), moveDriver));
-        cars.append(Car.of(of("Arya"), stopDriver));
+        cars.add(Car.newOf(new Name("John"), moveDriver));
+        cars.add(Car.newOf(new Name("Arya"), stopDriver));
     }
 
     @Test
     void 중복된_차_추가_불가() {
-        Car duplicatedCar = Car.of(of("John"), Vehicle::move);
+        Car duplicatedCar = Car.newOf(new Name("John"), Vehicle::move);
 
-        assertThatThrownBy(() -> cars.append(duplicatedCar))
+        assertThatThrownBy(() -> cars.add(duplicatedCar))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

@@ -1,10 +1,10 @@
 package racingcar.hexagon.application;
 
 import racingcar.hexagon.domain.Names;
-import racingcar.hexagon.domain.Rounds;
+import racingcar.hexagon.domain.Turn;
 
 public record RaceInitialization(
         Names names,
-        Rounds rounds
+        Turn turn
 ) {
 }

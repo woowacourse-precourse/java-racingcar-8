@@ -12,18 +12,18 @@ public class CarTest {
     @BeforeEach
     void setUp() {
         Name name = new Name("John");
-        car = Car.of(name, mockDriver);
+        car = Car.newOf(name, mockDriver);
     }
 
     @Test
     void 자동차_생성된다() {
         Name name = new Name("John");
-        Car car = Car.of(name, mockDriver);
+        Car car = Car.newOf(name, mockDriver);
 
         Name carName = car.getName();
         Distance initialDistance = car.getDistance();
 
-        assertThat(carName).isEqualTo(Name.of("John"));
+        assertThat(carName).isEqualTo(new Name("John"));
         assertThat(initialDistance).isEqualTo(Distance.ZERO);
     }
 
@@ -37,8 +37,8 @@ public class CarTest {
 
     @Test
     void 차는_이름으로_식별된다() {
-        Name sameName = Name.of("John");
-        Car otherCar = Car.of(sameName, mockDriver);
+        Name sameName = new Name("John");
+        Car otherCar = Car.newOf(sameName, mockDriver);
 
         int carHash = car.hashCode();
         int otherCarHash = otherCar.hashCode();
@@ -55,7 +55,7 @@ public class CarTest {
 
         car.move();
 
-        assertThat(car.getDistance()).isEqualTo(Distance.of(2));
+        assertThat(car.getDistance()).isEqualTo(new Distance(2));
         assertThat(copied.getDistance()).isEqualTo(new Distance(1));
     }
 }

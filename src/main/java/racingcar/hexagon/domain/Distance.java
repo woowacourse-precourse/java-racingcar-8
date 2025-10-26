@@ -3,10 +3,6 @@ package racingcar.hexagon.domain;
 public record Distance(long value) implements Comparable<Distance> {
     public static final Distance ZERO = new Distance(0);
 
-    public static Distance of(long value) {
-        return new Distance(value);
-    }
-
     public Distance {
         assertPositive(value);
     }

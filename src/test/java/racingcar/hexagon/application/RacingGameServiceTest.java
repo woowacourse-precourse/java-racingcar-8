@@ -7,11 +7,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import racingcar.adaptor.RandomDriver;
 import racingcar.hexagon.domain.Car;
+import racingcar.hexagon.domain.Name;
 import racingcar.hexagon.domain.Names;
 import racingcar.hexagon.domain.Race;
-import racingcar.hexagon.domain.Rounds;
+import racingcar.hexagon.domain.Turn;
 import racingcar.hexagon.outbound.RaceBroadcaster;
-import racingcar.hexagon.outbound.RaceInitializationReader;
+import racingcar.hexagon.outbound.RaceInitializationProvider;
 
 public class RacingGameServiceTest {
     private RacingGameService racingGameService;
@@ -25,10 +26,10 @@ public class RacingGameServiceTest {
     @BeforeEach
     void setUp() {
         Names names = new Names();
-        names.append("John");
-        names.append("Arya");
+        names.add(new Name("John"));
+        names.add(new Name("Arya"));
 
-        RaceInitialization raceInit = new RaceInitialization(names, Rounds.of(3));
+        RaceInitialization raceInit = new RaceInitialization(names, new Turn(3));
 
         racingGameService = new RacingGameService(
                 getMockInitReader(raceInit),
@@ -48,7 +49,7 @@ public class RacingGameServiceTest {
         assertThat(announceWinnerCount.get()).isEqualTo(1);
     }
 
-    private RaceInitializationReader getMockInitReader(RaceInitialization raceInitialization) {
+    private RaceInitializationProvider getMockInitReader(RaceInitialization raceInitialization) {
         return () -> {
             initReadCount.incrementAndGet();
             return raceInitialization;
@@ -58,17 +59,17 @@ public class RacingGameServiceTest {
     private RaceBroadcaster getMockBroadcaster() {
         return new RaceBroadcaster() {
             @Override
-            public void publishStart(Race race) {
+            public void announceStart() {
                 publishStartCount.incrementAndGet();
             }
 
             @Override
-            public void relayScores(Race race) {
+            public void relayScore(Race race) {
                 relayScoresCount.incrementAndGet();
             }
 
             @Override
-            public void announceWinner(Race race) {
+            public void announceResult(Race race) {
                 announceWinnerCount.incrementAndGet();
             }
         };
@@ -77,7 +78,7 @@ public class RacingGameServiceTest {
     private CarFactory getMockCarFactory() {
         return name -> {
             productCount.incrementAndGet();
-            return Car.of(name, new RandomDriver());
+            return Car.newOf(name, new RandomDriver());
         };
     }
 

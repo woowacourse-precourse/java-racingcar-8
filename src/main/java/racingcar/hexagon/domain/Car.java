@@ -6,17 +6,17 @@ import java.util.StringJoiner;
 public class Car implements Vehicle, Comparable<Car> {
     private final Name name;
     private final Driver driver;
-    private Distance distance = Distance.ZERO;
+    private Distance distance;
 
-    private Car(Name name, Driver Driver) {
+    private Car(Name name, Driver Driver, Distance distance) {
         this.name = name;
         this.driver = Driver;
+        this.distance = distance;
     }
 
-    public static Car of(Name name, Driver Driver) {
-        return new Car(name, Driver);
+    public static Car newOf(Name name, Driver Driver) {
+        return new Car(name, Driver, Distance.ZERO);
     }
-
 
     public void drive() {
         driver.drive(this);
@@ -35,22 +35,12 @@ public class Car implements Vehicle, Comparable<Car> {
         return distance;
     }
 
-    public boolean isMoved() {
-        return !distance.equals(Distance.ZERO);
-    }
-
-    public boolean hasEqual(Distance target) {
-        return distance.equals(target);
-    }
-
     public Name getName() {
         return name;
     }
 
     public Car copy() {
-        Car copied = Car.of(name, driver);
-        copied.distance = distance;
-        return copied;
+        return new Car(name, driver, distance);
     }
 
     @Override

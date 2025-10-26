@@ -6,11 +6,15 @@ import racingcar.hexagon.domain.Vehicle;
 
 public class RandomDriver implements Driver {
 
+    private static final int RANDOM_START = 0;
+    private static final int RANDOM_END = 9;
+    private static final int MINIUM_FOR_MOVE = 4;
+
     @Override
     public void drive(Vehicle vehicle) {
-        int number = Randoms.pickNumberInRange(0, 9);
+        int number = Randoms.pickNumberInRange(RANDOM_START, RANDOM_END);
 
-        if (number >= 4) {
+        if (number >= MINIUM_FOR_MOVE) {
             vehicle.move();
             return;
         }

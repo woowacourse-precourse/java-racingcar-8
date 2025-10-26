@@ -14,6 +14,6 @@ public class RacingCarFactory implements CarFactory {
     @Override
     public Car product(Name name) {
         Driver Driver = driverSupplier.get();
-        return Car.of(name, Driver);
+        return Car.newOf(name, Driver);
     }
 }

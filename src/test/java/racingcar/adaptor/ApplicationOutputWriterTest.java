@@ -13,10 +13,10 @@ import racingcar.hexagon.domain.Cars;
 import racingcar.hexagon.domain.Driver;
 import racingcar.hexagon.domain.Name;
 import racingcar.hexagon.domain.Race;
-import racingcar.hexagon.domain.Rounds;
+import racingcar.hexagon.domain.Turn;
 import racingcar.hexagon.domain.Vehicle;
 
-public class RaceSystemOutputPrinterTest {
+public class ApplicationOutputWriterTest {
     private Race race;
 
     @BeforeEach
@@ -27,11 +27,11 @@ public class RaceSystemOutputPrinterTest {
         Driver stopDriver = Vehicle::stop;
 
         Cars cars = new Cars();
-        cars.append(Car.of(new Name("John"), moveDriver));
-        cars.append(Car.of(new Name("Arya"), stopDriver));
-        cars.append(Car.of(new Name("Sansa"), moveDriver));
+        cars.add(Car.newOf(new Name("John"), moveDriver));
+        cars.add(Car.newOf(new Name("Arya"), stopDriver));
+        cars.add(Car.newOf(new Name("Sansa"), moveDriver));
 
-        race = Race.init(Rounds.of(3), cars);
+        race = Race.newOf(new Turn(3), cars);
     }
 
     @AfterEach
@@ -42,32 +42,32 @@ public class RaceSystemOutputPrinterTest {
     @Test
     void 레이스_시작() {
 
-        RaceSystemOutputPrinter printer = new RaceSystemOutputPrinter();
+        ApplicationOutputWriter printer = new ApplicationOutputWriter();
 
-        printer.publishStart(race);
+        printer.announceStart();
         assertThat(output()).contains("\n실행결과\n");
     }
 
     @Test
     void 레이스_중계() {
 
-        RaceSystemOutputPrinter printer = new RaceSystemOutputPrinter();
+        ApplicationOutputWriter printer = new ApplicationOutputWriter();
         StringBuilder expectedOutput = new StringBuilder();
 
-        race.progressRound();
-        printer.relayScores(race);
+        race.advance();
+        printer.relayScore(race);
 
         expectedOutput.append("John : -\nArya : \nSansa : -\n\n");
         assertThat(output()).contains(expectedOutput.toString());
 
-        race.progressRound();
-        printer.relayScores(race);
+        race.advance();
+        printer.relayScore(race);
 
         expectedOutput.append("John : --\nArya : \nSansa : --\n\n");
         assertThat(output()).contains(expectedOutput.toString());
 
-        race.progressRound();
-        printer.relayScores(race);
+        race.advance();
+        printer.relayScore(race);
 
         expectedOutput.append("John : ---\nArya : \nSansa : ---\n\n");
         assertThat(output()).contains(expectedOutput.toString());
@@ -76,13 +76,13 @@ public class RaceSystemOutputPrinterTest {
     @Test
     void 레이스_종료() {
 
-        RaceSystemOutputPrinter printer = new RaceSystemOutputPrinter();
+        ApplicationOutputWriter printer = new ApplicationOutputWriter();
 
-        race.progressRound();
-        race.progressRound();
-        race.progressRound();
+        race.advance();
+        race.advance();
+        race.advance();
 
-        printer.announceWinner(race);
+        printer.announceResult(race);
         assertThat(output()).contains("최종 우승자 : John, Sansa\n");
     }
 }

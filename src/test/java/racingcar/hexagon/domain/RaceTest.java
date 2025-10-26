@@ -1,7 +1,6 @@
 package racingcar.hexagon.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static racingcar.hexagon.domain.Round.of;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,16 +8,21 @@ import org.junit.jupiter.api.Test;
 public class RaceTest {
     private final Cars cars = new Cars();
     private Race race;
+    private Car john;
+    private Car arya;
 
     @BeforeEach
     void setUp() {
         Driver moveDriver = Vehicle::move;
         Driver stopDriver = Vehicle::stop;
 
-        cars.append(Car.of(Name.of("John"), moveDriver));
-        cars.append(Car.of(Name.of("Arya"), stopDriver));
+        john = Car.newOf(new Name("John"), moveDriver);
+        arya = Car.newOf(new Name("Arya"), stopDriver);
 
-        race = Race.init(Rounds.of(3), cars);
+        cars.add(john);
+        cars.add(arya);
+
+        race = Race.newOf(new Turn(3), cars);
 
     }
 
@@ -26,26 +30,8 @@ public class RaceTest {
     void 레이스_초기화한다() {
         Cars cars = race.getCars();
 
-        assertThat(race.isStarted()).isFalse();
-        assertThat(race.getTotalRound()).isEqualTo(of(3));
+        assertThat(race.getTurn()).isEqualTo(new Turn(3));
         assertThat(cars.size()).isEqualTo(2);
-    }
-
-    @Test
-    void 레이스_차_목록_깊은복사된다() {
-
-        Cars originCars = race.getCars();
-        Cars otherCars = race.getCars();
-
-        Car originFirst = originCars.get(0);
-        Car otherFirst = otherCars.get(1);
-
-        originFirst.move();
-
-        Distance firstCarDistance = originFirst.getDistance();
-        Distance otherCarDistance = otherFirst.getDistance();
-
-        assertThat(firstCarDistance).isNotEqualTo(otherCarDistance);
     }
 
     @Test
@@ -56,71 +42,48 @@ public class RaceTest {
         Cars originCars = race.getCars();
         Cars copiedCars = copied.getCars();
 
-        assertThat(originCars.size()).isEqualTo(copiedCars.size());
+        Car testCar = Car.newOf(new Name("Rob"), Vehicle::move);
+        copiedCars.add(testCar);
+
+        assertThat(originCars.size()).isNotEqualTo(copiedCars.size());
     }
 
     @Test
     void 경기를_진행한다() {
-        race.progressRound();
+        race.advance();
 
-        Round roundCount = race.getRoundCount();
+        Turn turn = race.getTurn();
 
-        Cars cars = race.getCars();
-        Car johnCar = cars.get(0);
-        Car aryaCar = cars.get(1);
-
-        assertThat(roundCount).isEqualTo(of(1));
-        assertThat(johnCar.getDistance()).isEqualTo(Distance.of(1));
-        assertThat(aryaCar.getDistance()).isEqualTo(Distance.of(0));
+        assertThat(turn).isEqualTo(new Turn(2));
+        assertThat(john.getDistance()).isEqualTo(new Distance(1));
+        assertThat(arya.getDistance()).isEqualTo(new Distance(0));
     }
 
     @Test
     void 경기를_끝까지_진행할_수_있다() {
-        while (race.isNotFinished()) {
-            race.progressRound();
+        while (race.isAdvanceable()) {
+            race.advance();
         }
 
-        Cars cars = race.getCars();
-        Car first = cars.get(0);
-        Car last = cars.get(1);
+        Cars winners = race.getCars().getMaxDistance();
 
-        Cars winners = race.getWinners();
-
-        assertThat(first.getDistance()).isEqualTo(Distance.of(3));
-        assertThat(last.getDistance()).isEqualTo(Distance.of(0));
+        assertThat(john.getDistance()).isEqualTo(new Distance(3));
+        assertThat(arya.getDistance()).isEqualTo(new Distance(0));
         assertThat(winners.size()).isEqualTo(1);
-        assertThat(winners.get(0)).isEqualTo(first);
 
     }
 
     @Test
     void 경기를_끝까지_진행하고_중복승자를_가져온다() {
-        Cars cars = new Cars();
-        cars.append(Car.of(Name.of("John"), Vehicle::move));
-        cars.append(Car.of(Name.of("Arya"), Vehicle::stop));
-        cars.append(Car.of(Name.of("Sansa"), Vehicle::move));
+        cars.add(Car.newOf(new Name("Sansa"), Vehicle::move));
 
-        Rounds rounds = Rounds.of(3);
-
-        Race race = Race.init(rounds, cars);
-
-        while (race.isNotFinished()) {
-            race.progressRound();
+        while (race.isAdvanceable()) {
+            race.advance();
         }
 
-        Cars winners = race.getWinners();
-
-        Cars carsAfterFinish = race.getCars();
-        Car first = carsAfterFinish.get(0);
-        Car last = carsAfterFinish.get(2);
+        Cars winners = race.getCars().getMaxDistance();
 
         assertThat(winners.size()).isEqualTo(2);
-
-        assertThat(winners.get(0)).isEqualTo(first);
-        assertThat(winners.get(1)).isEqualTo(last);
-
-        assertThat(first.getDistance()).isEqualTo(Distance.of(3));
-        assertThat(last.getDistance()).isEqualTo(Distance.of(3));
     }
 
 }

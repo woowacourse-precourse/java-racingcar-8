@@ -5,17 +5,17 @@ import racingcar.hexagon.domain.Cars;
 import racingcar.hexagon.domain.Name;
 import racingcar.hexagon.domain.Names;
 import racingcar.hexagon.domain.Race;
-import racingcar.hexagon.domain.Rounds;
+import racingcar.hexagon.domain.Turn;
 import racingcar.hexagon.inbound.RacingGame;
 import racingcar.hexagon.outbound.RaceBroadcaster;
-import racingcar.hexagon.outbound.RaceInitializationReader;
+import racingcar.hexagon.outbound.RaceInitializationProvider;
 
 public class RacingGameService implements RacingGame {
-    private final RaceInitializationReader initReader;
+    private final RaceInitializationProvider initReader;
     private final RaceBroadcaster broadcaster;
     private final CarFactory factory;
 
-    public RacingGameService(RaceInitializationReader initReader,
+    public RacingGameService(RaceInitializationProvider initReader,
                              RaceBroadcaster broadcaster,
                              CarFactory factory) {
         this.initReader = initReader;
@@ -25,41 +25,40 @@ public class RacingGameService implements RacingGame {
 
     @Override
     public void start() {
-        RaceInitialization init = initReader.getInit();
-        Race race = prepare(init);
+        final Race race = prepare();
 
-        broadcaster.publishStart(race);
-        Race finished = play(race, broadcaster);
-        broadcaster.announceWinner(finished);
-    }
+        broadcaster.announceStart();
 
-    private Race prepare(RaceInitialization init) {
-        Names names = init.names();
-        Rounds rounds = init.rounds();
-
-        Cars cars = assign(names);
-
-        return Race.init(rounds, cars);
-    }
-
-    private Race play(Race race, RaceBroadcaster broadcaster) {
-        while (race.isNotFinished()) {
-            race.progressRound();
-            Race copied = race.copy();
-            broadcaster.relayScores(copied);
+        while (race.isAdvanceable()) {
+            advance(race);
         }
 
-        return race;
+        broadcaster.announceResult(race.copy());
     }
 
-    private Cars assign(Names names) {
+    private Race prepare() {
+        RaceInitialization init = initReader.getInit();
+        Names names = init.names();
+        Turn turn = init.turn();
+
+        Cars cars = createBy(names);
+
+        return Race.newOf(turn, cars);
+    }
+
+    private Cars createBy(Names names) {
         Cars cars = new Cars();
 
         for (Name name : names) {
             Car car = factory.product(name);
-            cars.append(car);
+            cars.add(car);
         }
 
         return cars;
+    }
+
+    private void advance(Race race) {
+        race.advance();
+        broadcaster.relayScore(race.copy());
     }
 }

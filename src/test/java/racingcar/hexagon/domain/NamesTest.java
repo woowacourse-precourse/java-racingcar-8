@@ -9,8 +9,8 @@ public class NamesTest {
     @Test
     void 중복추가시_오류() {
         Names names = new Names();
-        names.append("John");
+        names.add(new Name("John"));
 
-        assertThatThrownBy(() -> names.append("John"));
+        assertThatThrownBy(() -> names.add(new Name("John")));
     }
 }
