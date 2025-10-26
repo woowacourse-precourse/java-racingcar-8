@@ -7,6 +7,7 @@
    - [x] `시도할 횟수는 몇 회인가요?`를 출력한다.
    - [x] `camp.nextstep.edu.missionutils.Console의 readLine()`을 이용해 사용자로부터 숫자를 입력받는다.
 3. 1번에서 받은 문자열을 `,` 기준으로 구분한다.
+   - [x] 자동차의 이름이 하나도 입력되지 않은 경우 IllegalArgumentException 예외를 발생시킨다.
    - [x] 구분한 문자열 앞뒤 공백을 제거한다.
 4. 3번에서 구분한 문자열을 기준으로 게임을 진행할 자동차 객체를 생성한다.
    - [x] 만약 자동차 이름이 1자 이상 5자를 이하가 아니라면 IllegalArgumentException 예외를 발생시킨다.
