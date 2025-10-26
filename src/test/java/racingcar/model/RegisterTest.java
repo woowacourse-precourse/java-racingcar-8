@@ -1,11 +1,15 @@
 package racingcar.model;
 
+import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 @DisplayName("Register")
 class RegisterTest {
@@ -24,5 +28,22 @@ class RegisterTest {
         assertThat(cars)
                 .extracting("name")
                 .containsExactly("pobi", "woni", "jun");
+    }
+
+    @DisplayName("자동차 이름이 공백이거나 입력되지 않을 경우 예외를 던진다")
+    @ParameterizedTest(name = "입력값: {0}")
+    @MethodSource("invalidCarNameLists")
+    void registerWithInvalidCarNames(List<String> carNames) {
+        // when & then
+        assertThatThrownBy(() -> new Register(carNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차 이름을 입력해주세요.");
+    }
+
+    static Stream<List<String>> invalidCarNameLists() {
+        return Stream.of(
+                List.of(""),
+                List.of("pobi", " ", "jun")
+        );
     }
 }
