@@ -1,5 +1,6 @@
 package racingcar.util;
 
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 
 import java.util.List;
@@ -35,5 +36,18 @@ class ParserTest {
 
         // then
         assertThat(count).isEqualTo(5);
+    }
+
+    @Test
+    @DisplayName("시도할 횟수로 숫자가 아닌 다른 문자로 입력할 경우 예외를 던진다")
+    void parseCountWithInvalidInput() {
+        // given
+        Parser parser = new Parser();
+        String input = "str";
+
+        // when & then
+        assertThatThrownBy(() -> parser.parseCount(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("시도 횟수는 숫자로 입력해주세요.");
     }
 }
