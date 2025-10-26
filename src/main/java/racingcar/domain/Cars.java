@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import racingcar.util.RandomNumberGenerator;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -61,6 +63,15 @@ public class Cars {
         for(int i=0; i<cars.size(); i++){
             if(movables.get(i)){
                 cars.get(i).move();
+            }
+        }
+    }
+
+    public void moveAll(RandomNumberGenerator generator) {
+        for (Car car : cars) {
+            int number = generator.generate();
+            if (number >= 4) {
+                car.move();
             }
         }
     }
