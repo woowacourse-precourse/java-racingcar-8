@@ -251,6 +251,35 @@ class ApplicationTest extends NsTest {
         //Given
         Map<String, Integer> carPositions = new HashMap<>();
         carPositions.put("pobi", 3);
+        carPositions.put("wodi", 4);
+        carPositions.put("jun", 3);
+
+        //When
+        Application app = new Application();
+        List<String> result = app.findWinners(carPositions);
+
+        //Then
+        assertThat(result).hasSize(1);
+        assertThat(result).contains("wodi");
+    }
+
+    @Test
+    @DisplayName("findWinners()에서 공동 우승자가 존재할 경우")
+    void findWinnerMultipleWinnersTest() {
+        //Given
+        Map<String, Integer> carPositions = new HashMap<>();
+        carPositions.put("pobi", 4);
+        carPositions.put("wodi", 4);
+        carPositions.put("jun", 3);
+
+        //When
+        Application app = new Application();
+        List<String> result = app.findWinners(carPositions);
+
+        //Then
+        assertThat(result).hasSize(2);
+        assertThat(result).contains("wodi");
+        assertThat(result).contains("pobi");
     }
 
 
