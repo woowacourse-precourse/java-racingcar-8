@@ -6,6 +6,7 @@ import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 public class RacingCarController {
     private final InputView inputView;
@@ -26,10 +27,12 @@ public class RacingCarController {
 
         System.out.println("실행결과");
 
-        for (int i=0; i<Count; i++) {
-            racingCarService.moveCars(cars);
-            outputView.printProcess(cars);
-        }
+        IntStream.range(0, Count)
+                        .forEach(i ->{
+                            racingCarService.moveCars(cars);
+                            outputView.printProcess(cars);
+                        });
+
         List<Car> winnerCandidate = racingCarService.findWinners(cars);
         outputView.printWinner(winnerCandidate);
     }
