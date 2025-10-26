@@ -1,6 +1,7 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,6 +33,10 @@ public class Application {
                 throw new IllegalArgumentException("5자 이하인 이름만 가능합니다.");
             }
         }
+    }
+
+    public int GenerateRandomNumbers() {
+        return Randoms.pickNumberInRange(0, 9);
     }
 
 }
