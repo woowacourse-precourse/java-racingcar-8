@@ -2,10 +2,7 @@ package racingcar.service;
 
 import racingcar.domain.Car;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class RacingCarService {
@@ -13,9 +10,6 @@ public class RacingCarService {
         if(name == null || name.isBlank()){
             throw new IllegalArgumentException("자동차 이름을 입력하시오.");
         }
-
-        String[] parseName = name.split(",");
-        List<Car> cars = new ArrayList<>();
 
         return Arrays.stream(name.split(","))
                 .map(String::trim)
@@ -34,20 +28,17 @@ public class RacingCarService {
     }
 
     public List<Car> findWinners(List<Car> cars){
-        List<Car> winnerCandidate = new ArrayList<>();
-        int maxPosition = 0;
-        for(Car car : cars){
-            if(car.getPosition() > maxPosition){
-                maxPosition = car.getPosition();
-            }
+        if(cars.isEmpty()){
+            return List.of();
         }
 
-        for(Car car : cars){
-            if(car.getPosition() == maxPosition){
-                winnerCandidate.add(car);
-            }
-        }
+        Optional<Car> maxCar= cars.stream()
+                .max(Comparator.comparing(Car::getPosition));
 
-        return winnerCandidate;
+        int maxPosition = maxCar.get().getPosition();
+
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .collect(Collectors.toList());
     }
 }
