@@ -7,5 +7,6 @@ public final class ErrorMessage {
     public static final String ATTEMPTS_NOT_NUMBER = "시도 횟수는 숫자여야 합니다.";
     public static final String ATTEMPTS_LESS_THAN_ZERO = "시도 횟수는 0 이상의 숫자여야 합니다.";
 
-    private ErrorMessage() {}
+    private ErrorMessage() {
+    }
 }

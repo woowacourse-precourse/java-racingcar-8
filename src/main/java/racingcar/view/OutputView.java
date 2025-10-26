@@ -27,7 +27,7 @@ public class OutputView {
         return WINNER_MESSAGE_PREFIX + String.join(WINNER_MESSAGE_DELIMITER, winners);
     }
 
-    private String formatCarPosition(String carName, int position){
+    private String formatCarPosition(String carName, int position) {
         return carName + RESULT_NAME_SEPARATOR + RESULT_FORWARD_SYMBOL.repeat(position);
     }
 

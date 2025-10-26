@@ -19,7 +19,7 @@ public class Attempts {
     private int parseCount(String rawInput) {
         try {
             return Integer.parseInt(rawInput);
-        } catch(NumberFormatException e) {
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessage.ATTEMPTS_NOT_NUMBER);
         }
     }

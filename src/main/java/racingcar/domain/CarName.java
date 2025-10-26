@@ -17,23 +17,23 @@ public class CarName {
         return name;
     }
 
-    private void validate(String name){
-        if(name == null){
+    private void validate(String name) {
+        if (name == null) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NAME_NOT_NULL);
         }
-        if(isLessThanMinLength(name)){
+        if (isLessThanMinLength(name)) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NANE_LENGTH_INVALID);
         }
-        if(isGreaterThanMaxLength(name)){
+        if (isGreaterThanMaxLength(name)) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NANE_LENGTH_INVALID);
         }
     }
 
-    private boolean isLessThanMinLength(String name){
+    private boolean isLessThanMinLength(String name) {
         return name.length() < MIN_NAME_LENGTH;
     }
 
-    private boolean isGreaterThanMaxLength(String name){
+    private boolean isGreaterThanMaxLength(String name) {
         return name.length() > MAX_NAME_LENGTH;
     }
 }

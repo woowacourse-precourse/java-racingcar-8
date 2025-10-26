@@ -14,7 +14,7 @@ public class InputView {
         System.out.println(INPUT_TRY_COUNT_MESSAGE);
     }
 
-    public String readLine(){
+    public String readLine() {
         return Console.readLine();
     }
 }

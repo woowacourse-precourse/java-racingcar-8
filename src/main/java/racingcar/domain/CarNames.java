@@ -1,9 +1,8 @@
 package racingcar.domain;
 
-import racingcar.exception.ErrorMessage;
-
 import java.util.Arrays;
 import java.util.List;
+import racingcar.exception.ErrorMessage;
 
 public class CarNames {
     private static final String CAR_NAME_DELIMITER = ",";
