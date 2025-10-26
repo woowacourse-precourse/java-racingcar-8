@@ -1,5 +1,6 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -53,6 +54,16 @@ public class Application {
         }
 
         return count;
+    }
+
+    // 2-2. 모든 자동차 이동
+    private static void moveAllCars(List<String> carNames, Map<String, Integer> carPositions) {
+        for (String carName : carNames) {
+            int randomValue = Randoms.pickNumberInRange(0, 9);  // 각 자동차마다 새로운 랜덤값
+            if (randomValue >= 4) {
+                carPositions.put(carName, carPositions.get(carName) + 1);
+            }
+        }
     }
 
 }
