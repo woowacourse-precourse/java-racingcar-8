@@ -75,7 +75,7 @@
     - [X]  input
         - [X]  read text
     - [ ]  output
-        - [ ]  print text
+        - [X]  print text
         - [ ]  print step result
         - [ ]  print game result
 - [ ]  Model
