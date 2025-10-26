@@ -28,4 +28,12 @@ public class TryCountTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("1 미만 불가");
     }
+
+    @Test
+    @DisplayName("시행 횟수 유효하지 않은 문자 예외 처리")
+    public void inputIsNotDigit() {
+        assertThatThrownBy(() -> new TryCount("a"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("숫자만 가능");
+    }
 }
