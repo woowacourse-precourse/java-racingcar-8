@@ -8,6 +8,12 @@ public class Cars {
         this.cars = cars;
     }
 
+    public void tryMoveAll(List<Integer> randomNumbers) {
+        for (int i = 0; i < cars.size(); i++) {
+            cars.get(i).tryMove(randomNumbers.get(i));
+        }
+    }
+
     public List<Integer> getAllPositions() {
         return cars.stream()
             .map(Car::getCurrentPosition)
@@ -22,7 +28,7 @@ public class Cars {
             .toList();
     }
 
-    private Integer findMaxPosition() {
+    private Integer findMaxPosition(){
         return cars.stream()
             .map(Car::getCurrentPosition)
             .max(Integer::compareTo)

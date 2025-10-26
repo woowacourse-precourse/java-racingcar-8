@@ -78,13 +78,13 @@
         - [X]  print text
         - [ ]  print step result
         - [ ]  print game result
-- [ ]  Model
+- [X]  Model
     - [X]  Car
         - [X]  getName
         - [X]  getCurrentPosition
         - [X]  tryMove
-    - [ ]  Cars
-        - [ ]  moveAll
+    - [X]  Cars
+        - [X]  tryMoveAll
         - [X]  getAllCarsPosition
         - [X]  getWinner
     - [X]  RandomNumberGenerator

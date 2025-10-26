@@ -38,4 +38,14 @@ public class CarsTest {
             .toList();
         assertEquals(expectedWinners, actualWinners);
     }
+
+    @Test
+    void Cars_TryMoveAllTest() {
+        List<Integer> randomNumbers = List.of(5, 3, 4);
+        cars.tryMoveAll(randomNumbers);
+
+        List<Integer> expectedPositions = List.of(1, 1, 3);
+        List<Integer> actualPositions = cars.getAllPositions();
+        assertEquals(expectedPositions, actualPositions);
+    }
 }
