@@ -30,4 +30,21 @@ public class CarTest {
                 .extracting("dist")
                 .isEqualTo(0);
     }
+
+    @Test
+    public void testStatusString() {
+        var testCar = new Car("test");
+        testCar.goForward(3);
+
+        assertThat(testCar.statusString())
+                .isEqualTo("test : ");
+
+        testCar.goForward(6);
+        assertThat(testCar.statusString())
+                .isEqualTo("test : -");
+
+        testCar.goForward(6);
+        assertThat(testCar.statusString())
+                .isEqualTo("test : --");
+    }
 }
