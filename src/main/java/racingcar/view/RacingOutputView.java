@@ -11,7 +11,9 @@ public class RacingOutputView implements OutputView {
 
     private final DelimiterProvider delimiterProvider;
 
-    public RacingOutputView(DelimiterProvider delimiterProvider) {
+    public RacingOutputView(
+            DelimiterProvider delimiterProvider
+    ) {
         this.delimiterProvider = delimiterProvider;
     }
 
