@@ -1,16 +1,42 @@
 package racingcar.model;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.ArrayDeque;
+import java.util.List;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import racingcar.common.policy.MovePolicy;
+
 class ParticipantsTest {
 
-    private static final MovePolicy Always = c -> true;
-    private static final MovePolicy Never = c -> false;
+    static final class AlwaysMoves implements MovePolicy {
+        @Override
+        public boolean movable() {
+            return true;
+        }
+    }
+
+    static final class NeverMoves implements MovePolicy {
+        @Override
+        public boolean movable() {
+            return false;
+        }
+    }
+
+    final class SequenceMovePolicy implements MovePolicy {
+        private final ArrayDeque<Boolean> seq;
+
+        SequenceMovePolicy(List<Boolean> booleans) {
+            this.seq = new ArrayDeque<>(booleans);
+        }
+
+        @Override
+        public boolean movable() {
+            return !seq.isEmpty() && seq.poll();
+        }
+    }
 
     @Test
     @DisplayName("moveAll은 모든 차량에 같은 정책을 적용한다")
@@ -20,13 +46,13 @@ class ParticipantsTest {
                 new Car(new CarName("woni"))
         ));
 
-        ps.moveAll(Always);
+        ps.moveAll(new AlwaysMoves());
         var statuses = ps.getRaceStatus();
 
         assertThat(statuses).extracting("name").containsExactly("pobi", "woni");
         assertThat(statuses).extracting("position").containsExactly(1, 1);
 
-        ps.moveAll(Never);
+        ps.moveAll(new NeverMoves());
         var after = ps.getRaceStatus();
         assertThat(after).extracting("position").containsExactly(1, 1);
     }
@@ -38,15 +64,11 @@ class ParticipantsTest {
         Car b = new Car(new CarName("b"));
         Participants ps = new Participants(List.of(a, b));
 
-        // a만 2번 전진, b는 1번 전진
-        ps.moveAll(c -> c == a);
-        ps.moveAll(c -> c == a);
-        ps.moveAll(c -> c == b);
+        ps.moveAll(new SequenceMovePolicy(List.of(true, false)));
 
         assertThat(ps.getWinner()).containsExactly("a");
 
-        // b도 한 번 더 전진시켜 동률
-        ps.moveAll(c -> c == b);
+        ps.moveAll(new SequenceMovePolicy(List.of(true, true)));
         assertThat(ps.getWinner()).containsExactlyInAnyOrder("a", "b");
     }
 }

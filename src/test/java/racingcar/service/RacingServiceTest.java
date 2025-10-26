@@ -4,8 +4,17 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.common.policy.MovePolicy;
+import racingcar.model.Race;
 
 public class RacingServiceTest {
+
+    static final class AlwaysMoves implements MovePolicy {
+        @Override
+        public boolean movable() {
+            return true;
+        }
+    }
 
     private final RacingService service = new RacingService();
 
@@ -17,15 +26,13 @@ public class RacingServiceTest {
         assertThat(service.getCurrentRaceStatus(race).statuses()).hasSize(3);
     }
 
-    private static final MovePolicy Always = c -> true;
-
     @Test
     @DisplayName("라운드 루프 진행 후 winners 반환")
     void round_loop_and_winners() {
         Race race = service.createRace("a,b", 2);
 
         while (service.hasNextRound(race)) {
-            service.proceedOneRound(race, Always);
+            service.proceedOneRound(race, new AlwaysMoves());
         }
         assertThat(service.hasNextRound(race)).isFalse();
         assertThat(service.getWinners(race)).containsExactlyInAnyOrder("a", "b");
