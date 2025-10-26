@@ -15,11 +15,11 @@ public class RacingGameTest {
     void findSingleWinner() {
         // given
         // 테스트에서는 Validator.validateCarNames를 직접 호출할 필요 없이,
-        // RacingGame 생성자가 Validator를 잘 사용하는지 간접적으로 확인합니다.
+        // RacingGame 생성자가 Validator를 잘 사용하는지 간접적으로 확인합
         RacingGame game = new RacingGame("pobi,woni,jun");
         List<Car> cars = game.getCars();
 
-        // 가짜로 이동시킵니다 (Randoms 대신).
+        // 가짜로 이동 (Randoms 대신).
         // pobi만 3번 전진
         cars.get(0).move(4); // 전진
         cars.get(0).move(4); // 전진
