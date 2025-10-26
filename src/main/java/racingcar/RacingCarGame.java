@@ -5,11 +5,8 @@ import racingcar.view.OutputView;
 
 import java.util.List;
 
-import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
 
 public class RacingCarGame {
-    private static final int RANDOM_MIN = 0;
-    private static final int RANDOM_MAX = 9;
 
     public void run(){
         InputView inputView = new InputView();
