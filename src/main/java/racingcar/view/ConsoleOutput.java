@@ -7,8 +7,8 @@ import racingcar.util.PrintUtil;
 public class ConsoleOutput{
 
 
-    public static void printCarDistance(String name, int distance) {
-        System.out.println(PrintUtil.makeCarDistance(name, distance));
+    public static void printCarDistance(String carStatus) {
+        System.out.println(carStatus);
     }
 
 

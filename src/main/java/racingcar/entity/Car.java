@@ -1,6 +1,8 @@
 package racingcar.entity;
 
-public class Car {
+import java.util.Comparator;
+
+public class Car implements Comparable<Car> {
 
     private final String name;
     private int distance;
@@ -25,5 +27,17 @@ public class Car {
 
     public int getDistance() {
         return distance;
+    }
+
+
+    @Override
+    public String toString() {
+        return name + " : " + "-".repeat(distance);
+    }
+
+
+    @Override
+    public int compareTo(Car o) {
+        return this.getDistance() - o.getDistance();
     }
 }

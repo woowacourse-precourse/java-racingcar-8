@@ -2,10 +2,7 @@ package racingcar.repository;
 
 import racingcar.entity.Car;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class CarRepository {
 
@@ -27,11 +24,14 @@ public class CarRepository {
     public void saveAll(List<Car> cars) {
 
         cars.stream()
-                .forEach(car -> carDistances.put(car.getName(), car));
+                .forEach(
+                        car -> carDistances.put(car.getName(), car)
+                );
     }
 
 
     public int findMaxDistance() {
+
 
         int maxValue = carDistances.values().stream()
                 .mapToInt(car -> car.getDistance())
@@ -43,11 +43,11 @@ public class CarRepository {
 
     public List<String> findAllMaxCarName() {
 
-        int maxValue = findMaxDistance();
+        int maxDistance = findMaxDistance();
 
         return carDistances.values()
                 .stream()
-                .filter(car -> car.getDistance() == maxValue)
+                .filter(car -> car.isWinner(maxDistance))
                 .map(car -> car.getName())
                 .toList();
     }
