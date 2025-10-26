@@ -2,7 +2,7 @@ package racingcar.util;
 
 import java.util.List;
 
-public class Validator {
+public class CarNamesValidator {
 
     private static final int MAX_CAR_NAME_LENGTH = 5;
 
@@ -17,7 +17,7 @@ public class Validator {
 
     private static void validateEachCarName(List<String> carNames) {
 
-        carNames.forEach(Validator::validateCarName);
+        carNames.forEach(CarNamesValidator::validateCarName);
 
     }
 
