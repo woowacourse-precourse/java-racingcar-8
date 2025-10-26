@@ -105,7 +105,7 @@ public class Application {
     private static void printCarStatus(Map<String, Integer> carMap, String carName) {
         int travel = carMap.get(carName);
         String travelDashes = makeDashes(travel);
-        System.out.printf("%s : %s",carName,travelDashes);
+        System.out.printf("%s : %s\n",carName,travelDashes);
     }
 
     private static String makeDashes(int travel) {
