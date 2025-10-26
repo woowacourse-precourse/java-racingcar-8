@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class ValidatorTest {
 
@@ -12,7 +13,14 @@ class ValidatorTest {
     @ParameterizedTest
     @NullAndEmptySource
     void validate_carNames_emptyOrNull(String input) {
+        assertThatThrownBy(() -> Validator.validateCarNames(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 
+    @DisplayName("자동차 이름에 알파벳 소문자(a-z)와 쉼표(,) 이외의 문자가 포함되면 예외를 발생시킨다.")
+    @ParameterizedTest
+    @ValueSource(strings = {"pobi:woni", "pobi;woni", "pobi woni", "pobi1,woni2"})
+    void validate_carNames_invalidCharacters(String input) {
         assertThatThrownBy(() -> Validator.validateCarNames(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
