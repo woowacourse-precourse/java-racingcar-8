@@ -70,7 +70,7 @@ class RaceTest {
         race.start();
 
         //then
-        assertThat(race.getRecorder().print()).isEqualTo(expected);
+        assertThat(race.getRecorder().toString()).isEqualTo(expected);
     }
 
 }

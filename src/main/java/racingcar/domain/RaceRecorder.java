@@ -13,7 +13,8 @@ public class RaceRecorder {
         recorder.append(result).append(LINE_BREAK);
     }
 
-    public String print() {
+    @Override
+    public String toString() {
         return recorder.toString();
     }
 }

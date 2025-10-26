@@ -17,7 +17,7 @@ public class ConsoleOutputView {
 
     public void printRoundResult(RaceRecorder raceRecorder) {
         System.out.println("\n실행 결과");
-        System.out.println(raceRecorder.print());
+        System.out.println(raceRecorder.toString());
     }
 
     public void printWinner(Winners winners) {
