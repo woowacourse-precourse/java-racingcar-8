@@ -4,14 +4,14 @@ import racingcar.util.Validator;
 
 public class Car {
     private static final int MOVE_CONDITION = 4;
+    private static final int DEFAULT_POSITION = 0;
 
     private final String name;
-    private int position;
+    private int position = DEFAULT_POSITION;
 
     public Car(String name) {
         Validator.validateCarName(name);
         this.name = name;
-        this.position = 0;
     }
 
     public void move(int randomNumber) {
