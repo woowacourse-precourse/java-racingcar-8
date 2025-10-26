@@ -15,6 +15,10 @@ public class Car {
         return name;
     }
 
+    public int getDist() {
+        return dist;
+    }
+
     public void goForward(int randomNumber) {
         if (randomNumber >= 4)
             dist += 1;
