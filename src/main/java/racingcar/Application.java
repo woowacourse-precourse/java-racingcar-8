@@ -5,13 +5,9 @@ import java.util.List;
 import static racingcar.InputHandler.*;
 
 public class Application {
-
-    private static List<String> names;
-    private static List<Car> cars;
-    private static int attempts;
-
     public static void main(String[] args) {
-        names = inputName();
-        attempts = inputNumber();
+        List<String> names = inputName();
+        List<Car> cars = Car.generateCars(names);
+        int attempts = inputNumber();
     }
 }
