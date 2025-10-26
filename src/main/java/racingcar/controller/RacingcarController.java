@@ -4,7 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 
 public class RacingcarController {
 
-    public static String[] getNameList() {
+    public String[] getNameList() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String names = Console.readLine();
         String[] nameList = names.split(",");
@@ -17,7 +17,7 @@ public class RacingcarController {
         return nameList;
     }
 
-    public static int getTryCount() {
+    public int getTryCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String tryCount = Console.readLine();
         try {
@@ -25,6 +25,13 @@ public class RacingcarController {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException();
         }
+    }
+
+    public void printCurrentStates(String[] nameList, int[] currentStates) {
+        for (int i = 0; i < nameList.length; i++) {
+            System.out.println(nameList[i] + " : " + "-".repeat(currentStates[i]));
+        }
+        System.out.println();
     }
 
 
