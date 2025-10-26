@@ -22,7 +22,7 @@ public class Car {
     // 전진 여부를 결정하는 메서드 (0~9 랜덤값, 4 이상일 때 전진)
     public void move() {
         int forwardCount = Randoms.pickNumberInRange(0, 9);
-        if (forwardCount > 4) {
+        if (forwardCount >= 4) {
             position++;
         }
     }
