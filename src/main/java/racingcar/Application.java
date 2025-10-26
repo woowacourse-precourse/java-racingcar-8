@@ -83,4 +83,22 @@ public class Application {
         }
     }
 
+    // 4. 우승자 발표
+    private static void announceWinners(Map<String, Integer> carPositions) {
+        // 최대 이동 거리 찾기
+        int maxDistance = Collections.max(carPositions.values());
+
+        // 최대 거리를 이동한 자동차들 찾기
+        List<String> winners = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : carPositions.entrySet()) {
+            if (entry.getValue() == maxDistance) {
+                winners.add(entry.getKey());
+            }
+        }
+
+        // 우승자 출력
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
+    }
+
+
 }
