@@ -13,6 +13,6 @@ public class CarTest {
         Car testCar = new Car("pobi");
 
         assertThat(testCar.name()).isEqualTo("pobi");
-        assertThat(testCar.position).isEqualTo(0);
+        assertThat(testCar.position()).isEqualTo(0);
     }
 }

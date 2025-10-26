@@ -8,4 +8,12 @@ public class Car {
         this.name = name;
         this.position = 0;
     }
+
+    public String name() {
+        return this.name;
+    }
+
+    public int position() {
+        return this.position;
+    }
 }
