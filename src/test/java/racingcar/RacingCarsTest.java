@@ -4,7 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.Car;
 import racingcar.domain.RacingCars;
-import racingcar.exception.UserInputException;
+import racingcar.global.exception.UserInputException;
 
 import java.util.List;
 

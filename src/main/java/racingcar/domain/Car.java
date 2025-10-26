@@ -1,11 +1,11 @@
 package racingcar.domain;
 
-import racingcar.exception.UserInputException;
+import racingcar.global.exception.UserInputException;
 
 import java.util.Objects;
 
-import static racingcar.exception.ErrorCode.BLANK_CAR_NAME;
-import static racingcar.exception.ErrorCode.CAR_NAME_TOO_LONG;
+import static racingcar.global.exception.ErrorCode.BLANK_CAR_NAME;
+import static racingcar.global.exception.ErrorCode.CAR_NAME_TOO_LONG;
 
 public class Car implements Comparable<Car> {
 

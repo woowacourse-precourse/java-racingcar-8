@@ -4,7 +4,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.List;
 
-import static racingcar.exception.ErrorCode.INVALID_RANDOM_RANGE;
+import static racingcar.global.exception.ErrorCode.INVALID_RANDOM_RANGE;
 
 public class RacingGame {
 

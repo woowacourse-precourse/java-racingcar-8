@@ -4,7 +4,7 @@ import racingcar.domain.Car;
 
 import java.util.List;
 
-import static racingcar.domain.ViewMessage.WINNER_INFO;
+import static racingcar.view.ViewMessage.WINNER_INFO;
 
 public class OutputView {
 

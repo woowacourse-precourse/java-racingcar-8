@@ -1,13 +1,13 @@
 package racingcar.domain;
 
-import racingcar.exception.UserInputException;
+import racingcar.global.exception.UserInputException;
 
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static racingcar.exception.ErrorCode.*;
+import static racingcar.global.exception.ErrorCode.*;
 
 public class RacingCars {
 

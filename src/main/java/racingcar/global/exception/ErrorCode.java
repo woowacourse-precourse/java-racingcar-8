@@ -1,4 +1,4 @@
-package racingcar.exception;
+package racingcar.global.exception;
 
 public enum ErrorCode {
     CAR_NAME_TOO_LONG("자동차 이름 '%s'은(는) 5자 이하여야 합니다."),

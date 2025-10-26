@@ -1,4 +1,4 @@
-package racingcar.exception;
+package racingcar.global.exception;
 
 public class UserInputException extends IllegalArgumentException {
 
