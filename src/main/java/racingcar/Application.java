@@ -54,7 +54,17 @@ class Car {
         this.name = name;
     }
 
-
+    /**
+     * 자동차 이름 검증 메서드.
+     * 이름은 1자 이상, 5자 이하, 공백 불가.
+     */
+    private void validateName(String name) {
+        if (name == null || name.isBlank() || name.length() > 5) {
+            throw new IllegalArgumentException(
+                    "자동차 이름은 1자 이상, 5자 이하의 공백이 아닌 문자열이어야 합니다."
+            );
+        }
+    }
 
     /**
      * 난수(Random)에 따라 자동차를 전진시킨다.
@@ -159,6 +169,16 @@ class InputView {
     public int getAttempts() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input = scanner.nextLine().trim();
+
+        try {
+            int attempts = Integer.parseInt(input);
+            if (attempts <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+            }
+            return attempts;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("유효한 숫자를 입력해야 합니다.");
+        }
     }
 }
 
@@ -183,5 +203,12 @@ class ResultView {
             System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
         }
         System.out.println();
+    }
+
+    /**
+     * 최종 우승자 출력.
+     */
+    public void printWinners(List<String> winners) {
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
