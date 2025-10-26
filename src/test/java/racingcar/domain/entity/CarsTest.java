@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.function.Predicate;
 import org.junit.jupiter.api.Test;
+import racingcar.domain.policy.MoveStrategy;
 
 public class CarsTest {
 
@@ -22,29 +22,36 @@ public class CarsTest {
     }
 
     @Test
-    void 모든_자동차_이동_테스트() {
+    void moveAll_항상_전진() {
         Cars cars = new Cars(Arrays.asList("pobi", "wooni"));
-        Predicate<Car> alwaysTrue = c -> true;
+        MoveStrategy alwaysTrue = (Car car) -> true;
 
         cars.moveAll(alwaysTrue);
 
-        assertThat(cars.asUnmodifiableList()).allMatch(c -> c.getPosition() == 1);
+        assertThat(cars.asUnmodifiableList()).allMatch(car -> car.getPosition() == 1);
     }
 
     @Test
-    void 이동하지_않는_자동차_테스트() {
+    void moveAll_항상_정지() {
         Cars cars = new Cars(Arrays.asList("pobi", "wooni"));
-        Predicate<Car> alwaysFalse = c -> false;
+        MoveStrategy alwaysFalse = (Car car) -> false;
 
         cars.moveAll(alwaysFalse);
 
-        assertThat(cars.asUnmodifiableList()).allMatch(c -> c.getPosition() == 0);
+        assertThat(cars.asUnmodifiableList()).allMatch(car -> car.getPosition() == 0);
+    }
+
+    @Test
+    void moveAll_null_예외() {
+        Cars cars = new Cars(Arrays.asList("pobi", "wooni"));
+
+        assertThrows(IllegalArgumentException.class, () -> cars.moveAll(null));
     }
 
     @Test
     void 우승자_선정_테스트() {
         Cars cars = new Cars(Arrays.asList("pobi", "wooni", "bezzi"));
-        Predicate<Car> moveExceptBezzi = c -> !c.getName().equals("bezzi");
+        MoveStrategy moveExceptBezzi = car -> !car.getName().equals("bezzi");
 
         cars.moveAll(moveExceptBezzi);
         List<String> winners = cars.winners();
