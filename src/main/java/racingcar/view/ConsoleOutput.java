@@ -1,8 +1,7 @@
 package racingcar.view;
 
-import camp.nextstep.edu.missionutils.Console;
 import racingcar.Messages;
-import racingcar.util.PrintUtil;
+
 
 public class ConsoleOutput{
 

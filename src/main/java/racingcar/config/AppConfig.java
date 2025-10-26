@@ -3,7 +3,6 @@ package racingcar.config;
 import racingcar.controller.CarController;
 import racingcar.repository.CarRepository;
 import racingcar.service.CarService;
-import racingcar.util.PrintUtil;
 
 public class AppConfig {
 
@@ -17,9 +16,8 @@ public class AppConfig {
     }
 
     private final CarRepository carRepository = new CarRepository();
-    private final PrintUtil printProxy = new PrintUtil();
     private final CarService carService = new CarService(carRepository);
-    private final CarController carController = new CarController(carService, printProxy);
+    private final CarController carController = new CarController(carService);
 
 
     public CarController getCarController() {

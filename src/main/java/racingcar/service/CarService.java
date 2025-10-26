@@ -6,9 +6,7 @@ import racingcar.entity.Car;
 import racingcar.repository.CarRepository;
 import racingcar.util.InputParser;
 import racingcar.util.Validator;
-import racingcar.util.PrintUtil;
 import racingcar.view.ConsoleOutput;
-
 import java.util.Arrays;
 import java.util.List;
 
@@ -26,7 +24,6 @@ public class CarService {
 
         List<Car> cars = CarFactory.makeCars(carNames);
         carRepository.saveAll(cars);
-        PrintUtil.printResultTitle();
 
         startRace(attemptCount);
     }
@@ -48,7 +45,6 @@ public class CarService {
             System.out.println();
         }
     }
-
 
     private void moveCarsOnce() {
 

@@ -1,20 +1,16 @@
 package racingcar.controller;
 
-import camp.nextstep.edu.missionutils.Console;
 import racingcar.Messages;
 import racingcar.service.CarService;
-import racingcar.util.PrintUtil;
 import racingcar.view.ConsoleInput;
 import racingcar.view.ConsoleOutput;
 
 public class CarController {
 
     private final CarService carService;
-    private final PrintUtil printProxy;
 
-    public CarController(CarService carService, PrintUtil printProxy) {
+    public CarController(CarService carService) {
         this.carService = carService;
-        this.printProxy = printProxy;
     }
 
 

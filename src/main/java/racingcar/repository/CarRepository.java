@@ -29,7 +29,6 @@ public class CarRepository {
                 );
     }
 
-
     public int findMaxDistance() {
 
 

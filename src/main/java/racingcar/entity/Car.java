@@ -1,6 +1,5 @@
 package racingcar.entity;
 
-import java.util.Comparator;
 
 public class Car implements Comparable<Car> {
 
