@@ -33,4 +33,16 @@ public class Cars {
                 .map(Car::getDistance)
                 .toList();
     }
+
+    public List<String> winner() {
+        int maxDistance = cars.stream()
+                .mapToInt(Car::getDistance)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getDistance() == maxDistance)
+                .map(Car::getName)
+                .toList();
+    }
 }

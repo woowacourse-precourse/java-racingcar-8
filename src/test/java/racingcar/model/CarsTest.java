@@ -47,4 +47,30 @@ public class CarsTest {
         assertThat(distances).hasSize(3);
         assertThat(distances).containsExactly(0, 1, 1);
     }
+
+    @Test
+    @DisplayName("단일 우승자 결정하기")
+    public void chooseWinner() {
+        String a = "pobi,woni";
+        List<String> b = List.of(a.split(","));
+        Cars cars = new Cars(b);
+        NumberGenerator c = new FakeNumber(List.of(3, 4));
+        cars.moveAll(c);
+        List<String> winners = cars.winner();
+        assertThat(winners.get(0)).isEqualTo("woni");
+    }
+
+    @Test
+    @DisplayName("공동 우승자 결정하기")
+    public void chooseManyWinner() {
+        String a = "pobi,woni,jun";
+        List<String> b = List.of(a.split(","));
+        Cars cars = new Cars(b);
+        NumberGenerator c = new FakeNumber(List.of(3, 4, 4));
+        cars.moveAll(c);
+        List<String> winners = cars.winner();
+        assertThat(winners).hasSize(2);
+        assertThat(winners).containsExactlyInAnyOrder("woni", "jun");
+    }
+
 }
