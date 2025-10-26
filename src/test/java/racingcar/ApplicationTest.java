@@ -264,6 +264,24 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    @DisplayName("각 자동차의 위치 값을 비교하여 가장 높은 값을 가진 "
+            +"자동차의 이름들을 배열에 담는 함수 구현")
+    void findMaxPositionTest() {
+        //Given
+        Map<String, Integer> carPositions = new HashMap<>();
+        carPositions.put("pobi", 3);
+        carPositions.put("wodi", 4);
+        carPositions.put("jun", 3);
+
+        //When
+        Application app = new Application();
+        int result = app.findMaxPosition(carPositions);
+
+        //Then
+        assertThat(result).isEqualTo(4);
+    }
+
+    @Test
     @DisplayName("findWinners()에서 공동 우승자가 존재할 경우")
     void findWinnerMultipleWinnersTest() {
         //Given
