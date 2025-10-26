@@ -4,6 +4,7 @@ import racingcar.dto.CarStatus;
 import racingcar.model.exception.CarNamesDuplicatedException;
 import racingcar.model.exception.CarNamesEmptyException;
 import racingcar.model.vo.CarName;
+import racingcar.model.vo.Position;
 
 import java.util.List;
 
@@ -57,17 +58,30 @@ public class Cars {
         cars.forEach(car -> car.moveIfPossible(moveStrategy));
     }
 
-    public List<Car> asList() {
-        return List.copyOf(cars);
-    }
-
-    public int count() {
-        return cars.size();
-    }
-
     public List<CarStatus> snapshot() {
         return cars.stream()
                 .map(CarStatus::from)
                 .toList();
+    }
+
+    public List<CarName> findWinners() {
+        return findWinnerNames(findMaxPosition());
+    }
+
+    private Position findMaxPosition() {
+        return cars.stream()
+                .map(Car::position)
+                .max(Position::compareTo)
+                .orElse(Position.zero());
+    }
+
+    private List<CarName> findWinnerNames(Position max) {
+        return cars.stream()
+                .filter(car -> car.isSamePosition(max))
+                .map(Car::carName).toList();
+    }
+
+    public int count() {
+        return cars.size();
     }
 }

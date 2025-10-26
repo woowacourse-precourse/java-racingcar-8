@@ -4,6 +4,7 @@ import racingcar.dto.CarStatus;
 import racingcar.model.Cars;
 import racingcar.model.MoveStrategy;
 import racingcar.model.Rounds;
+import racingcar.model.vo.CarName;
 
 import java.util.List;
 
@@ -26,5 +27,11 @@ public class CarRacingService {
 
     public boolean canContinue() {
         return rounds.hasNext();
+    }
+
+    public List<String> winners() {
+        return cars.findWinners().stream()
+                .map(CarName::value)
+                .toList();
     }
 }

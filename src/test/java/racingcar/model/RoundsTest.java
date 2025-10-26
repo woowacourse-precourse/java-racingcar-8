@@ -1,8 +1,7 @@
-package racingcar.model.vo;
+package racingcar.model;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.model.Rounds;
 import racingcar.model.exception.RoundsBlankException;
 import racingcar.model.exception.RoundsOutOfBoundException;
 

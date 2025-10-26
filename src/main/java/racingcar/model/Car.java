@@ -26,7 +26,11 @@ public class Car {
         return name;
     }
 
-    public int position() {
-        return position.value();
+    public Position position() {
+        return position;
+    }
+
+    public boolean isSamePosition(final Position otherPosition) {
+        return this.position().equals(otherPosition);
     }
 }

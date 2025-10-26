@@ -2,15 +2,19 @@ package racingcar.model.vo;
 
 import java.util.Objects;
 
-public final class Position {
+public final class Position implements Comparable<Position> {
     private final int value;
 
     private Position(final int value) {
         this.value = value;
     }
 
+    public static Position of(final int value) {
+        return new Position(value);
+    }
+
     public static Position zero() {
-        return new Position(0);
+        return Position.of(0);
     }
 
     public Position increase() {
@@ -31,5 +35,10 @@ public final class Position {
     @Override
     public int hashCode() {
         return Objects.hashCode(value);
+    }
+
+    @Override
+    public int compareTo(Position other) {
+        return Integer.compare(this.value, other.value);
     }
 }
