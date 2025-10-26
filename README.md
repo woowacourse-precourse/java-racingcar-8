@@ -14,14 +14,15 @@
 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시킨 후 애플리케이션은 종료되어야 한다.
 
 구현순서:
-1. 자동차 이름을 문자열로 입력받는 함수(InputCarNames())
-2. 시도 횟수를 문자열로 입력받는 함수(InputCount())
-3. 자동차 이름의 문자열을 ","를 통해 배열에 담는 함수 구현(ParseCarNames())
+1. 자동차 이름을 문자열로 입력받는 함수(inputCarNames())
+2. 시도 횟수를 문자열로 입력받는 함수(inputCount())
+3. 자동차 이름의 문자열을 ","를 통해 배열에 담는 함수 구현(parseCarNames())
 4. 자동차 이름 배열을 배열의 길이만큼 순환하여 
-   배열 내부의 모든 자동차 이름이 5자 이하인 지 검증하는 함수 구현(ValidateCarNameLength())
-5. 시도 횟수만큼 0-9까지의 값 중 무작위 값을 구하는 함수 구현 (GenerateRandomNumbers())
+   배열 내부의 모든 자동차 이름이 5자 이하인 지 검증하는 함수 구현(validateCarNameLength())
+5. 시도 횟수만큼 0-9까지의 값 중 무작위 값을 구하는 함수 구현 (generateRandomNumbers())
 6. 자동차이름 배열을 이용하여 각 자동차마다 이동거리를 딕셔너리 구조로 변환하는 함수 구현(initializeCarPositions())
-7. 자동차의 위치값을 1씩 증가시키는 함수 구현 (MoveForward())
-8. 무작위 값이 4이상인지 판별하는 함수 구현 (IsGreaterThanOrEqualFour())
-9. 각 자동차의 위치 값을 비교하여 가장 높은 값을 가진 자동차의 이름들을 배열에 담는 함수 구현(FindWinners())
-10. 해당 배열을 출력하는 함수 구현(PrintWinners())
+7. 자동차의 위치값을 1씩 증가시키는 함수 구현 (moveForward())
+8. 무작위 값이 4이상인지 판별하는 함수 구현 (isGreaterThanOrEqualFour())
+9. 자동차의 현재 위치를 출력하는 함수 구현(printCarPositions())
+10. 각 자동차의 위치 값을 비교하여 가장 높은 값을 가진 자동차의 이름들을 배열에 담는 함수 구현(findWinners())
+11. 해당 배열을 출력하는 함수 구현(printWinners())
