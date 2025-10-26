@@ -35,4 +35,10 @@ class PositiveIntParserTest {
     void parse_null_throws() {
         assertThrows(IllegalArgumentException.class, () -> PositiveIntParser.parse(null));
     }
+
+    @Test
+    @DisplayName("정수가 아닌 문자가 포함되면 예외 발생")
+    void parse_nonNumeric_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> PositiveIntParser.parse("abc"));
+    }
 }
