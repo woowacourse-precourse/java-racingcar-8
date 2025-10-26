@@ -10,6 +10,7 @@ public class RacingGame {
     public void run() {
         setupGame();
         playRounds();
+        showResults();
     }
 
     private void setupGame() {
@@ -69,5 +70,10 @@ public class RacingGame {
         if (car.getPosition() == maxPosition) {
             winners.add(car.getName());
         }
+    }
+
+    private void showResults() {
+        List<String> winners = getWinners();
+        OutputPrinter.printWinners(winners);
     }
 }

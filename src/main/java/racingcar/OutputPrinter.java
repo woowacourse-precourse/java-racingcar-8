@@ -17,4 +17,8 @@ public class OutputPrinter {
     private static String formatCarStatus(Car car) {
         return String.format("%s : %s", car.getName(), "-".repeat(car.getPosition()));
     }
+
+    public static void printWinners(List<String> winners) {
+        System.out.printf("최종 우승자 : %s%n", String.join(", ", winners));
+    }
 }
