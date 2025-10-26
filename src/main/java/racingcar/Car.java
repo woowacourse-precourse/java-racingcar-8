@@ -23,4 +23,8 @@ public class Car {
         if (randomNumber >= 4)
             dist += 1;
     }
+
+    public String statusString() {
+        return name + " : " + "-".repeat(dist);
+    }
 }
