@@ -14,7 +14,7 @@ public class RacingcarController {
         }
 
         for (String name : nameList) {
-            if (name.isEmpty()) {
+            if (name.isEmpty() || name.length() > 5) {
                 throw new IllegalArgumentException();
             }
         }
