@@ -20,12 +20,8 @@ public class RacingCarGame {
         String carInput = inputView.readCarNames();
 
         String[] carsName = inputParser.parseCarNames(carInput);
-        int carsLength = carsName.length;
 
-        Car[] cars = new Car[carsLength];
-        for(int i=0;i< carsLength;i++){
-            cars[i] = new Car(carsName[i]);
-        }
+        Car[] cars = toCars(carsName);
 
         String attemptsInput = inputView.readAttempts();
         Attempts attempts = Attempts.of(attemptsInput);
@@ -64,5 +60,13 @@ public class RacingCarGame {
 
         //2.5 우승자 출력
         outputView.printWinners(winners);
+    }
+
+    private Car[] toCars(String[] carsName) {
+        Car[] cars = new Car[carsName.length];
+        for (int i = 0; i < carsName.length; i++) {
+            cars[i] = new Car(carsName[i]);
+        }
+        return cars;
     }
 }
