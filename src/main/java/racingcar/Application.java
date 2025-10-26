@@ -13,7 +13,6 @@ public class Application {
 
         RacingCarController racingCarController = new RacingCarController(inputView, outputView, racingCarService);
 
-
         racingCarController.start();
     }
 }

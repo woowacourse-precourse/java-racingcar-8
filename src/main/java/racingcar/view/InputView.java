@@ -16,18 +16,23 @@ public class InputView {
     public int scanInputCount(){
         System.out.println("시도할 횟수는 몇 회인가요?");
         String inputCount = Console.readLine();
-        int plusValue = Integer.parseInt(inputCount);
         System.out.println();
 
         if(inputCount == null || inputCount.isBlank()){
             throw new IllegalArgumentException("이동 횟수를 잘못 입력하셨습니다.");
         }
-        if(plusValue < 0){
-            throw new IllegalArgumentException("이동 횟수는 1 이상이어야 합니다.");
-        }
 
-        int Count = Integer.parseInt(inputCount);
-        return Count;
+        try {
+            int plusValue = Integer.parseInt(inputCount.trim());
+
+            if (plusValue < 0) {
+                throw new IllegalArgumentException("이동 횟수는 1 이상이어야 합니다.");
+            }
+
+            return plusValue;
+        } catch(NumberFormatException e){
+            throw new IllegalArgumentException("이동 횟수는 숫자만 입력해주세요.");
+        }
     }
 
 
