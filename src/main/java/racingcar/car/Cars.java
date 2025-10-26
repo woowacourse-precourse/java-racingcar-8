@@ -31,6 +31,17 @@ public class Cars {
         }
     }
 
+    public List<CarScoreInfo> racingOneChapter() {
+        List<CarScoreInfo> carsCarScoreInfos = new ArrayList<>();
+
+        for(Car car : cars) {
+            CarScoreInfo nowCarCarScoreInfo = car.move();
+            carsCarScoreInfos.add(nowCarCarScoreInfo);
+        }
+
+        return carsCarScoreInfos;
+    }
+
     private void validateDuplicateCarName (String carName){
         if(carNames.contains(carName)) {
             throw new IllegalArgumentException(DUPLICATE_CAR_NAME);
