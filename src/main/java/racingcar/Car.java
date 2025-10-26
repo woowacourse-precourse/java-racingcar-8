@@ -9,6 +9,10 @@ public class Car {
         this.name = name;
         position = 0;
     }
+    Car(String name,int position){
+        this.name = name;
+        this.position = position;
+    }
     public void move(){
         // TODO: 랜덤으로 전진 position +1
         if (Randoms.pickNumberInRange(0,9)>3){
