@@ -1,15 +1,15 @@
 package racingcar.domain;
 
-public class Name {
+public class CarName {
     private final String name;
 
-    private Name(String name) {
+    private CarName(String name) {
         validate(name);
         this.name = name;
     }
 
-    public static Name from(String name) {
-        return new Name(name);
+    public static CarName from(String name) {
+        return new CarName(name);
     }
 
     private void validate(String name) {
@@ -25,8 +25,8 @@ public class Name {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        Name otherName = (Name) o;
-        return name.equals(otherName.name);
+        CarName otherCarName = (CarName) o;
+        return name.equals(otherCarName.name);
     }
 
     @Override
