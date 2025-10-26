@@ -18,8 +18,9 @@ public class CarNames {
 
     public Cars createCars() {
         List<Car> carList = new ArrayList<>();
-        Distance distance = Distance.from(0);
+
         for(CarName carName : carNames) {
+            Distance distance = Distance.from(0);
             Car newCar = Car.create(carName, distance, new RandomNumberGenerator());
             carList.add(newCar);
         }
