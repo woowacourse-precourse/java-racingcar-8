@@ -11,7 +11,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class ValidatorTest {
+class CarNamesValidatorTest {
 
     @Test
     @DisplayName("자동차 이름이 5자 이하일 때 검증을 통과한다")
@@ -20,7 +20,7 @@ class ValidatorTest {
         List<String> carNames = List.of("abcde", "woni", "fghij");
 
         // when & then
-        Validator.validateCarNames(carNames);
+        CarNamesValidator.validateCarNames(carNames);
     }
 
     @ParameterizedTest
@@ -31,7 +31,7 @@ class ValidatorTest {
         List<String> carNames = List.of(invalidName);
 
         // when & then
-        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+        assertThatThrownBy(() -> CarNamesValidator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 5자 이하여야 합니다.");
     }
@@ -43,7 +43,7 @@ class ValidatorTest {
         List<String> carNames = List.of("");
 
         // when & then
-        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+        assertThatThrownBy(() -> CarNamesValidator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 비어있을 수 없습니다.");
     }
@@ -55,7 +55,7 @@ class ValidatorTest {
         List<String> carNames = List.of("   ");
 
         // when & then
-        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+        assertThatThrownBy(() -> CarNamesValidator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 비어있을 수 없습니다.");
     }
@@ -67,7 +67,7 @@ class ValidatorTest {
         List<String> carNames = List.of();
 
         // when & then
-        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+        assertThatThrownBy(() -> CarNamesValidator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 최소 1개 이상이어야 합니다.");
     }
@@ -79,7 +79,7 @@ class ValidatorTest {
         List<String> carNames = List.of("pobi", "verylongname", "jun");
 
         // when & then
-        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+        assertThatThrownBy(() -> CarNamesValidator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 5자 이하여야 합니다.");
     }
@@ -94,7 +94,7 @@ class ValidatorTest {
         carNames.add("jun");
 
         // when & then
-        assertThatThrownBy(() -> Validator.validateCarNames(carNames))
+        assertThatThrownBy(() -> CarNamesValidator.validateCarNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 null일 수 없습니다.");
     }
