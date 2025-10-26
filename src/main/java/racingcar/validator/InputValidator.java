@@ -52,6 +52,25 @@ public class InputValidator {
         }
     }
 
+    public static int validateAndParseRoundCount(String input) {
+        validateIsNumeric(input);
+        int count = Integer.parseInt(input);
+        validateRoundCount(count);
+        return count;
+    }
+
+    private static void validateIsNumeric(String input) {
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("시도 횟수를 입력해주세요.");
+        }
+
+        try {
+            Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 정수 숫자여야 합니다.");
+        }
+    }
+
     public static void validateRoundCount(int count) {
         if (count < MIN_ROUND_COUNT) {
             throw new IllegalArgumentException("시도 횟수는 " + MIN_ROUND_COUNT + " 이상이어야 합니다.");

@@ -4,8 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThatCode;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 
 class InputValidatorTest {
 
@@ -106,5 +105,40 @@ class InputValidatorTest {
         assertThatThrownBy(() -> InputValidator.validateRoundCount(-1))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("시도 횟수는");
+    }
+
+    @Test
+    void 시도_횟수가_null이면_예외가_발생한다() {
+        assertThatThrownBy(() -> InputValidator.validateAndParseRoundCount(null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도 횟수를 입력해주세요");
+    }
+
+    @Test
+    void 시도_횟수가_빈_문자열이면_예외가_발생한다() {
+        assertThatThrownBy(() -> InputValidator.validateAndParseRoundCount(""))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도 횟수를 입력해주세요");
+    }
+
+    @Test
+    void 시도_횟수가_문자면_예외가_발생한다() {
+        assertThatThrownBy(() -> InputValidator.validateAndParseRoundCount("a"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도 횟수는 정수 숫자여야 합니다.");
+    }
+
+    @Test
+    void 시도_횟수가_문자와_숫자_혼합이면_예외가_발생한다() {
+        assertThatThrownBy(() -> InputValidator.validateAndParseRoundCount("5a"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도 횟수는 정수 숫자여야 합니다.");
+    }
+
+    @Test
+    void 시도_횟수가_소수점이면_예외가_발생한다() {
+        assertThatThrownBy(() -> InputValidator.validateAndParseRoundCount("5.5"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도 횟수는 정수 숫자여야 합니다.");
     }
 }

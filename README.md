@@ -70,10 +70,21 @@ racingcar/
 
 ### 2️⃣ 검증 (Validator)
 
-#### **InputValidator (입력 검증)**
-- [ ] **입력값 검증 기능 구현**
-  - 자동차 이름 목록 검증 (null, 빈 목록, 빈 이름 체크)
-  - 시도 횟수 검증 (양수 체크)
+#### **InputValidator (입력 조기 검증)**
+- [ ] **입력값 조기 검증 기능 구현**
+  - validateCarNames(List<String>): 자동차 이름 목록 검증
+    - null 검증
+    - 빈 목록 검증
+    - 최소 2대 이상 검증
+    - 각 이름이 빈 문자열/공백인지 검증
+    - 각 이름이 5자 이하인지 검증
+  - validateAndParseRoundCount(String): 시도 횟수 검증 및 파싱
+    - null/빈 문자열/공백 검증
+    - 정수 숫자 형식 검증 (NumberFormatException → IllegalArgumentException 변환)
+    - 범위 검증 (1 이상)
+    - 검증 완료 후 int 반환
+  - validateRoundCount(int): 시도 횟수 범위 검증
+    - 1 이상인지 검증
   - 적절한 예외 메시지와 함께 IllegalArgumentException 발생
   - 관련 테스트 코드 작성
 
@@ -83,9 +94,12 @@ racingcar/
 
 #### **InputView (입력)**
 - [ ] **사용자 입력 기능 구현**
-  - readCarNames(): 자동차 이름 입력받아 쉼표로 분리 후 List 반환
-  - readRoundCount(): 시도 횟수 입력받아 int 반환
-  - Console.readLine() 사용
+  - readCarNames(): 자동차 이름 입력 후 쉼표로 분리하여 List<String> 반환
+    - 프롬프트 출력 후 Console.readLine()으로 입력 받기
+    - 쉼표(,)로 분리 후 각 이름 trim 처리
+  - readRoundCount(): 시도 횟수 입력 후 String 반환
+    - 프롬프트 출력 후 Console.readLine()으로 입력 받기
+    - 검증 및 파싱은 InputValidator에 위임
 
 #### **OutputView (출력)**
 - [ ] **게임 결과 출력 기능 구현**
@@ -138,6 +152,8 @@ racingcar/
 | 자동차 이름이 빈 문자열 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
 | 자동차 이름이 공백만 있음 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
 | 자동차 이름이 5자 초과 | IllegalArgumentException | "자동차 이름은 5자 이하여야 합니다." |
+| 시도 횟수 입력이 null/빈 문자열/공백 | IllegalArgumentException | "시도 횟수를 입력해주세요." |
+| 시도 횟수가 정수가 아님 | IllegalArgumentException | "시도 횟수는 정수 숫자여야 합니다." |
 | 시도 횟수가 0 이하 | IllegalArgumentException | "시도 횟수는 1 이상이어야 합니다." |
 
 #### **Car (도메인 자체 방어)**
