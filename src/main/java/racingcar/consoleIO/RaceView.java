@@ -27,15 +27,8 @@ public class RaceView {
         System.out.println();
     }
 
-    private static String makeRacingView (CarScoreInfo nowCarScore) {
-        StringBuilder nowCarRacingView = new StringBuilder();
-        int nowScore = nowCarScore.score();
-
-        while (nowScore-->0) {
-            nowCarRacingView.append(RACE_VIEW_DELIMITER);
-        }
-
-        return nowCarRacingView.toString();
+    private static String makeRacingView(CarScoreInfo nowCarScore) {
+        return RACE_VIEW_DELIMITER.repeat(nowCarScore.score());
     }
 
 }
