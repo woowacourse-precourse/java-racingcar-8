@@ -3,6 +3,8 @@ package racingcar.controller;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import racingcar.domain.Player;
+import racingcar.service.RacingCarService;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -17,6 +19,7 @@ public class RacingCarController {
 
     public void run() {
         List<String> carNames = readCarNames();
+        int tryCount = readTryCount();
     }
 
     private List<String> readCarNames() {
@@ -39,4 +42,20 @@ public class RacingCarController {
         }
     }
 
+    private int readTryCount() {
+        String input = inputView.readRounds();
+        return validateAndParseNumber(input);
+    }
+
+    private int validateAndParseNumber(String input) {
+        try {
+            int number = Integer.parseInt(input);
+            if (number <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+            }
+            return number;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자를 입력해주세요.");
+        }
+    }
 }
