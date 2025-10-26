@@ -24,6 +24,20 @@ class CarTest {
     }
 
     @Test
+    void 주어진_위치와_자동차의_현재_위치가_같다면_true_반환해야_한다() {
+        Car car = Car.from("러셀");
+        int givenPosition = 0;
+        assertThat(car.isSamePosition(givenPosition)).isTrue();
+    }
+
+    @Test
+    void 주어진_위치와_자동차의_현재_위치가_다르다면_false_반환해야_한다() {
+        Car car = Car.from("러셀");
+        int givenPosition = 1;
+        assertThat(car.isSamePosition(givenPosition)).isFalse();
+    }
+
+    @Test
     void 자동차의_이름이_비어있으면_예외가_발생해야_한다() {
         assertThatThrownBy(() -> Car.from(""))
                 .isInstanceOf(IllegalArgumentException.class)
