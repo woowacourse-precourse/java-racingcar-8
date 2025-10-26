@@ -12,6 +12,10 @@ public class Car {
         this.position = 0;
     }
 
+    public String name() {
+        return name.toString();
+    }
+
     public final CarStatus getCarStatus() {
         return new CarStatus(name.toString(), position);
     }
