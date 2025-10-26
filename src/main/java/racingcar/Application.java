@@ -1,9 +1,35 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.*;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        String carName = Console.readLine();
+
+        //1. 자동차 이름 입력
+        List<String> carNames = registerRacingCar(carName);
+
+        // 2. 시도 횟수 입력 및 검증
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        int tryCount = validateTryCount(Console.readLine());
+
+        // 자동차별 이동 거리를 저장하는 Map
+        Map<String, Integer> carPositions = new HashMap<>();
+        for (String name : carNames) {
+            carPositions.put(name, 0);
+        }
+
+        // 3. 경주 진행 및 실시간 중계
+        System.out.println("\n실행 결과");
+        raceAndDisplay(carNames, carPositions, tryCount);
+
+        // 4. 우승자 발표
+        announceWinners(carPositions);
+
     }
 
     // 1. 자동차 이름 입력
