@@ -1,44 +1,57 @@
 package racingcar.service;
 
 import racingcar.domain.Car;
-import racingcar.domain.Printer;
-import racingcar.domain.RandomNumberGenerator;
+import racingcar.utils.Printer;
+import racingcar.utils.RandomNumberGenerator;
 
 import java.util.List;
 
 public class CarRacingService {
 
-    public void moveCars(List<Car> cars, List<Integer> randomNumbers) {
+    public void run(List<Car> cars, int trialCount) {
+        System.out.println("실행 결과");
+        repeatRace(cars, trialCount);
+        printWinners(cars);
+    }
 
-        for (int i = 0; i < cars.size(); i++) {
-            if (randomNumbers.get(i) >= 4) {
-                cars.get(i).move();
-            }
+    private void repeatRace(List<Car> cars, int trialCount) {
+        for (int i = 0; i < trialCount; i++) {
+            List<Integer> randomNumbers = RandomNumberGenerator.generate(cars.size());
+            moveCars(cars, randomNumbers);
+            Printer.printAllCarStatus(cars);
         }
     }
 
-    public void run(List<Car> cars, int n) {
-        // Implementation of the racing logic goes here
-        System.out.println("실행 결과");
-        for (int i = 0; i < n; i++) {
-            // Generate random numbers for each car
-            List<Integer> randomNumbers = RandomNumberGenerator.generate(cars.size());
-            moveCars(cars, randomNumbers);
-            // Optionally, print the status of cars after each move
-
-            Printer.printAllCarStatus(cars);
+    private void moveCars(List<Car> cars, List<Integer> randomNumbers) {
+        for (int i = 0; i < cars.size(); i++) {
+            moveIfPossible(cars.get(i), randomNumbers.get(i));
         }
+    }
 
+    private void moveIfPossible(Car car, int randomNumber) {
+        if (randomNumber >= 4) {
+            car.move();
+        }
+    }
+
+    private void printWinners(List<Car> cars) {
         List<String> winners = getWinners(cars);
         Printer.printWinners(winners);
     }
 
     public List<String> getWinners(List<Car> cars) {
-        int maxPosition = cars.stream()
+        int maxPosition = findMaxPosition(cars);
+        return extractWinners(cars, maxPosition);
+    }
+
+    private int findMaxPosition(List<Car> cars) {
+        return cars.stream()
                 .mapToInt(Car::getPosition)
                 .max()
                 .orElse(0);
+    }
 
+    private List<String> extractWinners(List<Car> cars, int maxPosition) {
         return cars.stream()
                 .filter(car -> car.getPosition() == maxPosition)
                 .map(Car::getName)
