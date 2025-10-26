@@ -1,6 +1,9 @@
 package racingcar.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import racingcar.controller.RacingcarController;
 
 public class RacingcarService {
@@ -20,6 +23,8 @@ public class RacingcarService {
             tryAdvance(currentStates);
             racingcarController.printCurrentStates(nameList, currentStates);
         }
+
+        racingcarController.printWinner(getWinnerList(nameList, currentStates));
     }
 
     private void tryAdvance(int[] currentStates) {
@@ -28,6 +33,18 @@ public class RacingcarService {
                 currentStates[i] += 1;
             }
         }
+    }
+
+    private List<String> getWinnerList(String[] nameList, int[] currentStates) {
+        int maxCount = Arrays.stream(currentStates).max().getAsInt();
+        List<String> winnerList = new ArrayList<>();
+
+        for (int i = 0; i < nameList.length; i++) {
+            if (currentStates[i] == maxCount) {
+                winnerList.add(nameList[i]);
+            }
+        }
+        return winnerList;
     }
 
 }

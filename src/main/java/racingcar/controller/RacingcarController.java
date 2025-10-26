@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
 
 public class RacingcarController {
 
@@ -34,5 +35,8 @@ public class RacingcarController {
         System.out.println();
     }
 
+    public void printWinner(List<String> winnerList) {
+        System.out.println("최종 우승자 : " + String.join(", ", winnerList));
+    }
 
 }
