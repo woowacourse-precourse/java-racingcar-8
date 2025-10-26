@@ -42,4 +42,16 @@ public class InputValidatorTest {
         assertThatThrownBy(() -> InputValidator.validateNames("pobi,,jun"))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void 양수가_아니면_예외를_발생시킨다() {
+        assertThatThrownBy(() -> InputValidator.validateTryCount("0"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 숫자가_아니면_예외를_발생시킨다() {
+        assertThatThrownBy(() -> InputValidator.validateTryCount("abc"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
