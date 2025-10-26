@@ -13,11 +13,11 @@ public class Winner {
 
     public List<String> decide() {
         int maxDistance = cars.stream()
-                .mapToInt(car -> car.getDistance().length())
+                .mapToInt(car -> car.getDistance())
                 .max()
                 .orElse(0);
         List<Car> winners = cars.stream()
-                .filter(car -> car.getDistance().length() == maxDistance)
+                .filter(car -> car.getDistance() == maxDistance)
                 .toList();
         return winners.stream()
                 .map(Car::getName)

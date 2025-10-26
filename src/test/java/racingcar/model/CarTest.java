@@ -39,7 +39,7 @@ public class CarTest {
         Car a = new Car("pobi");
         NumberGenerator fakeNumber = new FakeNumber(5);
         a.moveOrPause(fakeNumber.pickNumber());
-        assertThat(a.getDistance()).isEqualTo("-");
+        assertThat(a.getDistance()).isEqualTo(1);
     }
 
     @Test
@@ -48,6 +48,6 @@ public class CarTest {
         Car a = new Car("pobi");
         FakeNumber fakeNumber = new FakeNumber(3);
         a.moveOrPause(fakeNumber.pickNumber());
-        assertThat(a.getDistance()).isEqualTo("");
+        assertThat(a.getDistance()).isEqualTo(0);
     }
 }

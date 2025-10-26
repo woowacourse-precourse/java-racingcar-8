@@ -2,12 +2,12 @@ package racingcar.model;
 
 public class Car {
     private final String name;
-    private StringBuilder distance;
+    private int distance;
 
     Car(String name) {
         validate(name);
         this.name = name;
-        distance = new StringBuilder("");
+        this.distance = 0;
     }
 
     public String getName() {
@@ -22,11 +22,11 @@ public class Car {
 
     public void moveOrPause(int number) {
         if (number >= 4) {
-            distance.append("-");
+            distance++;
         }
     }
 
-    public String getDistance(){
-        return distance.toString();
+    public int getDistance() {
+        return distance;
     }
 }
