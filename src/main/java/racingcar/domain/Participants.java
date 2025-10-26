@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -27,14 +28,16 @@ public class Participants {
     }
 
     /**
-     * cars의 이름으로 집합을 만들었을 때, 이름 집합의 크기와 cars 크기가 다르면, 이름 중복 존재
+     * cars의 이름을 하나씩 순회하면서, 이전에 본 적이 있는 이름이 또 나오면, 중복된 이름 존재 (예외 발생)
      * @param cars 참가자 Car 리스트
      */
     private void validateDuplicateName(List<Car> cars) {
-        Set<String> nameSet = cars.stream()
+        Set<String> seen = new HashSet<>();
+        boolean hasDuplicate = cars.stream()
                 .map(Car::getName)
-                .collect(Collectors.toSet());
-        if (nameSet.size() != cars.size()) {
+                .anyMatch(name -> !seen.add(name));
+
+        if (hasDuplicate) {
             throw new IllegalArgumentException(ErrorCode.DUPLICATED_CAR_NAME.message());
         }
     }
