@@ -2,9 +2,11 @@ package racingcar;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
 
+import java.util.ArrayList;
+
 public class Application {
     public static void main(String[] args) {
-        String[] carNames = getCarNames();
+        ArrayList<String> carNames = getCarNames();
         Integer roundCount = getRoundCount();
     }
 
@@ -14,10 +16,22 @@ public class Application {
         return Integer.valueOf(input);
     }
 
-    private static String[] getCarNames() {
+    private static ArrayList<String> getCarNames() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String input = readLine();
-        String[] carNames = input.split(",");
+        String[] tokens = input.split(",");
+        ArrayList<String> carNames = new ArrayList<>();
+        for (String token : tokens) {
+            carNames.add(validateCarName(token));
+        }
         return carNames;
+    }
+
+    private static String validateCarName(String token) {
+        String carName = token.strip();
+        if (carName.length() > 5) {
+            throw new IllegalArgumentException();
+        }
+        return carName;
     }
 }
