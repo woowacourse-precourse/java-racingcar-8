@@ -8,6 +8,22 @@ public class Application {
     public static void main(String[] args) {
         ArrayList<String> carNames = getCarNames();
         Integer roundCount = getRoundCount();
+
+        ArrayList<Car> cars = new ArrayList<>();
+        for (String carName : carNames) {
+            Car car = new Car(carName, roundCount, 0);
+            cars.add(car);
+        }
+
+        System.out.println("실행 결과");
+
+        for (int i = 0; i < roundCount; i++) {
+            for (Car car : cars) {
+                car.move();
+                car.printCarStatus();
+            }
+            System.out.println();
+        }
     }
 
     private static Integer getRoundCount() {
