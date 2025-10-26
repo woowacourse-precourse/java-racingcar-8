@@ -25,7 +25,7 @@ class ApplicationTest extends NsTest {
     @Test
     void 정상입력_동작() {
         assertSimpleTest(() -> {
-            run("pobi,woni", "3");
+            run("pobi,woni", "10");
             assertThat(output()).contains("최종 우승자");
         });
     }
@@ -59,13 +59,6 @@ class ApplicationTest extends NsTest {
         );
     }
 
-    @Test
-    void 라운드_5초과_예외() {
-        assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("pobi,woni", "6"))
-                        .isInstanceOf(IllegalArgumentException.class)
-        );
-    }
     @Test
     void 라운드_1미만_예외() {
         assertSimpleTest(() ->

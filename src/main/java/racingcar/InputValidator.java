@@ -1,7 +1,6 @@
 package racingcar;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 final class InputValidator {
     private InputValidator() {}
