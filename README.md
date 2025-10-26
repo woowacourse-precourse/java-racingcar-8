@@ -126,13 +126,45 @@ racingcar/
 
 ## 예외 처리 정리
 
+### **검증 위치별 예외**
+
+#### **InputValidator (조기 검증)**
+
+| 상황 | 예외 타입 | 메시지 |
+|------|----------|--------|
+| 자동차 이름 목록이 null | IllegalArgumentException | "자동차 이름 목록이 null입니다." |
+| 자동차 이름 목록이 비어있음 | IllegalArgumentException | "자동차 이름 목록이 비어있습니다." |
+| 자동차가 2대 미만 | IllegalArgumentException | "자동차는 최소 2대 이상이어야 합니다." |
+| 자동차 이름이 빈 문자열 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
+| 자동차 이름이 공백만 있음 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
+| 자동차 이름이 5자 초과 | IllegalArgumentException | "자동차 이름은 5자 이하여야 합니다." |
+| 시도 횟수가 0 이하 | IllegalArgumentException | "시도 횟수는 1 이상이어야 합니다." |
+
+#### **Car (도메인 자체 방어)**
+
+| 상황 | 예외 타입 | 메시지 |
+|------|----------|--------|
+| 이름이 null | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
+| 이름이 빈 문자열 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
+| 이름이 공백만 있음 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
+| 이름이 5자 초과 | IllegalArgumentException | "자동차 이름은 5자 이하여야 합니다." |
+
+#### **Cars (도메인 불변성 보장)**
+
+| 상황 | 예외 타입 | 메시지 |
+|------|----------|--------|
+| 이름 목록이 null | IllegalArgumentException | "경주에는 최소 2대의 자동차가 필요합니다." |
+| 자동차가 2대 미만 | IllegalArgumentException | "경주에는 최소 2대의 자동차가 필요합니다." |
+
+
 | 상황                        | 예외 타입 | 메시지                    |
 |---------------------------|----------|------------------------|
 | 자동차 이름이 5자 초과             | IllegalArgumentException | "자동차 이름은 5자 이하여야 합니다." |
-| 자동차 이름이 null이거나 빈 문자열, 공백 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
+| 자동차 이름이 null이거나 빈 리스트, 공백 | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
 | 자동차 이름 목록이 비어있음           | IllegalArgumentException | "자동차 이름은 비어있을 수 없습니다." |
 | 시도 횟수가 0 이하               | IllegalArgumentException | "시도 횟수는 1 이상이어야 합니다."  |
 | 시도 횟수가 숫자가 아님             | IllegalArgumentException | "시도 횟수가 숫자가 아닙니다."       |
+|                           |                          |                          |
 
 ---
 
