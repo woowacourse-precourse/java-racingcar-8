@@ -18,52 +18,51 @@ public class OutputViewTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(ints = {1, 3, 5, 7})
-    @DisplayName("각 라운드 출력은 'carName : ---' 형식으로 찍혀야 하며, '-' 개수는 진행도(laps)와 동일하다")
+    @DisplayName("회차 수만큼 '-'로 진행도 출력한다")
     void print_rendersProgressBarPerCar(int validLaps) {
-
-        List<LapSnapshotGroup> snapshotGroups = new ArrayList<>();
+        // Given
         List<String> carNames = List.of("alp", "bra", "cha", "del", "ech");
-        for (int i = 0; i < validLaps; i++) {
-            List<LapSnapshot> snapshots = new ArrayList<>();
-            for (String carName : carNames) {
-                snapshots.add(new LapSnapshot(carName, i + 1));
-            }
-            snapshotGroups.add(new LapSnapshotGroup(snapshots));
-        }
-
+        List<LapSnapshotGroup> snapshotGroups = createDummySnapshotGroups(carNames, validLaps);
         RaceResult result = new RaceResult(snapshotGroups, List.of());
 
         // When
         OutputView outputView = new OutputView();
         outputView.print(result);
-
-        // Then
         String printed = output();
 
+        // Then
         for (String carName : carNames) {
-            String expectedLine = carName + " : " + "-".repeat(validLaps);
-            assertThat(printed)
-                    .as("출력은 '%s' 형식의 진행도를 포함해야 한다", expectedLine)
-                    .contains(carName + " : " + "-".repeat(validLaps));
+            assertThat(printed).contains(carName + " : " + "-".repeat(validLaps));
         }
     }
 
     @Test
-    @DisplayName("OutputView는 우승자 리스트를 쉼표로 연결해 '최종 우승자 : pobi,jun' 형식으로 출력한다")
+    @DisplayName("우승자 리스트를 쉼표로 구분해 출력한다")
     void print_formatsWinnersAsCommaSeparatedList() {
-        // Given: timeline(dummy), 우승자 리스트만 준비
-        List<LapSnapshotGroup> dummyTimeline = List.of(); // timeline 출력 필요 없음
-        List<String> winners = List.of("alp", "bra", "cha", "del", "ech");
-        RaceResult result = new RaceResult(dummyTimeline, winners);
+        // Given
+        List<String> winners = List.of("alp", "bra", "cha");
+        RaceResult result = new RaceResult(List.of(), winners);
 
         // When
         OutputView outputView = new OutputView();
         outputView.print(result);
 
         // Then
-        assertThat(output())
-                .as("우승자들은 쉼표로 연결된 하나의 라인으로 출력돼야 한다")
-                .contains("최종 우승자 : " + String.join(", ", winners));
+        assertThat(output()).contains("최종 우승자 : alp, bra, cha");
+    }
+
+    // ===== 유틸 =====
+
+    private List<LapSnapshotGroup> createDummySnapshotGroups(List<String> carNames, int laps) {
+        List<LapSnapshotGroup> groups = new ArrayList<>();
+        for (int i = 0; i < laps; i++) {
+            List<LapSnapshot> snapshots = new ArrayList<>();
+            for (String carName : carNames) {
+                snapshots.add(new LapSnapshot(carName, i + 1));
+            }
+            groups.add(new LapSnapshotGroup(snapshots));
+        }
+        return groups;
     }
 
     @Override
