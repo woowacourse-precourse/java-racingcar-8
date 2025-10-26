@@ -28,6 +28,10 @@ public class RacingCarGame {
         runRounds(attempts, cars, outputView);
 
         // 2.4 우승자 판단
+        printWinners(cars, outputView);
+    }
+
+    private static void printWinners(Car[] cars, OutputView outputView) {
         int max=0;
         for (Car car : cars) {
             max = Math.max(car.getLocation(),max);
@@ -42,7 +46,6 @@ public class RacingCarGame {
 
         String winners =  "최종 우승자 : " +String.join(",",winnerList);
 
-        //2.5 우승자 출력
         outputView.printWinners(winners);
     }
 
