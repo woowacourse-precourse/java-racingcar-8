@@ -32,4 +32,18 @@ public class GameView {
         }
         outputHandler.display("");
     }
+
+    public void displayWinner(List<RacingCar> winners) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("최종 우승자 : ");
+
+        for (int i = 0; i < winners.size(); i++) {
+            RacingCar racingCar = winners.get(i);
+            sb.append(racingCar.getName());
+            if (i != winners.size() - 1) {
+                sb.append(", ");
+            }
+        }
+        outputHandler.display(sb.toString());
+    }
 }

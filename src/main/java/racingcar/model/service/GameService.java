@@ -26,4 +26,20 @@ public class GameService {
     private boolean canMoveThisRound() {
         return Randoms.pickNumberInRange(0, 9) >= 4;
     }
+
+    public List<RacingCar> getWinner(List<RacingCar> racingCars) {
+        List<RacingCar> winner = new ArrayList<>();
+
+        int maxDistance = -1;
+        for (RacingCar racingCar : racingCars) {
+            maxDistance = Math.max(maxDistance, racingCar.getDistance());
+        }
+
+        for (RacingCar racingCar : racingCars) {
+            if (racingCar.getDistance() == maxDistance) {
+                winner.add(racingCar);
+            }
+        }
+        return winner;
+    }
 }

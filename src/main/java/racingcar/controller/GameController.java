@@ -29,5 +29,8 @@ public class GameController {
             service.playRound(racingCars);
             view.displayRoundResult(racingCars);
         }
+
+        List<RacingCar> winner = service.getWinner(racingCars);
+        view.displayWinner(winner);
     }
 }
