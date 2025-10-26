@@ -66,6 +66,7 @@
 | - `ValidatorUtil`: 문자열 null/빈 검증(선택)                      | ☐                                         |
 | **10. 예외 처리 (`exception`)**                               |                                           |
 | - 잘못된 입력 시 `IllegalArgumentException` 발생                  | ☑                                         |
+| - 이름 중복 입력 시 `IllegalArgumentException` 발생                | ☑                                         |
 | - 예외 메시지 출력 후 프로그램 종료                                     | ☑                                         |
 | - `ErrorMessage` 상수 클래스 사용                                | ☑                                         |
 | **11. 출력 형식 검증**                                          |                                           |
