@@ -1,5 +1,6 @@
 package racingcar.interfaces.adapter.outbound.output;
 
+import racingcar.application.port.outbound.RaceOutput;
 import racingcar.domain.car.Name;
 import racingcar.domain.race.RaceResult;
 import racingcar.domain.race.Snapshot;
@@ -7,21 +8,24 @@ import racingcar.interfaces.adapter.outbound.*;
 
 import java.util.List;
 
-public class ConsoleRacePresenter {
+public class ConsoleRacePresenter implements RaceOutput {
     private final DtoMapper dtoMapper;
 
     public ConsoleRacePresenter(DtoMapper dtoMapper) {
         this.dtoMapper = dtoMapper;
     }
 
+    @Override
     public void carNamePrompt() {
         System.out.println(OutputMessages.RACING_CAR_NAME_PROMPT.formatObject());
     }
 
+    @Override
     public void raceExecutorPrompt() {
         System.out.println(OutputMessages.RACING_CAR_MOVE_PROMPT.formatObject());
     }
 
+    @Override
     public void racingResult(RaceResult raceResult) {
         raceBody(raceResult.snapshots());
         displayWinners(raceResult.winners());
@@ -30,7 +34,6 @@ public class ConsoleRacePresenter {
     private void raceBody(List<List<Snapshot>> snapshots) {
         System.out.print(OutputMessages.RACING_DISPLAY_HEADER.formatObject());
         dtoMapper.toSnapshotsDto(snapshots).forEach(this::displaySnapshot);
-
     }
 
     private void displaySnapshot(List<SnapshotDto> snapshots) {

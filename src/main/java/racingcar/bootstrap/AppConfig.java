@@ -4,6 +4,7 @@ import racingcar.application.port.inbound.CreateCarUseCase;
 import racingcar.application.port.inbound.RacingUseCase;
 import racingcar.application.port.inbound.StartRaceUseCase;
 import racingcar.application.port.outbound.MoveGenerator;
+import racingcar.application.port.outbound.RaceOutput;
 import racingcar.application.service.StartRaceService;
 import racingcar.domain.car.Name;
 import racingcar.domain.race.RaceExecutor;
@@ -42,7 +43,7 @@ public class AppConfig {
     // adapter outbound
     private static final WinnersFormatter winnersFormatter = new WinnersFormatter();
     private static final DtoMapper dtoMapper = new DtoMapper(winnersFormatter);
-    private static final ConsoleRacePresenter consoleRacePresenter = new ConsoleRacePresenter(dtoMapper);
+    private static final RaceOutput raceOutput = new ConsoleRacePresenter(dtoMapper);
 
     // UseCase
     private static final CreateCarUseCase createCarUseCase = new CreateCarService();
@@ -51,6 +52,6 @@ public class AppConfig {
 
 
     public static RacingCarController racingCarController() {
-        return new RacingCarController(raceConsoleInput, startRaceUseCase, consoleRacePresenter);
+        return new RacingCarController(raceConsoleInput, startRaceUseCase, raceOutput);
     }
 }
