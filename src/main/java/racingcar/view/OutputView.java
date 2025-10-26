@@ -13,11 +13,11 @@ public class OutputView {
     }
 
     public void printOutputResultMessage() {
-        System.out.println("실행 결과");
+        System.out.println("\n실행 결과");
     }
 
     public void printCarsState(Cars cars) {
-        System.out.println(cars.toStates());
+        System.out.println(cars.toStates() + "\n");
     }
 
     public void printWinners(Cars winners) {
