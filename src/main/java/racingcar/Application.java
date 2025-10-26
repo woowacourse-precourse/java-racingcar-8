@@ -21,9 +21,17 @@ public class Application {
     }
 
     public List<String> ParseCarNames(String carNames) {
-        String[] ParseCarNameArray = carNames.split(",");
-        List<String> result = Arrays.stream(ParseCarNameArray).toList();
+        String[] parseCarNameArray = carNames.split(",");
+        List<String> result = Arrays.stream(parseCarNameArray).toList();
         return result;
+    }
+
+    public void ValidateCarNameLength(List<String> carNamesArray) {
+        for (String carName : carNamesArray) {
+            if (carName.length() > 5) {
+                throw new IllegalArgumentException("5자 이하인 이름만 가능합니다.");
+            }
+        }
     }
 
 }

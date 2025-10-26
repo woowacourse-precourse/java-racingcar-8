@@ -95,14 +95,14 @@ class ApplicationTest extends NsTest {
                 +"배열 내부의 모든 자동차 이름이 5자 이하인 지 검증하는 함수 구현")
     void ValidateCarNameLengthTestSuccess() {
         //Given
-        List<String> CarNamesArray = new ArrayList<>();
-        CarNamesArray.add("pobi");
-        CarNamesArray.add("woni");
-        CarNamesArray.add("jun");
+        List<String> carNamesArray = new ArrayList<>();
+        carNamesArray.add("pobi");
+        carNamesArray.add("woni");
+        carNamesArray.add("jun");
 
         //When & Then
         Application app = new Application();
-        assertThatCode(() -> app.ValidateCarNameLength(CarNamesArray))
+        assertThatCode(() -> app.ValidateCarNameLength(carNamesArray))
                 .doesNotThrowAnyException();
     }
 
@@ -110,14 +110,14 @@ class ApplicationTest extends NsTest {
     @DisplayName("ValidateCarNameLength함수 검증 실패")
     void ValidateCarNameLengthTestFail() {
         //Given
-        List<String> CarNamesArray = new ArrayList<>();
-        CarNamesArray.add("jun");
-        CarNamesArray.add("junhyeong");
+        List<String> carNamesArray = new ArrayList<>();
+        carNamesArray.add("jun");
+        carNamesArray.add("junhyeong");
 
 
         //When  & Then
         Application app = new Application();
-        assertThatThrownBy(() -> app.ValidateCarNameLength(CarNamesArray))
+        assertThatThrownBy(() -> app.ValidateCarNameLength(carNamesArray))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("5자 이하인 이름만 가능합니다.");
 
