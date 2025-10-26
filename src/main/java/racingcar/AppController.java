@@ -14,7 +14,6 @@ public class AppController {
 
     public void run() {
         Output.print(OutputMessage.INPUT_GUIDE_CAR_NAME.getMessage());
-
         String carNamesInput = Input.readLine();
 
         InputValidator.notEmpty(carNamesInput, ExceptionMessage.EMPTY_INPUT.getMessage());
@@ -27,6 +26,9 @@ public class AppController {
         CarValidator.carNameFormat(carNames);
 
         Car car = new Car(carNames);
+
+        Output.print(OutputMessage.INPUT_GUIDE_TRY_COUNT.getMessage());
+        int tryCount = Parse.parseInt(Input.readLine());
     }
 
 }
