@@ -18,7 +18,6 @@ import racingcar.application.service.RacingService;
 import racingcar.domain.car.MovePolicy;
 import racingcar.domain.car.ThresholdMovePolicy;
 import racingcar.interfaces.adapter.inbound.parse.CarNamesParser;
-import racingcar.domain.race.service.RacingProcess;
 import racingcar.infrastructure.random.RandomMoveGenerator;
 import racingcar.interfaces.adapter.outbound.DtoMapper;
 import racingcar.interfaces.adapter.outbound.WinnersFormatter;
@@ -29,7 +28,6 @@ import java.util.List;
 public class AppConfig {
     // DomainBusiness
     private static final MovePolicy movePolicy = new ThresholdMovePolicy();
-    private static final RacingProcess racingProcess = new RacingProcess();
 
     // Infrastructure
     private static final MoveGenerator moveGenerator = new RandomMoveGenerator();
@@ -48,7 +46,7 @@ public class AppConfig {
 
     // UseCase
     private static final CreateCarUseCase createCarUseCase = new CreateCarService();
-    private static final RacingUseCase racingUseCase = new RacingService(moveGenerator, movePolicy, racingProcess);
+    private static final RacingUseCase racingUseCase = new RacingService(moveGenerator, movePolicy);
     private static final StartRaceUseCase startRaceUseCase = new StartRaceService(createCarUseCase, racingUseCase);
 
 
