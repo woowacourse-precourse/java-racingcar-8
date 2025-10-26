@@ -1,6 +1,5 @@
 package racingcar.domain;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class Cars {
@@ -23,25 +22,26 @@ public class Cars {
     }
 
     public List<Car> getGameWinner() {
-        int maxPosition = Integer.MIN_VALUE;
-        List<Car> winners = new ArrayList<>();
-
-        for (Car car : cars) {
-            if (car.getPosition() > maxPosition) {
-                winners.clear();
-                winners.add(car);
-                maxPosition = car.getPosition();
-            } else if (car.getPosition() == maxPosition) {
-                winners.add(car);
-            }
-        }
-
-        return winners;
+        int maxPosition = findMaxPosition();
+        return filterWinnersByPosition(maxPosition);
     }
 
     public List<String> getWinnerNames() {
         return getGameWinner().stream()
                 .map(Car::getName)
+                .toList();
+    }
+
+    private int findMaxPosition() {
+        return cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+    }
+
+    private List<Car> filterWinnersByPosition(int maxPosition) {
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
                 .toList();
     }
 }

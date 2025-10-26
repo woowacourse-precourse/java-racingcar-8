@@ -1,6 +1,5 @@
 package racingcar.controller;
 
-import java.util.ArrayList;
 import java.util.List;
 import racingcar.domain.Car;
 import racingcar.domain.CarName;
@@ -28,24 +27,20 @@ public class GameController {
 
 
     public void initializeCars() {
-        List<CarName> carNames = getCarNames();
-        List<Car> car = new ArrayList<>();
+        List<Car> carList = getCarNames().stream()
+                .map(Car::new)
+                .toList();
 
-        for (CarName carName : carNames) {
-            car.add(new Car(carName));
-        }
-        this.cars = new Cars(car);
+        this.cars = new Cars(carList);
     }
 
     private GameCount getGameCount() {
         String gameCountValue = InputView.readGameCount();
-
         return GameCount.from(gameCountValue);
     }
 
     private List<CarName> getCarNames() {
         String carNamesValue = InputView.readCarNames();
-
         return CarName.createListFromInput(carNamesValue);
     }
 }
