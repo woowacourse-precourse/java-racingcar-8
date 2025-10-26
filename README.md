@@ -39,6 +39,7 @@
 - [x] 총 전진값 =< 시도한 횟수 
 - [x] 단독 혹의 공동 우승자를 올바르게 지정
 - [x] 전진값 만큼 올바르게 "-" 출력
+- [x] 실행 결과, 우승자 안내 문구 올바르게 출력
 
 ## 프로그래밍 요구 사항 1
 - [] JDK 21 버전에서 실행 가능해야 한다.
@@ -58,4 +59,4 @@
 ## 라이브러리
 - [] camp.nextstep.edu.missionutils에서 제공하는 Randoms 및 Console API를 사용하여 구현해야 한다.
   - [] Random 값 추출은 camp.nextstep.edu.missionutils.Randoms의 pickNumberInRange()를 활용한다.
-  - []사용자가 입력하는 값은 camp.nextstep.edu.missionutils.Console의 readLine()을 활용한다.
+  - [] 사용자가 입력하는 값은 camp.nextstep.edu.missionutils.Console의 readLine()을 활용한다.
