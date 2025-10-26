@@ -28,12 +28,12 @@ public class Race {
         }
     }
 
-    public List<Car> winners() {
-        List<Car> winners = new ArrayList<>();
+    public List<String> winners() {
+        List<String> winners = new ArrayList<>();
         int maxPositon = this.maxPosition();
         for(Car car : this.cars) {
             if(car.position() == maxPositon) {
-                winners.add(car);
+                winners.add(car.name());
             }
         }
         return winners;

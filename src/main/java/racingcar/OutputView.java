@@ -22,11 +22,7 @@ public class OutputView {
         System.out.println();
     }
 
-    public void showWinners(List<Car> winners) {
-        List<String> winnerNames = new ArrayList<>();
-        for(Car car : winners) {
-            winnerNames.add(car.name());
-        }
+    public void showWinners(List<String> winnerNames) {
         sb.append("최종 우승자 : ");
         sb.append(String.join(", ", winnerNames));
         System.out.println(sb);

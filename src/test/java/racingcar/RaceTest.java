@@ -61,9 +61,9 @@ public class RaceTest {
     void 우승자결정_단독우승_테스트() {
         testGenerator.setForwardOnlyOne();
         testRace.doRound();
-        List<Car> winners = testRace.winners();
-        for(Car car : winners) {
-            assertThat(car.name()).isEqualTo("pobi");
+        List<String> winnerNames = testRace.winners();
+        for(String winnerName : winnerNames) {
+            assertThat(winnerName).isEqualTo("pobi");
         }
     }
 
@@ -71,9 +71,9 @@ public class RaceTest {
     void 우승자결정_공동우승_테스트() {
         testGenerator.setForward();
         testRace.doRound();
-        List<Car> winners = testRace.winners();
+        List<String> winnerNames = testRace.winners();
         for(int i = 0; i < testEntry.length; i++) {
-            assertThat(winners.get(i).name()).isEqualTo(testEntry[i]);
+            assertThat(winnerNames.get(i)).isEqualTo(testEntry[i]);
         }
     }
 }
