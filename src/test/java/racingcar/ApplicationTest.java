@@ -100,4 +100,11 @@ class ApplicationTest extends NsTest {
 
         assertThat(game.getWinners()).containsExactlyInAnyOrder("pobi", "woni");
     }
+
+    @Test
+    void 자동차_이름이_비어있으면_예외가_발생한다() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(" "))
+                        .isInstanceOf(IllegalArgumentException.class));
+    }
 }
