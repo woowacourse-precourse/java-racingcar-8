@@ -1,0 +1,30 @@
+package racingcar.service;
+
+import racingcar.domain.Car;
+import racingcar.domain.RandomNumberGenerator;
+
+import java.util.List;
+
+public class CarRacingService {
+
+    public void moveCars(List<Car> cars, List<Integer> randomNumbers) {
+
+        for (int i = 0; i < cars.size(); i++) {
+            if (randomNumbers.get(i) >= 4) {
+                cars.get(i).move();
+            }
+        }
+    }
+
+    public void run(List<Car> cars, int n) {
+        // Implementation of the racing logic goes here
+        for (int i = 0; i < n; i++) {
+            // Generate random numbers for each car
+            List<Integer> randomNumbers = RandomNumberGenerator.generate(cars.size());
+            moveCars(cars, randomNumbers);
+            // Optionally, print the status of cars after each move
+        }
+
+
+    }
+}
