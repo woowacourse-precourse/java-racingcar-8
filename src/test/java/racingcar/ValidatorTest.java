@@ -1,7 +1,9 @@
 package racingcar;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -40,5 +42,14 @@ class ValidatorTest {
         String input = "pobi,woni,asd,qwe,zxc,wer,sdf,xcv,ert,dfg,cvb,rty,fgh,vbn,tyu,ghj,bnm,uio,jkl,nm,pok";
         assertThatThrownBy(() -> Validator.validateCarNames(input))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @DisplayName("제대로 된 자동차 이름 입력이 들어오면 검증 후 List<String>을 반환한다.")
+    @Test
+    void validate_carNames_success() {
+        String validNames = "pobi,woni,jun";
+        List<String> carEntry = List.of("pobi", "woni", "jun");
+
+        assertThat(Validator.validateCarNames(validNames)).isEqualTo(carEntry);
     }
 }
