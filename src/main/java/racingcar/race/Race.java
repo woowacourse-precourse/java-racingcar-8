@@ -46,4 +46,21 @@ public class Race {
         }
     }
 
+    public void showWinners() {
+       List<String> winners = findWinners();
+       RaceView.showWinner(winners);
+    }
+
+    private List<String> findWinners() {
+        int maxScore = recentScore.stream()
+                .mapToInt(CarScoreInfo::score)
+                .max()
+                .orElse(0);
+
+        return recentScore.stream()
+                .filter(car -> car.score() == maxScore)
+                .map(CarScoreInfo::name)
+                .toList();
+    }
+
 }
