@@ -22,8 +22,14 @@
 ---
 
 ### 자동차
-- [x] 이름 필드 선언 -> `List`로 저장
-- [ ] 점수 필드 선언 -> `List`로 저장
+- [x] 이름, 점수 필드 선언 -> `Car` 객체
+  - [x] 자동차 `move()` 기능에서 무작위값 판별 후 4 이상일 경우 전진(진행 척도 증가)
+  
+
+- [x] `Cars` 객체에서 `List<Car>`로 관리
+  - [x] 무작위 값을 구함 -> `Randoms.pickNumberInRange(0, 9);`
+    - `camp.nextstep.edu.missionutils.Randoms`의 `pickNumberInRange()`를 활용
+
 - [ ] 자동차 이름을 반환하는 함수 -> 전진하는 자동차 출력 시 자동차 이름도 출력
 
 ---
@@ -36,13 +42,6 @@
 ### 검증 (조건)
 - [ ] 무작위 값이 4 이상일 경우 -> boolean 함수
 - [ ] 자동차들의 합계 비교 -> 가장 큰 값 (여러 대일 수 있다.)
-
----
-
-### 계산
-- [ ] 무작위 값을 구함 -> `Randoms.pickNumberInRange(0, 9);` 
-  - `camp.nextstep.edu.missionutils.Randoms`의 `pickNumberInRange()`를 활용
-- [ ] 경주할 때마다 우승자 +1 (자동차 개별 합계)
 
 ---
 
