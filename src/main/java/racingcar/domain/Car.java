@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import racingcar.util.RandomGenerator;
+
 import static racingcar.util.InputNameValidator.validateCarNameInput;
 
 public class Car {
@@ -10,6 +12,10 @@ public class Car {
     public Car(String name){
         validateCarNameInput(name);
         this.name = name;
+    }
+
+    public void move() {
+        int number = RandomGenerator.generate();
     }
 
     public String getName(){
