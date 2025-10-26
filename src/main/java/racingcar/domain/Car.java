@@ -6,6 +6,8 @@ import racingcar.exception.ErrorCode;
 public class Car {
 
     private static final String CAR_NAME_CONVENTION = "\\w{1,5}";
+    private static final String COLON = " : ";
+    private static final String DISTANCE_MARK = "-";
 
     private final MoveStrategy moveStrategy;
     private final String name;
@@ -40,6 +42,6 @@ public class Car {
 
     @Override
     public String toString() {
-        return name + " : " + "-".repeat(distance);
+        return name + COLON + DISTANCE_MARK.repeat(distance);
     }
 }
