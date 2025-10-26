@@ -8,9 +8,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class InputTest {
+public class ConsoleInputTest {
     private PrintStream originalSystemOut;
-    Input input = new Input();
+    ConsoleInput input = new ConsoleInput();
 
     @BeforeEach
     void setUp() {
