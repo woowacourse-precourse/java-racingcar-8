@@ -3,6 +3,7 @@ package racingcar.domain.race;
 import racingcar.domain.car.Car;
 import racingcar.domain.car.CarName;
 import racingcar.domain.race.judge.WinnerJudge;
+import racingcar.dto.WinnerResult;
 import racingcar.exception.ErrorMessage;
 
 import java.util.HashSet;
@@ -26,8 +27,11 @@ public class Race {
         return new Race(cars, winnerJudge);
     }
 
-    public List<Car> findWinners() {
-        return winnerJudge.findWinners(cars);
+    public WinnerResult findWinners() {
+        List<Car> winners = winnerJudge.findWinners(cars);
+        return new WinnerResult(winners.stream()
+                .map(car -> car.carName().toString())
+                .toList());
     }
 
     private static void validateDuplicate(List<CarName> names) {

@@ -13,6 +13,10 @@ public class Car {
         return new Car(new CarName(name), Position.init());
     }
 
+    public CarName carName() {
+        return name;
+    }
+
     public Position position() {
         return position;
     }
