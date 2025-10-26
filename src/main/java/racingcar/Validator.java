@@ -6,8 +6,8 @@ import java.util.List;
 public class Validator {
 
     private static final String CARNAMES_DELIMITER = ",";
-    private static final String CARNAMES_PATTERN = "\\d+";
-    private static final String ATTEMPT_COUNT_PATTERN = "^[/d]$";
+    private static final String CARNAMES_PATTERN = "^[a-z]+$";
+    private static final String ATTEMPT_COUNT_PATTERN = "\\d+";
 
     public static List<String> validateCarNames(String carNames) {
         validateEmptyOrNull(carNames);
