@@ -24,16 +24,16 @@
 
 ### 기능 목록
 
-| ID | 카테고리 | 기능 이름 한글      | 기능 이름 영어                | 설명 |
-|----|------|---------------|-------------------------|----|
-| 1  | 입력   | 경주할 자동차 이름 입력 | input names             |    |
-| 2  | 처리   | 구분자로 이름 구별    | distinct each name      |    |
-| 3  | 입력   | 시도할 차수 입력     | input turn              |    |
-| 4  | 처리   | 자동자 경주        | play race               |    |
-| 5  | 처리   | 정한 차수만큼 진행    | proceed turn            |    |
-| 6  | 처리   | 랜덤하게 자동차 이동   | move car randomly       |    |
-| 7  | 출력   | 차수별 실행결과 출력   | output result each turn |    |
-| 8  | 출력   | 우승자 출력        | output winner           |    |
+| ID | 카테고리 | 기능 이름 한글      | 기능 이름 영어               | 설명 |
+|----|------|---------------|------------------------|----|
+| 1  | 입력   | 경주할 자동차 이름 입력 | input names            |    |
+| 2  | 처리   | 구분자로 이름 구별    | distinct each name     |    |
+| 3  | 입력   | 시도할 차수 입력     | input turn             |    |
+| 4  | 처리   | 경주 시작         | start race             |    |
+| 5  | 처리   | 차수마다 진행       | advance each turn      |    |
+| 6  | 처리   | 랜덤하게 자동차 이동   | randomly move car      |    |
+| 7  | 출력   | 차수별 스코어 출력    | output score each turn |    |
+| 8  | 출력   | 우승자 출력        | output winner          |    |
 
 ### 오류
 
@@ -63,12 +63,12 @@
 
 *협력 객체 도출*
 
-| 이름     | 영어이름        | 설명                                        |
-|--------|-------------|-------------------------------------------|
-| 운전자    | driver      | 운전 가능한 것을 운전한다.                           |
-| 자동차 공장 | car factory | 이름과 운전자를 가지고 차를 만든다.                      |
-| 차량들    | cars        | 0 개 이상의 이상의 차를 가진다. 차를 움직이는 등의 배치 조작을 한다. |
-| 경주     | race        | 차량들을 가지며 경주에 필요한 기능을 제공 한다                |
+| 이름     | 영어이름        | 설명                                                   |
+|--------|-------------|------------------------------------------------------|
+| 운전자    | driver      | 운전 가능한 것을 운전한다.                                      |
+| 자동차 공장 | car factory | 이름과 운전자를 가지고 차를 만든다.                                 |
+| 차량들    | cars        | 0 개 이상의 이상의 차를 가진다. 차를 움직이는 등의 배치 조작을 전달 한다.         |
+| 경주     | race        | 차량들을 가지며 경주에 필요한 기능을 제공 한다. 필요한 차량은 2대 이상, 차수는 1이상이다 |
 
 ### 인수테스트 케이스
 
@@ -113,9 +113,6 @@ classDiagram
     class turn {
     }
 
-    class turns {
-    }
-
     class RacingGame {
         <<interface>>
     }
@@ -130,7 +127,7 @@ classDiagram
 
     class RaceInitialization {
     }
-    class RaceInitializationReader {
+    class RaceInitializationProvider {
         <<interface>>
     }
 
@@ -158,16 +155,15 @@ classDiagram
     Distance --* Car
     Car "0..*" --o Cars
     Cars --* Race
-    turns --* Race
-    turn "0..*" --o turns
+    turn --* Race
     Name --o Names
     Driver ..> Vehicle
     Names --* RaceInitialization
-    turns --* RaceInitialization
-    RacingGameService ..> RaceInitializationReader
+    turn --* RaceInitialization
+    RacingGameService ..> RaceInitializationProvider
     Race <.. RacingGameService
     RacingGameService ..> RaceBroadcaster
-    RaceInitialization <.. RaceInitializationReader
+    RaceInitialization <.. RaceInitializationProvider
     CarFactory <|.. RacingCarFactory
     RacingGameService ..> CarFactory
     RacingCarFactory ..> DriverSupplier
