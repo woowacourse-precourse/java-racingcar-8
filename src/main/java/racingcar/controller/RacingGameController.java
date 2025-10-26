@@ -1,6 +1,6 @@
 package racingcar.controller;
 
-import racingcar.domain.RacingGameService;
+import racingcar.service.RacingGameService;
 import racingcar.view.InputView;
 
 public class RacingGameController {
