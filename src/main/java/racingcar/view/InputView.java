@@ -1,5 +1,6 @@
 package racingcar.view;
 import camp.nextstep.edu.missionutils.Console;
+import racingcar.util.InputValidator;
 
 import java.util.Arrays;
 import java.util.List;
@@ -11,9 +12,11 @@ public class InputView {
     public static List<String> readCarNames(){
         System.out.println(CAR_NAME_PROMPT);
         String input = Console.readLine();
+        InputValidator.validateCarNameInput(input);
 
         return Arrays.stream(input.split(","))
                 .map(String::trim)
+                .peek(InputValidator::validateCarNameToken)
                 .collect(Collectors.toList());
     }
 }
