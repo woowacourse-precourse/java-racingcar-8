@@ -24,8 +24,10 @@ public class GameController {
         String attemptCount = view.getAttemptCount();
         int attempt = validator.validateAttemptCount(attemptCount);
 
+        view.displayGameStart();
         for (int i = 0; i < attempt; i++) {
             service.playRound(racingCars);
+            view.displayRoundResult(racingCars);
         }
     }
 }

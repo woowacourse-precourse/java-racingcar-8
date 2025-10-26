@@ -19,4 +19,9 @@ public class RacingCar {
     public void move() {
         this.distance++;
     }
+
+    @Override
+    public String toString() {
+        return name + " : " + "-".repeat(distance);
+    }
 }

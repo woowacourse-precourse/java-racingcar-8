@@ -1,12 +1,15 @@
 package racingcar.view;
 
-import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
+import racingcar.model.domain.RacingCar;
 
 public class GameView {
     private final InputHandler inputHandler;
+    private final OutputHandler outputHandler;
 
     public GameView() {
         this.inputHandler = new InputHandler();
+        this.outputHandler = new OutputHandler();
     }
 
     public String getCarNames() {
@@ -17,5 +20,16 @@ public class GameView {
     public String getAttemptCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         return inputHandler.readLine();
+    }
+
+    public void displayGameStart() {
+        outputHandler.display("실행 결과");
+    }
+
+    public void displayRoundResult(List<RacingCar> carList) {
+        for (RacingCar racingCar : carList) {
+            outputHandler.display(racingCar.toString());
+        }
+        outputHandler.display("");
     }
 }
