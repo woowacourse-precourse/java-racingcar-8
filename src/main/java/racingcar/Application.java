@@ -2,7 +2,9 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
+import java.util.ArrayDeque;
 import java.util.Arrays;
+import java.util.Deque;
 
 class Racing{
     private String[] namesArr;
@@ -18,18 +20,37 @@ class Racing{
 
     public void gameResult(){
         System.out.println("\n실행 결과");
-        int length = namesArr.length;
         for(int i=0; i<times; i++){
-            for(int j = 0; j < length; j++){
+            for(int j = 0; j < namesArr.length; j++){
                 if(goOrStop()) forwardArr[j]++;
                 System.out.println(namesArr[j] + " : " + "-".repeat(forwardArr[j]));
             }
             System.out.println();
         }
+        printResult();
     }
 
     private boolean goOrStop(){
         return Randoms.pickNumberInRange(0, 9) >= 4;
+    }
+
+    private void printResult(){
+        int biggest = 0;
+        for (int i=0; i<namesArr.length; i++){
+            if(forwardArr[i] > biggest){
+                biggest = forwardArr[i];
+            }
+        }
+        Deque<String> stack = new ArrayDeque<>();
+        for(int j=0; j<namesArr.length; j++){
+            if(forwardArr[j] == biggest){
+                stack.addLast(namesArr[j]);
+            }
+        }
+        System.out.print("최종 우승자 : " + stack.pop());
+        while(!stack.isEmpty()){
+            System.out.print(", " + stack.pop());
+        }
     }
 }
 
