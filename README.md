@@ -85,9 +85,8 @@
         - [X]  tryMove
     - [ ]  Cars
         - [ ]  moveAll
-        - [ ]  get
-            - [ ]  allCarsPosition
-            - [ ]  winner
+        - [X]  getAllCarsPosition
+        - [ ]  getWinner
     - [X]  RandomNumberGenerator
         - [X]  generate
 - [ ]  Controller
