@@ -1,5 +1,6 @@
 package domain;
 
+import static constants.ErrorMessages.NAME_FORMAT_ERROR_MESSAGE;
 import static constants.ErrorMessages.NAME_LENGTH_ERROR_MESSAGE;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -19,5 +20,16 @@ class InputValidatorTest {
         assertThatThrownBy(() -> validator.validateCarName(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(NAME_LENGTH_ERROR_MESSAGE);
+    }
+
+    @Test
+    void validateCarName_CarNameIsUnvalid_ThrowsException() {
+        //given
+        List<String> carNames = List.of("-&&#");
+
+        //then
+        assertThatThrownBy(() -> validator.validateCarName(carNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(NAME_FORMAT_ERROR_MESSAGE);
     }
 }
