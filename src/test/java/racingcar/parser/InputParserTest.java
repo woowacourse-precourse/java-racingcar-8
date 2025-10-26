@@ -27,6 +27,13 @@ class InputParserTest {
     }
 
     @Test
+    void 자동차_이름의_구분자가_쉼표가_아니면_예외가_발생해야_한다() {
+        String inputString = "러셀.르끌레르,베르스타펜";
+        assertThatThrownBy(() -> InputParser.parseCarNamesToList(inputString))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void 시도_횟수에_숫자_문자열이_입력되면_정수로_변환된다() {
         String inputString = "10";
         int tryNumber = InputParser.parseRoundNumberToInteger(inputString);
