@@ -78,13 +78,19 @@ class CarTest {
     void 자동차_toString_이름_위치_표현() {
         //given
         Car car = new Car("test");
-        car.drive();
-        car.drive();
+        assertRandomNumberInRangeTest(
+                () -> {
+                    car.drive();
+                    car.drive();
+                    car.drive();
+                },
+                1, 2, 4
+        );
 
         //when
         String carString = car.toString();
 
         //then
-        assertThat(carString).isEqualTo("test : ---");
+        assertThat(carString).isEqualTo("test : -");
     }
 }
