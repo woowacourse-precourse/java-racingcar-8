@@ -12,6 +12,7 @@ public class Validator {
     public static List<String> validateCarNames(String carNames) {
         validateEmptyOrNull(carNames);
         List<String> carEntry = validateInvalidCharacters(carNames);
+        validateCarNamesLength(carEntry);
 
         return new ArrayList<>();
     }
@@ -25,10 +26,16 @@ public class Validator {
     private static List<String> validateInvalidCharacters(String carNames) {
         List<String> carEntry = Arrays.stream(carNames.split(CARNAMES_DELIMITER)).toList();
 
-        if (!carEntry.stream().allMatch(s -> s.matches(CARNAMES_PATTERN))) {
+        if (!carEntry.stream().allMatch(name -> name.matches(CARNAMES_PATTERN))) {
             throw new IllegalArgumentException("자동차 이름으로 공백을 제외한 알파벳 소문자(a-z)를, 구분자로 쉼표(,)를 사용해주세요.");
         }
 
         return carEntry;
+    }
+
+    private static void validateCarNamesLength(List<String> carEntry) {
+        if (carEntry.stream().anyMatch(name -> name.length() > 5)) {
+            throw new IllegalArgumentException("자동차 이름의 길이는 1자 이상 5자 이하로 작성해주세요.");
+        }
     }
 }
