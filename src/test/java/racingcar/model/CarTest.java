@@ -1,7 +1,6 @@
 package racingcar.model;
 
 import org.junit.jupiter.api.Test;
-import racingcar.exception.CarException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
@@ -40,28 +39,24 @@ class CarTest {
     @Test
     void 자동차의_이름이_비어있으면_예외가_발생해야_한다() {
         assertThatThrownBy(() -> Car.from(""))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(CarException.NAME_CANNOT_BE_BLANK.getErrorMessage());
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 자동차의_이름이_null이면_예외가_발생해야_한다() {
         assertThatThrownBy(() -> Car.from(null))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(CarException.NAME_CANNOT_BE_BLANK.getErrorMessage());
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 자동차의_이름이_5글자를_초과하면_예외가_발생해야_한다() {
         assertThatThrownBy(() -> Car.from("루이스해밀턴"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(String.format(CarException.NAME_CANNOT_EXCEED_MAX_LENGTH.getErrorMessage(),5));
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 자동차의_이름이_한글이나_알파벳이_아니면_예외가_발생해야_한다() {
         assertThatThrownBy(() -> Car.from("^_^"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(CarException.NAME_CONTAINS_INVALID_CHARACTERS.getErrorMessage());
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

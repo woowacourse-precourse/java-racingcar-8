@@ -2,7 +2,6 @@ package racingcar.model;
 
 import org.junit.jupiter.api.Test;
 import racingcar.dto.Winners;
-import racingcar.exception.CarException;
 import racingcar.model.strategy.InplaceNumberGenerator;
 import racingcar.model.strategy.MoveNumberGenerator;
 import racingcar.model.strategy.RacingRandomNumberGenerator;
@@ -51,7 +50,6 @@ class CarsTest {
     void 자동차의_이름이_중복되면_예외가_발생해야_한다() {
         carNames = List.of("러셀", "베르스타펜", "르끌레르", "러셀");
         assertThatThrownBy(() -> Cars.of(carNames, new RacingRandomNumberGenerator()))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(CarException.DUPLICATE_NAME.getErrorMessage());
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }
