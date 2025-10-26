@@ -3,13 +3,14 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 public class Application {
+    private static final int MAX_RANDOM = 9;
+    private static final int MOVE_THRESHOLD = 4;
+
     public static void main(String[] args) {
         // 자동차 이름 입력
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
@@ -19,7 +20,6 @@ public class Application {
         }
 
         String[] names = inputNames.split(",");
-        Set<String> nameSet = new HashSet<>();
         Map<String, Integer> carMap = new LinkedHashMap<>();
 
         for (String name : names) {
@@ -27,8 +27,8 @@ public class Application {
             if (name.isEmpty() || name.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 1~5자만 가능합니다.");
             }
-            if (!nameSet.add(name)) {
-                throw new IllegalArgumentException("중복된 자동차 이름이 존재합니다: " + name);
+            if (carMap.containsKey(name)) {
+                throw new IllegalArgumentException("중복된 자동차 이름: " + name);
             }
             carMap.put(name, 0);
         }
@@ -50,8 +50,9 @@ public class Application {
         for (int i = 0; i < tryCount; i++) {
             for (String name : carMap.keySet()) {
                 int moved = moveStep();
-                carMap.put(name, carMap.get(name) + moved);
-                printDash(name, carMap.get(name));
+                int distance = carMap.get(name) + moved;
+                carMap.put(name, distance);
+                printDash(name, distance);
             }
             System.out.println();
         }
@@ -73,8 +74,8 @@ public class Application {
 
     // 이동 결정 메서드
     private static int moveStep() {
-        int randomNumber = Randoms.pickNumberInRange(0, 9);
-        if (randomNumber >= 4) {
+        int randomNumber = Randoms.pickNumberInRange(0, MAX_RANDOM);
+        if (randomNumber >= MOVE_THRESHOLD) {
             return 1;
         }
         return 0;
