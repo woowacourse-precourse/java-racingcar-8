@@ -9,6 +9,11 @@ public class CarValidator {
     private final static int MIN_CAR_COUNT = 2;
     private final static String ALPHANUMERIC_PATTERN = "^[a-zA-Z0-9]+$";
 
+    public static void validate(List<String> carNames) {
+        carCount(carNames);
+        carNameFormat(carNames);
+    }
+
     public static void carNameFormat(List<String> carNames) {
         for (String name : carNames) {
             InputValidator.lengthLimit(name, MAX_NAME_LENGTH, ExceptionMessage.INVALID_NAME_LENGTH.getMessage()); // 이름은 5자 이하인지 검증.
