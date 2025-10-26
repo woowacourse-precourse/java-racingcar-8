@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 public class Round {
 
     private static final String WINNER_DELIMITER = ", ";
+
     private final List<Car> carGroup;
 
     private Round(List<Car> carGroup) {
@@ -34,11 +35,11 @@ public class Round {
         Car topRacer = findTopRacer();
         return carGroup.stream()
                 .filter(car -> car.isJoint(topRacer))
-                .map(Car::toString)
+                .map(Car::toCarName)
                 .collect(Collectors.joining(WINNER_DELIMITER));
     }
 
-    public Car findTopRacer() {
+    private Car findTopRacer() {
         return carGroup.stream()
                 .max(Car::compareTo)
                 .orElse(carGroup.getFirst());
