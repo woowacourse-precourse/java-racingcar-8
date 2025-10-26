@@ -7,12 +7,8 @@ public class Parser {
     private static final String DELIMITER = ",";
 
     public static List<String> parseCarNames(String input) {
-        String[] carNames = splitWithComma(input);
+        String[] carNames = input.split(DELIMITER, -1);  // -1: 후미에 비어있는 문자열까지 처리
         return toTrimmedList(carNames);
-    }
-
-    private static String[] splitWithComma(String string) {
-        return string.split(DELIMITER,-1);
     }
 
     private static List<String> toTrimmedList(String[] strings) {
