@@ -19,14 +19,14 @@ public class NameTest {
     @Test
     void 이름이_6자_이상이면_예외를_던진다() {
         assertThatThrownBy(() -> Name.from(TOO_LONG_NAME))
-                .isInstanceOf(new IllegalArgumentException())
+                .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("이름은 5자 이하여야 합니다");
     }
 
     @Test
     void 이름이_공백이면_예외를_던진다() {
         assertThatThrownBy(() -> Name.from(BLANK_NAME))
-                .isInstanceOf(new IllegalArgumentException())
+                .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("이름은 공백일 수 없습니다");
     }
 }
