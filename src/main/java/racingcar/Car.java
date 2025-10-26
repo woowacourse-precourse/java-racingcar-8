@@ -17,6 +17,14 @@ public class Car {
         }
     }
 
+    public boolean isAt(int position) {
+        return this.position == position;
+    }
+
+    public int findMaxPosition(int maxPosition) {
+        return Math.max(maxPosition, this.position);
+    }
+
     public String getName() {
         return name;
     }

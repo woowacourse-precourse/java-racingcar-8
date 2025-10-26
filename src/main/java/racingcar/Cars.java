@@ -22,6 +22,23 @@ public class Cars {
         return Randoms.pickNumberInRange(0, 9);
     }
 
+    public List<String> findWinners() {
+        int maxPosition = findMaxPosition();
+
+        return carList.stream()
+                .filter(car -> car.isAt(maxPosition))
+                .map(Car::getName)
+                .collect(Collectors.toList());
+    }
+
+    private int findMaxPosition() {
+        int maxPosition = 0;
+        for (Car car : carList) {
+            maxPosition = car.findMaxPosition(maxPosition);
+        }
+        return maxPosition;
+    }
+
     public List<Car> getCarList() {
         return carList;
     }

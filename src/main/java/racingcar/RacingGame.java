@@ -1,6 +1,7 @@
 package racingcar;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class RacingGame {
     private final Cars cars;
@@ -17,5 +18,7 @@ public class RacingGame {
             cars.moveAll();
             OutputView.printRoundResult(cars);
         }
+
+        List<String> winners = cars.findWinners();
     }
 }
