@@ -20,4 +20,15 @@ public class InputParser {
         }
         return result;
     }
+
+    public static Integer parseAttemptCount(String input) {
+        if (input == null || input.isEmpty()) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(e.getMessage());
+        }
+    }
 }
