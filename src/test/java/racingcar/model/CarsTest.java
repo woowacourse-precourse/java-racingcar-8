@@ -3,6 +3,7 @@ package racingcar.model;
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.dto.CarStatementDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,4 +74,21 @@ public class CarsTest {
         assertThat(winners).containsExactlyInAnyOrder("woni", "jun");
     }
 
+    @Test
+    @DisplayName("시도 별 결과")
+    public void currentStatement() {
+        String a = "pobi,woni,jun";
+        List<String> b = List.of(a.split(","));
+        Cars cars = new Cars(b);
+        NumberGenerator c = new FakeNumber(List.of(3, 4, 4));
+        cars.moveAll(c);
+        List<CarStatementDTO> statements = cars.getStatements();
+        assertThat(statements).hasSize(3);
+        assertThat(statements)
+                .extracting(CarStatementDTO::name)
+                .containsExactly("pobi", "woni", "jun");
+        assertThat(statements)
+                .extracting(CarStatementDTO::distance)
+                .containsExactly(0, 1, 1);
+    }
 }
