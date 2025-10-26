@@ -7,7 +7,7 @@ import java.util.List;
 
 public class InputView {
     public List<String> readCarNames() {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String input = Console.readLine();
         return parseCarNames(input);
     }
@@ -24,6 +24,10 @@ public class InputView {
     }
 
     public int parseTryCount(String input) {
+
+        if (!input.matches("\\d+")) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
         return Integer.parseInt(input);
     }
 }

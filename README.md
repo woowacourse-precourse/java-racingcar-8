@@ -64,4 +64,4 @@ camp.nextstep.edu.missionutils에서 제공하는 Randoms 및 Console API를 사
 
 ### 예외 처리 기능
 - [x] 자동차 이름이 5자 초과인 경우 'IllegalArgumentException' 발생
-- [ ] 잘못된 이동 횟수 입력 시 'IllegalArgumentException' 발생
+- [x] 잘못된 이동 횟수 입력 시 'IllegalArgumentException' 발생
