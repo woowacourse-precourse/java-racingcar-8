@@ -9,19 +9,24 @@ public class Cars {
     private List<Car> cars;
 
     public Cars(List<String> carNames) {
+        validate(carNames);
         this.cars = carNames.stream()
                 .map(Car::new)
                 .toList();
-        validate(cars);
     }
 
     public List<Car> getCars() {
         return this.cars;
     }
 
-    private void validate(List<Car> cars) {
-        if (cars.size() <= 1) {
+    private void validate(List<String> carNames) {
+        if (carNames.size() <= 1) {
             throw new IllegalArgumentException("자동차는 2대 이상");
+        }
+
+        long uniqueNameCount = carNames.stream().distinct().count();
+        if (uniqueNameCount != carNames.size()) {
+            throw new IllegalArgumentException("중복 이름 불가");
         }
     }
 
