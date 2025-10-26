@@ -1,29 +1,26 @@
 package racingcar.race;
 
-import racingcar.car.CarScoreInfo;
 import racingcar.car.Cars;
 import racingcar.consoleIO.RaceView;
-
-import java.util.ArrayList;
 import java.util.List;
 
 import static racingcar.errorMessage.InputErrorMessage.*;
 
 public class Race {
-    private List<CarScoreInfo> recentScore;
+    private final Cars cars;
     private int raceCount;
     private static final int LEAST_RACE_COUNT = 1;
 
-    public Race(String inputRaceCount) {
-        recentScore=new ArrayList<>();
+    public Race(String inputRaceCount, Cars cars) {
         validateRaceCount(inputRaceCount);
+        this.cars=cars;
     }
 
-    public void racing(Cars cars) {
+    public void racing() {
         RaceView.showRaceProcessing();
         while (raceCount --> 0) {
-            recentScore = cars.racingOneChapter();
-            RaceView.showRacing(recentScore);
+            cars.racingOneChapter();
+            RaceView.showRacing(cars.toScoreInfos());
         }
     }
 
@@ -47,20 +44,8 @@ public class Race {
     }
 
     public void showWinners() {
-       List<String> winners = findWinners();
-       RaceView.showWinner(winners);
-    }
-
-    private List<String> findWinners() {
-        int maxScore = recentScore.stream()
-                .mapToInt(CarScoreInfo::score)
-                .max()
-                .orElse(0);
-
-        return recentScore.stream()
-                .filter(car -> car.score() == maxScore)
-                .map(CarScoreInfo::name)
-                .toList();
+        List<String> winners = cars.findWinners();
+        RaceView.showWinner(winners);
     }
 
 }

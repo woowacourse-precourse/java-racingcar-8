@@ -7,15 +7,15 @@ import racingcar.race.Race;
 
 public class Application {
     public static void main(String[] args) {
-        String inputCarNames = InputView.inputCarNames();
+        String carNamesInput = InputView.inputCarNames();
         String raceCountInput = InputView.inputRaceCount();
 
         Move move = new MoveForward();
         Cars cars = new Cars(move);
-        Race race = new Race(raceCountInput);
+        Race race = new Race(raceCountInput, cars);
 
-        cars.createCars(inputCarNames);
-        race.racing(cars);
+        cars.createCars(carNamesInput);
+        race.racing();
         race.showWinners();
     }
 }

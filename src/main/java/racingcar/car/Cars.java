@@ -30,15 +30,10 @@ public class Cars {
         }
     }
 
-    public List<CarScoreInfo> racingOneChapter() {
-        List<CarScoreInfo> carsCarScoreInfos = new ArrayList<>();
-
+    public void racingOneChapter() {
         for(Car car : cars) {
-            CarScoreInfo nowCarCarScoreInfo = car.move();
-            carsCarScoreInfos.add(nowCarCarScoreInfo);
+            car.move();
         }
-
-        return carsCarScoreInfos;
     }
 
     private void validateDuplicateCarName (String carName){
@@ -46,6 +41,24 @@ public class Cars {
             throw new IllegalArgumentException(DUPLICATE_CAR_NAME);
         }
         carNames.add(carName);
+    }
+
+    public List<CarScoreInfo> toScoreInfos() {
+        return cars.stream()
+                .map(car -> new CarScoreInfo(car.getName(), car.getScore()))
+                .toList();
+    }
+
+    public List<String> findWinners() {
+        int maxScore = cars.stream()
+                .mapToInt(Car::getScore)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getScore() == maxScore)
+                .map(Car::getName)
+                .toList();
     }
 
 }
