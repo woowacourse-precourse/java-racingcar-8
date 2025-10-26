@@ -74,6 +74,7 @@ racingcar
  ┣ domain
  ┃ ┣ Car.java
  ┃ ┣ Cars.java
+ ┃ ┣ CarSnapshot.java
  ┃ ┣ RoundSnapshot.java
  ┃ ┣ RacingGame.java
  ┃ ┗ RandomMoveStrategy.java
