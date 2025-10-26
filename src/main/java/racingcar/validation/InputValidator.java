@@ -35,4 +35,10 @@ public class InputValidator {
             ExceptionThrower.illegalArgument(message);
         }
     }
+
+    public static void positive(int number, String message) {
+        if (number <= 0) {
+            ExceptionThrower.illegalArgument(message);
+        }
+    }
 }
