@@ -20,6 +20,11 @@ public class OutputView {
         System.out.println(RESULT_MESSAGE);
     }
 
+    public static void printOneRoundStatus(List<Car> cars) {
+        cars.forEach(OutputView::printCarStatus);
+        printEmptyLine();
+    }
+
     public static void printCarStatus(Car car) {
         System.out.println(car.getName() + COLON + HYPHEN.repeat(car.getMove()));
     }
