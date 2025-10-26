@@ -23,32 +23,47 @@ public class EngineTest {
         @ParameterizedTest
         @ValueSource(ints = {4, 5, 6, 7, 8, 9})
         @DisplayName("난수가 4 이상이면 true를 반환한다")
-        public void numberGreaterThanOrEqual4_returnsTrue(int validRandomNumbers) {
+        void returnsTrueWhenNumberIsGreaterThanOrEqualTo4(int validRandomNumber) {
             assertRandomNumberInRangeTest(
                     () -> {
+                        // Given
                         Engine engine = () -> Randoms.pickNumberInRange(LOWER_BOUND, UPPER_BOUND) >= MOVING_THRESHOLD;
-                        assertThat(engine.isMovable()).isTrue();
+
+                        // When
+                        boolean result = engine.isMovable();
+
+                        // Then
+                        assertThat(result).isTrue();
                     },
-                    validRandomNumbers);
+                    validRandomNumber
+            );
         }
 
         @ParameterizedTest
         @ValueSource(ints = {0, 1, 2, 3})
         @DisplayName("난수가 4 미만이면 false를 반환한다")
-        public void numberLessThan4_returnsFalse(int invalidRandomNumbers) {
+        void returnsFalseWhenNumberIsLessThan4(int invalidRandomNumber) {
             assertRandomNumberInRangeTest(
                     () -> {
+                        // Given
                         Engine engine = () -> Randoms.pickNumberInRange(LOWER_BOUND, UPPER_BOUND) >= MOVING_THRESHOLD;
-                        assertThat(engine.isMovable()).isFalse();
+
+                        // When
+                        boolean result = engine.isMovable();
+
+                        // Then
+                        assertThat(result).isFalse();
                     },
-                    invalidRandomNumbers);
+                    invalidRandomNumber
+            );
         }
 
         @Test
         @DisplayName("Randoms.pickNumberInRange(0, 9)은 0~9 사이의 수를 반환한다")
-        public void pickNumberInRange_returnsNumberWithinBounds() {
+        void pickNumberInRangeReturnsWithinBounds() {
+            // When / Then
             for (int i = 0; i < RANDOM_TEST_REPEAT; i++) {
-                int number = Randoms.pickNumberInRange(0, 9);
+                int number = Randoms.pickNumberInRange(LOWER_BOUND, UPPER_BOUND);
                 assertThat(number).isBetween(0, 9);
             }
         }
