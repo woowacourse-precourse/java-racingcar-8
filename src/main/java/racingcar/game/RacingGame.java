@@ -42,7 +42,7 @@ public class RacingGame {
     public void play() {
         for (int i = 0; i <= attempts - 1; i++) {
             for (LapRecord record : records) {
-                if (record.car.move()) {
+                if (record.moveIfPossible()) {
                     record.syncFromCar(track.length());
                 }
             }
@@ -69,7 +69,7 @@ public class RacingGame {
     }
 
     public List<LapSnapshotGroup> getHistory() {
-        return new ArrayList<>(historyByLap); // 방어적 복사
+        return new ArrayList<>(historyByLap);
     }
 
     public List<String> getWinners() {
@@ -135,61 +135,6 @@ public class RacingGame {
     private void validateAttemptsIsPositive(int providedAttempts) {
         if (providedAttempts <= 0) {
             throw new IllegalArgumentException("시도 횟수는 0 이상 정수어야 합니다.");
-        }
-    }
-
-    // ===== Inner Classes =====
-
-    /**
-     * 자동차의 현재 주행 상태를 추적하기 위한 내부 클래스
-     */
-    private static class LapRecord {
-
-        // ===== Fields =====
-
-        private final Car car;
-        private int baselineDistance;
-        private int lap;
-        private int distanceInLap;
-
-        // ===== Constructor =====
-
-        private LapRecord(Car providedCar) {
-            this.car = providedCar;
-            this.lap = 0;
-            this.distanceInLap = 0;
-            this.baselineDistance = this.car.getDistance();
-        }
-
-        // ===== Behavior =====
-
-        private void initialize() {
-            this.baselineDistance = this.car.getDistance();
-            this.lap = 0;
-            this.distanceInLap = 0;
-        }
-
-        private void syncFromCar(int trackLength) {
-            int raceProgress = car.getDistance() - baselineDistance;
-            if (raceProgress < 0) {
-                raceProgress = 0;
-            }
-            this.lap = raceProgress / trackLength;
-            this.distanceInLap = raceProgress % trackLength;
-        }
-
-        // ===== Getter =====
-
-        private int getLap() {
-            return lap;
-        }
-
-        private int getDistanceInLap() {
-            return distanceInLap;
-        }
-
-        private String getName() {
-            return car.getName();
         }
     }
 }
