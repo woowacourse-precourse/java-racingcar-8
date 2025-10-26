@@ -21,7 +21,7 @@ public class RacingController {
         RacingGame game = new RacingGame(cars, attempts);
 
         for (int i = 0; i < attempts; i++) {
-            game.play();
+            game.playRound();
             OutputView.printRoundResults(cars.getCars());
         }
 
