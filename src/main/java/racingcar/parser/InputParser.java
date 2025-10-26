@@ -8,7 +8,7 @@ import java.util.List;
 
 public class InputParser {
 
-    private static final String CAR_NAMES_INPUT_PATTERN = "^[^,]+(,[^,]+)*$";
+    private static final String CAR_NAMES_INPUT_PATTERN = "^([a-zA-Z가-힣]+)(,[a-zA-Z가-힣]+)*$";
     private static final String CAR_NAMES_DELIMITER = ",";
 
     public static List<String> parseCarNamesToList(String carNames) {
