@@ -104,8 +104,8 @@ jun  : ---
 - [x] 입력값이 4 이상이면 `true`, 미만이면 `false`를 반환한다.
 
 ### AttemptsValidatorTest
-- [ ] `"5"` → `5` 반환된다.
-- [ ] `"0", "-3", "abc", ""` → `IllegalArgumentException` 발생한다.
+- [x] `"5"` → `5` 반환된다.
+- [x] `"0", "-3", "abc", ""` → `IllegalArgumentException` 발생한다.
 
 ### RacingGameTest
 - [x] 시도 횟수만큼 각 Car.move()가 실행되며, 트랙 길이를 기준으로 distance와 lap 값이 올바르게 갱신된다.
