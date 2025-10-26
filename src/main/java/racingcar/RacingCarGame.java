@@ -24,6 +24,9 @@ public class RacingCarGame {
         }
 
         String attemptsInput = inputView.readAttempts();
+        if (attemptsInput == null || attemptsInput.trim().isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수를 입력해야 합니다");
+        }
         int attempts = Integer.parseInt(attemptsInput);
 
         // 2.3 시도 횟수만큼 실행 구현
