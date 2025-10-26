@@ -15,7 +15,9 @@ public class RacingCar {
         return name;
     }
     public void move() {
-        this.cnt++;
+        if(this.dice>=4){
+            this.cnt++;
+        }
     }
     public int getCnt() {
         return cnt;
