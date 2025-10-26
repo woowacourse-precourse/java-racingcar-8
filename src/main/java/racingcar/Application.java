@@ -8,6 +8,7 @@ public class Application {
             new RacingGameController().run();
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+            return;
         }
     }
 }
