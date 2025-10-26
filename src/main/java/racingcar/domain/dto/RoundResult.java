@@ -1,6 +1,7 @@
-package racingcar.domain;
+package racingcar.domain.dto;
 
 import java.util.List;
+import racingcar.domain.RacingCars;
 
 public record RoundResult(List<CarStatus> carStatuses) {
 

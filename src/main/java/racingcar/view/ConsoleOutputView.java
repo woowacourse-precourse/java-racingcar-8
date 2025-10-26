@@ -1,8 +1,8 @@
 package racingcar.view;
 
 import java.util.List;
-import racingcar.domain.CarStatus;
-import racingcar.domain.RoundResult;
+import racingcar.domain.dto.CarStatus;
+import racingcar.domain.dto.RoundResult;
 
 public class ConsoleOutputView implements OutputView {
 

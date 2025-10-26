@@ -1,7 +1,7 @@
 package racingcar.view;
 
 import java.util.List;
-import racingcar.domain.RoundResult;
+import racingcar.domain.dto.RoundResult;
 
 public interface OutputView {
 

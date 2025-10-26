@@ -1,4 +1,6 @@
-package racingcar.domain;
+package racingcar.domain.dto;
+
+import racingcar.domain.Car;
 
 public record CarStatus(String name, int distance) {
 

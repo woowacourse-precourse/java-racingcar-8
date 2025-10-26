@@ -5,7 +5,7 @@ import racingcar.domain.Car;
 import racingcar.domain.RacingCars;
 import racingcar.domain.RacingGame;
 import racingcar.domain.Round;
-import racingcar.domain.RoundResult;
+import racingcar.domain.dto.RoundResult;
 import racingcar.domain.strategy.MoveStrategy;
 import racingcar.factory.CarFactory;
 import racingcar.view.InputView;

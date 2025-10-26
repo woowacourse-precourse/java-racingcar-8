@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import java.util.List;
+import racingcar.domain.dto.RoundResult;
 
 public class RacingGame {
 
