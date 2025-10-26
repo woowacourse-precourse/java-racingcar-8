@@ -10,4 +10,8 @@ public class OutputView {
             System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
         }
     }
+
+    public static void printWinners(List<String> winners) {
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
+    }
 }
