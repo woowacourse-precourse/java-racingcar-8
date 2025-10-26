@@ -26,8 +26,6 @@ public class RaceTest {
         assertThat(players.get(1).getMoved()).isEqualTo(0);
         assertThat(players.get(2).getMoved()).isEqualTo(1);
 
-        validRace.setWinners();
-
         assertThat(validRace.getWinners()).isEqualTo(List.of(players.get(2)));
     }
 
