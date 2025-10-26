@@ -37,6 +37,20 @@ public class RacingService {
                 .toList();
     }
 
+    public List<String> getWinners() {
+        List<Car> cars = carRepository.findAllCars();
+
+        int maxDistance = cars.stream()
+                .mapToInt(car -> car.getDistance().length())
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getDistance().length() == maxDistance)
+                .map(Car::getName)
+                .toList();
+    }
+
     private static Car createCar(String carName) {
         return new Car(carName, new Random());
     }

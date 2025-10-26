@@ -36,7 +36,8 @@ public class RacingController {
             consoleView.printRaceResult(result);
         }
 
-        //winner print
+        List<String> winners = racingService.getWinners();
+        consoleView.printWinners(winners);
     }
 
 }
