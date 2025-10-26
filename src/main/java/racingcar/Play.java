@@ -5,9 +5,9 @@ import java.util.Map;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class Play {
-    List<String> carName;
-    int attemptCount;
-    Map<String, Integer> carMap = new HashMap<String, Integer>();
+    private List<String> carName;
+    private int attemptCount;
+    private Map<String, Integer> carMap = new HashMap<String, Integer>();
 
     public Play(List<String> carName, int attemptCount) {
         this.carName = carName;

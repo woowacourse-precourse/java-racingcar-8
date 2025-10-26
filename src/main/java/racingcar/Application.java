@@ -14,6 +14,7 @@ public class Application {
         Play game = new Play(carName, attemptCount);
         Map<String, Integer> carMap = game.moveForward();
 
-        Output.finalResult(carMap);
+        Output result = new Output(carMap);
+        result.finalResult();
     }
 }
