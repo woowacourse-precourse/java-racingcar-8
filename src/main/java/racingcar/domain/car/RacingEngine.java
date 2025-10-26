@@ -2,7 +2,7 @@ package racingcar.domain.car;
 
 public class RacingEngine implements Engine {
 
-    private static final int MINIMUM_FUEL = 4;
+    private static final int FORWARD_MINIMUM_FUEL = 4;
 
     private final FuelGenerator fuelGenerator;
     private int fuel;
@@ -20,7 +20,7 @@ public class RacingEngine implements Engine {
     }
 
     public boolean canRun() {
-        return fuel >= MINIMUM_FUEL;
+        return fuel >= FORWARD_MINIMUM_FUEL;
     }
 
 }
