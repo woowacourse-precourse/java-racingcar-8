@@ -41,4 +41,10 @@ public class InputValidator {
             ExceptionThrower.illegalArgument(message);
         }
     }
+
+    public static void integerRange(String input, String message) {
+        if (Long.parseLong(input) > Integer.MAX_VALUE) {
+            ExceptionThrower.illegalArgument(message);
+        }
+    }
 }
