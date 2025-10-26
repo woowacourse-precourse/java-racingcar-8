@@ -12,4 +12,8 @@ public class Parser {
                 .map(String::trim)
                 .toList();
     }
+
+    public int parseCount(String count) {
+        return Integer.parseInt(count);
+    }
 }
