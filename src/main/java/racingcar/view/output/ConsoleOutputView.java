@@ -1,8 +1,8 @@
 package racingcar.view.output;
 
-import racingcar.util.CarNameParser;
-import racingcar.domain.Cars;
 import racingcar.domain.RaceRecorder;
+import racingcar.domain.Winners;
+import racingcar.util.CarNameParser;
 
 public class ConsoleOutputView {
 
@@ -20,7 +20,7 @@ public class ConsoleOutputView {
         System.out.println(raceRecorder.print());
     }
 
-    public void printWinner(Cars winner) {
-        System.out.println("최종 우승자 : " + winner.names());
+    public void printWinner(Winners winners) {
+        System.out.println("최종 우승자 : " + winners.names());
     }
 }

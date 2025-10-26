@@ -3,7 +3,7 @@ package racingcar.controller;
 import java.util.List;
 import racingcar.domain.Car;
 import racingcar.util.CarNameParser;
-import racingcar.domain.Cars;
+import racingcar.domain.Participants;
 import racingcar.domain.Race;
 import racingcar.domain.strategy.RandomMoveStrategy;
 import racingcar.view.input.ConsoleInputView;
@@ -26,17 +26,17 @@ public class RacingController {
 
         printResult(race);
 
-        printWinner(race);
+        printWinners(race);
     }
 
     private Race setUpRace( ) {
-        Cars participants = setUpParticipants();
+        Participants participants = setUpParticipants();
         int maxRound = readMaxRound();
 
         return new Race(participants, maxRound);
     }
 
-    private Cars setUpParticipants() {
+    private Participants setUpParticipants() {
         String names = readCarNames();
         List<String> nameList = parseParticipantNames(names);
         return generateParticipants(nameList);
@@ -51,11 +51,11 @@ public class RacingController {
         return CarNameParser.parseCarNames(names);
     }
 
-    private Cars generateParticipants(List<String> names) {
+    private Participants generateParticipants(List<String> names) {
         List<Car> participants = names.stream()
                 .map(this::generateRandomlyMoveCar)
                 .toList();
-        return new Cars(participants);
+        return new Participants(participants);
     }
 
     private Car generateRandomlyMoveCar(String name) {
@@ -71,7 +71,7 @@ public class RacingController {
         outputView.printRoundResult(race.getRecorder());
     }
 
-    private void printWinner(Race race) {
-        outputView.printWinner(race.winner());
+    private void printWinners(Race race) {
+        outputView.printWinner(race.winners());
     }
 }

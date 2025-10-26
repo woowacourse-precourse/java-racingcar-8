@@ -14,7 +14,7 @@ import racingcar.domain.strategy.MoveStrategy;
 
 class RaceTest {
 
-    Cars cars;
+    Participants participants;
 
     @BeforeEach
     void setUp() {
@@ -22,7 +22,7 @@ class RaceTest {
         List<Car> carList = Stream.of("pobi", "woni", "jun")
                 .map(name -> new Car(mustMove, name))
                 .toList();
-        cars = new Cars(carList);
+        participants = new Participants(carList);
     }
 
     @DisplayName("경주 생성 성공")
@@ -32,7 +32,7 @@ class RaceTest {
         int round = 10;
         // when
         // then
-        assertThatCode(() -> new Race(cars, round)).doesNotThrowAnyException();
+        assertThatCode(() -> new Race(participants, round)).doesNotThrowAnyException();
     }
 
     @ParameterizedTest
@@ -45,6 +45,6 @@ class RaceTest {
         // given
         // when
         // then
-        assertThatThrownBy(() -> new Race(cars, round)).isExactlyInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new Race(participants, round)).isExactlyInstanceOf(IllegalArgumentException.class);
     }
 }

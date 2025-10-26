@@ -5,11 +5,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import racingcar.exception.ErrorCode;
 
-public class Cars {
+public class Participants {
 
     private final List<Car> cars;
 
-    public Cars(List<Car> cars) {
+    public Participants(List<Car> cars) {
         validateDuplicateName(cars);
         this.cars = cars;
     }
@@ -18,7 +18,6 @@ public class Cars {
         Set<String> nameSet = cars.stream()
                 .map(Car::getName)
                 .collect(Collectors.toSet());
-
         if (nameSet.size() != cars.size()) {
             throw new IllegalArgumentException(ErrorCode.INVALID_CAR_NAME.message());
         }
@@ -28,12 +27,11 @@ public class Cars {
         cars.forEach(Car::tryToMove);
     }
 
-    public Cars frontRunner() {
+    public List<Car> frontRunner() {
         int furthestDistance = calculateFurthest();
-        List<Car> frontRunner = cars.stream()
+        return cars.stream()
                 .filter(car -> car.getDistance() == furthestDistance)
                 .toList();
-        return new Cars(frontRunner);
     }
 
     private int calculateFurthest() {
@@ -42,13 +40,6 @@ public class Cars {
             furthest = Math.max(furthest, car.getDistance());
         }
         return furthest;
-    }
-
-    public String names() {
-        List<String> names = cars.stream()
-                .map(Car::getName)
-                .toList();
-        return String.join(", ", names);
     }
 
     @Override

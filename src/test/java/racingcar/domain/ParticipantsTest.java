@@ -10,8 +10,8 @@ import racingcar.domain.strategy.MoveStrategy;
 
 class ParticipantsTest {
 
-    Cars participants1;
-    Cars participants2;
+    Participants participants1;
+    Participants participants2;
     MoveStrategy mustMove = () -> true;
     MoveStrategy mustNotMove = () -> false;
 
@@ -24,13 +24,13 @@ class ParticipantsTest {
         List<Car> cars1 = new java.util.ArrayList<>();
         cars1.add(pobi);
         cars1.add(woni);
-        participants1 = new Cars(cars1);
+        participants1 = new Participants(cars1);
 
         List<Car> cars2 = new java.util.ArrayList<>();
         cars2.add(pobi);
         cars2.add(woni);
         cars2.add(jun);
-        participants2 = new Cars(cars2);
+        participants2 = new Participants(cars2);
     }
 
     @Test
@@ -50,31 +50,13 @@ class ParticipantsTest {
     @DisplayName("현재 선두주자 계산 테스트 - 선두 1명")
     void firstRunnerTest() {
         // given
-        String expected = "pobi : --\n";
-
-        participants1.tryToMoveForEach();
         participants1.tryToMoveForEach();
 
         // when
-        Cars frontRunner = participants1.frontRunner();
+        List<Car> frontRunner = participants1.frontRunner();
 
         // then
-        assertThat(frontRunner.toString()).isEqualTo(expected);
-    }
-
-    @Test
-    @DisplayName("이름 출력 테스트")
-    void joinNamesTest() {
-        // given
-        String expected1 = "pobi, woni";
-        String expected2 = "pobi, woni, jun";
-
-        // when
-        String joinedName1 = participants1.names();
-        String joinedName2 = participants2.names();
-
-        // then
-        assertThat(joinedName1).isEqualTo(expected1);
-        assertThat(joinedName2).isEqualTo(expected2);
+        assertThat(frontRunner.size()).isEqualTo(1);
+        assertThat(frontRunner.getFirst().getName()).isEqualTo("pobi");
     }
 }

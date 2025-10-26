@@ -5,11 +5,11 @@ public class Race {
     private static final int ZERO = 0;
     private static final int MINIMUM_RACE_ROUND = 1;
 
-    private final Cars participants;
+    private final Participants participants;
     private final int maxRound;
     private final RaceRecorder raceRecorder;
 
-    public Race(Cars participants, int maxRound) {
+    public Race(Participants participants, int maxRound) {
         validateRound(maxRound);
         this.participants = participants;
         this.maxRound = maxRound;
@@ -29,12 +29,12 @@ public class Race {
         }
     }
 
-    private void recordResult(Cars participants) {
+    private void recordResult(Participants participants) {
         raceRecorder.record(participants.toString());
     }
 
-    public Cars winner() {
-        return participants.frontRunner();
+    public Winners winners() {
+        return new Winners(participants.frontRunner());
     }
 
     public RaceRecorder getRecorder() {
