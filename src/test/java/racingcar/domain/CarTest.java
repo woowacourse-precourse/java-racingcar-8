@@ -31,6 +31,24 @@ class CarTest {
         );
     }
 
+    @ParameterizedTest
+    @MethodSource("notAlphabetName")
+    @DisplayName("이름에 알파벳이 아닌 다른 문자면 오류가 발생한다")
+    void 이름이_알파벳이_아니면_오류(String name) {
+        //when, then
+        assertThatThrownBy(() -> new Car(name))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차 이름은 알파벳만 가능합니다.");
+    }
+
+    private static Stream<Arguments> notAlphabetName() {
+        return Stream.of(
+                Arguments.of("abc12"),
+                Arguments.of("@omg"),
+                Arguments.of("하이")
+        );
+    }
+
     @Test
     @DisplayName("자동차는 무작위 값이 4 이상이면 전진한다")
     void 자동차는_전진_가능() {
