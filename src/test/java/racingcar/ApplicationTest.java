@@ -3,6 +3,10 @@ package racingcar;
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -61,6 +65,20 @@ class ApplicationTest extends NsTest {
             assertThatThrownBy(() -> runException("pobi,woni,jun", "-2"))
                     .isInstanceOf(IllegalArgumentException.class)
         );
+    }
+
+    @Test
+    void 우승한_자동차가_한개() {
+        Map<String, Integer> carMap = new HashMap<>();
+
+        carMap.put("pobi", 3);
+        carMap.put("woni", 1);
+        carMap.put("jason", 2);
+
+        Output output = new Output(carMap);
+        List<String> winner = output.getWinner();
+
+        assertThat(winner.getFirst()).isEqualTo("pobi");
     }
 
     @Override
