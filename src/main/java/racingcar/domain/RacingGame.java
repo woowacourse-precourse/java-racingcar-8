@@ -21,4 +21,8 @@ public class RacingGame {
     public List<Car> getCars() {
         return cars;
     }
+
+    public Winner getWinner(){
+        return new Winner(cars);
+    }
 }
