@@ -70,4 +70,16 @@ class RegisterTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("자동차 이름은 중복으로 지정할 수 없습니다.");
     }
+
+    @Test
+    @DisplayName("자동차가 2대 미만일 경우 예외를 던진다")
+    void registerWithOnlyOneCar() {
+        // given
+        List<String> carNames = List.of("pobi");
+
+        // when & then
+        assertThatThrownBy(() -> new Register(carNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차는 최소 2대 이상이어야 합니다.");
+    }
 }
