@@ -9,7 +9,7 @@ public class Car {
     private int position;
 
     private Car(String name) {
-        validation(name);
+        validationNameFormat(name);
         this.name = name;
     }
 
@@ -31,7 +31,7 @@ public class Car {
         return position;
     }
 
-    private static void validation(String name) {
+    private static void validationNameFormat(String name) {
         if (name == null) {
             throw new IllegalArgumentException(INVALID_CAR_NAME_NULL);
         }
