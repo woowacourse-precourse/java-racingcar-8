@@ -4,10 +4,11 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 import racingcar.exception.ErrorCode;
 
 public class Participants {
+
+    private static final String LINE_BREAK = "\n";
 
     private final List<Car> cars;
 
@@ -61,7 +62,7 @@ public class Participants {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         for (Car car : cars) {
-            sb.append(car.toString()).append("\n");
+            sb.append(car.toString()).append(LINE_BREAK);
         }
         return sb.toString();
     }
