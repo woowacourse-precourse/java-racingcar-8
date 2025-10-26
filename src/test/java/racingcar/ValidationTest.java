@@ -9,10 +9,20 @@ class ValidationTest {
 
 
     @Test
-    void validateTest() {
+    void validateTest1() {
 
         assertSimpleTest(() -> {
-                    assertThatThrownBy(() -> Validation.validate(new String[]{"aa", "bbbbbb"}))
+                    assertThatThrownBy(() -> Validation.validateCarNames(new String[]{"aa", "bbbbbb"}))
+                            .isInstanceOf(IllegalArgumentException.class);
+                }
+        );
+    }
+
+    @Test
+    void validateTest2() {
+
+        assertSimpleTest(() -> {
+                    assertThatThrownBy(() -> Validation.validateNoAttempts(0))
                             .isInstanceOf(IllegalArgumentException.class);
                 }
         );
