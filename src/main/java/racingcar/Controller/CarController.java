@@ -1,6 +1,7 @@
 package racingcar.Controller;
 
 import camp.nextstep.edu.missionutils.Console;
+import racingcar.DTO.GameNumberDTO;
 import racingcar.DTO.RacingCarListDTO;
 import racingcar.Domain.RacingCar;
 import racingcar.Service.CarService;
@@ -31,5 +32,13 @@ public class CarController {
     public int inputGameNumbers(){
         String gameNumbersInput = Console.readLine();
         return Integer.parseInt(gameNumbersInput);
+    }
+
+    public void doCarRacing(RacingCarListDTO racingCarListDTO, GameNumberDTO gameNumberDTO){
+        carService.doRace(racingCarListDTO.getRacingCarListDTO(), gameNumberDTO.getGameNumbers());
+    }
+
+    public List<RacingCar> getWinner(RacingCarListDTO racingCarListDTO){
+        return carService.getWinner(racingCarListDTO.getRacingCarListDTO());
     }
 }
