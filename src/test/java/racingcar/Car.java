@@ -16,7 +16,7 @@ public class Car {
         return name;
     }
 
-    public void goFoward() {
+    public void goForward() {
         int randomNumber = Randoms.pickNumberInRange(0, 9);
 
         if (randomNumber >= 4)
