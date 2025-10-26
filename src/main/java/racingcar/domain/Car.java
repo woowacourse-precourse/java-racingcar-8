@@ -3,7 +3,7 @@ package racingcar.domain;
 public class Car {
 
     private String name;
-    private int movePosition;
+    private int position;
 
     public Car(String name){
         this.name = name;
@@ -14,6 +14,10 @@ public class Car {
     }
 
     public int getMovePosition() {
-        return movePosition;
+        return position;
+    }
+
+    private void movePosition() {
+        this.position += 1;
     }
 }
