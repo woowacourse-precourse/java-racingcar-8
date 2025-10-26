@@ -1,10 +1,7 @@
 package racingcar;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.function.IntSupplier;
-import java.util.stream.Collectors;
-
 
 public class RacingGame {
     private final IntSupplier rng;
