@@ -54,4 +54,17 @@ public class CarTest {
         int number = randomNumbers.getRandomNumber();
         assertThat(number).isBetween(startRandomNumber,endRandomNumber);
     }
+
+    @Test
+    void 자동차_전진_멈춤_기능_테스트() {
+        // Given
+        int randomNumber = 5;
+        Car car1 = new Car("pobi");
+
+        // When
+        car1.moveIfPossible(randomNumber);
+
+        // Then
+        assertThat(car1.getPosition()).isEqualTo(1);
+    }
 }
