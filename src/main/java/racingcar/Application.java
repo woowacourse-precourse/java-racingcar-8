@@ -32,6 +32,7 @@ public class Application {
                 int position = carMap.get(name);
                 int moved = moveStep();
                 carMap.put(name, position + moved);
+                PrintDash(name, carMap.get(name));
             }
             System.out.println();
         }
@@ -43,5 +44,13 @@ public class Application {
             return 0;
         }
         return 1;
+    }
+    
+    public static void PrintDash(String name, int count) {
+        System.out.print(name + " : ");
+        for (int i = 0; i < count; i++) {
+            System.out.print("-");
+        }
+        System.out.println();
     }
 }
