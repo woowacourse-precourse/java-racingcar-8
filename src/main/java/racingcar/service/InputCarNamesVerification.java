@@ -8,7 +8,7 @@ import java.util.Set;
  * 자동차 입력에 대한 검증
  */
 public class InputCarNamesVerification {
-    public static void inputCarsNameVerification(List<String> input) {
+    public static void inputCarsNameAllVerification(List<String> input) {
         notInputValidate(input);
         inputValidateNotEmpty(input);
         inputValidateOverlap(input);
