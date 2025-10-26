@@ -1,14 +1,12 @@
 package domain;
 
+import static constants.ErrorMessages.NAME_LENGTH_ERROR_MESSAGE;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class InputValidatorTest {
-    private static final String NAME_LENGTH_ERROR_MESSAGE = "Car name must not exceed 5 characters";
-    private static final String NAME_FORMAT_ERROR_MESSAGE = "Car name must contain only letters and numbers";
-    private static final String COUNT_ERROR_MESSAGE = "Try count must positive";
 
     private static final InputValidator validator = new InputValidator();
 
