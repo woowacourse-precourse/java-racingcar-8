@@ -68,6 +68,10 @@ public class Car implements Comparable<Car> {
 
     @Override
     public String toString() {
+        return name + " : " + "-".repeat(mileage);
+    }
+
+    public String getName() {
         return name;
     }
 

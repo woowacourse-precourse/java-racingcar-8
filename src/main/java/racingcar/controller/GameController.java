@@ -10,6 +10,8 @@ import racingcar.view.OutputView;
 import java.util.ArrayList;
 import java.util.List;
 
+import static racingcar.view.ViewMessage.RACING_RESULT_INFO;
+
 public class GameController {
 
     private final InputView inputView;
@@ -22,9 +24,12 @@ public class GameController {
 
     public void startGame() {
         RacingGame racingGame = loadRacingGame();
+        String roundResult = racingGame.play();
+        List<Car> winners = racingGame.determineWinners();
+        printGameResult(roundResult, winners);
     }
 
-    public RacingGame loadRacingGame() {
+    private RacingGame loadRacingGame() {
         String carNameInput = inputView.getCarNameInput();
         RacingCars racingCars = createRacingCars(carNameInput);
 
@@ -39,6 +44,11 @@ public class GameController {
         List<String> carNames = InputParser.parseCarNames(carNameInput);
         carNames.stream().map(Car::new).forEach(cars::add);
         return new RacingCars(cars);
+    }
+
+    private void printGameResult(String roundResult, List<Car> winners) {
+        outputView.printGameResult(RACING_RESULT_INFO.getMessage() + roundResult);
+        outputView.printWinnerNames(winners);
     }
 
 }
