@@ -1,7 +1,12 @@
 package racingcar.model.game;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.exception.CarRaceError;
 import racingcar.view.CarRaceOutputView;
 
 public class WoowaCarRace extends Games {
@@ -65,4 +70,44 @@ public class WoowaCarRace extends Games {
             CarRaceOutputView.notifyNextRound();
         }
     }
+
+    /**
+     * ScoreBoard를 Score 기준으로 내림차순 정렬하고,
+     * 첫 번째 Entry의 Score(즉, 가장 높은 점수)를 기준으로,
+     * 다음 Entry의 Score가 달라지기 전까지,
+     * 우승자 명단(winnerNames)에 추가하여 해당 문자열을 반환한다.
+     *
+     * @return 우승자 명단(winnerNames.toString())
+     */
+    public String aggregateGameResult() {
+        // 우승자(결과)를 저장할 객체를 생성한다.
+        StringBuilder winnerNames = new StringBuilder();
+
+        // ScoreBoard를 정렬 가능한 형태로 복사한다.
+        List<Entry<String, String>> ScoreBoardList = new ArrayList<>(scoreBoard.entrySet());
+
+        // Score 기준으로 내림차순 정렬한다 (즉, 점수가 높은 자동차 순으로 정렬한다).
+        ScoreBoardList.sort(Comparator.comparingInt((Map.Entry<String, String> e) -> e.getValue().length()).reversed());
+
+        // 첫 번째 Entry의 Score의 점수를 저장한다 (즉, 기준값 역할을 수행한다).
+        if (ScoreBoardList.isEmpty()) {
+            throw new IllegalArgumentException(CarRaceError.EMPTY_INPUT);
+        }
+        int firstEntryScore = ScoreBoardList.getFirst().getValue().length();
+
+        for (Map.Entry<String, String> entry : ScoreBoardList) {
+            if (entry.getValue().length() < firstEntryScore) {
+                break;
+            }
+
+            if (this.isAtLeastOneString(winnerNames)) {
+                winnerNames.append(DELIMITER_OF_NAME);
+            }
+
+            winnerNames.append(entry.getKey());
+        }
+
+        return winnerNames.toString();
+    }
+
 }
