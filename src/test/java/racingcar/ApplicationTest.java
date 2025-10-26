@@ -109,6 +109,22 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    // [추가] 3.2.2, 3.2.4 (0~3일 때 멈춤, 후진X) 검증
+    @Test
+    void 정지_0부터3이_주어졌을_때_멈춤() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni", "3");
+                    assertThat(output()).contains(
+                            "pobi : ",
+                            "woni : ",
+                            "최종 우승자 : pobi,woni"
+                    );
+                },
+                STOP, 0
+        );
+    }
+
     @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
