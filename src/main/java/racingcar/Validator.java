@@ -25,7 +25,7 @@ public class Validator {
     private static List<String> validateInvalidCharacters(String carNames) {
         List<String> carEntry = Arrays.stream(carNames.split(CARNAMES_DELIMITER)).toList();
 
-        if (carEntry.stream().noneMatch((s -> s.matches(CARNAMES_PATTERN)))) {
+        if (!carEntry.stream().allMatch(s -> s.matches(CARNAMES_PATTERN))) {
             throw new IllegalArgumentException("자동차 이름으로 공백을 제외한 알파벳 소문자(a-z)를, 구분자로 쉼표(,)를 사용해주세요.");
         }
 
