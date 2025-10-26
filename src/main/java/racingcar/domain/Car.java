@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
+
 public class Car {
 
     private final String name;
@@ -11,7 +13,7 @@ public class Car {
             throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
         }
         this.name = name;
-        this.position = 1;
+        this.position = 0;
     }
 
     public int getPosition() {
@@ -19,7 +21,9 @@ public class Car {
     }
 
     public void drive() {
-        this.position += 1;
+        if (pickNumberInRange(1, 6) >= 4) {
+            this.position += 1;
+        }
     }
 
     @Override
