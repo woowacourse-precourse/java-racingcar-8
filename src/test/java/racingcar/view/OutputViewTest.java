@@ -23,7 +23,7 @@ class OutputViewTest extends NsTest {
     }
 
     @Test
-    void 자동차들의_현재_위치_출력_테스ㅌ() {
+    void 자동차들의_현재_위치_출력_테스트() {
         Car car1 = new Car("pobi");
         Car car2 = new Car("woni");
         Car car3 = new Car("jun");
