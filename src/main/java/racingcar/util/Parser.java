@@ -6,6 +6,7 @@ import java.util.List;
 public class Parser {
 
     private static final String DELIMITER = ",";
+    private static final String COUNT_NOT_NUMBER = "시도 횟수는 숫자로 입력해주세요.";
 
     public List<String> parseCarNames(String inputCarNames) {
         return Arrays.stream(inputCarNames.split(DELIMITER))
@@ -14,6 +15,15 @@ public class Parser {
     }
 
     public int parseCount(String count) {
+        validateCount(count);
         return Integer.parseInt(count);
+    }
+
+    private void validateCount(String count) {
+        try {
+            Integer.parseInt(count);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(COUNT_NOT_NUMBER);
+        }
     }
 }
