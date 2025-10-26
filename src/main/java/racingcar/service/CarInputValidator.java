@@ -2,7 +2,7 @@ package racingcar.service;
 
 import java.util.List;
 
-public class InputValidator {
+public class CarInputValidator {
 
     public List<String> carInputValidator(String input) {
         input = input.trim(); // 입력값 앞뒤 공백 제거(사용자 실수 방지)
