@@ -73,29 +73,7 @@ public class RacingGame {
     }
 
     public List<String> getWinners() {
-        List<LapRecord> snapshot = new ArrayList<>(records);
-        if (snapshot.isEmpty()) {
-            return List.of();
-        }
-        snapshot.sort((a, b) -> {
-            int aScore = a.getLap() * track.length() + a.getDistanceInLap();
-            int bScore = b.getLap() * track.length() + b.getDistanceInLap();
-            return Integer.compare(bScore, aScore);
-        });
-
-        int topScore = snapshot.getFirst().getLap() * track.length()
-                + snapshot.getFirst().getDistanceInLap();
-
-        List<String> winners = new ArrayList<>();
-        for (LapRecord record : snapshot) {
-            int score = record.getLap() * track.length()
-                    + record.getDistanceInLap();
-            if (topScore != score) {
-                break;
-            }
-            winners.add(record.getName());
-        }
-        return winners;
+        return new ResultEvaluator().extractWinners(records, track.length());
     }
 
     // ===== Private Methods =====
