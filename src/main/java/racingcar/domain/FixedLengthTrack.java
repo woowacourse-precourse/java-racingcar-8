@@ -20,16 +20,4 @@ public class FixedLengthTrack implements Track {
     public int getLength() {
         return length;
     }
-
-    @Override
-    public TrackProgress normalizeProgress(int distance) {
-        if (distance < 0) {
-            throw new IllegalArgumentException("distance는 음수일 수 없습니다.");
-        }
-
-        int lapGain = distance / length;
-        int normalizedDistance = distance % length;
-
-        return new TrackProgress(lapGain, normalizedDistance);
-    }
 }
