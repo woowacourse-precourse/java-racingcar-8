@@ -27,4 +27,9 @@ public class CarController {
         racingCarListDTO.setRacingCarListDTO(carService.getRacingCarList());
         InputValidation.racingCarInputValidation(racingCarListDTO.getRacingCarListDTO());
     }
+
+    public int inputGameNumbers(){
+        String gameNumbersInput = Console.readLine();
+        return Integer.parseInt(gameNumbersInput);
+    }
 }
