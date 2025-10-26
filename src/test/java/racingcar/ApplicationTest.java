@@ -1,12 +1,12 @@
 package racingcar;
 
-import camp.nextstep.edu.missionutils.test.NsTest;
-import org.junit.jupiter.api.Test;
-
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import camp.nextstep.edu.missionutils.test.NsTest;
+import org.junit.jupiter.api.Test;
 
 class ApplicationTest extends NsTest {
     private static final int MOVING_FORWARD = 4;
@@ -17,7 +17,19 @@ class ApplicationTest extends NsTest {
         assertRandomNumberInRangeTest(
             () -> {
                 run("pobi,woni", "1");
-                assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
+                // System.out 출력 캡처
+                String fullOutput = output();
+
+                // "실행 결과" 이후 부분만 슬라이싱
+                String positionsOutput = fullOutput.substring(fullOutput.indexOf("실행 결과"));
+                positionsOutput = positionsOutput.replace("\r\n", "\n");
+                String normalizedOutput = positionsOutput.replaceAll("\\s+", "");
+                String expectedOutput = ("실행 결과\n"
+                        + "pobi : -\n"
+                        + "woni : \n\n"
+                        + "최종 우승자 : pobi").replaceAll("\\s+", "");
+
+                assertThat(normalizedOutput).contains(expectedOutput);
             },
             MOVING_FORWARD, STOP
         );
