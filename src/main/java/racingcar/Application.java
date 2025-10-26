@@ -5,6 +5,8 @@ import camp.nextstep.edu.missionutils.Console;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Comparator;
+import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
@@ -27,6 +29,18 @@ public class Application {
             }
             System.out.println();
         }
+
+        int max = game.getCars().stream()
+                .map(Car::getPosition)
+                .max(Comparator.naturalOrder())
+                .orElse(0);
+
+        List<String> winners = game.getCars().stream()
+                .filter(c -> c.getPosition() == max)
+                .map(Car::getName)
+                .collect(Collectors.toList());
+
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 
     static List<String> parseNames(String line) {
