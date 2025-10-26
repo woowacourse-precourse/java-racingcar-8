@@ -1,5 +1,7 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
     private String name;
     private int dist;
@@ -14,5 +16,10 @@ public class Car {
         return name;
     }
 
+    public void goFoward() {
+        int randomNumber = Randoms.pickNumberInRange(0, 9);
 
+        if (randomNumber >= 4)
+            dist += 1;
+    }
 }
