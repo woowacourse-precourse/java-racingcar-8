@@ -36,8 +36,8 @@ public class AppConfig {
     // adapter inbound
     private static final RequestReader requestReader = new ConsoleRequestReader();
     private static final Parser<List<Name>> carNamesParser = new CarNamesParser();
-    private static final Parser<RaceExecutor> tryCountParser = new RaceExecutorParser();
-    private static final RaceConsoleInput raceConsoleInput = new RaceConsoleInput(requestReader, carNamesParser, tryCountParser);
+    private static final Parser<RaceExecutor> raceExecutorParser = new RaceExecutorParser();
+    private static final RaceConsoleInput raceConsoleInput = new RaceConsoleInput(requestReader, carNamesParser, raceExecutorParser);
 
 
     // adapter outbound
