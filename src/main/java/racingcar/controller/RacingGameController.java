@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.domain.Car;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -13,6 +14,13 @@ public class RacingGameController {
     public static void run() {
         List<Car> cars = readCars();
         int tryCount = InputView.readTryCount();
+
+        System.out.println("\n실행 결과");
+        for (int i = 0; i < tryCount; i++) {
+            playRound(cars);
+            OutputView.printRoundResult(cars);
+            System.out.println();
+        }
     }
 
     private static List<Car> readCars() {
@@ -28,5 +36,12 @@ public class RacingGameController {
         }
 
         return cars;
+    }
+
+    private static void playRound(List<Car> cars) {
+        for (Car car : cars) {
+            int randomNumber = Randoms.pickNumberInRange(0, 9);
+            car.move(randomNumber);
+        }
     }
 }
