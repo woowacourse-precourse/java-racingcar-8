@@ -54,3 +54,37 @@
 # 클래스 다이어그램
 
 <img width="2361" height="1453" alt="프리코스 2주차 클래스 다이어그램" src="https://github.com/user-attachments/assets/ffc197cf-5c30-4dd9-a11a-420cf36630f6" />
+
+# 클래스 설명
+
+## [View]
+
+- `ApplicationView`: 자동차 경주 게임에서 입출력 역할 담당 (안내메세지 후 입력 받기, 결과 출력)
+- `InputReader`: 사용자로부터 문자열을 입력 받음
+- `OutputReader`: 안내 메세지, 결과를 출력
+
+## [Domain]
+
+- `Round`: 자동차 경주 게임은 시행횟수만큼 `게임 라운드`를 표현한 객체.
+
+
+- `Car`: 자동차를 표현한 객체, CarName, Position, Engine과 관계를 맺어 `자동차의 행동`을 수행한다.
+- `CarName`: 자동차 이름을 표현하는 객체, String 타입을 그대로 사용하기 보다는 불변 객체로 사용하여, 검증 책임까지 가지도록 한다. 
+- `Position`: 자동차의 위치를 표현하는 객체, int 타입을 그대로 사용하기 보다는 불변 객체로 사용하여, 위치 값을 `-`로 변환하는 책임을 가지도록 한다.
+- `Engine`: 연료를 보급하는 행위, 엔진 시동이 가능한 지 확인하는 행위를 추상화한다. 실제 RacingEngine과 TestEngine을 구현하기 위함.
+- `RacingEngine`: 실제 자동차 경주 게임에서 사용할 Engine 구현 객체
+- `TestEngine`: 테스트 코드에서 사용할 Engine 구현 객체, 엔진 생성 시에 전진과 정지를 정할 수 있다.
+- `FuelGenerator`: 연료를 보급하는 객체. 0부터 9까지의 랜덤값을 생성한다.
+
+## [Controller]
+
+- `GameManager`: 자동차 경주 게임 전체 흐름을 제어하는 객체, 사용자의 입력과 결과 출력을 지시하고 실제 자동차 경주 게임을 시작한다.
+
+## [Utils]
+
+- `NumberValidator`: 시행횟수를 검증하는 객체
+
+## [Constants]
+
+- `ErrorMessaage`: 에러 메세지를 관리하는 enum 객체
+- `ViewMessage`: View에서 사용할 출력 메세지를 관리하는 enum 객체
