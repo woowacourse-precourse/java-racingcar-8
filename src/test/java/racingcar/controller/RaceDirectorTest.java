@@ -19,40 +19,36 @@ public class RaceDirectorTest {
     @ParameterizedTest
     @CsvSource(value = {"5, 1", "7, 1", "3, 5", "5, 3", "7, 10", "10, 7"})
     @DisplayName("자동차, 시도횟수, 트랙길이를 받아 레이스를 수행하고 RaceResult를 반환한다")
-    void RaceResult_withTimelineAndWinners(int validAttempts, int validTrackLength) {
-        // Given: 항상 이동하는 자동차 준비
-        List<Car> cars = new ArrayList<>();
-        cars.add(new Car("alp", ALWAYS_MOVE_ENGINE));
-        cars.add(new Car("bra", ALWAYS_MOVE_ENGINE));
-        cars.add(new Car("cha", ALWAYS_MOVE_ENGINE));
-
+    void RaceResult_withTimelineAndWinners(int attempts, int trackLength) {
+        // Given
+        List<Car> cars = createFixedParticipants("alp", "bra", "cha");
         RaceDirector director = new RaceDirector();
 
-        // When: 디렉터 레이스 실행
-        RaceResult result = director.runRace(cars, validAttempts, validTrackLength);
+        // When
+        RaceResult result = director.runRace(cars, attempts, trackLength);
 
-        // Then
-        assertThat(result)
-                .as("RaceResult가 null이 아니고 반환된다")
-                .isNotNull();
-
-        assertThat(result.timeline())
-                .as("라운드별 기록 수는 시도 횟수와 같아야 한다")
-                .hasSize(validAttempts);
+        // Then: 결과 구조 검증
+        assertThat(result).isNotNull();
+        assertThat(result.timeline()).hasSize(attempts);
 
         LapSnapshotGroup firstRound = result.timeline().getFirst();
         assertThat(firstRound.snapshots())
-                .as("스냅샷 안에는 각 참가자의 상태가 기록돼야 한다")
                 .extracting(LapSnapshot::carName)
                 .containsExactly("alp", "bra", "cha");
 
+        // Then: 우승자 검증
         List<String> winners = result.winners();
-        assertThat(winners)
-                .as("최종 우승자 목록은 비어 있으면 안 된다")
-                .isNotEmpty();
+        assertThat(winners).isNotEmpty();
+        assertThat(winners).containsExactly("alp", "bra", "cha");
+    }
 
-        assertThat(winners)
-                .as("항상 전진하는 엔진으로 같은 조건이므로 공동 우승이어야 한다")
-                .containsExactly("alp", "bra", "cha");
+    // ===== 유틸 =====
+
+    private List<Car> createFixedParticipants(String... names) {
+        List<Car> cars = new ArrayList<>();
+        for (String name : names) {
+            cars.add(new Car(name, ALWAYS_MOVE_ENGINE));
+        }
+        return cars;
     }
 }
