@@ -60,10 +60,10 @@ public class Application {
         try{
             n = Integer.parseInt(s);
         }catch (NumberFormatException e){
-            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+            throw new IllegalArgumentException("시도 횟수는 1 이상 5 이하의 정수여야 합니다.");
         }
-        if (n < 1) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+        if (n < 1 || n > 5) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상 5 이하의 정수여야 합니다.");
         }
         return n;
     }
