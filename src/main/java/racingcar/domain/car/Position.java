@@ -15,6 +15,10 @@ public class Position implements Comparable<Position> {
         return new Position(value + movement);
     }
 
+    public int value() {
+        return value;
+    }
+
     @Override
     public int compareTo(Position other) {
         return Integer.compare(this.value, other.value);
@@ -30,5 +34,10 @@ public class Position implements Comparable<Position> {
         }
         Position position = (Position) other;
         return value == position.value;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(value);
     }
 }

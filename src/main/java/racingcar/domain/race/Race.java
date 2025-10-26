@@ -4,6 +4,8 @@ import racingcar.domain.car.Car;
 import racingcar.domain.car.CarName;
 import racingcar.domain.race.judge.WinnerJudge;
 import racingcar.domain.race.strategy.MoveStrategy;
+import racingcar.dto.CarStatus;
+import racingcar.dto.RoundResult;
 import racingcar.dto.WinnerResult;
 import racingcar.exception.ErrorMessage;
 import racingcar.provider.NumberProvider;
@@ -40,7 +42,7 @@ public class Race {
                 .toList());
     }
 
-    public Race playRound() {
+    public RoundResult playRound() {
         List<Car> movedCars = cars.stream()
                 .map(car -> {
                     int number = numberProvider.generate();
@@ -48,7 +50,9 @@ public class Race {
                     return car.movePosition(movement);
                 })
                 .toList();
-        return new Race(movedCars, winnerJudge, numberProvider, moveStrategy);
+        return new RoundResult(movedCars.stream()
+                .map(car -> new CarStatus(car.carName().toString(), car.position().value()))
+                .toList());
     }
 
     private static void validateDuplicate(List<CarName> names) {
