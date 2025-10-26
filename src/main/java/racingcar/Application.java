@@ -62,4 +62,14 @@ public class Application {
         }
     }
 
+    public void printCarPositions(Map<String,Integer> carPositions) {
+        for (String carName: carPositions.keySet()) {
+            System.out.print(carName+" : ");
+            for (int i = 0; i < carPositions.get(carName); i++) {
+                System.out.print("-");
+            }
+            System.out.println();
+        }
+    }
+
 }
