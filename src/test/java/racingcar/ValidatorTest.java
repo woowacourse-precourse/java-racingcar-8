@@ -69,11 +69,11 @@ class ValidatorTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    @DisplayName("시도 횟수로 100을 초과할 경우 예외를 발생시킨다.")
-    @Test
-    void validate_attemptCount_Max() {
-        String attemptCount = "101";
-        assertThatThrownBy(() -> Validator.validateAttemptCount(attemptCount))
+    @DisplayName("시도 횟수로 1회 미만, 100을 초과일 경우 예외를 발생시킨다.")
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "101", "123123123"})
+    void validate_attemptCount_Max(String input) {
+        assertThatThrownBy(() -> Validator.validateAttemptCount(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

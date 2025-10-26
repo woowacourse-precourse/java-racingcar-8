@@ -8,6 +8,7 @@ public class Validator {
     private static final String CARNAMES_DELIMITER = ",";
     private static final String CARNAMES_PATTERN = "^[a-z]+$";
     private static final String ATTEMPT_COUNT_PATTERN = "\\d+";
+    private static final int ATTEMPT_COUNT_MIN = 1;
     private static final int ATTEMPT_COUNT_MAX = 100;
 
     public static List<String> validateCarNames(String carNames) {
@@ -23,7 +24,7 @@ public class Validator {
         validateEmptyOrNull(attemptCount);
         validateIsNumeric(attemptCount);
         int count = Integer.parseInt(attemptCount);
-        validateNotOverMax(count);
+        validateAttemptCountRange(count);
         return count;
     }
 
@@ -61,9 +62,9 @@ public class Validator {
         }
     }
 
-    private static void validateNotOverMax(int count) {
-        if (count > ATTEMPT_COUNT_MAX) {
-            throw new IllegalArgumentException("시도 횟수는 100회 이하로 작성해주세요.");
+    private static void validateAttemptCountRange(int count) {
+        if (count > ATTEMPT_COUNT_MAX || count < ATTEMPT_COUNT_MIN) {
+            throw new IllegalArgumentException("시도 횟수는 1회 이상 100회 이하로 작성해주세요.");
         }
     }
 }
