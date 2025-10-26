@@ -1,4 +1,4 @@
-package racingcar.exception;
+package racingcar.common.exception;
 
 public enum ErrorMessage {
     CAR_NAME_NULL_OR_BLANK("자동차 이름은 비어 있을 수 없습니다."),
