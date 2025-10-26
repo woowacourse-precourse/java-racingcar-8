@@ -12,8 +12,8 @@ class InputSplitterImplTest {
     private final InputSplitter inputSplitter = new InputSplitterImpl(delimiterProvider);
 
     @Test
-    void 구분자로_이어진_입력을_분리한다() {
-        // given
+    void 구분자로_이어진_자동차_이름에_대한_입력을_분리한다() {
+        // given: 자동차 이름을 위한 구분자로 이어진 입력
         Delimiter delimiter = delimiterProvider.carNameDelimiter();
         List<String> originalInput = List.of("a", "b", "c", "d", "e");
 
