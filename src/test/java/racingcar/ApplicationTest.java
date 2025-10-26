@@ -24,6 +24,24 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 기능_테스트_3회() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni,honux", "3");
+                    assertThat(output()).contains(
+                            "pobi : -", "woni : ", "honux : -",
+                            "pobi : -", "woni : -", "honux : --",
+                            "pobi : --", "woni : -", "honux : --",
+                            "최종 우승자 : pobi, honux"
+                    );
+                },
+                MOVING_FORWARD, STOP, MOVING_FORWARD,
+                STOP, MOVING_FORWARD, MOVING_FORWARD,
+                MOVING_FORWARD, STOP, STOP
+        );
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,javaji", "1"))
