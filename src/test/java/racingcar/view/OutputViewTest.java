@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import racingcar.controller.RaceResult;
-import racingcar.controller.RacingGame;
-import racingcar.controller.RacingGame.LapSnapshot;
-import racingcar.controller.RacingGame.LapSnapshotGroup;
+import racingcar.dto.LapSnapshot;
+import racingcar.dto.LapSnapshotGroup;
+
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -52,7 +52,7 @@ public class OutputViewTest extends NsTest {
     @DisplayName("OutputView는 우승자 리스트를 쉼표로 연결해 '최종 우승자 : pobi,jun' 형식으로 출력한다")
     void print_formatsWinnersAsCommaSeparatedList() {
         // Given: timeline(dummy), 우승자 리스트만 준비
-        List<RacingGame.LapSnapshotGroup> dummyTimeline = List.of(); // timeline 출력 필요 없음
+        List<LapSnapshotGroup> dummyTimeline = List.of(); // timeline 출력 필요 없음
         List<String> winners = List.of("alp", "bra", "cha", "del", "ech");
         RaceResult result = new RaceResult(dummyTimeline, winners);
 

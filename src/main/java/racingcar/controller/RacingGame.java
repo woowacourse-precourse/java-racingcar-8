@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Objects;
 import racingcar.domain.Car;
 import racingcar.domain.Track;
+import racingcar.dto.LapSnapshot;
+import racingcar.dto.LapSnapshotGroup;
+
 
 /**
  * 레이싱 게임의 실행과 결과 저장을 담당하는 클래스
@@ -187,56 +190,6 @@ public class RacingGame {
 
         private String getName() {
             return car.getName();
-        }
-    }
-
-    /**
-     * 자동차의 이름과 해당 시점의 랩 정보를 담는 스냅샷 DTO
-     */
-    public static final class LapSnapshot {
-
-        // ===== Fields =====
-
-        private final String carName;
-        private final int laps;
-
-        // ===== Constructor =====
-
-        public LapSnapshot(String providedCarName, int providedLap) {
-            this.carName = providedCarName;
-            this.laps = providedLap;
-        }
-
-        // ===== Getter =====
-
-        public String getCarName() {
-            return carName;
-        }
-
-        public int getLaps() {
-            return laps;
-        }
-    }
-
-    /**
-     * 한 라운드의 전체 스냅샷 묶음
-     */
-    public static final class LapSnapshotGroup {
-
-        // ===== Fields =====
-
-        private final List<LapSnapshot> snapshots;
-
-        // ===== Constructor =====
-
-        public LapSnapshotGroup(List<LapSnapshot> snapshots) {
-            this.snapshots = Objects.requireNonNull(snapshots, "LapSnapshot은 null일 수 없습니다.");
-        }
-
-        // ===== Getter =====
-
-        public List<LapSnapshot> getSnapshots() {
-            return snapshots;
         }
     }
 }

@@ -6,7 +6,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import racingcar.domain.Car;
 import racingcar.domain.Engine;
-
+import racingcar.dto.LapSnapshot;
+import racingcar.dto.LapSnapshotGroup;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -38,10 +39,10 @@ public class RaceDirectorTest {
                 .as("라운드별 기록 수는 시도 횟수와 같아야 한다")
                 .hasSize(validAttempts);
 
-        RacingGame.LapSnapshotGroup firstRound = result.timeline().getFirst();
+        LapSnapshotGroup firstRound = result.timeline().getFirst();
         assertThat(firstRound.getSnapshots())
                 .as("스냅샷 안에는 각 참가자의 상태가 기록돼야 한다")
-                .extracting(RacingGame.LapSnapshot::getCarName)
+                .extracting(LapSnapshot::getCarName)
                 .containsExactly("alp", "bra", "cha");
 
         List<String> winners = result.winners();

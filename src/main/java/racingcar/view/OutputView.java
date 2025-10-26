@@ -1,7 +1,8 @@
 package racingcar.view;
 
 import racingcar.controller.RaceResult;
-import racingcar.controller.RacingGame;
+import racingcar.dto.LapSnapshot;
+import racingcar.dto.LapSnapshotGroup;
 
 public class OutputView {
 
@@ -25,15 +26,15 @@ public class OutputView {
     }
 
     private void printTimeline(RaceResult result) {
-        for (RacingGame.LapSnapshotGroup group : result.timeline()) {
-            for (RacingGame.LapSnapshot snap : group.getSnapshots()) {
+        for (LapSnapshotGroup group : result.timeline()) {
+            for (LapSnapshot snap : group.getSnapshots()) {
                 System.out.println(formatSnapshot(snap));
             }
             System.out.println();
         }
     }
 
-    private String formatSnapshot(RacingGame.LapSnapshot snapshot) {
+    private String formatSnapshot(LapSnapshot snapshot) {
         return snapshot.getCarName() + " : " + "-".repeat(snapshot.getLaps());
     }
 

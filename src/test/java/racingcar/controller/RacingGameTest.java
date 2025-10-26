@@ -10,7 +10,6 @@ import racingcar.domain.Car;
 import racingcar.domain.Engine;
 import racingcar.domain.FixedLengthTrack;
 import racingcar.domain.Track;
-
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
