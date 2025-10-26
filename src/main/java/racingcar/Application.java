@@ -1,6 +1,5 @@
 package racingcar;
 
-import java.util.regex.Matcher;
 import camp.nextstep.edu.missionutils.Console;
 
 public class Application {
@@ -10,6 +9,8 @@ public class Application {
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         int tryCount = validTryCounts();
+
+        System.out.println("실행 결과");
 
         String result = RacingCar.racing(carNames,tryCount);
         System.out.println("최종 우승 차량 :" + result);
