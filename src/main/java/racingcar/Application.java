@@ -13,7 +13,7 @@ public class Application {
         System.out.println("실행 결과");
 
         String result = RacingCar.racing(carNames,tryCount);
-        System.out.println("최종 우승 차량 :" + result);
+        System.out.println("최종 우승자 : " + result);
     }
 
     private static String[] validCarNames() { // 차량 네임 5글자 이하, 빈 문자 안됌
