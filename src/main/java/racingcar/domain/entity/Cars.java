@@ -2,17 +2,17 @@ package racingcar.domain.entity;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
 import racingcar.domain.policy.MoveStrategy;
+import racingcar.util.Validator;
 
 public class Cars {
 
     private final List<Car> cars;
 
     public Cars(List<String> names) {
-        validateNames(names);
+        Validator.validateNames(names);
         this.cars = createCars(names);
     }
 
@@ -29,7 +29,7 @@ public class Cars {
     }
 
     public void moveAll(MoveStrategy strategy) {
-        validateStrategy(strategy);
+        Validator.validateStrategy(strategy);
         cars.forEach(car -> car.moveIf(strategy.canMove(car)));
     }
 
@@ -39,20 +39,5 @@ public class Cars {
             .filter(car -> car.getPosition() == max)
             .map(Car::getName)
             .collect(Collectors.toList());
-    }
-
-    private void validateNames(List<String> names) {
-        if (names == null || names.isEmpty() || names.size() < 2) {
-            throw new IllegalArgumentException("경기를 위해 최소 2개의 자동차를 입력해주세요.");
-        }
-        if (new HashSet<>(names).size() != names.size()) {
-            throw new IllegalArgumentException("중복된 이름을 사용할 수 없습니다.");
-        }
-    }
-
-    private void validateStrategy(MoveStrategy strategy) {
-        if (strategy == null) {
-            throw new IllegalArgumentException("이동 전략이 누락되었습니다.");
-        }
     }
 }
