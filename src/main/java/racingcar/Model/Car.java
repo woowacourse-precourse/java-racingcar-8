@@ -2,8 +2,8 @@ package racingcar.Model;
 
 public class Car {
     private final String name;
-    private int position;
-    private static final int MOVE_THRESHOLD = 4;
+    private Integer position;
+    private static final Integer MOVE_THRESHOLD = 4;
 
     public Car(String name) {
         this.name = name;
@@ -14,11 +14,11 @@ public class Car {
         return name;
     }
 
-    public int getCurrentPosition() {
+    public Integer getCurrentPosition() {
         return position;
     }
 
-    public void tryMove(int randomNumber) {
+    public void tryMove(Integer randomNumber) {
         if (randomNumber >= MOVE_THRESHOLD) {
             position++;
         }

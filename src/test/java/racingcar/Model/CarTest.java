@@ -22,24 +22,24 @@ public class CarTest {
 
     @Test
     void Car_InitialPositionTest() {
-        int expectedPosition = 0;
-        int actualPosition = car.getCurrentPosition();
+        Integer expectedPosition = 0;
+        Integer actualPosition = car.getCurrentPosition();
         assertEquals(expectedPosition, actualPosition);
     }
 
     @Test
     void Car_TryMove_MoveTest() {
-        int expectedPosition = 1;
+        Integer expectedPosition = 1;
         car.tryMove(5);
-        int actualPosition = car.getCurrentPosition();
+        Integer actualPosition = car.getCurrentPosition();
         assertEquals(expectedPosition, actualPosition);
     }
 
     @Test
     void Car_TryMove_NoMoveTest() {
-        int expectedPosition = 0;
+        Integer expectedPosition = 0;
         car.tryMove(3);
-        int actualPosition = car.getCurrentPosition();
+        Integer actualPosition = car.getCurrentPosition();
         assertEquals(expectedPosition, actualPosition);
     }
 }
