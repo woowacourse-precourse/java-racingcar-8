@@ -64,10 +64,13 @@ public class Application {
 
     public void printCarPositions(Map<String,Integer> carPositions) {
         for (String carName: carPositions.keySet()) {
-            System.out.print(carName+" : ");
-            printHyphen(carPositions.get(carName));
-            System.out.println();
+            System.out.println(buildStringCarPosition(carName,carPositions.get(carName)));
         }
+    }
+
+    public String buildStringCarPosition(String carName, int position) {
+        return carName + " : " + "-".repeat(position);
+
     }
 
     public void printHyphen(int count) {
