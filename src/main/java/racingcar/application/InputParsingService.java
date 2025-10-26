@@ -1,20 +1,18 @@
 package racingcar.application;
 
-import racingcar.application.provided.InputParserUseCase;
-import racingcar.domain.RacingTrack;
+import racingcar.application.provided.InputParser;
+import racingcar.domain.Race;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class InputParser implements InputParserUseCase {
+public class InputParsingService implements InputParser {
 
-    public RacingTrack parse(String carNamesInput, String tryNumberInput) {
+    public Race parse(String carNamesInput, String tryNumberInput) {
         List<String> carNames = parseCarNames(carNamesInput);
         Integer tryNumber = parseNumber(tryNumberInput);
-        // RacingTrack의 팩토리 메서드에서 carNames를 받아서 List<Car>로 변환해서 저장해야 함.
-        RacingTrack racingTrack = new RacingTrack();
-        return  racingTrack;
+        return Race.of(carNames, tryNumber);
     }
 
     private List<String> parseCarNames(String carNamesInput) {
