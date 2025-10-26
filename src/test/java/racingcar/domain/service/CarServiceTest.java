@@ -1,23 +1,23 @@
-package racingcar.service;
+package racingcar.domain.service;
 
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.domain.CarFactory;
+import racingcar.util.CarFactory;
 import racingcar.domain.entity.Car;
-import racingcar.domain.repository.CarRepository;
-import racingcar.domain.service.CarService;
+import racingcar.domain.repository.RaceRepository;
+import racingcar.domain.service.RacingGameService;
 
 import java.util.List;
 
 class CarServiceTest {
 
-    CarRepository carRepository;
+    RaceRepository carRepository;
 
     @BeforeEach
     void setBefore() {
-        carRepository = new CarRepository();
+        carRepository = new RaceRepository();
     }
 
     @Test
@@ -42,7 +42,7 @@ class CarServiceTest {
     @DisplayName("자동차가 이동하고 Map에 저장하면 Map에 저장된 자동차의 거리가 1증가한다.")
     void 자동차_이동시_거리_1_증가() {
         //given
-        CarRepository carRepository = new CarRepository();
+        RaceRepository carRepository = new RaceRepository();
         Car car = new Car("Pobi", 0);
         carRepository.save("Pobi", car);
 
@@ -66,8 +66,8 @@ class CarServiceTest {
     void 최대거리가_조회했을때_정확히_일치해야한다() {
 
         //given
-        CarRepository carRepository = new CarRepository();
-        CarService carService = new CarService(carRepository);
+        RaceRepository carRepository = new RaceRepository();
+        RacingGameService carService = new RacingGameService(carRepository);
         carRepository.save("Pobi", new Car("Pobi", 6));
         carRepository.save("heeun", new Car("heeun", 2));
         carRepository.save("Bugati", new Car("Bugati", 13));
@@ -87,8 +87,8 @@ class CarServiceTest {
     void 최대거리_자동차_조회() {
 
         //given
-        CarRepository carRepository = new CarRepository();
-        CarService carService = new CarService(carRepository);
+        RaceRepository carRepository = new RaceRepository();
+        RacingGameService carService = new RacingGameService(carRepository);
         carRepository.save("Pobi", new Car("Pobi", 6));
         carRepository.save("heeun", new Car("heeun", 2));
         carRepository.save("Bugati", new Car("Bugati", 13));

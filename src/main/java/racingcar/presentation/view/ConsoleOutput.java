@@ -1,4 +1,4 @@
-package racingcar.web.view;
+package racingcar.presentation.view;
 
 
 public class ConsoleOutput{

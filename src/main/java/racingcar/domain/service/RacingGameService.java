@@ -1,22 +1,21 @@
 package racingcar.domain.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
-import racingcar.domain.CarFactory;
+import racingcar.util.CarFactory;
 import racingcar.domain.entity.Car;
-import racingcar.domain.repository.CarRepository;
 import racingcar.domain.repository.Repository;
 import racingcar.util.InputParser;
 import racingcar.util.Validator;
-import racingcar.web.view.ConsoleOutput;
+import racingcar.presentation.view.ConsoleOutput;
 import java.util.Arrays;
 import java.util.List;
 
-public class CarService {
+public class RacingGameService {
 
     private final Repository carRepository;
 
 
-    public CarService(Repository carRepository) {
+    public RacingGameService(Repository carRepository) {
         this.carRepository = carRepository;
     }
 

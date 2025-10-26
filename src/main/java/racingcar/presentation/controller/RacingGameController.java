@@ -1,15 +1,15 @@
-package racingcar.web.controller;
+package racingcar.presentation.controller;
 
-import racingcar.web.view.Messages;
-import racingcar.domain.service.CarService;
-import racingcar.web.view.ConsoleInput;
-import racingcar.web.view.ConsoleOutput;
+import racingcar.presentation.view.Messages;
+import racingcar.domain.service.RacingGameService;
+import racingcar.presentation.view.ConsoleInput;
+import racingcar.presentation.view.ConsoleOutput;
 
-public class CarController {
+public class RacingGameController {
 
-    private final CarService carService;
+    private final RacingGameService carService;
 
-    public CarController(CarService carService) {
+    public RacingGameController(RacingGameService carService) {
         this.carService = carService;
     }
 

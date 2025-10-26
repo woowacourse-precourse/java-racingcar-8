@@ -1,10 +1,10 @@
-package racingcar.repository;
+package racingcar.domain.repository;
 
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.entity.Car;
-import racingcar.domain.repository.CarRepository;
+import racingcar.domain.repository.RaceRepository;
 
 class CarRepositoryTest {
 
@@ -14,7 +14,7 @@ class CarRepositoryTest {
     void 최대거리를_조회시_최대거리가_조회되어야_한다() {
 
         //given
-        CarRepository carRepository = new CarRepository();
+        RaceRepository carRepository = new RaceRepository();
         carRepository.save("Pobi", new Car("Pobi", 10));
         carRepository.save("Perrari", new Car("Perrari", 14));
         carRepository.save("Bugati", new Car("Bugati", 20));

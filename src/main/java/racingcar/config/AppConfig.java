@@ -1,9 +1,9 @@
 package racingcar.config;
 
 import racingcar.domain.repository.Repository;
-import racingcar.web.controller.CarController;
-import racingcar.domain.repository.CarRepository;
-import racingcar.domain.service.CarService;
+import racingcar.presentation.controller.RacingGameController;
+import racingcar.domain.repository.RaceRepository;
+import racingcar.domain.service.RacingGameService;
 
 public class AppConfig {
 
@@ -16,11 +16,11 @@ public class AppConfig {
         return appConfig;
     }
 
-    private final Repository carRepository = new CarRepository();
-    private final CarService carService = new CarService(carRepository);
-    private final CarController carController = new CarController(carService);
+    private final Repository carRepository = new RaceRepository();
+    private final RacingGameService carService = new RacingGameService(carRepository);
+    private final RacingGameController carController = new RacingGameController(carService);
 
-    public CarController getCarController() {
+    public RacingGameController getCarController() {
         return carController;
     }
 

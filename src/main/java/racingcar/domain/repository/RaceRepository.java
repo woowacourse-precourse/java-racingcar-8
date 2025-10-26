@@ -4,7 +4,7 @@ import racingcar.domain.entity.Car;
 
 import java.util.*;
 
-public class CarRepository implements Repository{
+public class RaceRepository implements Repository{
 
 
     Map<String, Car> carDistances = new HashMap<>();

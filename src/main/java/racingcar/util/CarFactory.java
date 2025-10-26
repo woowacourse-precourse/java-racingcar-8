@@ -1,4 +1,4 @@
-package racingcar.domain;
+package racingcar.util;
 
 import racingcar.domain.entity.Car;
 
