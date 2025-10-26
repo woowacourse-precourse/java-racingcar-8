@@ -16,7 +16,7 @@ public class RaceService {
     }
 
     public Map<Integer, String> startRace(){
-        for(int i = 1; i < totalRound; i++){
+        for(int i = 1; i <= totalRound; i++){
             racingCars.oneRoundPlay();
             roundResult.put(i,oneRoundResult(racingCars));
         }
