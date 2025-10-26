@@ -46,14 +46,14 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("자동차 이름을 문자열로 입력받는 함수")
-    void InputCarNamesTest() {
+    void inputCarNamesTest() {
         //Given
         String input = "pobi,woni,jun";
         System.setIn(new ByteArrayInputStream(input.getBytes()));
 
         //When
         Application app = new Application();
-        String result = app.InputCarNames();
+        String result = app.inputCarNames();
 
         //Then
         assertThat(result).isEqualTo("pobi,woni,jun");
@@ -61,14 +61,14 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("시도 횟수를 문자열로 입력받는 함수")
-    void InputCountTest() {
+    void inputCountTest() {
         //Given
         String input = "2";
         System.setIn(new ByteArrayInputStream(input.getBytes()));
 
         //When
         Application app = new Application();
-        int result = app.InputCount();
+        int result = app.inputCount();
 
         //Then
         assertThat(result).isEqualTo(2);
@@ -76,13 +76,13 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("자동자 이름의 문자열을 ','를 통해 배열에 담는 함수")
-    void ParseCarNamesTest() {
+    void parseCarNamesTest() {
         //Given
         String input = "pobi,woni,jun";
 
         //When
         Application app = new Application();
-        List<String> result = app.ParseCarNames(input);
+        List<String> result = app.parseCarNames(input);
 
         //Then
         assertThat(result).hasSize(3);
@@ -95,7 +95,7 @@ class ApplicationTest extends NsTest {
     @Test
     @DisplayName("자동차 이름 배열을 배열의 길이만큼 순환하여"
                 +"배열 내부의 모든 자동차 이름이 5자 이하인 지 검증하는 함수 구현")
-    void ValidateCarNameLengthTestSuccess() {
+    void validateCarNameLengthTestSuccess() {
         //Given
         List<String> carNamesArray = new ArrayList<>();
         carNamesArray.add("pobi");
@@ -104,13 +104,13 @@ class ApplicationTest extends NsTest {
 
         //When & Then
         Application app = new Application();
-        assertThatCode(() -> app.ValidateCarNameLength(carNamesArray))
+        assertThatCode(() -> app.validateCarNameLength(carNamesArray))
                 .doesNotThrowAnyException();
     }
 
     @Test
     @DisplayName("ValidateCarNameLength함수 검증 실패")
-    void ValidateCarNameLengthTestFail() {
+    void validateCarNameLengthTestFail() {
         //Given
         List<String> carNamesArray = new ArrayList<>();
         carNamesArray.add("jun");
@@ -119,7 +119,7 @@ class ApplicationTest extends NsTest {
 
         //When  & Then
         Application app = new Application();
-        assertThatThrownBy(() -> app.ValidateCarNameLength(carNamesArray))
+        assertThatThrownBy(() -> app.validateCarNameLength(carNamesArray))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("5자 이하인 이름만 가능합니다.");
 
@@ -127,10 +127,10 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("시도 횟수만큼 0-9까지의 값 중 무작위 값을 구하는 함수 구현")
-    void GenerateRandomNumbersTest() {
+    void generateRandomNumbersTest() {
         //When
         Application app = new Application();
-        int randomNumber = app.GenerateRandomNumbers();
+        int randomNumber = app.generateRandomNumbers();
 
         //Then
             assertThat(randomNumber).isBetween(0, 9);
@@ -138,16 +138,39 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("GenerateRandomNumbers()에서 여러번 실행 시 범위 내 값만 반환 여부 확인")
-    void GenerateRandomNumbersReturnsValueBetween0And9() {
+    void generateRandomNumbersTestReturnsValueBetween0And9() {
         //When
         Application app = new Application();
 
         //Then
         for(int i = 0; i < 100; i++) {
-            int randomNumber = app.GenerateRandomNumbers();
+            int randomNumber = app.generateRandomNumbers();
             assertThat(randomNumber).isBetween(0, 9);
         }
 
+    }
+
+    @Test
+    @DisplayName("자동차이름 배열을 이용하여 각 자동차마다 이동거리를 딕셔너리 구조로 변환하는 함수 구현")
+    void initializeCarPositionsTest() {
+
+    }
+
+    @Test
+    @DisplayName("자동차의 위치값을 1씩 증가시키는 함수 구현")
+    void moveForwardTest() {
+        //Given
+        List<String> carNamesArray = new ArrayList<>();
+        carNamesArray.add("pobi");
+        carNamesArray.add("wodi");
+        carNamesArray.add("jun");
+        int count = 3;
+
+        //When
+        Application app = new Application();
+        app.moveForward();
+
+        //Then
     }
 
 
