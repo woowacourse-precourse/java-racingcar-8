@@ -24,7 +24,7 @@ class ApplicationTest extends NsTest {
             MOVING_FORWARD, STOP
         );
     }
-// 이거는 이제 저 랜덤 수를 조정해야 가능
+
     @Test
     void 다수게임_기능_테스트() {
         assertRandomNumberInRangeTest(

@@ -1,10 +1,7 @@
-package racingcar;
+package racingcar.domain;
 
 import org.junit.jupiter.api.Test;
 import racingcar.domain.Car;
-import racingcar.domain.Game;
-
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
