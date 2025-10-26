@@ -1,0 +1,20 @@
+package racingcar;
+
+import java.util.List;
+
+public class OutputPrinter {
+    public static void printRoundResultHeader() {
+        System.out.println("\n실행 결과");
+    }
+
+    public static void printRoundResult(List<Car> cars) {
+        for (Car car : cars) {
+            System.out.println(formatCarStatus(car));
+        }
+        System.out.println();
+    }
+
+    private static String formatCarStatus(Car car) {
+        return String.format("%s : %s", car.getName(), "-".repeat(car.getPosition()));
+    }
+}

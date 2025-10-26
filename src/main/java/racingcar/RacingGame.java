@@ -35,8 +35,10 @@ public class RacingGame {
     }
 
     private void playRounds() {
+        OutputPrinter.printRoundResultHeader();
         for (int i = 0; i < this.attemptCount; i++) {
             playRound();
+            OutputPrinter.printRoundResult(this.cars);
         }
     }
 
