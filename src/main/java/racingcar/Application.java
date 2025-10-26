@@ -8,33 +8,66 @@ import java.util.List;
 public class Application {
     static int attemptCount = 0;
     static String[] carNameArray;
+
     public static void main(String[] args) {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-
-        // 사용자로부터 자동차 이름들을 쉼표로 구분하여 입력받기
-        String carNames = Console.readLine().trim();
-        carNameArray = carNames.split(",");
-
-        // 사용자로부터 시도 횟수 입력받기
-        System.out.println("시도할 횟수는 몇 회인가요?");
-        attemptCount = Integer.parseInt(Console.readLine());
-
+        inputCarNames();
+        inputAttemptCount();
         runRacingcar();
     }
 
-    public static void runRacingcar() {
-        // 자동차 객체들을 초기화
-        Car[] cars = new Car[carNameArray.length];
-        for (int i = 0; i < cars.length; i++) {
-            cars[i] = new Car(carNameArray[i], 0);
+    private static void inputCarNames() {
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        String carNamesInput = Console.readLine();
+        carNameArray = carNamesInput.split(",", -1);
+
+        if (carNamesInput.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름이 입력되지 않았습니다.");
         }
 
-        // 입력받은 시도 횟수만큼 경주 진행
+        for (String carName : carNameArray) {
+            if (carName.trim().isEmpty()) {
+                throw new IllegalArgumentException("자동차 이름은 공백일 수 없습니다.");
+            }
+            if (carName.trim().length() > 5) {
+                throw new IllegalArgumentException("자동차 이름은 5자를 초과할 수 없습니다.");
+            }
+        }
+    }
+
+    private static void inputAttemptCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String attemptCountInput = Console.readLine();
+
+        if (attemptCountInput.trim().isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수가 입력되지 않았습니다.");
+        }
+
+        try {
+            attemptCount = Integer.parseInt(attemptCountInput.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+
+        if (attemptCount <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+        }
+    }
+
+    public static void runRacingcar() {
+        if (carNameArray == null || carNameArray.length == 0) {
+            throw new IllegalStateException("자동차 목록이 비어있습니다.");
+        }
+        if (attemptCount <= 0) {
+            throw new IllegalStateException("시도 횟수가 0 이하입니다.");
+        }        
+        var cars = new Car[carNameArray.length];
+        for (int i = 0; i < cars.length; i++) {
+            cars[i] = new Car(carNameArray[i].trim(), 0);
+        }
+
         for (int i = 0; i < attemptCount; i++) {
-            // 각 라운드마다 모든 자동차의 전진 여부 결정
             for (int j = 0; j < carNameArray.length; j++) {
                 cars[j].move();
-                // 각 라운드 결과 출력
                 System.out.println(cars[j].status());
             }
             System.out.println();
@@ -50,6 +83,7 @@ public class Application {
         for (Car car : cars) {
             carPositions.add(car.getPosition());
         }
+
         int maxPosition = Collections.max(carPositions);
 
         // 우승자 목록 생성
@@ -59,6 +93,7 @@ public class Application {
                 winners.add(car.getName());
             }
         }
+
         String winnersName = String.join(", ", winners);
 
         // 최종 우승자 발표

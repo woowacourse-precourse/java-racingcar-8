@@ -7,7 +7,13 @@ public class Car {
     private int position;             // 자동차의 현재 위치
 
     public Car(String name, int position) {
-        this.name = name;
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름은 null이거나 빈 문자열일 수 없습니다.");
+        }
+        if (position < 0) {
+            throw new IllegalArgumentException("자동차 위치는 음수일 수 없습니다.");
+        }
+        this.name = name.trim();
         this.position = position;
     }
 
