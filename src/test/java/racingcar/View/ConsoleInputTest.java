@@ -24,7 +24,7 @@ public class ConsoleInputTest {
     }
 
     @Test
-    void Input_readText() {
+    void ConsoleInput_readText() {
         String testUserInputText = "test";
 
         System.setIn(new ByteArrayInputStream(testUserInputText.getBytes()));

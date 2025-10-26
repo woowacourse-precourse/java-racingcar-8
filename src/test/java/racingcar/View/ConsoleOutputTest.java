@@ -31,7 +31,7 @@ public class ConsoleOutputTest {
     }
 
     @Test
-    void Output_printText() {
+    void ConsoleOutput_printText() {
         String expectedInputPrintText = "test";
 
         output.printText(expectedInputPrintText);
