@@ -3,10 +3,10 @@
 ## 기능 목록
 
 -   [x] `Application`을 실행하여 게임을 시작한다.
--   [ ] 사용자로부터 경주할 자동차 이름들을 입력받는다.
-    -   [ ] 자동차 이름은 쉼표(,)를 기준으로 구분한다.
-    -   [ ] 자동차 이름이 5자를 초과하는 경우 `IllegalArgumentException`을 발생시킨다.
-    -   [ ] 자동차 이름이 공백이거나 비어있는 경우 `IllegalArgumentException`을 발생시킨다.
+-   [x] 사용자로부터 경주할 자동차 이름들을 입력받는다.
+    -   [x] 자동차 이름은 쉼표(,)를 기준으로 구분한다.
+    -   [x] 자동차 이름이 5자를 초과하는 경우 `IllegalArgumentException`을 발생시킨다.
+    -   [x] 자동차 이름이 공백이거나 비어있는 경우 `IllegalArgumentException`을 발생시킨다.
 -   [ ] 사용자로부터 시도할 횟수를 입력받는다.
     -   [ ] 시도 횟수가 숫자가 아닌 경우 `IllegalArgumentException`을 발생시킨다.
     -   [ ] 시도 횟수가 1 미만인 경우 `IllegalArgumentException`을 발생시킨다.
