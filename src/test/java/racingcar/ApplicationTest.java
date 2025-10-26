@@ -154,6 +154,17 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 아무도_우승자가_없는_경우_전원_공동_우승_테스트() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni", "1");
+                    assertThat(output()).contains("최종 우승자 : pobi,woni");
+                },
+                STOP, 0
+        );
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("pobi,javaji", "1"))
