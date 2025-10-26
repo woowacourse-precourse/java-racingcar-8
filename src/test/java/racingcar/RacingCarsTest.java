@@ -24,4 +24,16 @@ public class RacingCarsTest {
         // when, then
         assertThrows(UserInputException.class, () -> new RacingCars(cars));
     }
+
+    @Test
+    @DisplayName("자동차 경주 참여자가 2명 미만인 경우, 예외가 발생한다.")
+    void racingCarsNotOver2() {
+        // given
+        List<Car> cars1 = List.of(); // 참여자 0명인 경우
+        List<Car> cars2 = List.of(new Car("pobi")); // 참여자 1명인 경우
+
+        // when, then
+        assertThrows(UserInputException.class, () -> new RacingCars(cars1));
+        assertThrows(UserInputException.class, () -> new RacingCars(cars2));
+    }
 }

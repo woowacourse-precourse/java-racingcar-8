@@ -8,7 +8,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 import racingcar.domain.Car;
 import racingcar.domain.RacingCars;
 import racingcar.domain.RacingGame;
-import racingcar.exception.UserInputException;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -67,7 +66,8 @@ public class RacingGameTest {
                 () -> {
                     // given
                     Car car1 = new Car("pobi", 0);
-                    RacingCars racingCars = new RacingCars(List.of(car1));
+                    Car car2 = new Car("jun", 0);
+                    RacingCars racingCars = new RacingCars(List.of(car1, car2));
                     RacingGame racingGame = new RacingGame(racingCars);
 
                     // when, then
@@ -92,14 +92,4 @@ public class RacingGameTest {
         assertThat(winners).isEqualTo(expectedWinners);
     }
 
-    @Test
-    @DisplayName("경주에 참여하는 자동차가 없는 경우, 예외가 발생한다.")
-    void determineWinnersWhenHasNoCars() {
-        // given
-        RacingCars racingCars = new RacingCars(List.of());
-        RacingGame racingGame = new RacingGame(racingCars);
-
-        // when, then
-        assertThrows(UserInputException.class, racingGame::determineWinners);
-    }
 }

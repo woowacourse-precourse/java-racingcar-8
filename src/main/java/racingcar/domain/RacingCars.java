@@ -7,16 +7,23 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static racingcar.exception.ErrorCode.EMPTY_RACING_CARS;
-import static racingcar.exception.ErrorCode.RACING_CAR_DUPLICATE;
+import static racingcar.exception.ErrorCode.*;
 
 public class RacingCars {
 
     private final List<Car> racingCars;
+    private static final int RACING_CAR_MIN_COUNT = 2;
 
     public RacingCars(List<Car> racingCars) {
+        validateCarCount(racingCars);
         validateDuplicatedCar(racingCars);
         this.racingCars = racingCars;
+    }
+
+    private void validateCarCount(List<Car> racingCars) {
+        if (racingCars.size() < RACING_CAR_MIN_COUNT) {
+            throw new UserInputException(RACING_CAR_SHORTAGE);
+        }
     }
 
     private void validateDuplicatedCar(List<Car> racingCars) {
