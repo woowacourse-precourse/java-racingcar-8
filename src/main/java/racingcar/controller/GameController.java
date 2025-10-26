@@ -11,12 +11,12 @@ import racingcar.view.InputView;
 import java.util.List;
 
 public class GameController {
-    private InputView inputView;
-    private NameParser nameParser;
-    private MoveCountParser moveCountParser;
-    private CarFactory carFactory;
-    private RaceService raceService;
-    private WinnerService winnerService;
+    private final InputView inputView;
+    private final NameParser nameParser;
+    private final MoveCountParser moveCountParser;
+    private final CarFactory carFactory;
+    private final RaceService raceService;
+    private final WinnerService winnerService;
 
     public GameController() {
         inputView = new InputView();
