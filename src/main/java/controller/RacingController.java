@@ -16,26 +16,27 @@ public class RacingController {
 
     public void run() {
         List<String> carNames;
+        int tryCount;
 
         try {
             carNames = consoleView.inputCarNames();
-            int tryCount = consoleView.inputTryCount();
+            tryCount = consoleView.inputTryCount();
             racingService.checkInputValidity(carNames, tryCount);
         } catch (RuntimeException e) {
             consoleView.printErrorMessage(e);
             throw e;
         }
 
-        //create car instance
         racingService.saveCars(carNames);
 
-        //System.print("실행 결과")
+        System.out.println("\n실행 결과");
 
-        /*
-         *for ~tryCount
-         *  racingService.move
-         *  consoleView.printRaceResult(List<Cars>);
-         */
+        for (int i = 0; i < tryCount; i++) {
+            List<String> result = racingService.getRaceResult();
+            consoleView.printRaceResult(result);
+        }
+
+        //winner print
     }
 
 }

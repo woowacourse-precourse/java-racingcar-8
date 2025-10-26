@@ -2,6 +2,7 @@ package service;
 
 import domain.Car;
 import domain.InputValidator;
+import domain.Random;
 import java.util.List;
 import repository.CarRepository;
 
@@ -27,9 +28,16 @@ public class RacingService {
         }
     }
 
-
-    private static Car createCar(String carName) {
-        return new Car(carName);
+    public List<String> getRaceResult() {
+        for (Car car : carRepository.findAllCars()) {
+            car.move();
+        }
+        return carRepository.findAllCars().stream()
+                .map(car -> car.getName() + " : " + car.getDistance())
+                .toList();
     }
 
+    private static Car createCar(String carName) {
+        return new Car(carName, new Random());
+    }
 }

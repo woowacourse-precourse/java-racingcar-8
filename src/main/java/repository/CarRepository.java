@@ -2,6 +2,7 @@ package repository;
 
 import domain.Car;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class CarRepository {
@@ -11,4 +12,10 @@ public class CarRepository {
     public void saveCar(Car car) {
         cars.add(car);
     }
+
+    public List<Car> findAllCars() {
+        return Collections.unmodifiableList(cars);
+    }
+
+
 }
