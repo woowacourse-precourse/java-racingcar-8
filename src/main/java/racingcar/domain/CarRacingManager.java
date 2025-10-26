@@ -20,18 +20,21 @@ public class CarRacingManager {
     }
 
     public List<String> getWinners() {
-        int maxMove = cars.stream()
-                .mapToInt(Car::getPosition)
-                .max()
-                .orElse(0);
-
+        int maxPosition = findMaxPosition();
         return cars.stream()
-                .filter(car -> car.getPosition() == maxMove)
+                .filter(car -> car.getPosition() == maxPosition)
                 .map(Car::getName)
                 .toList();
     }
 
     public List<Car> getCars() {
         return Collections.unmodifiableList(cars);
+    }
+
+    private int findMaxPosition() {
+        return cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
     }
 }
