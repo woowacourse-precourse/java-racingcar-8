@@ -2,7 +2,6 @@ package racingcar.domain;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class Cars {
 
@@ -43,10 +42,6 @@ public class Cars {
                 winners.add(car);
             }
         });
-
-        System.out.println("최종 우승자 : " + winners.stream()
-                .map(Car::getName)
-                .collect(Collectors.joining(", ")));
         return winners;
     }
 }

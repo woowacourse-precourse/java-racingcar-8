@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import racingcar.domain.Car;
 import racingcar.domain.Cars;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -25,6 +26,7 @@ public class RacingController {
             cars.roundProcess();
             outputView.showCurrent(cars);
         }
-        cars.judgeWinner();
+        List<Car> winners = cars.judgeWinner();
+        outputView.showWinners(winners);
     }
 }
