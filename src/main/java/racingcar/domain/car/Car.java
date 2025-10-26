@@ -16,4 +16,9 @@ public class Car {
     public Position position() {
         return position;
     }
+
+    public Car movePosition(int distance) {
+        Position newPosition = position.move(distance);
+        return new Car(name, newPosition);
+    }
 }
