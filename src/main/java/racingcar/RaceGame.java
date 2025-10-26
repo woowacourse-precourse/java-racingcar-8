@@ -22,5 +22,6 @@ public class RaceGame {
                 output.printRoundSeparator();
             }
         }
+        output.printRoundSeparator();
     }
 }

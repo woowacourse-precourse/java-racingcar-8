@@ -17,10 +17,8 @@ public class Application {
         ConsoleOutput output = new ConsoleOutput();
         RaceGame game = new RaceGame(cars, output);
 
-        System.out.println();
-        System.out.println("실행 결과");
+        output.printRaceStart();
         game.run(rounds);
-        System.out.println();
 
         WinnerDecider decider = new WinnerDecider();
         List<String> winners = decider.findWinners(cars);

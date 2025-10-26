@@ -16,4 +16,9 @@ public class ConsoleOutput {
         String result = String.join(", ", winners);
         System.out.println("최종 우승자 : " + result);
     }
+
+    public void printRaceStart() {
+        System.out.println();
+        System.out.println("실행 결과");
+    }
 }
