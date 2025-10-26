@@ -11,7 +11,8 @@ public enum ErrorMessage {
     ROUND_NOT_POSITIVE("시도 횟수는 1 이상의 정수여야 합니다."),
     ROUND_CONTAINS_SYMBOL("시도 횟수는 숫자만 포함해야 합니다."),
     PARTICIPANTS_EMPTY("참가자 목록이 비어 있습니다."),
-    ROUNDS_MUST_BE_POSITIVE("라운드 수는 1 이상이어야 합니다.");
+    ROUNDS_MUST_BE_POSITIVE("라운드 수는 1 이상이어야 합니다."),
+    DUPLICATE_CAR_NAME("중복된 자동차 이름이 있습니다.");
 
     private final String message;
 
