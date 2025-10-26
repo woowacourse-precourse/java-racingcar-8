@@ -192,13 +192,13 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("무작위 값이 4이상인지 판별하는 함수 구현")
-    void IsGreaterThanOrEqualFourTestSuccess() {
+    void isGreaterThanOrEqualFourTestSuccess() {
         //Given
         int randomNumber = 4;
 
         //When
         Application app = new Application();
-        boolean result = app.IsGreaterThanOrEqualFour(randomNumber);
+        boolean result = app.isGreaterThanOrEqualFour(randomNumber);
 
         //Then
         assertThat(result).isTrue();
@@ -206,13 +206,13 @@ class ApplicationTest extends NsTest {
 
     @Test
     @DisplayName("IsGreaterThanOrEqualFour()에 대해 4보다 작은 값일 경우")
-    void IsGreaterThanOrEqualFour_WhenLessThanFour_ReturnsFalse() {
+    void isGreaterThanOrEqualFour_WhenLessThanFour_ReturnsFalse() {
         //Given
         int randomNumber = 3;
 
         //When
         Application app = new Application();
-        boolean result = app.IsGreaterThanOrEqualFour(randomNumber);
+        boolean result = app.isGreaterThanOrEqualFour(randomNumber);
 
         //Then
         assertThat(result).isFalse();
