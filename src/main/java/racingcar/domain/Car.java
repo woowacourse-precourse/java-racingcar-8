@@ -28,10 +28,6 @@ public class Car {
         }
     }
 
-    public String getProgress() {
-        return name + " : " + "-".repeat(step);
-    }
-
     private void validateName(String name) {
         if (name == null || name.isBlank()) {
             throw new EmptyCarNameException();
