@@ -1,7 +1,5 @@
 package racingcar.View;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-
 import camp.nextstep.edu.missionutils.Console;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
