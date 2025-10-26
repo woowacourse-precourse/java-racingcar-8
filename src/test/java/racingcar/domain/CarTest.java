@@ -63,29 +63,27 @@ public class CarTest {
         @ParameterizedTest
         @ValueSource(ints = {4, 9})
         void 입력된_값이_4_이상이면_전진한다(int number) {
+            // arrange
+            Car untouched = Car.of("jun");
+
             // act
             car.move(number);
-            String result = car.toString();
-            long hyphenCount = result.chars()
-                    .filter(ch -> ch == '-')
-                    .count();
 
             // assert
-            assertThat(hyphenCount).isEqualTo(1);
+            assertThat(car.compareTo(untouched)).isLessThan(0);
         }
 
         @ParameterizedTest
         @ValueSource(ints = {1, 3})
         void 입력된_값이_4_미만이면_전진하지_않는다(int number) {
+            // arrange
+            Car untouched = Car.of("jun");
+
             // act
             car.move(number);
-            String result = car.toString();
-            long hyphenCount = result.chars()
-                    .filter(ch -> ch == '-')
-                    .count();
 
             // assert
-            assertThat(hyphenCount).isEqualTo(0);
+            assertThat(car.compareTo(untouched)).isZero();
         }
     }
 
@@ -105,7 +103,6 @@ public class CarTest {
         }
 
         @Test
-        @DisplayName("더 많이 전진한 자동차가 앞에 온다")
         void 더_멀리_간_자동차가_앞에_온다() {
             // act
             moveNTimes(pobi, 2);
@@ -116,7 +113,6 @@ public class CarTest {
         }
 
         @Test
-        @DisplayName("덜 전진한 자동차는 뒤에 온다")
         void 덜_간_자동차는_뒤에_온다() {
             // act
             moveNTimes(pobi, 1);
@@ -127,7 +123,6 @@ public class CarTest {
         }
 
         @Test
-        @DisplayName("전진 횟수가 같으면 두 자동차는 동일한 순위를 가진다")
         void 같은_위치면_compareTo가_0이다() {
             // act
             moveNTimes(pobi, 2);
@@ -139,7 +134,6 @@ public class CarTest {
         }
 
         @Test
-        @DisplayName("여러 자동차를 정렬하면 더 멀리 간 자동차가 먼저 온다")
         void 정렬하면_가장_멀리_간_자동차가_먼저_온다() {
             // arrange
             moveNTimes(pobi, 2);
