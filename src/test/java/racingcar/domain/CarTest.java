@@ -1,0 +1,30 @@
+package racingcar.domain;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.util.stream.Stream;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+class CarTest {
+
+    @ParameterizedTest
+    @MethodSource("longName")
+    @DisplayName("이름이 5글자 초과면 오류가 발생한다")
+    void 이름이_5글자_이상이면_오류_발생(String name) {
+        //when, then
+        assertThatThrownBy(() -> new Car(name))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차 이름은 5자 이하만 가능합니다.");
+    }
+
+    private static Stream<Arguments> longName() {
+        return Stream.of(
+                Arguments.of("javajigi"),
+                Arguments.of("omgwow"),
+                Arguments.of("abcdefghijk")
+        );
+    }
+}
