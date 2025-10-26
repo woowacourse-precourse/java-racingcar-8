@@ -1,5 +1,7 @@
 package racingcar;
 
+import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
+
 public class RacingCar {
     private String name;
     private int cnt;
@@ -23,7 +25,7 @@ public class RacingCar {
         return dice;
     }
 
-    public void setDice(int dice) {
-        this.dice = dice;
+    public void setDice() {
+        this.dice = pickNumberInRange(0,9);
     }
 }
