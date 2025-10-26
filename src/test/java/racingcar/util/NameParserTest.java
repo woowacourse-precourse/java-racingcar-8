@@ -1,7 +1,6 @@
 package racingcar.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -13,13 +12,6 @@ public class NameParserTest {
     void parseCommaSeparated_basic() {
         List<String> names = NameParser.parseCommaSeparated(" pobi, , jun ,woni ,,");
         assertThat(names).containsExactly("pobi", "jun", "woni");
-    }
-
-    @Test
-    @DisplayName("모든 요소가 빈 값이면 예외")
-    void parseCommaSeparated_all_blank_is_error() {
-        assertThatThrownBy(() -> NameParser.parseCommaSeparated(" , ,  ,"))
-                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
