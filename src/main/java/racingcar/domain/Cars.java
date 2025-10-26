@@ -20,6 +20,10 @@ public class Cars {
                 .collect(Collectors.toList());
     }
 
+    public List<Car> getCarList() {
+        return carList;
+    }
+
     public void moveAllCars() {
         for (Car car : carList) {
             int randomNumber = getRandomNumber();
