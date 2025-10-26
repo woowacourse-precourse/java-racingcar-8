@@ -16,8 +16,9 @@ public class WinnerTest {
         List<Car> cars = new ArrayList<>();
         Car a = new Car("pobi");
         Car b = new Car("woni");
-        a.moveOrPause(3);
-        b.moveOrPause(4);
+        NumberGenerator c = new FakeNumber(List.of(3, 4));
+        a.moveOrPause(c);
+        b.moveOrPause(c);
 
         cars.add(a);
         cars.add(b);
@@ -34,9 +35,11 @@ public class WinnerTest {
         Car a = new Car("pobi");
         Car b = new Car("woni");
         Car c = new Car("jun");
-        a.moveOrPause(3);
-        b.moveOrPause(4);
-        c.moveOrPause(4);
+        NumberGenerator d = new FakeNumber(List.of(3, 4, 4));
+
+        a.moveOrPause(d);
+        b.moveOrPause(d);
+        c.moveOrPause(d);
 
         cars.add(a);
         cars.add(b);

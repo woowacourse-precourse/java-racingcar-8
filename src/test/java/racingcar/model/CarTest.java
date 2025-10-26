@@ -4,6 +4,8 @@ import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -37,17 +39,17 @@ public class CarTest {
     @DisplayName("4 이상 일때의 자동차 전진")
     void moveForward() {
         Car a = new Car("pobi");
-        NumberGenerator fakeNumber = new FakeNumber(5);
-        a.moveOrPause(fakeNumber.pickNumber());
+        NumberGenerator fakeNumber = new FakeNumber(List.of(5));
+        a.moveOrPause(fakeNumber);
         assertThat(a.getDistance()).isEqualTo(1);
     }
 
     @Test
-    @DisplayName("4 이하 일때의 자동차 멈춤")
+    @DisplayName("4 미만 일때의 자동차 멈춤")
     void pause() {
         Car a = new Car("pobi");
-        FakeNumber fakeNumber = new FakeNumber(3);
-        a.moveOrPause(fakeNumber.pickNumber());
+        FakeNumber fakeNumber = new FakeNumber(List.of(3));
+        a.moveOrPause(fakeNumber);
         assertThat(a.getDistance()).isEqualTo(0);
     }
 }

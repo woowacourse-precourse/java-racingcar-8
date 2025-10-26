@@ -20,7 +20,8 @@ public class Car {
         }
     }
 
-    public void moveOrPause(int number) {
+    public void moveOrPause(NumberGenerator numberGenerator) {
+        int number = numberGenerator.pickNumber();
         if (number >= 4) {
             distance++;
         }
