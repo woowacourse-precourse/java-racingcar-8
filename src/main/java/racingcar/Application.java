@@ -2,26 +2,41 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class Application {
     public static void main(String[] args) {
+        // 자동차 이름 입력
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String inputNames = Console.readLine();
-        Map<String, Integer> carMap = new HashMap<>();
+        if (inputNames.trim().isEmpty()) {
+            throw new IllegalArgumentException("이름이 공백만 입력되거나 입력되지 않았습니다.");
+        }
+
         String[] names = inputNames.split(",");
+        Set<String> nameSet = new HashSet<>();
+        Map<String, Integer> carMap = new LinkedHashMap<>();
+
         for (String name : names) {
             name = name.trim();
             if (name.isEmpty() || name.length() > 5) {
-                throw new IllegalArgumentException("자동차 이름은 1자 이상에서 5자 이하만 가능합니다.");
+                throw new IllegalArgumentException("자동차 이름은 1~5자만 가능합니다.");
+            }
+            if (!nameSet.add(name)) {
+                throw new IllegalArgumentException("중복된 자동차 이름이 존재합니다: " + name);
             }
             carMap.put(name, 0);
         }
 
+        // 시도 횟수 입력
         System.out.println("시도할 회수는 몇회인가요?");
         String inputTry = Console.readLine();
-        int tryCount = 0;
+        int tryCount;
         try {
             tryCount = Integer.parseInt(inputTry);
             if (tryCount <= 0) {
@@ -31,29 +46,32 @@ public class Application {
             throw new IllegalArgumentException("자연수만 입력 가능합니다.");
         }
 
+        // 경기 진행
         for (int i = 0; i < tryCount; i++) {
             for (String name : carMap.keySet()) {
-                int position = carMap.get(name);
                 int moved = moveStep();
-                carMap.put(name, position + moved);
-                PrintDash(name, carMap.get(name));
+                carMap.put(name, carMap.get(name) + moved);
+                printDash(name, carMap.get(name));
             }
             System.out.println();
         }
 
-        StringBuilder nameWinner = new StringBuilder();
+        // 결과 계산 및 출력
         int maxDistance = -1;
+        List<String> nameWinner = new ArrayList<>();
         for (String name : carMap.keySet()) {
             if (carMap.get(name) > maxDistance) {
-                nameWinner = new StringBuilder(name);
+                nameWinner = new ArrayList<>();
+                nameWinner.add(name);
                 maxDistance = carMap.get(name);
             } else if (carMap.get(name) == maxDistance) {
-                nameWinner.append(", ").append(name);
+                nameWinner.add(name);
             }
         }
-        System.out.println("최종 우승자 : " + nameWinner.toString());
+        System.out.println("최종 우승자 : " + String.join(", ", nameWinner));
     }
 
+    // 이동 결정 메서드
     private static int moveStep() {
         int randomNumber = Randoms.pickNumberInRange(0, 9);
         if (randomNumber >= 4) {
@@ -62,7 +80,8 @@ public class Application {
         return 0;
     }
 
-    public static void PrintDash(String name, int count) {
+    // 출력 메서드
+    public static void printDash(String name, int count) {
         System.out.print(name + " : ");
         for (int i = 0; i < count; i++) {
             System.out.print("-");
