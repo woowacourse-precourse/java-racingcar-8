@@ -1,6 +1,12 @@
 package domain;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
+    private static final int MIN_VALUE = 0;
+    private static final int RANGE = 9;
+    private static final int THRESHOLD_VALUE = 4;
+
     private final String name;
     private int moveCount;
 
@@ -10,8 +16,8 @@ public class Car {
     }
 
     public void move() {
-        int randomNum = Random.getRandomNumber();
-        if (randomNum >= 4) {
+        int randomNum = Randoms.pickNumberInRange(MIN_VALUE, RANGE);
+        if (randomNum >= THRESHOLD_VALUE) {
             moveCount++;
         }
     }
