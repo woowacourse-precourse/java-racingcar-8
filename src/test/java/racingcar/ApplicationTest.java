@@ -6,12 +6,12 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 
-import java.io.ByteArrayInputStream;
+//import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
+//import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -184,7 +184,7 @@ class ApplicationTest extends NsTest {
     @DisplayName("자동차의 위치값을 1씩 증가시키는 함수 구현")
     void moveForwardTest() {
         //Given
-        Map<String, Integer> carPositions = new HashMap<>();
+        Map<String, Integer> carPositions = new LinkedHashMap<>();
         carPositions.put("pobi", 0);
         carPositions.put("wodi", 0);
         carPositions.put("jun", 0);
@@ -229,7 +229,7 @@ class ApplicationTest extends NsTest {
     @DisplayName("자동차의 현재 위치를 출력하는 함수 구현")
     void printCarPositionsTest() {
         //Given
-        Map<String, Integer> carPositions = new HashMap<>();
+        Map<String, Integer> carPositions = new LinkedHashMap<>();
         carPositions.put("pobi", 3);
         carPositions.put("wodi", 4);
         carPositions.put("jun", 3);
@@ -254,7 +254,7 @@ class ApplicationTest extends NsTest {
             +"자동차의 이름들을 배열에 담는 함수 구현")
     void findWinnersTest() {
         //Given
-        Map<String, Integer> carPositions = new HashMap<>();
+        Map<String, Integer> carPositions = new LinkedHashMap<>();
         carPositions.put("pobi", 3);
         carPositions.put("wodi", 4);
         carPositions.put("jun", 3);
@@ -273,7 +273,7 @@ class ApplicationTest extends NsTest {
             +"자동차의 이름들을 배열에 담는 함수 구현")
     void findMaxPositionTest() {
         //Given
-        Map<String, Integer> carPositions = new HashMap<>();
+        Map<String, Integer> carPositions = new LinkedHashMap<>();
         carPositions.put("pobi", 3);
         carPositions.put("wodi", 4);
         carPositions.put("jun", 3);
@@ -290,7 +290,7 @@ class ApplicationTest extends NsTest {
     @DisplayName("findWinners()에서 공동 우승자가 존재할 경우")
     void findWinnerMultipleWinnersTest() {
         //Given
-        Map<String, Integer> carPositions = new HashMap<>();
+        Map<String, Integer> carPositions = new LinkedHashMap<>();
         carPositions.put("pobi", 4);
         carPositions.put("wodi", 4);
         carPositions.put("jun", 3);
