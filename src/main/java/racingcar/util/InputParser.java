@@ -5,13 +5,15 @@ import java.util.List;
 
 public class InputParser {
 
+    public static final String DELIMITER_COMMA = ",";
+
     private InputParser() {
     }
 
     public static List<String> parseSplitNames(String input) {
         List<String> names = new ArrayList<>();
 
-        String[] split = input.split(",");
+        String[] split = input.split(DELIMITER_COMMA);
         for (String s : split) {
             names.add(s.trim());
         }
