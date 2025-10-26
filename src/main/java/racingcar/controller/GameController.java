@@ -27,6 +27,7 @@ public class GameController {
             OutputView.printWinners(racingGame.getWinners());
         } catch (IllegalArgumentException e) {
             OutputView.printErrorMessage(e.getMessage());
+            throw e;
         }
     }
 

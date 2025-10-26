@@ -16,7 +16,7 @@ public class Car {
 
     private void validateName(String name) {
         if (name == null || name.trim().isEmpty() || name.trim().length() > NAME_MAX_LENGTH) {
-            throw new IllegalArgumentException("Л·░К▐≥Л╟╗ Л²╢К╕└Л²─ 1Л·░ Л²╢Л┐│ 5Л·░ Л²╢М∙≤Л≈╛Л∙╪ М∙╘К▀┬К▀╓.");
+            throw new IllegalArgumentException("юз╣©бВ юл╦╖ю╨ 1юз юл╩С 5юз юлго©╘╬ъ гу╢о╢ы.");
         }
     }
 

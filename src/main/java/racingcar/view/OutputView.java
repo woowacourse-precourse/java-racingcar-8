@@ -6,7 +6,7 @@ import racingcar.domain.Car;
 public class OutputView {
 
     public static void printStartMessage() {
-        System.out.println("ìë™ì°¨ ê²½ì£¼ ê²Œì„ì„ ì‹œì‘í•©ë‹ˆë‹¤. ");
+        System.out.println("ÀÚµ¿Â÷ °æÁÖ °ÔÀÓÀ» ½ÃÀÛÇÕ´Ï´Ù. ");
     }
 
     public static void printErrorMessage(String message) {
@@ -22,6 +22,6 @@ public class OutputView {
 
     public static void printWinners(List<String> winners) {
         String winnerNames = String.join(", ", winners);
-        System.out.printf("ìµœì¢… ìš°ìŠ¹ì : %s\n", winnerNames);
+        System.out.printf("ÃÖÁ¾ ¿ì½ÂÀÚ : %s\n", winnerNames);
     }
 }

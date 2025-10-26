@@ -6,8 +6,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class InputView {
-    private static final String CAR_NAMES_INPUT_MESSAGE = "ê²½ì£¼í•  ìë™ì°¨ ì´ë¦„ì„ ì…ë ¥í•˜ì„¸ìš”.(ì´ë¦„ì€ ì‰¼í‘œ(,) ê¸°ì¤€ìœ¼ë¡œ êµ¬ë¶„)";
-    private static final String TRIAL_COUNT_INPUT_MESSAGE = "ì‹œë„í•  íšŸìˆ˜ëŠ” ëª‡ íšŒì¸ê°€ìš”?";
+    private static final String CAR_NAMES_INPUT_MESSAGE = "°æÁÖÇÒ ÀÚµ¿Â÷ ÀÌ¸§À» ÀÔ·ÂÇÏ¼¼¿ä.(ÀÌ¸§Àº ½°Ç¥(,) ±âÁØÀ¸·Î ±¸ºĞ)";
+    private static final String TRIAL_COUNT_INPUT_MESSAGE = "½ÃµµÇÒ È½¼ö´Â ¸î È¸ÀÎ°¡¿ä?";
+    private static final int MAX_CAR_NAME_LENGTH = 5;
 
     public static List<String> readCarNames() {
         System.out.println(CAR_NAMES_INPUT_MESSAGE);
@@ -22,9 +23,22 @@ public class InputView {
 
     private static void validateCarNamesInput(String input) {
         if (input == null || input.isBlank()) {
-            throw new IllegalArgumentException("ìë™ì°¨ ì´ë¦„ì€ ê³µë°±ì´ ë  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
+            throw new IllegalArgumentException("ÀÚµ¿Â÷ ÀÌ¸§Àº °ø¹éÀÌ µÉ ¼ö ¾ø½À´Ï´Ù.");
+        }
+
+        String[] names = input.split(",");
+        if (names.length == 0) {
+            throw new IllegalArgumentException("ÀÚµ¿Â÷ ÀÌ¸§Àº ÃÖ¼Ò ÇÑ °³ ÀÌ»óÀÌ¾î¾ß ÇÕ´Ï´Ù.");
+        }
+
+        for (String name : names) {
+            String trimmedName = name.trim();
+            if (trimmedName.isEmpty() || trimmedName.length() > MAX_CAR_NAME_LENGTH) {
+                throw new IllegalArgumentException("ÀÚµ¿Â÷ ÀÌ¸§Àº 1ÀÚ ÀÌ»ó " + MAX_CAR_NAME_LENGTH + "ÀÚ ÀÌÇÏ¿©¾ß ÇÕ´Ï´Ù.");
+            }
         }
     }
+
 
     public static int readTrialCount() {
         System.out.println(TRIAL_COUNT_INPUT_MESSAGE);
@@ -36,12 +50,12 @@ public class InputView {
     private static int validateAndParseTrialCount(String input) {
         try {
             int count = Integer.parseInt(input);
-            if (count < 0) {
-                throw new IllegalArgumentException("ì‹œë„ íšŸìˆ˜ëŠ” 1 ì´ìƒì´ì–´ì•¼ í•©ë‹ˆë‹¤.");
+            if (count <= 0) {
+                throw new IllegalArgumentException("½Ãµµ È½¼ö´Â 1 ÀÌ»óÀÌ¾î¾ß ÇÕ´Ï´Ù.");
             }
             return count;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("ì‹œë„ íšŸìˆ˜ëŠ” ìˆ«ìì—¬ì•¼ í•©ë‹ˆë‹¤.");
+            throw new IllegalArgumentException("½Ãµµ È½¼ö´Â ¼ıÀÚ¿©¾ß ÇÕ´Ï´Ù.");
         }
     }
 }
