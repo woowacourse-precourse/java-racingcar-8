@@ -28,4 +28,8 @@ public class Car {
     public Integer getMovedDistance() {
         return movedDistance;
     }
+
+    public String getName() {
+        return name;
+    }
 }
