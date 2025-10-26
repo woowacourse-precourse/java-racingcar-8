@@ -1,0 +1,29 @@
+package racingcar.model;
+
+import java.util.ArrayList;
+import java.util.List;
+import racingcar.util.ExceptionMessages;
+
+public class RacingCars {
+
+    private List<Car> carList = new ArrayList<>();
+
+    public RacingCars(List<String> carNameList){
+        listToCars(carNameList);
+        checkCarListSize();
+    }
+
+    private void listToCars(List<String> carNameList){
+        List<Car> carList = new ArrayList<>();
+        for(String carName:carNameList){
+            Car car = new Car(carName);
+            this.carList.add(car);
+        }
+    }
+
+    private void checkCarListSize(){
+        if(this.carList.size() < 2){
+            throw new IllegalArgumentException(ExceptionMessages.ONLY_ONE_CAR.get());
+        }
+    }
+}
