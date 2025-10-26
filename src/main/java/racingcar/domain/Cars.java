@@ -5,6 +5,8 @@ import java.util.List;
 import racingcar.dto.CarStatusDto;
 
 public class Cars {
+    private static final String DELIMITER_COMMA = ",";
+
     private final List<Car> cars;
 
     private Cars(List<Car> cars) {
@@ -14,15 +16,15 @@ public class Cars {
 
     public static Cars from(String inputText) {
         validateFormat(inputText);
-        return new Cars(Arrays.stream(splitByComma(inputText))
+        return new Cars(Arrays.stream(splitNamesByDelimiter(inputText))
                 .map(String::trim)
                 .map(Car::new)
                 .toList()
         );
     }
 
-    private static String[] splitByComma(String inputText) {
-        return inputText.split(",");
+        private static String[] splitNamesByDelimiter(String inputText) {
+        return inputText.split(DELIMITER_COMMA);
     }
 
     private static void validateFormat(String inputText) {
