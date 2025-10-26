@@ -1,5 +1,7 @@
 package racingcar.util;
 
+import static racingcar.util.ErrorMessage.*;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -12,18 +14,18 @@ public class Validator {
 
     public static int validateTryCount(String tryCountInput) {
         if (tryCountInput == null || tryCountInput.isBlank()) {
-            throw new IllegalArgumentException("시도 횟수를 입력해야 합니다.");
+            throw new IllegalArgumentException(COUNT_IS_BLANK.getMessage());
         }
 
         int tryCount;
         try {
             tryCount = Integer.parseInt(tryCountInput);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+            throw new IllegalArgumentException(COUNT_NOT_A_NUMBER.getMessage());
         }
 
         if (tryCount <= 0) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+            throw new IllegalArgumentException(COUNT_NOT_POSITIVE.getMessage());
         }
 
         return tryCount;
@@ -31,16 +33,16 @@ public class Validator {
 
     public static void validateCarName(String name) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("자동차 이름은 공백일 수 없습니다.");
+            throw new IllegalArgumentException(NAME_IS_BLANK.getMessage());
         }
         if (name.length() > MAX_NAME_LENGTH) {
-            throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+            throw new IllegalArgumentException(NAME_TOO_LONG.getMessage());
         }
     }
 
     public static void validateCarNames(List<String> carNames) {
         if (carNames.isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름은 한 개 이상 입력되어야 합니다.");
+            throw new IllegalArgumentException(NAMES_LIST_EMPTY.getMessage());
         }
         validateCarNamesNoDuplicates(carNames);
     }
@@ -55,7 +57,7 @@ public class Validator {
     private static void checkAndAddName(String name, Set<String> uniqueNames) {
         String trimmedName = name.trim();
         if (!uniqueNames.add(trimmedName)) {
-            throw new IllegalArgumentException("중복된 자동차 이름이 있습니다.");
+            throw new IllegalArgumentException(DUPLICATE_NAME.getMessage());
         }
     }
 }
