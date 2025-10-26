@@ -20,7 +20,7 @@ public class OutputView {
         for(Car car : cars){
             winnerName.add(car.getName());
         }
-        String winners = String.join(" ", winnerName);
+        String winners = String.join(", ", winnerName);
 
         System.out.println(winners);
 
