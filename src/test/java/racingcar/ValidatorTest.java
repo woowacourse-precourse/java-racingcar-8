@@ -57,7 +57,7 @@ class ValidatorTest {
     @ParameterizedTest
     @NullAndEmptySource
     void validate_attemptCount_emptyOrNull(String input) {
-        assertThatThrownBy(() -> Validator.validateCarNames(input))
+        assertThatThrownBy(() -> Validator.validateAttemptCount(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

@@ -17,8 +17,14 @@ public class Validator {
         return carEntry;
     }
 
-    private static void validateEmptyOrNull(String carNames) {
-        if (carNames == null || carNames.isBlank()) {
+    public static int validateAttemptCount(String attemptCount) {
+        validateEmptyOrNull(attemptCount);
+
+        return 0;
+    }
+
+    private static void validateEmptyOrNull(String input) {
+        if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("값을 입력해주세요.");
         }
     }
