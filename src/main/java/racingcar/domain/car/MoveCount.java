@@ -12,6 +12,9 @@ public class MoveCount implements Comparable<MoveCount>{
     public static MoveCount zero() {
         return new MoveCount(0);
     }
+    public static MoveCount of(int count) {
+        return new MoveCount(count);
+    }
 
     public int getCount() {
         return count;
