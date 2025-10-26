@@ -1,10 +1,11 @@
 package racingcar.model;
 
 import racingcar.model.vo.CarName;
+import racingcar.model.vo.Position;
 
 public class Car {
     private final CarName name;
-    private final Position position;
+    private Position position;
 
     private Car(final CarName name) {
         this.name = name;
@@ -16,8 +17,9 @@ public class Car {
     }
 
     public void moveIfPossible(final MoveStrategy moveStrategy) {
-        if (moveStrategy.movable())
-            position.increase();
+        if (moveStrategy.movable()) {
+            position = position.increase();
+        }
     }
 
     public CarName carName() {
