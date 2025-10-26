@@ -4,33 +4,36 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.entity.Car;
-import racingcar.repository.CarRepository;
+import racingcar.domain.CarFactory;
+import racingcar.domain.entity.Car;
+import racingcar.domain.repository.CarRepository;
+import racingcar.domain.service.CarService;
 
 import java.util.List;
 
 class CarServiceTest {
 
+    CarRepository carRepository;
 
+    @BeforeEach
+    void setBefore() {
+        carRepository = new CarRepository();
+    }
 
     @Test
     @DisplayName("출발하기 전 모든 자동차가 Map 에 저장되어야 한다.")
     void 출발하기_전_모든_자동차가_Map_에_저장되어야_한다() {
 
         //given
-        CarRepository carRepository = new CarRepository();
-        Car carA = new Car("pobi", 0);
-        Car carB = new Car("heeun", 0);
-        Car carC = new Car("bugati", 0);
-        List<Car> cars = List.of(carA, carB, carC);
+        List<Car> cars = CarFactory.makeCars(new String[]{"pobi", "heeun", "bugati"});
 
         //when
         carRepository.saveAll(cars);
 
         //then
-        Assertions.assertThat(carRepository.findCarByName("pobi")).isEqualTo(carA);
-        Assertions.assertThat(carRepository.findCarByName("heeun")).isEqualTo(carB);
-        Assertions.assertThat(carRepository.findCarByName("bugati")).isEqualTo(carC);
+        Assertions.assertThat(carRepository.findCarByName("pobi")).isEqualTo(cars.get(0));
+        Assertions.assertThat(carRepository.findCarByName("heeun")).isEqualTo(cars.get(1));
+        Assertions.assertThat(carRepository.findCarByName("bugati")).isEqualTo(cars.get(2));
 
     }
 
@@ -53,6 +56,28 @@ class CarServiceTest {
 
         Assertions.assertThat(carRepository.findCarByName("Pobi").getDistance())
                 .isEqualTo(1);
+
+    }
+
+
+
+    @Test
+    @DisplayName("최대거리가 조회했을때 정확히 일치해야한다.")
+    void 최대거리가_조회했을때_정확히_일치해야한다() {
+
+        //given
+        CarRepository carRepository = new CarRepository();
+        CarService carService = new CarService(carRepository);
+        carRepository.save("Pobi", new Car("Pobi", 6));
+        carRepository.save("heeun", new Car("heeun", 2));
+        carRepository.save("Bugati", new Car("Bugati", 13));
+        carRepository.save("Perrari", new Car("Perrari", 13));
+
+        //when
+        List<String> maxDistanceCars = carService.findMaxDistanceCars();
+
+        //then
+        Assertions.assertThat(carRepository.findMaxDistance()).isEqualTo(13);
 
     }
 

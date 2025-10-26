@@ -1,9 +1,9 @@
-package racingcar.controller;
+package racingcar.web.controller;
 
-import racingcar.Messages;
-import racingcar.service.CarService;
-import racingcar.view.ConsoleInput;
-import racingcar.view.ConsoleOutput;
+import racingcar.web.view.Messages;
+import racingcar.domain.service.CarService;
+import racingcar.web.view.ConsoleInput;
+import racingcar.web.view.ConsoleOutput;
 
 public class CarController {
 

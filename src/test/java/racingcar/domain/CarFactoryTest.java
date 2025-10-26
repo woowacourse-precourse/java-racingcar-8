@@ -3,7 +3,7 @@ package racingcar.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.entity.Car;
+import racingcar.domain.entity.Car;
 import java.util.List;
 import static org.assertj.core.api.Assertions.*;
 

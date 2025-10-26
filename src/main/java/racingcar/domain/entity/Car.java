@@ -1,4 +1,4 @@
-package racingcar.entity;
+package racingcar.domain.entity;
 
 
 public class Car implements Comparable<Car> {

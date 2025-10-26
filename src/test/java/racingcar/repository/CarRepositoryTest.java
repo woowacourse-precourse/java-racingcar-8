@@ -3,9 +3,9 @@ package racingcar.repository;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.entity.Car;
+import racingcar.domain.entity.Car;
+import racingcar.domain.repository.CarRepository;
 
-import static org.junit.jupiter.api.Assertions.*;
 class CarRepositoryTest {
 
 

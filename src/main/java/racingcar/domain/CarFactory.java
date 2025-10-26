@@ -1,6 +1,6 @@
 package racingcar.domain;
 
-import racingcar.entity.Car;
+import racingcar.domain.entity.Car;
 
 import java.util.Arrays;
 import java.util.List;

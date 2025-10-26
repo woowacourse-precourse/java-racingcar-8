@@ -1,6 +1,4 @@
-package racingcar.view;
-
-import racingcar.Messages;
+package racingcar.web.view;
 
 
 public class ConsoleOutput{

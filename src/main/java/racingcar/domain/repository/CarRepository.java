@@ -1,10 +1,10 @@
-package racingcar.repository;
+package racingcar.domain.repository;
 
-import racingcar.entity.Car;
+import racingcar.domain.entity.Car;
 
 import java.util.*;
 
-public class CarRepository {
+public class CarRepository implements Repository{
 
 
     Map<String, Car> carDistances = new HashMap<>();

@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.web.view;
 
 public final class Messages {
 
