@@ -16,4 +16,8 @@ public class RacingController {
         this.outputView = outputView;
         this.racingService = racingService;
     }
+
+    public void run() {
+
+    }
 }
