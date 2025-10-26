@@ -18,9 +18,20 @@ public class GameController {
 
             OutputView.printStartMessage();
 
+            for (int i = 0; i < trialCount; i++) {
+                raceOneBound();
+                OutputView.printRoundResult(cars);
+            }
+
             // TODO 경주 진행 및 결과 출력 로직
         } catch (IllegalArgumentException e) {
             OutputView.printErrorMessage(e.getMessage());
+        }
+    }
+
+    private void raceOneBound() {
+        for (Car car : cars) {
+            car.tryMove();
         }
     }
 

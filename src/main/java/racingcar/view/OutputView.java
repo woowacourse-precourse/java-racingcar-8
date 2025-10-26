@@ -1,5 +1,8 @@
 package racingcar.view;
 
+import java.util.List;
+import racingcar.domain.Car;
+
 public class OutputView {
 
     public static void printStartMessage() {
@@ -8,5 +11,12 @@ public class OutputView {
 
     public static void printErrorMessage(String message) {
         System.out.println("[ERROR] " + message);
+    }
+
+    public static void printRoundResult(List<Car> cars) {
+        for (Car car : cars) {
+            System.out.printf("%s : %s\n", car.getName(), car.getCurrentPosition());
+        }
+        System.out.println();
     }
 }
