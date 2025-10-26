@@ -1,22 +1,33 @@
 package racingcar.model;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Cars {
 
     private static final String INVALID_SIZE = "자동차가 한 대 이상 필요합니다";
     private static final String INVALID_NOT_NULL = "자동차는 null일 수 없습니다.";
+    private static final String DUPLICATE_CAR_NAME = "자동차 이름은 중복될 수 없습니다.";
+    private static final String INVALID_NAME_BLANK = "자동차 이름은 공백일 수 없습니다.";
 
     private final List<Car> cars;
 
     private Cars(List<Car> cars) {
-        validateSize(cars);
-        validateNull(cars);
+        validateCarList(cars);
         this.cars = List.copyOf(cars);
     }
 
     public static Cars of(List<Car> cars) {
         return new Cars(cars);
+    }
+
+    public static Cars from(List<String> carNames) {
+        validateNameList(carNames);
+
+        return new Cars(carNames.stream()
+                .map(Car::of)
+                .toList());
     }
 
     public void moveAll(RandomNumber randomNumber) {
@@ -38,25 +49,49 @@ public class Cars {
         return List.copyOf(cars);
     }
 
-    private int getMaxPosition() {
-        return cars.stream()
-                .mapToInt(Car::getPosition)
-                .max()
-                .orElse(0);
-    }
-
-    private static void validateSize(List<Car> cars) {
+    private static void validateCarList(List<Car> cars) {
         if (cars == null || cars.isEmpty()) {
             throw new IllegalArgumentException(INVALID_SIZE);
         }
-    }
-
-    private static void validateNull(List<Car> cars) {
         for (Car car : cars) {
             if (car == null) {
                 throw new IllegalArgumentException(INVALID_NOT_NULL);
             }
         }
+    }
+
+    private static void validateNameList(List<String> carNames) {
+        if (carNames == null || carNames.isEmpty()) {
+            throw new IllegalArgumentException(INVALID_SIZE);
+        }
+
+        validateBlankNames(carNames);
+        validateDuplicateNames(carNames);
+    }
+
+    private static void validateBlankNames(List<String> carNames) {
+        for (String name : carNames) {
+            if (name == null || name.trim().isEmpty()) {
+                throw new IllegalArgumentException(INVALID_NAME_BLANK);
+            }
+        }
+    }
+
+    private static void validateDuplicateNames(List<String> carNames) {
+        Set<String> uniqueNames = new HashSet<>();
+        for (String name : carNames) {
+            String trimmedName = name.trim();
+            if (!uniqueNames.add(trimmedName)) {
+                throw new IllegalArgumentException(DUPLICATE_CAR_NAME);
+            }
+        }
+    }
+
+    private int getMaxPosition() {
+        return cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
     }
 
 }
