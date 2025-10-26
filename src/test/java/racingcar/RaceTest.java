@@ -1,5 +1,7 @@
 package racingcar;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -8,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.registerCustomDateFormat;
 
 public class RaceTest {
     private Validator testValidator;
@@ -50,6 +53,25 @@ public class RaceTest {
         testRace.doRound(testGenerator);
         for(Car car : testRace.lineUp()) {
             assertThat(car.position()).isEqualTo(0);
+        }
+    }
+
+    @DisplayName("모든 라운드 후 가장 위치가 큰 사람을 결정한다.")
+    @Test
+    void 우승자결정_단독우승_테스트() {
+        testGenerator.setForwardOnlyOne();
+        List<Car> winners = testRace.winners();
+        for(Car car : winners) {
+            assertThat(car.name()).isEqualTo("pobi");
+        }
+    }
+
+    @Test
+    void 우승자결정_공동우승_테스트() {
+        testGenerator.setForward();
+        List<Car> winners = testRace.winners();
+        for(int i = 0; i < testEntry.length; i++) {
+            assertThat(winners.get(i).name()).isEqualTo(testEntry[i]);
         }
     }
 }
