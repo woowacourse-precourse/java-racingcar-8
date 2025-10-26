@@ -12,7 +12,7 @@ class MoveCountTest {
     @ValueSource(ints = {1, 3, 5})
     void 전진_횟수_증가(int n) {
         // give
-        MoveCount moveCount = new MoveCount(0);
+        MoveCount moveCount = MoveCount.zero();
 
         // when
         for (int i = 0; i < n; i++) {
@@ -20,9 +20,7 @@ class MoveCountTest {
         }
 
         // then
-        assertThat(moveCount).isEqualTo(new MoveCount(n));
-
-
+        assertThat(moveCount.getCount()).isEqualTo(n);
     }
 
 }

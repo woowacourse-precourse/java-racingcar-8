@@ -6,8 +6,11 @@ public class MoveCount implements Comparable<MoveCount>{
     private static final int FIXED_MOVE = 1;
     private final int count;
 
-    public MoveCount(int count) {
+    private MoveCount(int count) {
         this.count = count;
+    }
+    public static MoveCount zero() {
+        return new MoveCount(0);
     }
 
     public int getCount() {

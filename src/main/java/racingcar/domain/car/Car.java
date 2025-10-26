@@ -8,7 +8,7 @@ public class Car {
 
     public Car(Name name) {
         this.name = name;
-        this.moveCount = new MoveCount(0);
+        this.moveCount = MoveCount.zero();
     }
 
     public void move() {
