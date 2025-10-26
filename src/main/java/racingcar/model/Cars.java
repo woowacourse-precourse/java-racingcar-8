@@ -22,4 +22,15 @@ public class Cars {
             throw new IllegalArgumentException("자동차는 2대 이상");
         }
     }
+
+    public void moveAll(NumberGenerator numberGenerator) {
+        cars.stream()
+                .forEach(car -> car.moveOrPause(numberGenerator));
+    }
+
+    public List<Integer> getAllDistance() {
+        return cars.stream()
+                .map(Car::getDistance)
+                .toList();
+    }
 }
