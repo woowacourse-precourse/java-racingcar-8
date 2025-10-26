@@ -1,8 +1,7 @@
-package racingcar.valid;
+package racingcar.valid.input;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.valid.input.CarNameFormatValidator;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 

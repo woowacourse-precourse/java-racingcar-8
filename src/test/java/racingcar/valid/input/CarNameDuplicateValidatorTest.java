@@ -1,9 +1,8 @@
-package racingcar.valid;
+package racingcar.valid.input;
 
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.valid.input.CarNameDuplicateValidator;
 
 class CarNameDuplicateValidatorTest {
 
