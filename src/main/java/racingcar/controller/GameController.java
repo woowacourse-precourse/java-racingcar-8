@@ -17,11 +17,13 @@ public class GameController {
 
     public void run() {
         int totalGameCount = getGameCount().getValue();
+
         OutputView.printGameResultMessage();
         for (int gameCount = 0; gameCount < totalGameCount; gameCount++) {
             cars.moveAll();
             OutputView.printGameResult(cars);
         }
+
         OutputView.printGameWinner(cars);
     }
 
