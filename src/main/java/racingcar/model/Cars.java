@@ -1,5 +1,6 @@
 package racingcar.model;
 
+import racingcar.dto.CarStatus;
 import racingcar.model.exception.CarNamesDuplicatedException;
 import racingcar.model.exception.CarNamesEmptyException;
 import racingcar.model.vo.CarName;
@@ -43,7 +44,7 @@ public class Cars {
 
     private static long getDistinctCount(final List<Car> cars) {
         return cars.stream()
-                .map(Car::getName)
+                .map(Car::carName)
                 .distinct()
                 .count();
     }
@@ -64,5 +65,11 @@ public class Cars {
         if (cars.isEmpty())
             return 0;
         return cars.size();
+    }
+
+    public List<CarStatus> snapshot() {
+        return cars.stream()
+                .map(CarStatus::from)
+                .toList();
     }
 }

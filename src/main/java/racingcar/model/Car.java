@@ -20,11 +20,11 @@ public class Car {
             position.increase();
     }
 
-    public CarName getName() {
+    public CarName carName() {
         return name;
     }
 
-    public int positionValue() {
-        return position.value();
+    public Position position() {
+        return position;
     }
 }

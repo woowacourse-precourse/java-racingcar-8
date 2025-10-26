@@ -24,7 +24,7 @@ class CarsTest {
         // then
         assertThat(cars.count()).isEqualTo(rawCarNames.size());
         assertThat(cars.asList())
-                .extracting(Car::getName)
+                .extracting(Car::carName)
                 .containsExactlyInAnyOrder(CarName.of("a"), CarName.of("b"), CarName.of("c"));
     }
 
@@ -63,7 +63,7 @@ class CarsTest {
 
             // then
             assertThat(cars.asList())
-                    .extracting(Car::positionValue)
+                    .extracting(car -> car.position().value())
                     .containsExactlyInAnyOrder(1, 1, 1);
         }
 
@@ -78,7 +78,7 @@ class CarsTest {
 
             // then
             assertThat(cars.asList())
-                    .extracting(Car::positionValue)
+                    .extracting(car -> car.position().value())
                     .containsExactlyInAnyOrder(0, 0, 0);
         }
     }

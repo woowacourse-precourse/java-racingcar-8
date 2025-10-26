@@ -32,9 +32,11 @@ public final class Rounds {
             throw new RoundsOutOfBoundException(ROUNDS_RANGE_ERROR_MESSAGE);
     }
 
-    public boolean next() {
-        if (value < 0)
-            return false;
-        return --value >= 0;
+    public void advance() {
+        value--;
+    }
+
+    public boolean isNotFinished() {
+        return value != 0;
     }
 }
