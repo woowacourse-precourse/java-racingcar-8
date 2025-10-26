@@ -11,6 +11,7 @@ import racingcar.domain.Engine;
 import racingcar.domain.FixedLengthTrack;
 import racingcar.domain.Track;
 import java.util.List;
+import racingcar.game.RacingGame;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

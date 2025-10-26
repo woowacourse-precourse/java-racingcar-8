@@ -5,6 +5,7 @@ import racingcar.controller.dto.RaceResult;
 import racingcar.domain.Car;
 import racingcar.domain.FixedLengthTrack;
 import racingcar.domain.Track;
+import racingcar.game.RacingGame;
 
 /**
  * 레이싱 게임의 전체 흐름을 조율하는 클래스입니다. 경주 준비, 실행, 결과 생성까지 담당합니다.

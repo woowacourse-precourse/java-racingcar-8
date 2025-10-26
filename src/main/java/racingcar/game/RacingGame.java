@@ -1,4 +1,4 @@
-package racingcar.controller;
+package racingcar.game;
 
 import java.util.ArrayList;
 import java.util.List;
