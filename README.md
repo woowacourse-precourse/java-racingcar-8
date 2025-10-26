@@ -107,7 +107,6 @@ racingcar
     │       ├── Parser (interface)
     │       └── CarNameParser
     ├── race
-    │   ├── Racing
     │   ├── Race
     │   ├── AttemptCount
     │   ├── strategy
@@ -148,7 +147,6 @@ racingcar
 - **CarNameParser**: 쉼표로 구분된 자동차 이름 문자열을 파싱
 
 #### Domain - Race
-- **Racing**: 경주 게임의 전체 라운드 진행을 담당
 - **Race**: 경주에 참여하는 자동차들을 관리
 - **AttemptCount**: 시도 횟수의 유효성을 검증
 

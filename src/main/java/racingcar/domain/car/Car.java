@@ -12,4 +12,12 @@ public class Car {
     public static Car create(String name) {
         return new Car(new CarName(name), Position.init());
     }
+
+    public String getName() {
+        return name.toString();
+    }
+
+    public int getPosition() {
+        return position.getValue();
+    }
 }
