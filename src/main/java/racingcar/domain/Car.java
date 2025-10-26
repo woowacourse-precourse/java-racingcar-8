@@ -25,6 +25,25 @@ public class Car {
         }
     }
 
+    public Distance compareAndUpdateMax(Distance maxDistance) {
+        if(distance.compareTo(maxDistance) > 0) {
+            return distance;
+        }
+        return maxDistance;
+    }
+
+    public boolean isAt(Distance distance) {
+        return distance.compareTo(this.distance) == 0;
+    }
+
+    public String toState() {
+        return name.toString() + " : " + distance.toString();
+    }
+
+    public String toName() {
+        return name.toString();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

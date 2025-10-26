@@ -74,7 +74,7 @@ public class CarsTest {
 
         Cars cars = Cars.of(List.of(car1,car2,car3));
 
-        assertThat(cars.toStates()).isEqualTo("KIA : ---\n FORD : ----\n AUDI : -----\n");
+        assertThat(cars.toStates()).isEqualTo("KIA : ---\nFORD : ----\nAUDI : -----");
     }
 
     @Test

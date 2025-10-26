@@ -1,6 +1,6 @@
 package racingcar.domain;
 
-public class Distance {
+public class Distance implements Comparable<Distance> {
     int distance;
 
     private Distance(int distance) {
@@ -13,6 +13,16 @@ public class Distance {
 
     public void increase() {
         distance++;
+    }
+
+    @Override
+    public String toString() {
+        return "-".repeat(Math.max(0, distance));
+    }
+
+    @Override
+    public int compareTo(Distance o) {
+        return Integer.compare(this.distance, o.distance);
     }
 
     @Override
