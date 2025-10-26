@@ -1,6 +1,5 @@
 package racingcar.interfaces.adapter.inbound.controller;
 
-import racingcar.application.port.inbound.RacingUseCase;
 import racingcar.application.port.inbound.StartRaceUseCase;
 import racingcar.domain.car.Name;
 import racingcar.interfaces.adapter.inbound.input.RaceConsoleInput;
