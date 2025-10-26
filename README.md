@@ -34,7 +34,7 @@
 ## 테스트 목록
 - [x] 자동차는 전진하거나 정차만 할 수 있다.
 - [x] 자동차 이름 올바르게 추출, 잘못된 값 입력시 IllegalArgumentException 
-- []
+- [x] 자동차 이름 6자 이상일 경우, IllegalArgumentException
 
 ## 프로그래밍 요구 사항 1
 - [] JDK 21 버전에서 실행 가능해야 한다.
