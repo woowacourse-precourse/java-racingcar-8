@@ -48,6 +48,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 이름_입력이_쉼표로_시작하면_예외() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(",pobi,woni,", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 이름_입력이_쉼표로_끝나면_예외() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,woni,", "1"))
