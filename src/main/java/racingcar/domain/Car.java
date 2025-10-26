@@ -1,11 +1,6 @@
 package racingcar.domain;
 
 public class Car {
-//    만들어야할 기능
-//    1. 자동차의 이름의 값 유효성 검사
-//    2. 자동차의 위치 관리(전진하라면 +1)
-//    3. 이동 로직(전달 받은 값에 따라서 이동)
-//    4. 조회(이름, 현재 위치 주기)
     private static final int MAX_NAME_LENGTH = 5;
 
     private final String name;
