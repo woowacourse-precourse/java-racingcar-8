@@ -13,6 +13,7 @@ public class RacingController {
 
     private final RandomMove randomMove = new RandomMove();
     private final MovePolicy movePolicy = new MovePolicy();
+
     private RaceResult raceResult;
 
     private Cars cars;

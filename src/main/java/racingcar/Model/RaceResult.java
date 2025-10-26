@@ -16,6 +16,9 @@ public class RaceResult {
     }
 
     public void setWinner(Cars cars){
+        if (cars.isAllScoreZero()){
+            throw new IllegalArgumentException("우승자가 없습니다. (모든 자동차가 출발선에 있습니다.)");
+        }
         winnerList = cars.getWinnerList();
     }
 

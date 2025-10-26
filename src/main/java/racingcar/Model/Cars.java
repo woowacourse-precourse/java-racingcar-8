@@ -53,4 +53,24 @@ public class Cars {
         }
     }
 
+    public boolean isAllScoreZero(){
+
+        int isZero = 1;
+
+        for (Car car : carList){
+            if (car.getScore() == 0){
+                continue;
+            } else {
+                isZero = 0;
+            }
+        }
+
+        if (isZero == 1){
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
 }
