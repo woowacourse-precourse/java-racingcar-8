@@ -1,6 +1,6 @@
 package racingcar.domain;
 
-import static org.assertj.core.api.Assertions.*;
+import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -32,20 +32,47 @@ class CarTest {
     }
 
     @Test
-    @DisplayName("자동차는 한 칸씩 전진할 수 있다")
+    @DisplayName("자동차는 무작위 값이 4 이상이면 전진한다")
     void 자동차는_전진_가능() {
         //given
         Car car = new Car("test");
         int pastPosition = car.getPosition();
 
         //when
-        car.drive();
-        car.drive();
+        assertRandomNumberInRangeTest(
+                () -> {
+                    car.drive();
+                    car.drive();
+                    car.drive();
+                },
+                4, 5, 6
+        );
 
         //then
-        assertThat(car.getPosition()).isEqualTo(pastPosition + 2);
+        assertThat(car.getPosition()).isEqualTo(pastPosition + 3);
     }
-    
+
+    @Test
+    @DisplayName("자동차는 무작위 값이 4 미만이면 전진하지 못한다")
+    void 자동차_전진_불가() {
+        //given
+        Car car = new Car("test");
+        int pastPosition = car.getPosition();
+
+        //when
+        assertRandomNumberInRangeTest(
+                () -> {
+                    car.drive();
+                    car.drive();
+                    car.drive();
+                },
+                1, 2, 3
+        );
+
+        //then
+        assertThat(car.getPosition()).isEqualTo(pastPosition);
+    }
+
     @Test
     @DisplayName("자동차의 toString은 이름과 현재 위치를 표현한다")
     void 자동차_toString_이름_위치_표현() {
