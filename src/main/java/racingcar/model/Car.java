@@ -5,7 +5,7 @@ import racingcar.snapshot.CarStatus;
 
 public class Car {
     private final CarName name;
-    private final int position;
+    private int position;
 
     public Car(final CarName name) {
         this.name = name;
@@ -17,6 +17,8 @@ public class Car {
     }
 
     public void run(MovePolicy movePolicy) {
-
+        if (movePolicy.movable()) {
+            this.position++;
+        }
     }
 }
