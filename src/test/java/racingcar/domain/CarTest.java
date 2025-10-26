@@ -56,17 +56,5 @@ public class CarTest {
             assertThat(car.getDistance()).isEqualTo(0);
         }
     }
-
-    @Test
-    @DisplayName("자동차 이름과 거리만큼 하이픈(-)을 출력 문자열로 반환한다")
-    public void validCar_toResultString_returnsDashedFormat() {
-        Car car = new Car("woo", () -> true);
-        car.move();
-        car.move();
-
-        String result = car.toResultString();
-
-        assertThat(result).isEqualTo("woo : --");
-    }
 }
 

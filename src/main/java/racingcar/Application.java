@@ -1,6 +1,5 @@
 package racingcar;
 
-import java.util.ArrayList;
 import java.util.List;
 import racingcar.controller.RaceDirector;
 import racingcar.controller.RaceRequest;
@@ -12,34 +11,38 @@ import racingcar.domain.RuleBasedEngine;
 import racingcar.domain.ThresholdRule;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
+import racingcar.factory.CarFactory;
 
 public class Application {
+
+    // ===== Constants =====
+
     private static final int MOVING_FORWARD_RULE = 4;
+
+    // ===== Entry Point =====
 
     public static void main(String[] args) {
 
+        // 입력 처리
         InputView inputView = new InputView();
-        OutputView outputView = new OutputView();
-
         RaceRequest raceRequest = inputView.askRaceRequest();
 
-        int attempts = raceRequest.attempts();
-        int trackLength = raceRequest.trackLength();
+        // 레이스 환경 구성
         Rule raceRule = new ThresholdRule(MOVING_FORWARD_RULE);
         Engine raceEngine = new RuleBasedEngine(raceRule);
 
-        List<Car> cars = new ArrayList<>();
-        for (String name : raceRequest.carNames()) {
-            cars.add(new Car(name, raceEngine));
-        }
+        List<Car> cars = CarFactory.from(raceRequest.carNames(), raceEngine);
 
+        // 게임 실행
         RaceDirector raceDirector = new RaceDirector();
         RaceResult raceResult = raceDirector.runRace(
                 cars,
-                attempts,
-                trackLength
+                raceRequest.attempts(),
+                raceRequest.trackLength()
         );
 
+        // 출력
+        OutputView outputView = new OutputView();
         outputView.print(raceResult);
     }
 }

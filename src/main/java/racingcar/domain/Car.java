@@ -2,15 +2,19 @@ package racingcar.domain;
 
 import java.util.Objects;
 
+/**
+ * 자동차는 이름, 이동 거리, 엔진을 상태로 가지며, 엔진이 전진 가능하다고 판단되면 이동합니다.
+ */
 public class Car {
-    // Constants
 
-    // Fields
+    // ===== Fields =====
+
     private final String name;
     private final Engine engine;
     private int distance;
 
-    // Public constructor
+    // ===== Constructor =====
+
     public Car(String candidateName, Engine providedEngine) {
         validateName(candidateName);
         this.name = candidateName;
@@ -18,23 +22,18 @@ public class Car {
         this.distance = 0;
     }
 
-    // Public methods
+    // ===== Public Methods =====
+
     public String getName() {
         return name;
-    }
-
-    public Engine getEngine() {
-        return engine;
     }
 
     public int getDistance() {
         return distance;
     }
 
-    public String toResultString() {
-        return name + " : " + "-".repeat(distance);
-    }
 
+    // 전진하면 true, 아니면 false를 반환
     public boolean move() {
         if (engine.isMovable()) {
             distance++;
@@ -43,7 +42,8 @@ public class Car {
         return false;
     }
 
-    // Private methods
+    // ===== Validation =====
+
     private void validateName(String name) {
         if (name == null || name.trim().isEmpty() || name.length() > 5) {
             throw new IllegalArgumentException("자동차 이름은 1~5자 이내여야 합니다.");
