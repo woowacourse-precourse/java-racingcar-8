@@ -18,8 +18,8 @@ public class RacingGame {
     }
 
     public RoundResult playNextRound() {
-        racingCars.moveAll();
         round.next();
+        racingCars.moveAll();
         return RoundResult.from(racingCars);
     }
 
