@@ -34,9 +34,9 @@ Factory Method 패턴 2단계를 적용하여 객체지향적 설계를 목표�
   - [x] RunGame 오버라이딩을 통한 전체 게임 동작을 정의
 - [x] WoowaGameServer
   - [x] 'CarRace' 게임을 정의하고 chooseGame을 오버라이딩한다.
-- [ ] Application
-  - Woowa(우아한형제들 회사의) 게임 서버 객체 초기화
-  - 게임 실행 (gameServer.execute(자동차 경주))
+- [x] Application
+  - [x] Woowa(우아한형제들 회사의) 게임 서버 객체 초기화
+  - [x] 게임 실행 (gameServer.execute(자동차 경주))
 - [ ] ApplicationTest
   - [ ] 빈 문자열이 입력된 경우, "IllegalArgumentException" 발생
   - [ ] 쉼표가 포함된 빈 문자열인 경우 (즉, 입력된 자동차 이름이 없는 경우), "IllegalArgumentException" 발생
