@@ -1,4 +1,6 @@
-package racingcar.domain;
+package racingcar.utils;
+
+import racingcar.domain.Car;
 
 import java.util.List;
 
