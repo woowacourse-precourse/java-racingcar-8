@@ -52,7 +52,7 @@ public class RacingGameService implements RacingGame {
 
         for (Name name : names) {
             Car car = factory.product(name);
-            cars.add(car);
+            cars = cars.add(car);
         }
 
         return cars;

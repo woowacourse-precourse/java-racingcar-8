@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class RaceTest {
-    private final Cars cars = new Cars();
+    private Cars cars = new Cars();
     private Race race;
 
     @BeforeEach
@@ -17,8 +17,8 @@ public class RaceTest {
         Car john = Car.newOf(new Name("John"), moveDriver);
         Car arya = Car.newOf(new Name("Arya"), stopDriver);
 
-        cars.add(john);
-        cars.add(arya);
+        cars = cars.add(john);
+        cars = cars.add(arya);
 
         race = Race.newOf(new Turn(3), cars);
 
@@ -69,7 +69,9 @@ public class RaceTest {
 
     @Test
     void 경기를_끝까지_진행하고_중복승자를_가져온다() {
-        cars.add(Car.newOf(new Name("Sansa"), Vehicle::move));
+        cars = cars.add(Car.newOf(new Name("Sansa"), Vehicle::move));
+
+        race = Race.newOf(new Turn(3), cars);
 
         while (race.isAdvanceable()) {
             race = race.advance();

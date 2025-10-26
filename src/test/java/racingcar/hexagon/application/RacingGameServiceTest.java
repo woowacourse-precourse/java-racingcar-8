@@ -26,8 +26,8 @@ public class RacingGameServiceTest {
     @BeforeEach
     void setUp() {
         Names names = new Names();
-        names.add(new Name("John"));
-        names.add(new Name("Arya"));
+        names = names.add(new Name("John"));
+        names = names.add(new Name("Arya"));
 
         RaceInitialization raceInit = new RaceInitialization(names, new Turn(3));
 

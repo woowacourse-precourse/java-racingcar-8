@@ -30,7 +30,7 @@ public class ApplicationInputReader implements RaceInitializationProvider {
 
         for (String part : readInputParts()) {
             Name name = new Name(part);
-            names.add(name);
+            names = names.add(name);
         }
 
         return names;

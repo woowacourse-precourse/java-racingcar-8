@@ -1,16 +1,20 @@
 package racingcar.hexagon.domain;
 
+import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.StringJoiner;
 
 public class Cars implements Iterable<Car> {
-    private final Set<Car> cars = new LinkedHashSet<>();
+    private final List<Car> cars;
 
     public Cars() {
+        cars = List.of();
+    }
+
+    private Cars(List<Car> cars) {
+        this.cars = List.copyOf(cars);
     }
 
     public Cars drive() {
@@ -18,15 +22,19 @@ public class Cars implements Iterable<Car> {
 
         for (Car car : cars) {
             Car driven = car.drive();
-            newCars.add(driven);
+            newCars = newCars.add(driven);
         }
 
         return newCars;
     }
 
-    public void add(Car car) {
+    public Cars add(Car car) {
         assertUnique(car);
+
+        List<Car> cars = new ArrayList<>(this.cars);
         cars.add(car);
+
+        return new Cars(cars);
     }
 
     public Car get(int index) {
@@ -58,7 +66,7 @@ public class Cars implements Iterable<Car> {
             Distance distance = car.distance();
 
             if (distance.equals(target)) {
-                founds.add(car);
+                founds = founds.add(car);
             }
         }
 

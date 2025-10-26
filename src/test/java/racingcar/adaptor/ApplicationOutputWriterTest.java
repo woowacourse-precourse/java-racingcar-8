@@ -27,9 +27,9 @@ public class ApplicationOutputWriterTest {
         Driver stopDriver = Vehicle::stop;
 
         Cars cars = new Cars();
-        cars.add(Car.newOf(new Name("John"), moveDriver));
-        cars.add(Car.newOf(new Name("Arya"), stopDriver));
-        cars.add(Car.newOf(new Name("Sansa"), moveDriver));
+        cars = cars.add(Car.newOf(new Name("John"), moveDriver));
+        cars = cars.add(Car.newOf(new Name("Arya"), stopDriver));
+        cars = cars.add(Car.newOf(new Name("Sansa"), moveDriver));
 
         race = Race.newOf(new Turn(3), cars);
     }
