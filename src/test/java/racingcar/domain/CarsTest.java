@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import camp.nextstep.edu.missionutils.test.Assertions;
 import org.junit.jupiter.api.Test;
+import racingcar.dto.CarStatusDto;
 
 public class CarsTest {
 
@@ -17,8 +18,8 @@ public class CarsTest {
                 4, 5, 2
         );
 
-        assertThat(cars.getCars())
-                .extracting(car -> car.getCarStatus().position())
+        assertThat(cars.getCarStatuses())
+                .extracting(CarStatusDto::position)
                 .containsExactly(1, 1, 0);
     }
 
@@ -28,9 +29,9 @@ public class CarsTest {
 
         Cars cars = Cars.from(inputText);
 
-        assertThat(cars.getCars().size()).isEqualTo(3);
-        assertThat(cars.getCars())
-                .extracting(car -> car.getCarStatus().name())
+        assertThat(cars.getCarStatuses().size()).isEqualTo(3);
+        assertThat(cars.getCarStatuses())
+                .extracting(CarStatusDto::name)
                 .containsExactly("막스", "리구", "인규");
     }
 
@@ -40,8 +41,8 @@ public class CarsTest {
 
         Cars cars = Cars.from(inputText);
 
-        assertThat(cars.getCars())
-                .extracting(car -> car.getCarStatus().name())
+        assertThat(cars.getCarStatuses())
+                .extracting(CarStatusDto::name)
                 .containsExactly("막스", "인규", "리구");
     }
 

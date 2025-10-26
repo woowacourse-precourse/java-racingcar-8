@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import racingcar.dto.CarStatusDto;
 
@@ -23,7 +24,7 @@ public class Cars {
         );
     }
 
-        private static String[] splitNamesByDelimiter(String inputText) {
+    private static String[] splitNamesByDelimiter(String inputText) {
         return inputText.split(DELIMITER_COMMA);
     }
 
@@ -34,20 +35,13 @@ public class Cars {
     }
 
     private void validateDuplicated(List<Car> cars) {
-        if (cars.stream()
-                .map(car -> car.getCarStatus().name())
-                .distinct()
-                .count() != cars.size()) {
+        if (new HashSet<>(cars).size() != cars.size()) {
             throw new IllegalArgumentException();
         }
     }
 
     public void tryMoveAll() {
         cars.forEach(Car::tryMove);
-    }
-
-    public List<Car> getCars() {
-        return cars;
     }
 
     public List<CarStatusDto> getCarStatuses() {
