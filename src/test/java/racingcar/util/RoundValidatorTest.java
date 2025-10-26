@@ -1,9 +1,8 @@
-package racingcar.model;
+package racingcar.util;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
-import racingcar.validator.RoundValidator;
 
 class RoundValidatorTest {
 

@@ -1,4 +1,4 @@
-package racingcar.validator;
+package racingcar.util;
 
 import java.util.List;
 

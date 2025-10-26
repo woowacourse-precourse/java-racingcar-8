@@ -1,4 +1,4 @@
-package racingcar.model;
+package racingcar.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
