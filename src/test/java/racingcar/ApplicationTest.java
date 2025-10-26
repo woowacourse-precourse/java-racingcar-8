@@ -34,32 +34,32 @@ class ApplicationTest extends NsTest {
     @Test
     void 자동차_이름이_비어있으면_예외발생() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("pobi,,woni", "1"))
-                        .isInstanceOf(IllegalArgumentException.class)
+            assertThatThrownBy(() -> runException("pobi,,woni", "1"))
+                    .isInstanceOf(IllegalArgumentException.class)
         );
     }
 
     @Test
     void 자동차_이름이_공백일때_예외발생() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("pobi, ,woni", "1"))
-                        .isInstanceOf(IllegalArgumentException.class)
+            assertThatThrownBy(() -> runException("pobi, ,woni", "1"))
+                    .isInstanceOf(IllegalArgumentException.class)
         );
     }
 
     @Test
     void 시도할_횟수가_0이면_예외발생() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("pobi,woni,jun", "0"))
-                        .isInstanceOf(IllegalArgumentException.class)
+            assertThatThrownBy(() -> runException("pobi,woni,jun", "0"))
+                    .isInstanceOf(IllegalArgumentException.class)
         );
     }
 
     @Test
     void 시도할_횟수가_음수이면_예외발생() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("pobi,woni,jun", "-2"))
-                        .isInstanceOf(IllegalArgumentException.class)
+            assertThatThrownBy(() -> runException("pobi,woni,jun", "-2"))
+                    .isInstanceOf(IllegalArgumentException.class)
         );
     }
 
