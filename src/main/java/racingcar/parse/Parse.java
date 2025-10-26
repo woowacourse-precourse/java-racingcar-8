@@ -3,6 +3,7 @@ package racingcar.parse;
 import java.util.List;
 import racingcar.message.ExceptionMessage;
 import racingcar.validation.InputValidator;
+import racingcar.validation.TryCountValidator;
 
 public class Parse {
 
@@ -13,11 +14,7 @@ public class Parse {
     }
 
     public static int parseInt(String input) {
-        InputValidator.notEmpty(input, ExceptionMessage.EMPTY_INPUT.getMessage());
-        InputValidator.numeric(input, ExceptionMessage.NOT_NUMERIC_INPUT.getMessage());
-        InputValidator.integerRange(input, ExceptionMessage.INTEGER_OVERFLOW.getMessage());
-
-        int number = Integer.parseInt(input);
-        InputValidator.positive(number, ExceptionMessage.NOT_POSITIVE.getMessage());
+        TryCountValidator.validate(input);
+        return Integer.parseInt(input);
     }
 }
