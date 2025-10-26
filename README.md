@@ -83,6 +83,9 @@
         - [X]  getName
         - [X]  getCurrentPosition
         - [X]  tryMove
+    - [ ]  CarState (DTO)
+        - [ ]  name
+        - [ ]  position
     - [X]  Cars
         - [X]  tryMoveAll
         - [X]  getAllCarsPosition
