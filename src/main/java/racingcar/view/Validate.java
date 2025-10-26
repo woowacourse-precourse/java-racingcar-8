@@ -5,13 +5,8 @@ import java.util.regex.Pattern;
 
 public class Validate {
     public void carNumber(String str) {
-        try {
-            int n = Integer.parseInt(str);
-            if (n <= 0) {
-                throw new IllegalArgumentException("시도 횟수를 양수로 입력해주세요.");
-            }
-        } catch (Exception e) {
-            throw new IllegalArgumentException("정수를 입력해주세요.");
+        if (!str.matches("^[1-9](\\\\d+)*$")) {
+            throw new IllegalArgumentException("양의 정수를 입력해주세요.");
         }
     }
 
@@ -23,7 +18,7 @@ public class Validate {
     - 공백이 포함됨
      */
     public void carNameFormat(String str) {
-        Pattern pattern = Pattern.compile("^[a-zA-Z]{1,5}(,[a-zA-Z]{1,5})*$");
+        Pattern pattern = Pattern.compile("^[a-zA-Z]{1,5}(,[a-zA-Z]{1,5}).*$");
         Matcher matcher = pattern.matcher(str);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("입력 형식에 맞지 않습니다.");
