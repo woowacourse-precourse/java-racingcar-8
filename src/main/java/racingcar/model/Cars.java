@@ -3,9 +3,7 @@ package racingcar.model;
 import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.dto.Winners;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class Cars {
 
@@ -16,11 +14,19 @@ public class Cars {
     }
 
     public static Cars of(List<String> carNames) {
+        validateDuplicateCar(carNames);
         List<Car> cars = new ArrayList<>();
         for (String carName : carNames) {
             cars.add(Car.from(carName));
         }
         return new Cars(cars);
+    }
+
+    private static void validateDuplicateCar(List<String> carNames) {
+        Set<String> uniqueNames = new HashSet<>(carNames);
+        if (uniqueNames.size() != carNames.size()) {
+            throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
+        }
     }
 
     public void runRound() {
