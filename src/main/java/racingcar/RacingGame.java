@@ -11,6 +11,9 @@ public class RacingGame {
         int tryCount = InputHandler.getTryCount(Console.readLine());
 
         System.out.println("\n실행 결과");
+
         // 레이싱 구현
+        RaceController raceController = new RaceController(carNames);
+        raceController.run(tryCount);
     }
 }
