@@ -7,10 +7,6 @@ import java.util.stream.Collectors;
 
 public class RacingCarService {
     public List<Car> parseCarName(String name){
-        if(name == null || name.isBlank()){
-            throw new IllegalArgumentException("자동차 이름을 입력하시오.");
-        }
-
         return Arrays.stream(name.split(","))
                 .map(String::trim)
                 .map(Car::new)

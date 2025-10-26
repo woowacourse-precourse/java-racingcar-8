@@ -7,6 +7,9 @@ public class InputView {
     public String scanInputName(){
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String inputName = Console.readLine();
+        if(inputName == null || inputName.isBlank()){
+            throw new IllegalArgumentException("자동차 이름을 잘못 입력하셨습니다.");
+        }
         return inputName;
     }
 
