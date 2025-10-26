@@ -5,6 +5,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -217,6 +219,40 @@ class ApplicationTest extends NsTest {
         //Then
         assertThat(result).isFalse();
     }
+
+    @Test
+    @DisplayName("자동차의 현재 위치를 출력하는 함수 구현")
+    void printCarPositionsTest() {
+        //Given
+        Map<String, Integer> carPositions = new HashMap<>();
+        carPositions.put("pobi", 3);
+        carPositions.put("wodi", 4);
+        carPositions.put("jun", 3);
+
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStream));
+
+        //When
+        Application app = new Application();
+        app.printCarPositions(carPositions);
+
+        //Then
+        String output = outputStream.toString();
+        assertThat(output).contains("pobi : ---");
+        assertThat(output).contains("wodi : ----");
+        assertThat(output).contains("jun : ---");
+        System.setOut(System.out);
+    }
+
+    @Test
+    @DisplayName("각 자동차의 위치 값을 비교하여 가장 높은 값을 가진 "
+                +"자동차의 이름들을 배열에 담는 함수 구현")
+    void findWinnersTest() {
+        //Given
+        Map<String, Integer> carPositions = new HashMap<>();
+        carPositions.put("pobi", 3);
+    }
+
 
 
 
