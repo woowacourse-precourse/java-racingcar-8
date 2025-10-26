@@ -11,4 +11,15 @@ public class InputView {
         String input = Console.readLine();
         return Arrays.asList(input.split(","));
     }
+
+    public static int readTryCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = Console.readLine();
+
+        if (!input.matches("^[1-9][0-9]*$")) {
+            throw new IllegalArgumentException("시도 횟수는 자연수여야 합니다.");
+        }
+
+        return Integer.parseInt(input);
+    }
 }
