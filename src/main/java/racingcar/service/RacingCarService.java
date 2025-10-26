@@ -7,6 +7,15 @@ import java.util.stream.Collectors;
 
 public class RacingCarService {
     public List<Car> parseCarName(String name){
+        String[] names = name.split(",");
+
+        for(String carName : names){
+            String trimmedName = carName.trim();
+
+            if(trimmedName.isBlank()){
+                throw new IllegalArgumentException("자동차 이름을 1개이상 입력해주세요.");
+            }
+        }
         return Arrays.stream(name.split(","))
                 .map(String::trim)
                 .map(Car::new)
