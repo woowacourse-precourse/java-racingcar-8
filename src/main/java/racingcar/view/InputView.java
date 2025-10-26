@@ -13,12 +13,12 @@ public class InputView {
         }
     }
 
-    public int getCount(){
+    public String getCount(){
         System.out.println("시도할 횟수는 몇 회인가요?");
         try {
-            return Integer.parseInt(Console.readLine());
+            return Console.readLine();
         } catch (NoSuchElementException e) {
-            return 0;
+            throw new IllegalArgumentException("시도할 횟수를 입력하지 않았습니다.");
         }
     }
 }

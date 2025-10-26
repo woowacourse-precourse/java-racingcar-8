@@ -2,10 +2,13 @@ package racingcar.controller;
 
 import racingcar.model.Car;
 import racingcar.service.RaceService;
+import racingcar.util.ValidatorUtils;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 import java.util.List;
+
+import static racingcar.util.ValidatorUtils.validateTotalRounds;
 
 public class RaceController {
     private final InputView inputView;
@@ -20,7 +23,10 @@ public class RaceController {
 
     public void run() {
         String carNames = inputView.getCarNames();
-        int totalRounds = inputView.getCount();
+        String roundInput = inputView.getCount();
+        validateTotalRounds(roundInput);
+
+        int totalRounds = Integer.parseInt(roundInput);
         raceService.createCars(carNames);
 
         outputView.printRaceStartMessage();
