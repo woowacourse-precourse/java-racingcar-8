@@ -24,6 +24,7 @@ public class Output {
     public void finalResult() {
         List<String> finalWinner = getWinner();
         var result = String.join(", ", finalWinner);
+
         System.out.println("최종 우승자 : " + result);
     }
 }

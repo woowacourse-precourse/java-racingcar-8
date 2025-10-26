@@ -31,6 +31,7 @@ public class Play {
     public void printResult() {
         for (Map.Entry<String, Integer> data : carMap.entrySet()) {
             System.out.print(data.getKey() + " : ");
+
             for (int k = 0; k < data.getValue(); k++) {
                 System.out.print("-");
             }
