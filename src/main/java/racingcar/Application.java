@@ -2,6 +2,10 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -15,4 +19,11 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         return Integer.parseInt(Console.readLine());
     }
+
+    public List<String> ParseCarNames(String carNames) {
+        String[] ParseCarNameArray = carNames.split(",");
+        List<String> result = Arrays.stream(ParseCarNameArray).toList();
+        return result;
+    }
+
 }

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
+import java.util.List;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -67,5 +68,23 @@ class ApplicationTest extends NsTest {
 
         //Then
         assertThat(result).isEqualTo(2);
+    }
+
+    @Test
+    @DisplayName("자동자 이름의 문자열을 ','를 통해 배열에 담는 함수")
+    void ParseCarNamesTest() {
+        //Given
+        String input = "pobi,woni,jun";
+
+        //When
+        Application app = new Application();
+        List<String> result = app.ParseCarNames(input);
+
+        //Then
+        assertThat(result).hasSize(3);
+        assertThat(result.get(0)).isEqualTo("pobi");
+        assertThat(result.get(1)).isEqualTo("woni");
+        assertThat(result.get(2)).isEqualTo("jun");
+
     }
 }
