@@ -1,4 +1,4 @@
-package racingcar.controller;
+package racingcar.controller.dto;
 
 /**
  * 레이싱 게임 실행에 필요한 입력 값을 담는 요청 객체입니다. 자동차 이름 목록, 시도 횟수, 트랙 길이를 포함합니다.

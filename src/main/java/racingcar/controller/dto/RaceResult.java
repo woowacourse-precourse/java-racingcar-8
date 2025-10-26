@@ -1,7 +1,6 @@
-package racingcar.controller;
+package racingcar.controller.dto;
 
 import java.util.List;
-import racingcar.dto.LapSnapshot;
 import racingcar.dto.LapSnapshotGroup;
 
 /**

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import racingcar.controller.dto.RaceResult;
 import racingcar.domain.Car;
 import racingcar.domain.Engine;
 import racingcar.dto.LapSnapshot;

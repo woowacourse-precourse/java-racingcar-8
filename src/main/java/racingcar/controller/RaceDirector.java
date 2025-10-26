@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import java.util.List;
+import racingcar.controller.dto.RaceResult;
 import racingcar.domain.Car;
 import racingcar.domain.FixedLengthTrack;
 import racingcar.domain.Track;

@@ -1,6 +1,6 @@
 package racingcar.view;
 
-import racingcar.controller.RaceResult;
+import racingcar.controller.dto.RaceResult;
 import racingcar.dto.LapSnapshot;
 import racingcar.dto.LapSnapshotGroup;
 
