@@ -6,6 +6,48 @@ import java.util.List;
 public class Race {
     private List<Car> racingCars = new ArrayList<>();
 
+    public void start(String names, String repeatCount){
+        String[] carNames = checkCarNames(names);
+        int raceCount = checkRaceRepeat(repeatCount);
+        setRacingCars(carNames);
+
+        while(raceCount > 0){
+            race();
+            raceCount--;
+        }
+
+        findWinner();
+    }
+
+    private void race(){
+        for(Car car : racingCars){
+            car.move();
+            System.out.print(car.getName() + " : ");
+            car.printDistance();
+            System.out.println();
+        }
+    }
+
+    private void findWinner(){
+        int max = racingCars.getFirst().getDistance();
+        List<String> winners = new ArrayList<String>();
+
+        for(Car car : racingCars){
+            if(max < car.getDistance()){
+                max = car.getDistance();
+            }
+        }
+
+        for(Car car : racingCars){
+            if(max == car.getDistance()){
+                winners.add(car.getName());
+            }
+        }
+
+        String output = String.join(", ", winners);
+        System.out.println("최종 우승자 : " + output);
+    }
+
     private void setRacingCars(String[] names){
         for(String name : names){
             racingCars.add(new Car(name));
