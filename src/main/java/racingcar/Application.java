@@ -2,6 +2,9 @@ package racingcar;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        Model racingcarModel = new Model();
+        View racingcarView = new View();
+        Controller racingcar = new Controller(racingcarModel, racingcarView);
+        racingcar.run();
     }
 }
