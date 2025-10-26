@@ -11,6 +11,9 @@ public class InputParser {
         if (!input.contains(",")) {
             throw new IllegalArgumentException("자동차 이름은 쉼표(,)로 구분해야 합니다");
         }
+        if (input.startsWith(",")) {
+            throw new IllegalArgumentException("자동차 이름은 쉼표(,)로 시작할 수 없습니다");
+        }
         if (input.endsWith(",")) {
             throw new IllegalArgumentException("자동차 이름은 쉼표(,)로 끝날 수 없습니다");
         }
