@@ -26,7 +26,11 @@ public class Car {
         return name;
     }
 
-    public void getDistance(){
+    public int getDistance(){
+        return distance;
+    }
+
+    public void printDistance(){
         for(int i = 0; i < distance; i++){
             System.out.print("-");
         }
