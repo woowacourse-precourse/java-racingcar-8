@@ -4,13 +4,13 @@
 
 ##  프로그램 구조 (MVC 기반)
 
-| 계층 | 클래스                       | 역할 |
-|------|---------------------------|------|
-| Application | `Application`             | 프로그램 진입점 (`main` 메서드) |
-| Controller | `RacingCarController`     | 사용자 입력 → 게임 실행 → 결과 출력의 전체 흐름 제어 |
-| Model | `Car`, `RacingGame`       | 자동차 상태 및 게임 로직 관리 |
+| 계층 | 클래스                  | 역할 |
+|------|----------------------|------|
+| Application | `Application`        | 프로그램 진입점 (`main` 메서드) |
+| Controller | `RacingCarController` | 사용자 입력 → 게임 실행 → 결과 출력의 전체 흐름 제어 |
+| Model | `Car`, `RacingGame`, `MoveStrategy`| 자동차 상태 및 게임 로직 관리 |
 | View | `InputView`, `OutputView` | 사용자 입력 및 결과 출력 담당 |
-| Support | `Validator`               | 입력값 검증 (이름, 시도 횟수 등) |
+
 
 ---
 
