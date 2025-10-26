@@ -1,29 +1,10 @@
-package racingcar;
+package racingcar.view;
 
-import camp.nextstep.edu.missionutils.Console;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class ConsoleInput {
-
-
-    public void readCarName() {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
-        validateCarNameFormat(read());
-    }
-
-    public void readCarNumber() {
-        System.out.println("시도할 횟수는 몇 회인가요?");
-        validateCarNumber(read());
-    }
-
-    private String read() {
-        String input = Console.readLine();
-        validateBlank(input);
-        return input;
-    }
-
-    private void validateCarNumber(String str) {
+public class Validate {
+    public void carNumber(String str) {
         try {
             int n = Integer.parseInt(str);
             if (n <= 0) {
@@ -41,7 +22,7 @@ public class ConsoleInput {
     - 쉼표(,)가 2개 이상 연속됨
     - 공백이 포함됨
      */
-    private void validateCarNameFormat(String str) {
+    public void carNameFormat(String str) {
         Pattern pattern = Pattern.compile("^[a-zA-Z]{1,5}(,[a-zA-Z]{1,5})*$");
         Matcher matcher = pattern.matcher(str);
         if (!matcher.matches()) {
@@ -50,7 +31,7 @@ public class ConsoleInput {
 
     }
 
-    private void validateBlank(String str) {
+    public void blank(String str) {
         if (str == null || str.isBlank()) {
             throw new IllegalArgumentException("값을 입력해주세요.");
         }

@@ -1,7 +1,8 @@
-package racingcar;
+package racingcar.view;
 
 import java.util.List;
 import java.util.stream.IntStream;
+import racingcar.Car;
 
 public class ConsoleOutput {
     /*
@@ -12,7 +13,7 @@ public class ConsoleOutput {
      */
     public void printAllCarMovedDist(List<Car> cars) {
         cars.forEach(car -> {
-            printSingleCarMovedDist(car.name, car.dist);
+            printSingleCarMovedDist(car.getName(), car.getDist());
             System.out.println();
         });
     }
