@@ -44,8 +44,9 @@ public class CarsTest {
     @Test
     void 우승자_선정_테스트() {
         Cars cars = new Cars(Arrays.asList("pobi", "wooni", "bezzi"));
-        cars.moveAll(c -> !c.getName().equals("bezzi"));
+        Predicate<Car> moveExceptBezzi = c -> !c.getName().equals("bezzi");
 
+        cars.moveAll(moveExceptBezzi);
         List<String> winners = cars.winners();
 
         assertThat(winners).containsExactlyInAnyOrder("pobi", "wooni");

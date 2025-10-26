@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Predicate;
+import racingcar.domain.policy.MoveStrategy;
 
 public class Cars {
 
@@ -45,6 +46,14 @@ public class Cars {
         Objects.requireNonNull(moveRule, "이동 조건이 누락되었습니다.");
         for (Car car : cars) {
             boolean canMove = moveRule.test(car);
+            car.moveIf(canMove);
+        }
+    }
+
+    public void moveAll(MoveStrategy strategy) {
+        Objects.requireNonNull(strategy, "이동 전략이 누락되었습니다.");
+        for (Car car : cars) {
+            boolean canMove = strategy.canMove(car);
             car.moveIf(canMove);
         }
     }
