@@ -9,8 +9,9 @@ public class Position {
     }
 
     public void goForward() {
-        if(canGoForward())
+        if (canGoForward()) {
             position++;
+        }
     }
 
     private boolean canGoForward() {

@@ -39,7 +39,7 @@ class CarNameTest {
         String userInput = "banana";
 
         //when
-        Executable executable = () ->  CarName.of(userInput);
+        Executable executable = () -> CarName.of(userInput);
 
         //then
         assertThrows(IllegalArgumentException.class, executable);
@@ -51,7 +51,7 @@ class CarNameTest {
     void of_should_fail2(String name) {
 
         //when
-        Executable executable = () ->  CarName.of(name);
+        Executable executable = () -> CarName.of(name);
 
         //then
         assertThrows(IllegalArgumentException.class, executable);

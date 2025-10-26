@@ -14,13 +14,14 @@ public class CarRacingController {
         this.leaderBoard = new LeaderBoard();
     }
 
-    public static CarRacingController of(final int totalMoveCount, final List<String> racerNames, final MoveStrategy moveStrategy) {
-         return new CarRacingController(TotalMoveCount.of(totalMoveCount), Racers.of(racerNames, moveStrategy));
+    public static CarRacingController of(final int totalMoveCount, final List<String> racerNames,
+                                         final MoveStrategy moveStrategy) {
+        return new CarRacingController(TotalMoveCount.of(totalMoveCount), Racers.of(racerNames, moveStrategy));
     }
 
     public void startRace() {
 
-        for(int i = 0; i < totalMoveCount.getInt(); i++) {
+        for (int i = 0; i < totalMoveCount.getInt(); i++) {
             racers.signalToMove();
             leaderBoard.getRaceStatus(racers);
         }

@@ -14,11 +14,11 @@ public class CarName {
     }
 
     private static void validateCarName(String name) {
-        if(name == null || name.isBlank()) {
+        if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("유효하지 않은 자동차 이름 입니다. : " + name);
         }
 
-        if(name.trim().length() > 5) {
+        if (name.trim().length() > 5) {
             throw new IllegalArgumentException("자동차 이름은 양 끝 공백을 제외한 5자 이하만 가능합니다. : " + name);
         }
     }

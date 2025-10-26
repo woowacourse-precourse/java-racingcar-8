@@ -45,9 +45,9 @@ class ConsoleOutputUtilsTest {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
 
-        String raceResult =   "pobi : -\n"
-                            + "woni :\n"
-                            + "jun : -";
+        String raceResult = "pobi : -\n"
+                + "woni :\n"
+                + "jun : -";
 
         //when
         ConsoleOutputUtils.printWithHint(Hint.PRINT_EXECUTE_RESULT, raceResult);

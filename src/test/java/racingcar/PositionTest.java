@@ -17,7 +17,7 @@ class PositionTest {
         Position position = new Position();
 
         //when
-        for(int i = 0; i < moveCount; i++) {
+        for (int i = 0; i < moveCount; i++) {
             position.goForward();
         }
 
@@ -32,12 +32,12 @@ class PositionTest {
         Position position = new Position();
 
         //when
-        for(int i = 0; i < Integer.MAX_VALUE; i++) {
+        for (int i = 0; i < Integer.MAX_VALUE; i++) {
             position.goForward();
         }
 
         //then
         assertEquals(Integer.MAX_VALUE, position.getInt());
     }
-    
+
 }

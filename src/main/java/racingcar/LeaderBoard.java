@@ -32,7 +32,7 @@ public class LeaderBoard {
     }
 
     private static void addNamesIfWinner(List<String> winners, Racers racers) {
-        
+
         int winPosition = racers.getCars().stream().mapToInt(Car::getPosition).max().getAsInt();
 
         racers.getCars().stream()

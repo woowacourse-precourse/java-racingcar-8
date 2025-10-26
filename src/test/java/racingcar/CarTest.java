@@ -31,14 +31,14 @@ class CarTest {
                     public boolean canMove() {
                         return true;
                     }
-        });
+                });
 
         //when
-        for(int i = 0; i < moveCount; i++) {
+        for (int i = 0; i < moveCount; i++) {
             car.tryMoveForward();
         }
 
-        assertEquals(moveCount,  car.getPosition());
+        assertEquals(moveCount, car.getPosition());
     }
 
     @DisplayName("자동차 이동 실패")
@@ -56,10 +56,10 @@ class CarTest {
                 });
 
         //when
-        for(int i = 0; i < moveCount; i++) {
+        for (int i = 0; i < moveCount; i++) {
             car.tryMoveForward();
         }
 
-        assertEquals(0,  car.getPosition());
+        assertEquals(0, car.getPosition());
     }
 }
