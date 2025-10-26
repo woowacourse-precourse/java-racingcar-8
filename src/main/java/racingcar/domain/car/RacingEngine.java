@@ -1,0 +1,26 @@
+package racingcar.domain.car;
+
+public class RacingEngine implements Engine {
+
+    private static final int MINIMUM_FUEL = 4;
+
+    private final FuelGenerator fuelGenerator;
+    private int fuel;
+
+    private RacingEngine(FuelGenerator fuelGenerator) {
+        this.fuelGenerator = fuelGenerator;
+    }
+
+    public static RacingEngine from(FuelGenerator fuelGenerator) {
+        return new RacingEngine(fuelGenerator);
+    }
+
+    public void refuel() {
+        fuel = fuelGenerator.generateFuel();
+    }
+
+    public boolean canRun() {
+        return fuel >= MINIMUM_FUEL;
+    }
+
+}

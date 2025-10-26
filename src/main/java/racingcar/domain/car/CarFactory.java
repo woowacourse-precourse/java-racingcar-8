@@ -12,8 +12,8 @@ public class CarFactory {
                 .toList();
     }
 
-    private Engine engine() {
-        return Engine.from(fuelGenerator());
+    private RacingEngine engine() {
+        return RacingEngine.from(fuelGenerator());
     }
 
     private FuelGenerator fuelGenerator() {
