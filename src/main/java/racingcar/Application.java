@@ -9,5 +9,9 @@ public class Application {
         // 사용자로부터 자동차 이름들을 쉼표로 구분하여 입력받기
         String carNames = Console.readLine().trim();
         String[] carNameArray = carNames.split(",");
+
+        // 사용자로부터 시도 횟수 입력받기
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        int attemptCount = Integer.parseInt(Console.readLine());
     }
 }
