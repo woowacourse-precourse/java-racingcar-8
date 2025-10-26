@@ -5,7 +5,7 @@ import racingcar.exception.ErrorCode;
 
 public class Car implements Comparable<Car> {
 
-    private static final String CAR_NAME_CONVENTION = "\\w{1,5}";
+    private static final String CAR_NAME_CONVENTION = "^[가-힣a-zA-Z0-9]{1,5}";
     private static final String NAME_DISTANCE_SEPARATOR = " : ";
     private static final String DISTANCE_MARK = "-";
     private static final int INITIAL_DISTANCE = 0;
