@@ -5,6 +5,7 @@ public class Car {
     private final String name;
     private int position = 0;
     private static final String HYPHEN = "-";
+    private static final String COLON = " : ";
 
     public Car(String name) {
         this.name = name;
@@ -17,7 +18,7 @@ public class Car {
     }
 
     public String currentStatus() {
-        return name + " : " + HYPHEN.repeat(position);
+        return name + COLON + HYPHEN.repeat(position);
     }
 
     public String getName() { // 테스트에서만 사용
