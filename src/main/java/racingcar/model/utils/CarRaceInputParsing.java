@@ -13,4 +13,13 @@ public abstract class CarRaceInputParsing {
     public static boolean isLengthExceedingFive(final String carName) {
         return carName.length() > LENGTH_OF_FIVE;
     }
+
+    /**
+     * 입력 문자열이 Parsing에 사용할 구분자를 가지고 있는지 검사한다.
+     * @param rawCarNames 입력 문자열
+     * @return 존재하면 true, 그렇지 않으면 false
+     */
+    public static boolean hasDelimiterForParsing(String rawCarNames) {
+        return rawCarNames.contains(DELIMITER_FOR_PARSING);
+    }
 }
