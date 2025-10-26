@@ -1,4 +1,4 @@
-package racingcar.domain;
+package racingcar.domain.entity;
 
 public class Car {
 
