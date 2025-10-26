@@ -15,6 +15,7 @@ public class RacingGame {
         System.out.println("\n실행 결과");
         for (int i = 0; i < tryCount; i++) {
             cars.moveAll();
+            OutputView.printRoundResult(cars);
         }
     }
 }
