@@ -1,10 +1,9 @@
-package racingcar.game;
-
-import racingcar.domain.Car;
+package racingcar.domain;
 
 import java.util.List;
 
 import static racingcar.view.OutputView.printRaceProgress;
+import static racingcar.view.OutputView.printWinner;
 
 public class RacingGame {
 
@@ -20,5 +19,9 @@ public class RacingGame {
 
             printRaceProgress(carList);
         }
+        Winner winnerList = new Winner();
+        winnerList.winnerCarNameList(carList);
+
+        printWinner(winnerList.getCarNameList());
     }
 }
