@@ -2,9 +2,7 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 public class Application {
     public static void main(String[] args) throws IllegalArgumentException {
@@ -13,7 +11,6 @@ public class Application {
         String drivers = Console.readLine();
         System.out.println("몇번의 이동을 할까요? 양의 정수로 입력해 주세요.");
         String attemptCount = Console.readLine();
-
 
         List<String> parsedUser = parseDriverInput(drivers);
         int moveCount = parseAttemptInput(attemptCount);
@@ -29,21 +26,19 @@ public class Application {
             printMiddleResult(cars);
         }
 
-        List<String> result = getResult(cars);
-
-        System.out.print("최종 우승자 : " + result.getFirst());
-
-        for (int i = 1; i < result.size(); i++) {
-            System.out.print("," + result.get(i));
-        }
+        printResult(cars);
     }
 
     public static List<String> parseDriverInput(String players) throws IllegalArgumentException {
 
         List<String> parsedPlayers = Arrays.asList(players.split(","));
 
-        if (parsedPlayers.size() == 0) {
+        if (parsedPlayers.isEmpty()) {
             throw new IllegalArgumentException("입력이 공란입니다.");
+        }
+
+        if (hasDuplicate(parsedPlayers)) {
+            throw new IllegalArgumentException("입력값에 중복이 있습니다.");
         }
 
         for (String player : parsedPlayers) {
@@ -53,6 +48,13 @@ public class Application {
         }
 
         return parsedPlayers;
+    }
+
+    public static boolean hasDuplicate(List<String> players) {
+
+        Set<String> set = new HashSet<>(players);
+
+        return set.size() != players.size();
     }
 
     public static int parseAttemptInput(String attemptCount) throws IllegalArgumentException {
@@ -91,9 +93,9 @@ public class Application {
         System.out.println();
     }
 
-    public static List<String> getResult(List<Car> cars) {
+    public static void printResult(List<Car> cars) {
         int maxPosition = -1;
-        List<String> result = new ArrayList<>();
+        List<String> winners = new ArrayList<>();
 
         for (Car car : cars) {
             if (maxPosition < car.position) {
@@ -103,10 +105,14 @@ public class Application {
 
         for (Car car : cars) {
             if (car.position == maxPosition) {
-                result.add(car.driver);
+                winners.add(car.driver);
             }
         }
 
-        return result;
+        System.out.print("최종 우승자 : ");
+        String result = String.join(", ", winners);
+        System.out.println(result);
+
+        return;
     }
 }
