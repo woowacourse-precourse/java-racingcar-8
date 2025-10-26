@@ -68,7 +68,7 @@ class ParticipantsTest {
 
         assertThat(ps.getWinner()).containsExactly("a");
 
-        ps.moveAll(new SequenceMovePolicy(List.of(true, true)));
+        ps.moveAll(new SequenceMovePolicy(List.of(false, true)));
         assertThat(ps.getWinner()).containsExactlyInAnyOrder("a", "b");
     }
 }
