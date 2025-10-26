@@ -7,11 +7,15 @@ public class Car {
 	private int position;
 
 	public Car(String name) {
-		if (name == null || name.isBlank() || name.length() > 20) {
-			throw new IllegalArgumentException("Car name must be between 1 and 20 characters.");
+		if (name == null || name.isBlank() || name.length() > 5) {
+			throw new IllegalArgumentException("자동차 이름은 1~5자여야 합니다.");
 		}
 		this.name = name;
 		this.position = 0;
+	}
+
+	public String getName() {
+		return name;
 	}
 
 	public int getPosition() {

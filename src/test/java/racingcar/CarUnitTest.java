@@ -34,9 +34,9 @@ public class CarUnitTest extends NsTest {
 	}
 
 	@Test
-	void 자동차_이름_20자_초과하면_예외를_발생시킨다() {
+	void 자동차_이름_5자_초과하면_예외를_발생시킨다() {
 		assertSimpleTest(() ->
-			assertThatThrownBy(() -> new Car("abcdefghijklmnopqrstu"))
+			assertThatThrownBy(() -> new Car("abcdef"))
 				.isInstanceOf(IllegalArgumentException.class)
 		);
 	}
@@ -51,10 +51,10 @@ public class CarUnitTest extends NsTest {
 	}
 
 	@Test
-	void 자동차_이름_1자_이상_20자_이하이면_예외를_발생시키지_않는다() {
+	void 자동차_이름_1자_이상_5자_이하이면_예외를_발생시키지_않는다() {
 		assertSimpleTest(() -> {
 			new Car("a");
-			new Car("abcdefghijabcdefghij");
+			new Car("abcde");
 		});
 	}
 
