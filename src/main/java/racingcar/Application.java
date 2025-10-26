@@ -8,8 +8,6 @@ import java.util.Map;
 import java.util.HashSet;
 import java.util.Set;
 
-import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
-
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
@@ -82,6 +80,27 @@ public class Application {
             System.out.println();
         }
         System.out.println();
+        /// ////////////////////////////
+        //우승자 출력(carNameMap.get(carName)이 가장 큰 수)
+        Set<String> winnerNameSet = new HashSet<>();
+        Set<Integer> moveNumSet = new HashSet<>(); //중복 제거용
+        int max = Integer.MIN_VALUE;
+        for(String carName : carNameMap.keySet()) {
+            moveNumSet.add(carNameMap.get(carName));
+        }
+        for(int moveNum : moveNumSet) {
+            if(max<moveNum) {
+                max = moveNum;
+            }
+
+        }
+        for(String carName : carNameMap.keySet()) {
+            if(carNameMap.get(carName)==max) {
+                winnerNameSet.add(carName);
+            }
+        }
+
+        System.out.println("최종 우승자 : "+String.join(", ",winnerNameSet)); //우승자 출력(단독.공동)
 
     }
 }
