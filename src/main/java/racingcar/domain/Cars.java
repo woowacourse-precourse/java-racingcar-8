@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Set;
 
 public class Cars {
-    private static final int MAX_NAME_LENGTH = 5;
     private final List<Car> cars;
 
     public Cars(List<Car> cars) {
