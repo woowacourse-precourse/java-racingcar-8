@@ -113,9 +113,6 @@ racingcar
     │   ├── strategy
     │   │   ├── MoveStrategy (interface)
     │   │   └── ThresholdMoveStrategy
-    │   ├── rule
-    │   │   ├── RacingRule (interface)
-    │   │   └── RoundRacingRule
     │   └── judge
     │       ├── WinnerJudge (interface)
     │       └── DistanceBasedWinnerJudge
@@ -158,10 +155,6 @@ racingcar
 #### Domain - Racing - Strategy
 - **MoveStrategy (interface)**: 자동차 이동 전략을 정의하는 인터페이스
 - **ThresholdMoveStrategy**: 임계값 기반 이동 전략 구현
-
-#### Domain - Racing - Rule
-- **RacingRule (interface)**: 경주 진행 규칙을 정의하는 인터페이스
-- **RoundRacingRule**: 라운드 기반 경주 규칙을 구현
 
 #### Domain - Racing - Judge
 - **WinnerJudge (interface)**: 우승자 판별 기준을 정의하는 인터페이스
