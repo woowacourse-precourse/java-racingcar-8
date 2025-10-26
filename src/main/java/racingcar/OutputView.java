@@ -22,15 +22,15 @@ public class OutputView {
         System.out.println(); // 라운드 간 줄바꿈
     }
 
-    public void printlnWinner(List<Car> cars){
+    public void printlnWinner(List<Car> cars) {
         int maxDistance = cars.stream()
                 .mapToInt(Car::getState)
                 .max()
                 .orElse(0);
         List<String> winners = new ArrayList<>();
 
-        for(Car car : cars) {
-            if(car.getState() == maxDistance) {
+        for (Car car : cars) {
+            if (car.getState() == maxDistance) {
                 winners.add(car.getName());
             }
         }

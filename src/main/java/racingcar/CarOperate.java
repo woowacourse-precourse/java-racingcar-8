@@ -49,10 +49,10 @@ public class CarOperate {
             car.move();
         }
     }
+
     public void validateCarNames(String[] names) {
         for (String name : names) {
-            name = name.trim(); // 공백 제거
-
+            name = name.trim();
             if (name.isEmpty() || name.length() > 5 || !name.matches("^[a-zA-Z]+$")) {
                 throw new IllegalArgumentException();
             }

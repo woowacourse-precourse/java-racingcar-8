@@ -22,7 +22,7 @@ public class Car {
         return this.state;
     }
 
-    public String getName(){
+    public String getName() {
         return this.name;
     }
 }
