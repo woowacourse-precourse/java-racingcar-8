@@ -45,4 +45,15 @@ public class CarService {
             }
         }
     }
+
+    public List<RacingCar> getWinner(List<RacingCar> racingCarList){
+        int maxCarPosition = racingCarList.stream()
+                .mapToInt(RacingCar::getCarPosition)
+                .max()
+                .orElseThrow();
+
+        return racingCarList.stream()
+                .filter(racingCar -> racingCar.getCarPosition() == maxCarPosition)
+                .toList();
+    }
 }
