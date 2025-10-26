@@ -1,4 +1,4 @@
-package racingcar.domain.racing.strategy;
+package racingcar.domain.race.strategy;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

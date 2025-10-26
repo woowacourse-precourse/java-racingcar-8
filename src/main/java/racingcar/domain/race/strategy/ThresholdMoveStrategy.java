@@ -1,4 +1,4 @@
-package racingcar.domain.racing.strategy;
+package racingcar.domain.race.strategy;
 
 public class ThresholdMoveStrategy implements MoveStrategy<Integer> {
     private static final int THRESHOLD = 4;
