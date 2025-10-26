@@ -1,10 +1,13 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
@@ -51,7 +54,44 @@ public class Application {
         if (attempts < 0) {
             throw new IllegalArgumentException("attemptsInput.lt.0");
         } else if (attempts == 0) {
-            System.out.println("\n시도 횟수가 0회입니다. 경주를 실행하지 않습니다.\n");
+            System.out.println("\n시도 횟수가 0회입니다.");
         }
+        //실행 및 결과 출력
+        System.out.println("\n실행 결과");
+        for (int i = 0; i < attempts; i++) {
+            for (String carName : carMap.keySet()) {
+                int r = Randoms.pickNumberInRange(0, 9);
+                if (r >= 4) {
+                    carMap.put(carName, carMap.get(carName) + 1);
+                }
+
+                //현재 누적 이동 거리만큼 '-'출력
+                int travel = carMap.get(carName);
+                System.out.print(carName + " : ");
+                for (int k = 0; k < travel; k++) {
+                    System.out.print("-");
+                }
+                System.out.println();
+            }
+            System.out.println();
+        }
+        //최종 우승자 구하기
+        int maxTravel = carMap.values()
+                .stream()
+                .max(Integer::compareTo)
+                .orElse(0); // <- 비어있어도 0
+
+        if (maxTravel == 0) {
+            System.out.println("최종 우승자 : "); // 빈칸
+            return;
+        }
+
+        List<String> winners = carMap.entrySet()
+                .stream()
+                .filter(e -> e.getValue() == maxTravel)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toList());
+
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
