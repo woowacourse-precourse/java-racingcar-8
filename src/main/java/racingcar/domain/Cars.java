@@ -20,4 +20,10 @@ public class Cars {
                 .map(Car::create).toList();
 
     }
+
+    public void playOneRound() {
+        for (Car car : cars) {
+            car.move();
+        }
+    }
 }

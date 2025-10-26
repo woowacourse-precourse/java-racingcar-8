@@ -10,5 +10,12 @@ public class Parser {
         return carNames;
     }
 
-
+    public static Integer parsedRoundCountRequest (String roundCount) {
+        try{
+            int count = Integer.parseInt(roundCount);
+            return count;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도횟수로 적합하지 않은 문자가 있습니다");
+        }
+    }
 }
