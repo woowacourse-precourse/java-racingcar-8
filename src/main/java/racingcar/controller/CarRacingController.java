@@ -10,20 +10,34 @@ import java.util.List;
 
 public class CarRacingController {
 
-    public void startRace() {
+    private final RandomNumberGenerator generator;
+    private CarRacingManager carRacingManager;
+
+    public CarRacingController(RandomNumberGenerator generator) {
+        this.generator = generator;
+    }
+
+    public void run() {
+        makeCarReady();
+        playRace();
+        findWinner();
+    }
+
+    private void makeCarReady() {
         List<String> carNames = InputParser.parseSplitNames(InputView.inputCarNames());
-        CarRacingManager carRacingManager = new CarRacingManager(carNames);
-        RandomNumberGenerator generator = new RandomNumberGenerator();
+        carRacingManager = new CarRacingManager(carNames);
+    }
 
-        String input = InputView.inputTryingCount();
-        int rounds = InputParser.parseToPositiveInt(input);
-
+    private void playRace() {
+        int rounds = InputParser.parseToPositiveInt(InputView.inputTryingCount());
         OutputView.printResultMessage();
         for (int i = 0; i < rounds; i++) {
             carRacingManager.playRound(generator);
-            carRacingManager.getCars().forEach(OutputView::printCarStatus);
-            OutputView.printEmptyLine();
+            OutputView.printOneRoundStatus(carRacingManager.getCars());
         }
+    }
+
+    private void findWinner() {
         OutputView.printWinner(carRacingManager.getWinners());
     }
 }
