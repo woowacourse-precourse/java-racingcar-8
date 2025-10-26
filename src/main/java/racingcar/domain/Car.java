@@ -1,12 +1,12 @@
 package racingcar.domain;
 
-import java.util.List;
-
 public class Car {
 
-    private final List<String> name;
+    private final String name;
+    private String score = "";
 
-    public Car(List<String> name) {
+    public Car(String name) {
         this.name = name;
     }
+
 }
