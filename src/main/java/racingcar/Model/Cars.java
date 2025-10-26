@@ -13,4 +13,19 @@ public class Cars {
             .map(Car::getCurrentPosition)
             .toList();
     }
+
+    public List<Car> getWinners() {
+        Integer maxPosition = findMaxPosition();
+
+        return cars.stream()
+            .filter(car -> car.getCurrentPosition().equals(maxPosition))
+            .toList();
+    }
+
+    private Integer findMaxPosition() {
+        return cars.stream()
+            .map(Car::getCurrentPosition)
+            .max(Integer::compareTo)
+            .orElse(0);
+    }
 }
