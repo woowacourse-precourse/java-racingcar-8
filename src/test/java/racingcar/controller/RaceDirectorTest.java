@@ -18,8 +18,8 @@ public class RaceDirectorTest {
 
     @ParameterizedTest
     @CsvSource(value = {"5, 1", "7, 1", "3, 5", "5, 3", "7, 10", "10, 7"})
-    @DisplayName("자동차, 시도횟수, 트랙길이를 받아 레이스를 수행하고 RaceResult를 반환한다")
-    void RaceResult_withTimelineAndWinners(int attempts, int trackLength) {
+    @DisplayName("자동차, 시도 횟수, 트랙 길이로 레이스를 실행하면 결과가 생성된다")
+    void runRace_returnsResultWithCorrectTimelineAndWinners(int attempts, int trackLength) {
         // Given
         List<Car> cars = createFixedParticipants("alp", "bra", "cha");
         RaceDirector director = new RaceDirector();
