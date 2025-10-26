@@ -21,4 +21,8 @@ public class CarService {
     public String[] parseCarNames(String racingCarNames){
         return racingCarNames.split(",");
     }
+
+    public RacingCar createRacingCar(String racingCarName){
+        return new RacingCar(racingCarName);
+    }
 }
