@@ -3,24 +3,32 @@ package racingcar;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.IntSupplier;
+import java.util.stream.Collectors;
 
-import static racingcar.InputHandler.inputName;
-import static racingcar.InputHandler.inputNumber;
 
 public class RacingGame {
     private final IntSupplier rng;
-    private List<Car> cars;
-    private int attempts;
+    private final List<Car> cars;
+    private final int attempts;
 
-    public RacingGame(IntSupplier rng) {
-        this.rng = Objects.requireNonNull(rng);
-        this.cars = Car.generateCars(inputName());
-        this.attempts = inputNumber();
+    public RacingGame(IntSupplier rng, List<Car> cars, int attempts) {
+        this.rng = rng;
+        this.cars = cars;
+        this.attempts = attempts;
     }
 
-    public void playRoundAndShowDistance(List<Car> cars) {
+    public int getRandomInt() {
+        return rng.getAsInt();
+    }
+
+    public void playRound() {
         for (Car car : cars) {
-            car.move(rng.getAsInt());
+            car.move(getRandomInt());
+        }
+    }
+
+    public void printRound() {
+        for (Car car : cars) {
             car.showDistances();
         }
         System.out.println();
@@ -29,7 +37,16 @@ public class RacingGame {
     public void play() {
         System.out.println("\n실행 결과");
         for (int i = 0; i < attempts; i++) {
-            playRoundAndShowDistance(cars);
+            playRound();
+            printRound();
         }
+    }
+
+    public List<String> getWinners() {
+        int max = cars.stream().mapToInt(Car::getDistance).max().orElse(0);
+        return cars.stream()
+                .filter(c -> c.getDistance() == max)
+                .map(Car::getName)
+                .toList();
     }
 }

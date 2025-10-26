@@ -25,6 +25,14 @@ public class Car {
         System.out.println(this.name + " : " + "-".repeat(this.distance));
     }
 
+    public int getDistance() {
+        return distance;
+    }
+
+    public String getName() {
+        return name;
+    }
+
     public static List<Car> generateCars(List<String> carNames) {
         return carNames.stream().map(Car::new).toList();
     }
