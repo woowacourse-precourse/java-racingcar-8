@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 public class Application {
     public static void main(String[] args) {
@@ -72,7 +72,7 @@ public class Application {
     }
 
     public Map<String,Integer> initializeCarPositions(List<String> carNamesArray) {
-        Map<String, Integer> carPositions = new HashMap<>();
+        Map<String, Integer> carPositions = new LinkedHashMap<>();
         for (String carName : carNamesArray) {
             carPositions.put(carName, 0);
         }
