@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import racingcar.domain.race.Snapshot;
-import racingcar.domain.race.TryCount;
+import racingcar.domain.race.RaceExecutor;
 import racingcar.interfaces.adapter.inbound.parse.CarNamesParser;
 import racingcar.interfaces.adapter.inbound.parse.Parser;
 import racingcar.interfaces.adapter.outbound.ErrorMessages;
@@ -44,10 +44,10 @@ class CarsTest {
         // give
         List<Name> names = nameParser.parse("pobi,woni,jun");
         Cars cars = Cars.fromNames(names);
-        TryCount tryCount = new TryCount(n);
+        RaceExecutor raceExecutor = new RaceExecutor(n);
 
         // when
-        tryCount.repeat(() -> cars.move(MOVE_POLICY, ALWAYS_MOVE_FIXED_5));
+        raceExecutor.execute(() -> cars.move(MOVE_POLICY, ALWAYS_MOVE_FIXED_5));
 
         // then
         assertThat(cars.snapshot()).allSatisfy(s -> assertThat(s.moveCount()).isEqualTo(n));
@@ -60,11 +60,11 @@ class CarsTest {
         // give
         List<Name> names = nameParser.parse("pobi,woni,jun");
         Cars cars = Cars.fromNames(names);
-        TryCount tryCount = new TryCount(5);
+        RaceExecutor raceExecutor = new RaceExecutor(5);
         IntSupplier moveGenerator = new ArrayPatternSupplier(STOP, START, STOP);
 
         // when
-        tryCount.repeat(() -> cars.move(MOVE_POLICY, moveGenerator));
+        raceExecutor.execute(() -> cars.move(MOVE_POLICY, moveGenerator));
         List<Integer> actual = cars.snapshot().stream().map(Snapshot::moveCount).toList();
 
         // then
@@ -79,14 +79,14 @@ class CarsTest {
         // give
         List<Name> names = nameParser.parse("pobi,woni,jun");
         Cars cars = Cars.fromNames(names);
-        TryCount tryCount = new TryCount(3);
+        RaceExecutor raceExecutor = new RaceExecutor(3);
         IntSupplier moveGenerator = new GraphPatternSupplier(new int[][]{
                 {STOP, START, STOP},
                 {STOP, STOP, STOP},
                 {STOP, STOP, START}});
 
         // when
-        tryCount.repeat(() -> cars.move(MOVE_POLICY, moveGenerator));
+        raceExecutor.execute(() -> cars.move(MOVE_POLICY, moveGenerator));
         List<Integer> actual = cars.snapshot().stream()
                 .map(Snapshot::moveCount)
                 .toList();
@@ -102,7 +102,7 @@ class CarsTest {
         // give
         List<Name> names = nameParser.parse("pobi,woni,jun");
         Cars cars = Cars.fromNames(names);
-        TryCount tryCount = new TryCount(5);
+        RaceExecutor raceExecutor = new RaceExecutor(5);
         IntSupplier moveGenerator = new GraphPatternSupplier(
                 new int[][]{
                         {START, STOP, START},
@@ -112,7 +112,7 @@ class CarsTest {
                         {START, STOP, START}});
 
         // when
-        tryCount.repeat(() -> cars.move(MOVE_POLICY, moveGenerator));
+        raceExecutor.execute(() -> cars.move(MOVE_POLICY, moveGenerator));
         List<Snapshot> snap = cars.snapshot();
 
         List<Integer> actual = snap.stream()

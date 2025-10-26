@@ -1,13 +1,13 @@
 package racingcar.interfaces.adapter.inbound.parse;
 
-import racingcar.domain.race.TryCount;
+import racingcar.domain.race.RaceExecutor;
 import racingcar.interfaces.adapter.outbound.ErrorMessages;
 
-public class TryCountParser implements Parser<TryCount> {
+public class RaceExecutorParser implements Parser<RaceExecutor> {
     @Override
-    public TryCount parse(String data) {
+    public RaceExecutor parse(String data) {
         try {
-            return new TryCount(Integer.parseInt(data));
+            return new RaceExecutor(Integer.parseInt(data));
 
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessages.TRY_COUNT_INTEGER_ERROR.formatObject());

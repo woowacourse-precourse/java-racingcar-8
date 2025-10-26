@@ -1,12 +1,11 @@
 package racingcar.interfaces.adapter.inbound.controller;
 
-import racingcar.application.port.inbound.CreateCarUseCase;
 import racingcar.application.port.inbound.RacingUseCase;
+import racingcar.application.port.inbound.StartRaceUseCase;
 import racingcar.domain.car.Name;
 import racingcar.interfaces.adapter.inbound.input.RaceConsoleInput;
-import racingcar.domain.car.Cars;
 import racingcar.domain.race.RaceResult;
-import racingcar.domain.race.TryCount;
+import racingcar.domain.race.RaceExecutor;
 import racingcar.interfaces.adapter.outbound.output.ConsoleRacePresenter;
 
 import java.util.List;
@@ -14,33 +13,30 @@ import java.util.List;
 
 public class RacingCarController {
     private final RaceConsoleInput consoleInput;
-    private final CreateCarUseCase createCarUseCase;
-    private final RacingUseCase racingUseCase;
+    private final StartRaceUseCase startRaceUseCase;
     private final ConsoleRacePresenter consoleRacePresenter;
 
-    public RacingCarController(RaceConsoleInput consoleInput, CreateCarUseCase createCarUseCase, RacingUseCase racingUseCase, ConsoleRacePresenter consoleRacePresenter) {
+    public RacingCarController(RaceConsoleInput consoleInput, StartRaceUseCase startRaceUseCase, ConsoleRacePresenter consoleRacePresenter) {
         this.consoleInput = consoleInput;
-        this.createCarUseCase = createCarUseCase;
-        this.racingUseCase = racingUseCase;
+        this.startRaceUseCase = startRaceUseCase;
         this.consoleRacePresenter = consoleRacePresenter;
     }
 
     public void run() {
-        Cars cars = createCars();
-        TryCount tryCount = createTryCount();
-        RaceResult raceResult = racingUseCase.process(cars, tryCount);
+        List<Name> names = createNames();
+        RaceExecutor raceExecutor = createRaceExecutor();
+        RaceResult raceResult = startRaceUseCase.start(names, raceExecutor);
         consoleRacePresenter.racingResult(raceResult);
     }
 
-    private Cars createCars() {
+    private List<Name> createNames() {
         consoleRacePresenter.carNamePrompt();
-        List<Name> carsNames = consoleInput.carsData();
-        return createCarUseCase.process(carsNames);
+        return consoleInput.carsData();
     }
 
-    private TryCount createTryCount() {
-        consoleRacePresenter.tryCountPrompt();
-        return consoleInput.tryCountData();
+    private RaceExecutor createRaceExecutor() {
+        consoleRacePresenter.raceExecutorPrompt();
+        return consoleInput.raceExecutorData();
     }
 }
 

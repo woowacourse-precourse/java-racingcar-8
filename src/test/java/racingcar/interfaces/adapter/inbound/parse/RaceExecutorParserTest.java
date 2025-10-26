@@ -1,4 +1,4 @@
-package racingcar.domain.race;
+package racingcar.interfaces.adapter.inbound.parse;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -7,13 +7,12 @@ import racingcar.interfaces.adapter.outbound.ErrorMessages;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class TryCountTest {
-
+class RaceExecutorParserTest {
     @ParameterizedTest
-    @DisplayName("1이상의_자연수가_아닌_값이_들어올_경우")
-    @ValueSource(ints = {-1, 0})
-    void 자연수가_아닌_값이_들어올_경우(int n) {
-        assertThatThrownBy(() -> new TryCount(n))
+    @DisplayName("자연수가_아닌_값이_들어올_경우")
+    @ValueSource(strings = {"a", " ", "   "})
+    void 자연수가_아닌_값이_들어올_경우(String n) {
+        assertThatThrownBy(() -> new RaceExecutorParser().parse(n))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorMessages.TRY_COUNT_INTEGER_ERROR.formatObject());
     }

@@ -4,7 +4,7 @@ import racingcar.application.port.inbound.RacingUseCase;
 import racingcar.application.port.outbound.MoveGenerator;
 import racingcar.domain.car.*;
 import racingcar.domain.race.RaceResult;
-import racingcar.domain.race.TryCount;
+import racingcar.domain.race.RaceExecutor;
 import racingcar.domain.race.service.RacingProcess;
 
 public class RacingService implements RacingUseCase {
@@ -19,7 +19,7 @@ public class RacingService implements RacingUseCase {
     }
 
     @Override
-    public RaceResult process(Cars cars, TryCount tryCount) {
-        return racingProcess.process(cars, tryCount, movePolicy, moveGenerator::generate);
+    public RaceResult process(Cars cars, RaceExecutor raceExecutor) {
+        return racingProcess.process(cars, raceExecutor, movePolicy, moveGenerator::generate);
     }
 }

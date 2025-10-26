@@ -18,7 +18,7 @@ public class ConsoleRacePresenter {
         System.out.println(OutputMessages.RACING_CAR_NAME_PROMPT.formatObject());
     }
 
-    public void tryCountPrompt() {
+    public void raceExecutorPrompt() {
         System.out.println(OutputMessages.RACING_CAR_MOVE_PROMPT.formatObject());
     }
 

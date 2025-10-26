@@ -4,16 +4,16 @@ import racingcar.domain.car.Cars;
 import racingcar.domain.car.MovePolicy;
 import racingcar.domain.race.RaceResult;
 import racingcar.domain.race.Snapshot;
-import racingcar.domain.race.TryCount;
+import racingcar.domain.race.RaceExecutor;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntSupplier;
 
 public class RacingProcess {
-    public RaceResult process(Cars cars, TryCount tryCount, MovePolicy movePolicy, IntSupplier supplier) {
+    public RaceResult process(Cars cars, RaceExecutor raceExecutor, MovePolicy movePolicy, IntSupplier supplier) {
         List<List<Snapshot>> snapshots = new ArrayList<>();
-        tryCount.repeat(() -> {
+        raceExecutor.execute(() -> {
             cars.move(movePolicy, supplier);
             snapshots.add(cars.snapshot());
         });

@@ -2,15 +2,17 @@ package racingcar.bootstrap;
 
 import racingcar.application.port.inbound.CreateCarUseCase;
 import racingcar.application.port.inbound.RacingUseCase;
+import racingcar.application.port.inbound.StartRaceUseCase;
 import racingcar.application.port.outbound.MoveGenerator;
+import racingcar.application.service.StartRaceService;
 import racingcar.domain.car.Name;
-import racingcar.domain.race.TryCount;
+import racingcar.domain.race.RaceExecutor;
 import racingcar.interfaces.adapter.inbound.controller.RacingCarController;
 import racingcar.interfaces.adapter.inbound.input.RaceConsoleInput;
 import racingcar.interfaces.adapter.inbound.reader.ConsoleRequestReader;
 import racingcar.interfaces.adapter.inbound.reader.RequestReader;
 import racingcar.interfaces.adapter.inbound.parse.Parser;
-import racingcar.interfaces.adapter.inbound.parse.TryCountParser;
+import racingcar.interfaces.adapter.inbound.parse.RaceExecutorParser;
 import racingcar.application.service.CreateCarService;
 import racingcar.application.service.RacingService;
 import racingcar.domain.car.MovePolicy;
@@ -34,7 +36,7 @@ public class AppConfig {
     // adapter inbound
     private static final RequestReader requestReader = new ConsoleRequestReader();
     private static final Parser<List<Name>> carNamesParser = new CarNamesParser();
-    private static final Parser<TryCount> tryCountParser = new TryCountParser();
+    private static final Parser<RaceExecutor> tryCountParser = new RaceExecutorParser();
     private static final RaceConsoleInput raceConsoleInput = new RaceConsoleInput(requestReader, carNamesParser, tryCountParser);
 
 
@@ -45,9 +47,10 @@ public class AppConfig {
     // UseCase
     private static final CreateCarUseCase createCarUseCase = new CreateCarService();
     private static final RacingUseCase racingUseCase = new RacingService(moveGenerator, movePolicy, racingProcess);
+    private static final StartRaceUseCase startRaceUseCase = new StartRaceService(createCarUseCase, racingUseCase);
 
 
     public static RacingCarController racingCarController() {
-        return new RacingCarController(raceConsoleInput, createCarUseCase, racingUseCase, consoleRacePresenter);
+        return new RacingCarController(raceConsoleInput, startRaceUseCase, consoleRacePresenter);
     }
 }
