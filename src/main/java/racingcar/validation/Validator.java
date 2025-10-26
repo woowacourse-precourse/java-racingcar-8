@@ -40,4 +40,20 @@ public class Validator {
             throw new IllegalArgumentException();
         }
     }
+
+    public static int validateTryCount(String tryCount) {
+        int count;
+        // 입력된 시도횟수를 정수로 파싱, 이외의 경우 에러 반환
+        try {
+            count = Integer.parseInt(tryCount);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
+
+        // 양의 정수인지 검증
+        if (count <= 0) {
+            throw new IllegalArgumentException();
+        }
+        return count;
+    }
 }
