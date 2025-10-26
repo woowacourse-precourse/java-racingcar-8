@@ -27,7 +27,7 @@ public class CarNamesTest {
         Distance distance = Distance.from(0);
 
         CarNames carNames = CarNames.of(List.of(name1, name2, name3));
-        Cars cars = CarNames.createCars();
+        Cars cars = carNames.createCars();
 
         Car car1 = Car.create(name1, distance, new MovableNumberGenerator());
         Car car2 = Car.create(name2, distance, new MovableNumberGenerator());
