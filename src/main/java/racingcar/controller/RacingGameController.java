@@ -2,6 +2,7 @@ package racingcar.controller;
 
 import racingcar.domain.Car;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 import java.util.List;
 
@@ -15,18 +16,17 @@ public class RacingGameController {
 
         int tryCount = InputView.readTryCount();
 
-        System.out.println("실행 결과");
+        System.out.println("\n실행 결과");
 
         for(int i = 0; i< tryCount; i++){
             playRound(cars);
-            System.out.println();
         }
     }
 
     private void playRound(List<Car> cars){
         for(Car car : cars){
             car.move();
-            System.out.println(car.getName()+ " : " + car.getDistance());
         }
+        OutputView.printRoundResult(cars);
     }
 }
