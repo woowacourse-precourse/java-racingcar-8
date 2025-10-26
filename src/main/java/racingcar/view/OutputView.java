@@ -6,7 +6,7 @@ public class OutputView {
     private static final String RESULT_MESSAGE = "실행 결과";
     private static final String RESULT_NAME_SEPARATOR = " : ";
     private static final String RESULT_FORWARD_SYMBOL = "-";
-    private static final String WINNER_MESSAGE_PREFIX = "최종 우승자: ";
+    private static final String WINNER_MESSAGE_PREFIX = "최종 우승자 : ";
     private static final String WINNER_MESSAGE_DELIMITER = ", ";
 
     // == 출력 메서드들 ==
