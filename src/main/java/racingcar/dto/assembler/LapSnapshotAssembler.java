@@ -25,4 +25,9 @@ public class LapSnapshotAssembler {
 
         return new LapSnapshotGroup(snapshots);
     }
+
+    // ===== Constructor =====
+
+    private LapSnapshotAssembler() {
+    }
 }
