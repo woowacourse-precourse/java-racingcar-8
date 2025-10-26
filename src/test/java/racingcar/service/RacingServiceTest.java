@@ -93,11 +93,18 @@ public class RacingServiceTest {
     }
 
     @Test
+    @DisplayName("이름이 중복되면 예외")
+    void duplicate_names_throw() {
+        assertThatThrownBy(() -> service.createRace("pobi,pobi", "1"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     @DisplayName("모든 참가자가 멈추면 우승자는 모두 동률(0)")
     void winners_all_stopped_tie_on_zero() {
         Race race = service.createRace("x,y,z", "1");
         service.proceedOneRound(race, new NeverMoves());
-        
+
         WinnerList winners = service.getWinners(race);
         assertThat(winners.names()).containsExactlyInAnyOrder("x", "y", "z");
     }
