@@ -20,6 +20,9 @@ public class OutputView {
 
     public void printCarPosition(String carName, int position) {
         System.out.println(formatCarPosition(carName, position));
+    }
+
+    public void printBlankLine() {
         System.out.println();
     }
 

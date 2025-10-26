@@ -52,6 +52,7 @@ public class RacingCarController {
             int position = car.getPosition().getValue();
             outputView.printCarPosition(name, position);
         }
+        outputView.printBlankLine();
     }
 
     private void announceWinners(Cars cars) {
