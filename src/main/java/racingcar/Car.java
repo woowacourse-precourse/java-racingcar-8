@@ -11,14 +11,11 @@ public class Car {
         name = carName;
         dist = 0;
     }
-
     public String getName() {
         return name;
     }
 
-    public void goForward() {
-        int randomNumber = Randoms.pickNumberInRange(0, 9);
-
+    public void goForward(int randomNumber) {
         if (randomNumber >= 4)
             dist += 1;
     }

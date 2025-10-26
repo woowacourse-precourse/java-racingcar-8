@@ -10,7 +10,6 @@ public class Application {
         var test= new InputParser();
         List<String> x = test.parseCarName(carNameInput);
 
-
         Console.close();
     }
 }
