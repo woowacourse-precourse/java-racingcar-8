@@ -38,7 +38,7 @@ public class RacingGame {
                     record.syncFromCar(track.getLength());
                 }
             }
-            captureLapSnapshot(i);
+            captureLapSnapshot();
         }
     }
 
@@ -51,10 +51,10 @@ public class RacingGame {
         throw new IllegalArgumentException("해당 이름의 자동차가 없습니다: " + carName);
     }
 
-    public int getDistanceOf(String carName) {
+    public int getDistanceInLapOf(String carName) {
         for (LapRecord record : records) {
             if (record.getName().equals(carName)) {
-                return record.getSegment();
+                return record.getDistanceInLap();
             }
         }
         throw new IllegalArgumentException("해당 이름의 자동차가 없습니다: " + carName);
@@ -70,15 +70,18 @@ public class RacingGame {
             return List.of();
         }
         snapshot.sort((a, b) -> {
-            int aScore = a.getLap() + a.getSegment();
-            int bScore = b.getLap() + b.getSegment();
+            int aScore = a.getLap() * track.getLength() + a.getDistanceInLap();
+            int bScore = b.getLap() * track.getLength() + b.getDistanceInLap();
             return Integer.compare(bScore, aScore);
         });
 
-        int topScore = snapshot.getFirst().getLap() + snapshot.getFirst().getSegment();
+        int topScore = snapshot.getFirst().getLap() * track.getLength()
+                + snapshot.getFirst().getDistanceInLap();
+
         List<String> winners = new ArrayList<>();
         for (LapRecord record : snapshot) {
-            int score = record.getLap() + record.getSegment();
+            int score = record.getLap() * track.getLength()
+                    + record.getDistanceInLap();
             if (topScore != score) {
                 break;
             }
@@ -92,23 +95,20 @@ public class RacingGame {
         validateNoDuplicateNames(participants);
         List<LapRecord> list = new ArrayList<>();
         for (Car car : participants) {
-            list.add(new LapRecord(car, 0, 0));
+            list.add(new LapRecord(car));
         }
         return list;
     }
 
-    private void captureLapSnapshot(int lapIndex) {
+    private void captureLapSnapshot() {
         List<LapSnapshot> lapView = new ArrayList<>();
         for (LapRecord record : records) {
             lapView.add(new LapSnapshot(
-                    lapIndex,
                     record.getName(),
-                    record.getRaceProgress(),
-                    record.getLap(),
-                    record.getSegment()
+                    record.getLap()
             ));
         }
-        historyByLap.add(new LapSnapshotGroup(lapIndex, lapView));
+        historyByLap.add(new LapSnapshotGroup(lapView));
     }
 
     private void validateNoDuplicateNames(List<Car> participants) {
@@ -137,20 +137,20 @@ public class RacingGame {
         private final Car car;
         private int baselineDistance;
         private int lap;
-        private int segment;
+        private int distanceInLap;
 
         // Public constructor
-        private LapRecord(Car providedCar, int providedCarLap, int providedCarDistance) {
+        private LapRecord(Car providedCar) {
             this.car = providedCar;
-            this.lap = providedCarLap;
-            this.segment = providedCarDistance;
+            this.lap = 0;
+            this.distanceInLap = 0;
             this.baselineDistance = this.car.getDistance();
         }
 
         private void initialize() {
             this.baselineDistance = this.car.getDistance();
             this.lap = 0;
-            this.segment = 0;
+            this.distanceInLap = 0;
         }
 
         private void syncFromCar(int trackLength) {
@@ -159,23 +159,19 @@ public class RacingGame {
                 raceProgress = 0;
             }
             this.lap = raceProgress / trackLength;
-            this.segment = raceProgress % trackLength;
+            this.distanceInLap = raceProgress % trackLength;
         }
 
         private int getLap() {
             return lap;
         }
 
-        private int getSegment() {
-            return segment;
+        private int getDistanceInLap() {
+            return distanceInLap;
         }
 
         private String getName() {
             return car.getName();
-        }
-
-        private int getRaceProgress() {
-            return car.getDistance() - baselineDistance;
         }
     }
 
@@ -183,46 +179,22 @@ public class RacingGame {
         // Constants
 
         // Fields
-        private final int lapIndex;
         private final String carName;
-        private final int raceProgress;
-        private final int lap;
-        private final int segment;
+        private final int laps;
 
         // Public constructor
-        public LapSnapshot(
-                int providedLapIndex,
-                String providedCarName,
-                int providedRaceProgress,
-                int providedLap,
-                int providedSegment) {
-            this.lapIndex = providedLapIndex;
+        public LapSnapshot(String providedCarName, int providedLap) {
             this.carName = providedCarName;
-            this.raceProgress = providedRaceProgress;
-            this.lap = providedLap;
-            this.segment = providedSegment;
-
+            this.laps = providedLap;
         }
 
         // Public methods
-        public int getLapIndex() {
-            return lapIndex;
-        }
-
         public String getCarName() {
             return carName;
         }
 
-        public int getRaceProgress() {
-            return raceProgress;
-        }
-
-        public int getLap() {
-            return lap;
-        }
-
-        public int getSegment() {
-            return segment;
+        public int getLaps() {
+            return laps;
         }
     }
 
@@ -230,20 +202,14 @@ public class RacingGame {
         // Constants
 
         // Fields
-        private final int roundIndex;
         private final List<LapSnapshot> snapshots;
 
         // Public constructor
-        public LapSnapshotGroup(int roundIndex, List<LapSnapshot> snapshots) {
-            this.roundIndex = roundIndex;
+        public LapSnapshotGroup(List<LapSnapshot> snapshots) {
             this.snapshots = Objects.requireNonNull(snapshots, "LapSnapshot은 null일 수 없습니다.");
         }
 
         // Public methods
-        public int getRoundIndex() {
-            return roundIndex;
-        }
-
         public List<LapSnapshot> getSnapshots() {
             return snapshots;
         }

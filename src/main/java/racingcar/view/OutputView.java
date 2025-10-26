@@ -9,7 +9,7 @@ public class OutputView {
         System.out.println("\n실행 결과");
         for (RacingGame.LapSnapshotGroup group : result.getTimeline()) {
             for (RacingGame.LapSnapshot snap : group.getSnapshots()) {
-                System.out.println(snap.getCarName() + " : " + "-".repeat(snap.getRaceProgress()));
+                System.out.println(snap.getCarName() + " : " + "-".repeat(snap.getLaps()));
             }
             System.out.println();
         }
