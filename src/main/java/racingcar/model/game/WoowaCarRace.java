@@ -1,5 +1,9 @@
 package racingcar.model.game;
 
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.Map;
+import racingcar.view.CarRaceOutputView;
+
 public class WoowaCarRace extends Games {
     private static final int RANDOM_RANGE_START = 0;
     private static final int RANDOM_RANGE_END = 9;
@@ -7,6 +11,9 @@ public class WoowaCarRace extends Games {
     private static final int MOVING_CONDITION_BOUNDARY = 4;
     private static final String ADDITION_ONE_POINT = "-";
     private static final String DELIMITER_OF_NAME = ", ";
+
+    // '자동차 경주' 게임의 Score Board를 정의한다.
+    private Map<String, String> scoreBoard;
 
     /**
      * 무작위 값이 자동차의 전진 조건을 만족시키는지 확인한다.
@@ -25,5 +32,19 @@ public class WoowaCarRace extends Games {
      */
     public boolean isAtLeastOneString(StringBuilder stringBuilder) {
         return !stringBuilder.isEmpty();
+    }
+
+    /**
+     * 무작위 값을 통한 자동차의 한 번의 행동을 정의한다.
+     * @param carName 자동차 이름
+     */
+    public void takeAStep(final String carName) {
+        int randomValue = Randoms.pickNumberInRange(RANDOM_RANGE_START, RANDOM_RANGE_END);
+
+        if (this.isMovingCondition(randomValue)) {
+            this.scoreBoard.put(carName, this.scoreBoard.get(carName) + ADDITION_ONE_POINT);
+        }
+
+        CarRaceOutputView.printMiddleScore(carName, this.scoreBoard.get(carName));
     }
 }
