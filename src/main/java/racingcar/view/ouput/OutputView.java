@@ -1,7 +1,9 @@
 package racingcar.view.ouput;
 
+import racingcar.domain.Cars;
+
 public interface OutputView {
     void printStartMessage();
-    void printEndMessage();
-    void printRoundResultMessage();
+    void printRoundResult(Cars cars);
+    void printFinalResult(Cars cars, int maxStepValue);
 }
