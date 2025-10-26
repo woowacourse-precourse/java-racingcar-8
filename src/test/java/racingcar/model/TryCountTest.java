@@ -17,7 +17,7 @@ public class TryCountTest {
     @Test
     @DisplayName("시행 횟수 입력 받기")
     public void tryCount() {
-        TryCount a = new TrycCount("2");
+        TryCount a = new TryCount("2");
         int b = a.getCount();
         assertThat(b).isEqualTo(2);
     }
