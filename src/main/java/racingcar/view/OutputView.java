@@ -20,7 +20,7 @@ public class OutputView {
                         .map(Car::getName)
                         .collect(Collectors.joining(", "));
 
-        System.out.println(winners);
+        System.out.println("최종 우승자 : "+winners);
     }
 
 }
