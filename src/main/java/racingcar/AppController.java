@@ -30,6 +30,7 @@ public class AppController {
         int tryCount = Parse.parseInt(Input.readLine());
 
         Output.print("\n" + OutputMessage.OUTPUT_RESULT_TITLE.getMessage());
+        cars.race(tryCount);
     }
 
 }
