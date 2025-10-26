@@ -60,6 +60,14 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void When_EmptyDelimiterForParsing_Expect_IllegalArgumentException() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("jun[kim.skw" ,"10"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
