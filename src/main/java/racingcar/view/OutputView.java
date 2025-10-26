@@ -9,10 +9,11 @@ public class OutputView {
     public static final String MOVE_RESULT_COMMENT = "실행 결과";
 
     public void moveResult(List<CarDto> carDtos) {
-        for (CarDto car : carDtos) {
-            String moveLine = getMoveLine(car.getCarMoveCount());
-            System.out.println(car.getCarName() + " : " + moveLine);
-        }
+        carDtos.forEach(carDto -> {
+                    String moveLine = getMoveLine(carDto.getCarMoveCount());
+                    System.out.println(carDto.getCarName() + " : " + moveLine);
+                });
+
         System.out.println();
     }
 
@@ -24,11 +25,7 @@ public class OutputView {
     }
 
     private String getMoveLine(int moveCount) {
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < moveCount; i++) {
-            builder.append("-");
-        }
-        return builder.toString();
+        return "-".repeat(Math.max(0, moveCount));
     }
 
 }
