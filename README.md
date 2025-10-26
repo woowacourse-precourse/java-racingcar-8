@@ -7,9 +7,6 @@
 - [ ] 자동차 이름 입력받기
     - [ ] 쉼표로 이름 구분
     - [ ] 이름의 앞뒤 공백 제거
-    - [ ] 자동차가 최소 1대 이상 있는지 확인
-    - [ ] 이름이 비어있으면 IllegalArgumentException 발생
-    - [ ] 이름이 5자를 초과하면 IllegalArgumentException 발생
 
 - [ ] 시도 횟수 입력받기
     - [ ] 숫자가 아니면 IllegalArgumentException 발생
@@ -20,6 +17,8 @@
 - [x] 자동차 생성
     - [x] 이름 저장
     - [x] 위치 초기화
+    - [x] 이름이 비어있으면 IllegalArgumentException 발생
+    - [x] 이름이 5자를 초과하면 IllegalArgumentException 발생
 
 - [x] 자동차 이동
     - [x] 0~9 사이의 무작위 값 생성
