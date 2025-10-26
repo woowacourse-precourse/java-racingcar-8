@@ -8,7 +8,8 @@ public class Name {
 
     public Name(String value) {
         validateEmpty(value);
-        this.value = value;
+        String trimValue = value.trim();
+        this.value = trimValue;
     }
 
     public String getValue() {
