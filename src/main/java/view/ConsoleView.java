@@ -1,8 +1,10 @@
 package view;
 
 import camp.nextstep.edu.missionutils.Console;
+import domain.Car;
+import java.util.Arrays;
 import java.util.List;
-import model.Car;
+import java.util.stream.Collectors;
 
 public class ConsoleView {
 
@@ -14,7 +16,9 @@ public class ConsoleView {
     public List<String> inputCarNames() {
         System.out.println(CAR_INPUT_MESSAGE);
         String carInput = Console.readLine();
-        return List.of(carInput.split(","));
+        return Arrays.stream(carInput.split(","))
+                .map(String::trim)
+                .collect(Collectors.toList());
     }
 
     public int inputTryCount() {
