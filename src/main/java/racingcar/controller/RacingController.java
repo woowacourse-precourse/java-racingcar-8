@@ -6,6 +6,7 @@ public class RacingController {
     InputView inputView = new InputView();
 
     public void start(){
-        String[] carNames = inputView.readInput();
+        String[] carNames = inputView.readCarNames();
+        int attemptCount = inputView.readAttemptCount();
     }
 }
