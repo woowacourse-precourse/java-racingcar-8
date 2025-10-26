@@ -22,4 +22,18 @@ class ParserTest {
         // then
         assertThat(names).containsExactly("pobi", "woni", "jun");
     }
+
+    @Test
+    @DisplayName("숫자 문자열을 정수로 변환한다")
+    void parseCount() {
+        // given
+        Parser parser = new Parser();
+        String input = "5";
+
+        // when
+        int count = parser.parseCount(input);
+
+        // then
+        assertThat(count).isEqualTo(5);
+    }
 }
