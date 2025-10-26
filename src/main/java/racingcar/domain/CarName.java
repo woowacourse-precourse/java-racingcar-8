@@ -18,13 +18,31 @@ public class CarName {
     }
 
     public static CarName from(String name) {
-        validateNameLength(name);
+        validateName(name);
         return new CarName(name);
     }
 
 
     public String getName() {
         return name;
+    }
+
+    private static void validateName(String name) {
+        validateNullName(name);
+        validateBlankName(name);
+        validateNameLength(name);
+    }
+
+    private static void validateNullName(String name) {
+        if (name == null) {
+            throw new IllegalArgumentException("자동차의 이름은 null 이 될 수 없습니다.");
+        }
+    }
+
+    private static void validateBlankName(String name) {
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("자동차의 이름은 빈 문자열이 될 수 없습니다.");
+        }
     }
 
     private static void validateNameLength(String name) {
