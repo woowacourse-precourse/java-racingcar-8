@@ -53,4 +53,19 @@ class ApplicationTest extends NsTest {
         //Then
         assertThat(result).isEqualTo("pobi,woni,jun");
     }
+
+    @Test
+    @DisplayName("시도 횟수를 문자열로 입력받는 함수")
+    void InputCountTest() {
+        //Given
+        String input = "2";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        //When
+        Application app = new Application();
+        String result = app.InputCount();
+
+        //Then
+        assertThat(result).isEqualTo("2");
+    }
 }
