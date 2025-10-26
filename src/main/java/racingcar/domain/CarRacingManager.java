@@ -15,18 +15,18 @@ public class CarRacingManager {
 
     public void playRound(RandomNumberGenerator generator) {
         for (Car car : cars) {
-            car.addMove(generator.generate());
+            car.move(generator.generate());
         }
     }
 
     public List<String> getWinners() {
         int maxMove = cars.stream()
-                .mapToInt(Car::getMove)
+                .mapToInt(Car::getPosition)
                 .max()
                 .orElse(0);
 
         return cars.stream()
-                .filter(car -> car.getMove() == maxMove)
+                .filter(car -> car.getPosition() == maxMove)
                 .map(Car::getName)
                 .toList();
     }

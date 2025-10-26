@@ -31,18 +31,18 @@ public class CarTest {
     void 랜덤숫자가_4인_경우_1만큼_전진한다() {
         Car car = new Car("test");
 
-        car.addMove(4);
+        car.move(4);
 
-        assertThat(car.getMove()).isEqualTo(1);
+        assertThat(car.getPosition()).isEqualTo(1);
     }
 
     @Test
     void 랜덤숫자가_4보다_작으면_멈춘다() {
         Car car = new Car("test");
 
-        car.addMove(3);
+        car.move(3);
 
-        assertThat(car.getMove()).isEqualTo(0);
+        assertThat(car.getPosition()).isEqualTo(0);
     }
 
     @Test

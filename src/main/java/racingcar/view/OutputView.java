@@ -26,7 +26,7 @@ public class OutputView {
     }
 
     public static void printCarStatus(Car car) {
-        System.out.println(car.getName() + COLON + HYPHEN.repeat(car.getMove()));
+        System.out.println(car.getName() + COLON + HYPHEN.repeat(car.getPosition()));
     }
 
     public static void printWinner(List<String> winners) {

@@ -6,7 +6,7 @@ public class Car {
     private static final int MIN_MOVE_CONDITION = 4;
 
     private String name;
-    private int move = 0;
+    private int position = 0;
 
     public Car(String name) {
         this.name = validate(name);
@@ -19,9 +19,9 @@ public class Car {
         return name;
     }
 
-    public void addMove(int randomValue) {
+    public void move(int randomValue) {
         if (randomValue >= MIN_MOVE_CONDITION){
-            this.move += 1;
+            this.position += 1;
         }
     }
 
@@ -29,7 +29,7 @@ public class Car {
         return name;
     }
 
-    public int getMove() {
-        return move;
+    public int getPosition() {
+        return position;
     }
 }
