@@ -1,13 +1,10 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
-import camp.nextstep.edu.missionutils.Randoms;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
@@ -37,6 +34,24 @@ public class Application {
                 throw new IllegalArgumentException("carNamesInput.duplicate");
             }
             carMap.put(carName, 0);
+        }
+
+        //경기 횟수 입력
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String attemptsInput = Console.readLine();
+
+        //횟수 입력값 validation
+        if (attemptsInput == null || attemptsInput.trim().isEmpty()) {
+            throw new IllegalArgumentException("attemptsInput.empty");
+        } else if (!attemptsInput.matches("^[0-9]+$")) {
+            throw new IllegalArgumentException("attemptsInput.number");
+        }
+
+        int attempts = Integer.parseInt(attemptsInput);
+        if (attempts < 0) {
+            throw new IllegalArgumentException("attemptsInput.lt.0");
+        } else if (attempts == 0) {
+            System.out.println("\n시도 횟수가 0회입니다. 경주를 실행하지 않습니다.\n");
         }
     }
 }
