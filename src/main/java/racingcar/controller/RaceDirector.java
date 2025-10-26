@@ -1,10 +1,11 @@
 package racingcar.controller;
 
 import java.util.List;
-import racingcar.controller.dto.RaceResult;
+import racingcar.dto.RaceResult;
 import racingcar.domain.Car;
 import racingcar.domain.FixedLengthTrack;
 import racingcar.domain.Track;
+import racingcar.dto.assembler.RaceResultAssembler;
 import racingcar.game.RacingGame;
 
 /**
@@ -29,6 +30,6 @@ public class RaceDirector {
         game.ready();
         game.play();
 
-        return new RaceResult(game.getHistory(), game.getWinners());
+        return RaceResultAssembler.assemble(game.getHistory(), game.getWinners());
     }
 }
