@@ -38,14 +38,10 @@ public class NameParser {
     }
 
     private void checkDuplicateNames(List<String> names) {
-        HashSet<String> existingNames = new HashSet<>();
+        HashSet<String> nameSet = new HashSet<>(names);
 
-        for(String name : names) {
-            if(!existingNames.isEmpty() && existingNames.contains(name)) {
-                throw new IllegalArgumentException("자동차 이름이 중복됩니다: " + name);
-            }
-
-            existingNames.add(name);
+        if (nameSet.size() != names.size()) {
+            throw new IllegalArgumentException("자동차 이름이 중복됩니다.");
         }
     }
 }
