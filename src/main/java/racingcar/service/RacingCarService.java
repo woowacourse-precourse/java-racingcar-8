@@ -8,12 +8,16 @@ import java.util.stream.Collectors;
 public class RacingCarService {
     public List<Car> parseCarName(String name){
         String[] names = name.split(",");
+        Set<String> uniqueNames = new HashSet<>();
 
         for(String carName : names){
             String trimmedName = carName.trim();
 
             if(trimmedName.isBlank()){
                 throw new IllegalArgumentException("자동차 이름을 1개이상 입력해주세요.");
+            }
+            if(!uniqueNames.add(carName)){
+                throw new IllegalArgumentException("자동차 이름이 중복되었습니다. 다시 입력해주세요.");
             }
         }
         return Arrays.stream(name.split(","))
