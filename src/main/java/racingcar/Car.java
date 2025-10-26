@@ -28,4 +28,12 @@ public class Car {
 		final int randomNumber = Randoms.pickNumberInRange(0, 9);
 		move(new ThresholdMoveStrategy(threshold, randomNumber));
 	}
+
+	@Override
+	public String toString() {
+		final StringBuilder builder = new StringBuilder();
+		builder.append(name).append(" : ");
+		builder.append("-".repeat(Math.max(0, position)));
+		return builder.toString();
+	}
 }
