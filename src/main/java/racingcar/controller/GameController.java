@@ -3,6 +3,7 @@ package racingcar.controller;
 import racingcar.model.Car;
 import racingcar.service.CarFactory;
 import racingcar.service.RaceService;
+import racingcar.service.WinnerService;
 import racingcar.support.MoveCountParser;
 import racingcar.support.NameParser;
 import racingcar.view.InputView;
@@ -15,6 +16,7 @@ public class GameController {
     private MoveCountParser moveCountParser;
     private CarFactory carFactory;
     private RaceService raceService;
+    private WinnerService winnerService;
 
     public GameController() {
         inputView = new InputView();
@@ -22,6 +24,7 @@ public class GameController {
         moveCountParser = new MoveCountParser();
         carFactory = new CarFactory();
         raceService = new RaceService();
+        winnerService = new WinnerService();
     }
 
     public void run() {
@@ -33,5 +36,6 @@ public class GameController {
         int moveCount = moveCountParser.parse(rawMoveCount);
 
         raceService.runRace(cars, moveCount);
+        winnerService.printWinners(cars);
     }
 }
