@@ -8,6 +8,7 @@ public class Validator {
     private static final String CARNAMES_DELIMITER = ",";
     private static final String CARNAMES_PATTERN = "^[a-z]+$";
     private static final String ATTEMPT_COUNT_PATTERN = "\\d+";
+    private static final int ATTEMPT_COUNT_MAX = 100;
 
     public static List<String> validateCarNames(String carNames) {
         validateEmptyOrNull(carNames);
@@ -21,7 +22,9 @@ public class Validator {
     public static int validateAttemptCount(String attemptCount) {
         validateEmptyOrNull(attemptCount);
         validateIsNumeric(attemptCount);
-        return 0;
+        int count = Integer.parseInt(attemptCount);
+        validateNotOverMax(count);
+        return count;
     }
 
     private static void validateEmptyOrNull(String input) {
@@ -55,6 +58,12 @@ public class Validator {
     private static void validateIsNumeric(String attemptCount) {
         if (!attemptCount.matches(ATTEMPT_COUNT_PATTERN)) {
             throw new IllegalArgumentException("시도 횟수로 정수를 입력해주세요.");
+        }
+    }
+
+    private static void validateNotOverMax(int count) {
+        if (count > ATTEMPT_COUNT_MAX) {
+            throw new IllegalArgumentException("시도 횟수는 100회 이하로 작성해주세요.");
         }
     }
 }
