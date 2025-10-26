@@ -2,9 +2,10 @@ package racingcar.domain;
 
 public class Car {
     private  static  final int MAX_NAME_LENGTH = 5;
+    private  static  final int MOVE_THRESHOLD  = 4;
 
     private final String name;
-    private int position = 0;
+    private int position;
 
     public Car(String name) {
         validateName(name);
@@ -21,6 +22,11 @@ public class Car {
         }
     }
 
+    private void move(int randomValue){
+        if (randomValue >= MOVE_THRESHOLD ){
+            position++;
+        }
+    }
     public String getName() {
         return name;
     }
@@ -28,5 +34,7 @@ public class Car {
     public int getPosition() {
         return position;
     }
+
+
 
 }
