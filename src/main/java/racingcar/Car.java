@@ -1,5 +1,7 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
     private String name;
     private Integer roundCount;
@@ -13,5 +15,17 @@ public class Car {
 
     public void printCarStatus() {
         System.out.println(this.name + " : " + "-".repeat(this.movedDistance));
+    }
+
+    public void move() {
+        int distance = Randoms.pickNumberInRange(0, 9);
+        if (distance >= 4) {
+            this.movedDistance += 1;
+            this.roundCount -= 1;
+        }
+    }
+
+    public Integer getMovedDistance() {
+        return movedDistance;
     }
 }
