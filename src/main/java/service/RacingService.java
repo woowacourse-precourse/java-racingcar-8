@@ -2,6 +2,7 @@ package service;
 
 import domain.Car;
 import domain.InputValidator;
+import domain.RandomNumberMaker;
 import java.util.List;
 import repository.CarRepository;
 
@@ -51,6 +52,6 @@ public class RacingService {
     }
 
     private static Car createCar(String carName) {
-        return new Car(carName);
+        return new Car(carName, new RandomNumberMaker());
     }
 }

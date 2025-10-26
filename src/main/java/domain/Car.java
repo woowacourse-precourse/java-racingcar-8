@@ -1,22 +1,21 @@
 package domain;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
 public class Car {
-    private static final int MIN_VALUE = 0;
-    private static final int RANGE = 9;
+
     private static final int THRESHOLD_VALUE = 4;
 
+    private final NumberMaker numberMaker;
     private final String name;
     private int moveCount;
 
-    public Car(String name) {
+    public Car(String name, NumberMaker numberMaker) {
         this.name = name;
         this.moveCount = 0;
+        this.numberMaker = numberMaker;
     }
 
     public void move() {
-        int randomNum = Randoms.pickNumberInRange(MIN_VALUE, RANGE);
+        int randomNum = numberMaker.getNumber();
         if (randomNum >= THRESHOLD_VALUE) {
             moveCount++;
         }
