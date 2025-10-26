@@ -19,6 +19,7 @@ public class CarRacingService {
 
     public void run(List<Car> cars, int n) {
         // Implementation of the racing logic goes here
+        System.out.println("실행 결과");
         for (int i = 0; i < n; i++) {
             // Generate random numbers for each car
             List<Integer> randomNumbers = RandomNumberGenerator.generate(cars.size());

@@ -12,7 +12,7 @@ public class Printer {
             }
             System.out.println();
         }
-
+        System.out.println();
     }
 
     public static void printWinners(List<String> winners) {
