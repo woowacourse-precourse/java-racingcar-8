@@ -69,9 +69,9 @@
 
 ## 기능 구현 목록
 
-- [ ]  ConsoleView
+- [X]  ConsoleView
     - [X]  printAndGetInput
-    - [ ]  close
+    - [X]  close
     - [X]  input
         - [X]  read text
     - [ ]  output
