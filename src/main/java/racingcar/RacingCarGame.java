@@ -24,22 +24,10 @@ public class RacingCarGame {
         }
 
         String attemptsInput = inputView.readAttempts();
-        if (attemptsInput == null || attemptsInput.trim().isEmpty()) {
-            throw new IllegalArgumentException("시도 횟수를 입력해야 합니다");
-        }
-        final int attempts;
-        try {
-            attempts = Integer.parseInt(attemptsInput.trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다");
-        }
-
-        if (attempts <= 0) {
-            throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다");
-        }
+        Attempts attempts = Attempts.of(attemptsInput);
 
         // 2.3 시도 횟수만큼 실행 구현
-        for(int i=0;i<attempts;i++){
+        for(int i=0;i<attempts.toInt();i++){
             // 2.2 각 자동차별로, 랜덤값을 얻어 낸 후에 자동차 전진 또는 멈춤 판단
             for(Car car : cars){
                 int randomNumber =pickNumberInRange(0,9);
