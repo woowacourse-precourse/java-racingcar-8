@@ -18,5 +18,15 @@ public class Application {
         }
         //경주 횟수 받기
         int racingCnt=Integer.parseInt(readLine());
+        //경주 진행
+        for (int i=0;i<racingCnt;i++){
+            //자동차별 경주 진행
+            for(RacingCar car:cars){
+                car.setDice();
+                car.move();
+            }
+            //회차별 결과 출력 함수
+        }
+        //우승자 출력 함수
     }
 }
