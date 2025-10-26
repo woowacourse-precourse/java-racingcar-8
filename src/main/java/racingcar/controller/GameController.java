@@ -23,10 +23,26 @@ public class GameController {
                 OutputView.printRoundResult(cars);
             }
 
-            // TODO 경주 진행 및 결과 출력 로직
+            List<String> winners = determineWinners();
+            OutputView.printWinners(winners);
         } catch (IllegalArgumentException e) {
             OutputView.printErrorMessage(e.getMessage());
         }
+    }
+
+    private List<String> determineWinners() {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+
+        int finalMaxPosition = maxPosition;
+        return cars.stream()
+            .filter(car -> car.getPosition() == finalMaxPosition)
+            .map(Car::getName)
+            .collect(Collectors.toList());
     }
 
     private void raceOneBound() {
