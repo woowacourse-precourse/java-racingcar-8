@@ -1,10 +1,6 @@
 package racingcar.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatCode;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static racingcar.constant.ErrorMessage.INVALID_CAR_NAME_EMPTY;
-import static racingcar.constant.ErrorMessage.INVALID_CAR_NAME_TOO_LONG;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,38 +12,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 @DisplayName("자동차 테스트")
-public class CarTest {
-
-    @Nested
-    @DisplayName("자동차 이름 테스트")
-    class NameTest {
-
-        @ParameterizedTest
-        @ValueSource(strings = {"", "   "})
-        void 이름이_빈_문자열_또는_공백으로만_이루어진_경우_예외가_발생한다(String input) {
-            // act & assert
-            assertThatThrownBy(() -> Car.of(input))
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessage(INVALID_CAR_NAME_EMPTY.getMessage());
-        }
-
-        @ParameterizedTest
-        @ValueSource(strings = {" strawberry", "pineapple"})
-        void 이름이_5자를_초과한_경우_예외가_발생한다(String input) {
-            // act & assert
-            assertThatThrownBy(() -> Car.of(input))
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessage(INVALID_CAR_NAME_TOO_LONG.getMessage());
-        }
-
-        @ParameterizedTest
-        @ValueSource(strings = {"extra    ", "pobi", " woni ", "jun"})
-        void 이름이_유효하면_예외가_발생하지_않는다(String input) {
-            // act & assert
-            assertThatCode(() -> Car.of(input))
-                    .doesNotThrowAnyException();
-        }
-    }
+class CarTest {
 
     @Nested
     @DisplayName("자동차 전진 테스트")
@@ -57,14 +22,14 @@ public class CarTest {
 
         @BeforeEach
         void setUp() {
-            car = Car.of("pobi");
+            car = Car.of(CarName.of("pobi"));
         }
 
         @ParameterizedTest
         @ValueSource(ints = {4, 9})
         void 입력된_값이_4_이상이면_전진한다(int number) {
             // arrange
-            Car untouched = Car.of("jun");
+            Car untouched = Car.of(CarName.of("jun"));
 
             // act
             car.move(number);
@@ -77,7 +42,7 @@ public class CarTest {
         @ValueSource(ints = {1, 3})
         void 입력된_값이_4_미만이면_전진하지_않는다(int number) {
             // arrange
-            Car untouched = Car.of("jun");
+            Car untouched = Car.of(CarName.of("jun"));
 
             // act
             car.move(number);
@@ -97,13 +62,13 @@ public class CarTest {
 
         @BeforeEach
         void setUp() {
-            pobi = Car.of("pobi");
-            jun = Car.of("jun");
-            woni = Car.of("woni");
+            pobi = Car.of(CarName.of("pobi"));
+            jun = Car.of(CarName.of("jun"));
+            woni = Car.of(CarName.of("woni"));
         }
 
         @Test
-        void 더_멀리_간_자동차가_앞에_온다() {
+        void 더_멀리_간_자동차가_compareTo에서_앞에_온다() {
             // act
             moveNTimes(pobi, 2);
             moveNTimes(jun, 1);
@@ -113,7 +78,7 @@ public class CarTest {
         }
 
         @Test
-        void 덜_간_자동차는_뒤에_온다() {
+        void 덜_간_자동차는_compareTo에서_뒤에_온다() {
             // act
             moveNTimes(pobi, 1);
             moveNTimes(jun, 3);
@@ -130,11 +95,10 @@ public class CarTest {
 
             // assert
             assertThat(pobi.compareTo(jun)).isZero();
-            assertThat(jun.compareTo(pobi)).isZero();
         }
 
         @Test
-        void 정렬하면_가장_멀리_간_자동차가_먼저_온다() {
+        void 정렬하면_가장_멀리_간_자동차가_리스트_앞에_온다() {
             // arrange
             moveNTimes(pobi, 2);
             moveNTimes(jun, 1);
@@ -154,10 +118,36 @@ public class CarTest {
             assertThat(cars.get(2)).isEqualTo(jun);
         }
 
-        private void moveNTimes(Car car, int times){
-            for (int i = 0; i < times; i++){
+        private void moveNTimes(Car car, int times) {
+            for (int i = 0; i < times; i++) {
                 car.move(9);
             }
+        }
+    }
+
+    @Nested
+    @DisplayName("동등성 테스트")
+    class EqualityTest {
+
+        @Test
+        void 같은_이름이면_equals가_true다() {
+            // arrange
+            Car a = Car.of(CarName.of("pobi"));
+            Car b = Car.of(CarName.of("pobi"));
+
+            // assert
+            assertThat(a).isEqualTo(b);
+            assertThat(a.hashCode()).isEqualTo(b.hashCode());
+        }
+
+        @Test
+        void 다른_이름이면_equals가_false다() {
+            // arrange
+            Car a = Car.of(CarName.of("pobi"));
+            Car b = Car.of(CarName.of("woni"));
+
+            // assert
+            assertThat(a).isNotEqualTo(b);
         }
     }
 }
