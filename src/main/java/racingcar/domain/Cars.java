@@ -32,6 +32,15 @@ public class Cars {
         }
     }
 
+    public int getMaxPosition() {
+        return cars.stream().mapToInt(Car::getPosition).max().orElse(0);
+    }
+
+    public List<String> getWinners(){
+        int maxPosition = getMaxPosition();
+        return cars.stream().filter(car -> car.isWinner(maxPosition)).map(Car::getName).toList();
+    }
+
 
     public List<Car> getCars() {
         return Collections.unmodifiableList(cars);
