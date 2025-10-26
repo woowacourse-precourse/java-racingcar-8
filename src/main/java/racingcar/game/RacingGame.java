@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Objects;
 import racingcar.domain.Car;
 import racingcar.domain.Track;
-import racingcar.dto.LapSnapshot;
 import racingcar.dto.LapSnapshotGroup;
+import racingcar.dto.assembler.LapSnapshotAssembler;
 
 
 /**
@@ -88,14 +88,7 @@ public class RacingGame {
     }
 
     private void captureLapSnapshot() {
-        List<LapSnapshot> lapView = new ArrayList<>();
-        for (LapRecord record : records) {
-            lapView.add(new LapSnapshot(
-                    record.getName(),
-                    record.getLap()
-            ));
-        }
-        historyByLap.add(new LapSnapshotGroup(lapView));
+        historyByLap.add(LapSnapshotAssembler.assemble(records));
     }
 
     private void validateNoDuplicateNames(List<Car> participants) {

@@ -10,6 +10,8 @@ import java.util.List;
  */
 public class ResultEvaluator {
 
+    // ===== Public Methods =====
+
     /**
      * 주어진 기록과 트랙 길이를 기반으로 우승자 이름 목록을 반환합니다.
      *
@@ -37,6 +39,8 @@ public class ResultEvaluator {
         }
         return winners;
     }
+
+    // ===== Private Methods =====
 
     private int calculateScore(LapRecord record, int trackLength) {
         return record.getLap() * trackLength + record.getDistanceInLap();
