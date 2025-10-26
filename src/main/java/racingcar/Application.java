@@ -1,5 +1,8 @@
 package racingcar;
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
+
+import java.util.Arrays;
 
 class Racing{
     private String[] namesArr;
@@ -10,6 +13,7 @@ class Racing{
         this.namesArr = namesArr;
         this.times = times;
         this.forwardArr = new Integer[namesArr.length];
+        Arrays.fill(forwardArr,0);
     }
 
     public void gameResult(){
@@ -17,14 +21,15 @@ class Racing{
         int length = namesArr.length;
         for(int i=0; i<times; i++){
             for(int j = 0; j < length; j++){
-                System.out.println(namesArr[j] + " : ");
+                if(goOrStop()) forwardArr[j]++;
+                System.out.println(namesArr[j] + " : " + "-".repeat(forwardArr[j]));
             }
             System.out.println();
         }
     }
 
-    public void print(){
-        System.out.println();
+    private boolean goOrStop(){
+        return Randoms.pickNumberInRange(0, 9) >= 4;
     }
 }
 
