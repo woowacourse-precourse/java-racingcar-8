@@ -43,7 +43,9 @@ public class InputValidator {
     }
 
     public static void integerRange(String input, String message) {
-        if (Long.parseLong(input) > Integer.MAX_VALUE) {
+        try {
+            Integer.parseInt(input);
+        } catch (NumberFormatException e) {
             ExceptionThrower.illegalArgument(message);
         }
     }
