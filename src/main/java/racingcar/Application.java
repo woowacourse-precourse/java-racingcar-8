@@ -12,7 +12,17 @@ public class Application {
         List<String> carNameList = readAndValidateCarNames();
 
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int roundCount = readAndValiddateRoundCount();
+        int roundCount = readAndValidateRoundCount();
+
+        List<Car> cars = carNameList.stream()
+                .map(Car::new)
+                .collect(Collectors.toList());
+
+        RacingGame game = new RacingGame(cars);
+
+        for (int i = 0; i < roundCount; i++) {
+            game.playRound();
+        }
     }
 
     public static List<String> readAndValidateCarNames() {
@@ -37,7 +47,7 @@ public class Application {
         return names;
     }
 
-    private static int readAndValiddateRoundCount() {
+    private static int readAndValidateRoundCount() {
         String input = Console.readLine();
         if (input == null || input.isEmpty()) {
             throw new IllegalArgumentException("시도횟수가 입력되지 않았습니다.");
