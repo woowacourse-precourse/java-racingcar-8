@@ -1,0 +1,22 @@
+package racingcar.model;
+
+import racingcar.common.policy.MovePolicy;
+import racingcar.snapshot.CarStatus;
+
+public class Car {
+    private final CarName name;
+    private final int position;
+
+    public Car(final CarName name) {
+        this.name = name;
+        this.position = 0;
+    }
+
+    public final CarStatus getCarStatus() {
+        return new CarStatus(name.toString(), position);
+    }
+
+    public void run(MovePolicy movePolicy) {
+
+    }
+}
