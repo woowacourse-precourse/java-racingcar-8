@@ -9,6 +9,11 @@ public class Play {
     int attemptCount;
     Map<String, Integer> carMap = new HashMap<String, Integer>();
 
+    public Play(List<String> carName, int attemptCount) {
+        this.carName = carName;
+        this.attemptCount = attemptCount;
+    }
+
     public void randomNum(String carName) {
         int num = Randoms.pickNumberInRange(0, 9);
 
@@ -18,8 +23,8 @@ public class Play {
     }
 
     public void calculatePosition() {
-        for (int i = 0; i< carName.size(); i++) {
-            randomNum(carName.get(i));
+        for (int i = 0; i< this.carName.size(); i++) {
+            randomNum(this.carName.get(i));
         }
     }
 
@@ -36,8 +41,8 @@ public class Play {
 
 
     public Map<String, Integer> moveForward() {
-        for (int i = 0; i < carName.size(); i++) {
-            carMap.put(carName.get(i), 0);
+        for (int i = 0; i < this.carName.size(); i++) {
+            carMap.put(this.carName.get(i), 0);
         }
 
         System.out.println("\n실행 결과");

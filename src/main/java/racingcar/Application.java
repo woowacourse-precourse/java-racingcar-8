@@ -11,11 +11,9 @@ public class Application {
         int attemptCount = Input.getAttemptCount();
         Validator.AttemptCountValidator(attemptCount);
 
-        Play game = new Play();
-        game.carName = carName;
-        game.attemptCount = attemptCount;
-
+        Play game = new Play(carName, attemptCount);
         Map<String, Integer> carMap = game.moveForward();
 
+        Output.finalResult(carMap);
     }
 }
