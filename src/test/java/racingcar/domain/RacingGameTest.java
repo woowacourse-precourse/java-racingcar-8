@@ -2,6 +2,7 @@ package racingcar.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import racingcar.view.OutputView;
 
 import java.util.Arrays;
 import java.util.List;
@@ -18,7 +19,8 @@ class RacingGameTest {
             () -> {
                 List<String> carNames = Arrays.asList("pobi", "woni");
                 Cars cars = new Cars(carNames);
-                RacingGame game = new RacingGame(cars);
+                OutputView outputView = new OutputView();
+                RacingGame game = new RacingGame(cars, outputView);
 
                 game.playRound();
 
@@ -37,7 +39,8 @@ class RacingGameTest {
             () -> {
                 List<String> carNames = Arrays.asList("pobi", "woni");
                 Cars cars = new Cars(carNames);
-                RacingGame game = new RacingGame(cars);
+                OutputView outputView = new OutputView();
+                RacingGame game = new RacingGame(cars, outputView);
 
                 game.playRound();
                 game.playRound();
@@ -57,7 +60,8 @@ class RacingGameTest {
             () -> {
                 List<String> carNames = Arrays.asList("pobi", "woni");
                 Cars cars = new Cars(carNames);
-                RacingGame game = new RacingGame(cars);
+                OutputView outputView = new OutputView();
+                RacingGame game = new RacingGame(cars, outputView);
 
                 game.play(3);
 
