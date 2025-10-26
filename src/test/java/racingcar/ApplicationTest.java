@@ -13,18 +13,18 @@ class ApplicationTest extends NsTest {
     private static final int STOP = 3;
 
     @Test
-    void ê¸°ëŠ¥_í…ŒìŠ¤íŠ¸() {
+    void ±â´É_Å×½ºÆ®() {
         assertRandomNumberInRangeTest(
             () -> {
                 run("pobi,woni", "1");
-                assertThat(output()).contains("pobi : -", "woni : ", "ìµœì¢… ìš°ìŠ¹ìž : pobi");
+                assertThat(output()).contains("pobi : -", "woni : ", "ÃÖÁ¾ ¿ì½ÂÀÚ : pobi");
             },
             MOVING_FORWARD, STOP
         );
     }
 
     @Test
-    void ì˜ˆì™¸_í…ŒìŠ¤íŠ¸() {
+    void ¿¹¿Ü_Å×½ºÆ®() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("pobi,javaji", "1"))
                 .isInstanceOf(IllegalArgumentException.class)
