@@ -12,6 +12,27 @@ import java.util.HashMap;
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
+        Application app = new Application();
+        app.racingcar();
+    }
+
+    public void racingcar() {
+        String carNames = inputCarNames();
+        List<String> carNamesList= parseCarNames(carNames);
+        validateCarNameLength(carNamesList);
+        int count = inputCount();
+        Map<String, Integer> carNamesMap = initializeCarPositions(carNamesList);
+        for (int i = 0; i < count; i++) {
+            for(String carName: carNamesMap.keySet()) {
+                int randomNumber= generateRandomNumbers();
+                if (isGreaterThanOrEqualFour(randomNumber)) {
+                    moveForward(carNamesMap, carName);
+                }
+            }
+            printCarPositions(carNamesMap);
+        }
+        List<String> winnersList = findWinners(carNamesMap);
+        printWinners(winnersList);
     }
 
     public String inputCarNames() {
@@ -21,7 +42,11 @@ public class Application {
 
     public int inputCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        return Integer.parseInt(Console.readLine());
+        String input = Console.readLine();
+        if (!input.matches("\\d+")) {
+            throw new IllegalArgumentException("숫자만 입력 가능");
+        }
+        return Integer.parseInt(input);
     }
 
     public List<String> parseCarNames(String carNames) {
@@ -107,6 +132,5 @@ public class Application {
         }
         System.out.println(result);
     }
-
 
 }
