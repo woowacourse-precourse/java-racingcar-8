@@ -1,9 +1,8 @@
 package racingcar.controller;
 
 import racingcar.domain.RandomNumberGenerator;
-import racingcar.util.InputNamesSplitter;
+import racingcar.util.InputParser;
 import racingcar.domain.CarRacingManager;
-import racingcar.util.Validator;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -12,12 +11,12 @@ import java.util.List;
 public class CarRacingController {
 
     public void startRace() {
-        List<String> carNames = InputNamesSplitter.getSplitNames(InputView.inputCarNames());
+        List<String> carNames = InputParser.parseSplitNames(InputView.inputCarNames());
         CarRacingManager carRacingManager = new CarRacingManager(carNames);
         RandomNumberGenerator generator = new RandomNumberGenerator();
 
         String input = InputView.inputTryingCount();
-        int rounds = Validator.parseToPositiveInt(input);
+        int rounds = InputParser.parseToPositiveInt(input);
 
         OutputView.printResultMessage();
         for (int i = 0; i < rounds; i++) {
