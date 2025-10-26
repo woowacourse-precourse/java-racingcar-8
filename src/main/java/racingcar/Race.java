@@ -58,9 +58,17 @@ public class Race {
     private String[] checkCarNames(String names){
         String[] listName = names.split(",");
 
+        if(listName.length == 0){
+            throw new IllegalArgumentException("Name is not in valid form.");
+        }
+
         for(String name : listName){
             if(name.isEmpty()){
                 throw new IllegalArgumentException("Name must not be empty");
+            }
+
+            if(!name.matches("[a-zA-Z0-9]+")){
+                throw new IllegalArgumentException("Name must be alphabet or numbers");
             }
 
             if(name.length() >= 5){
