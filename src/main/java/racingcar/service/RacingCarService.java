@@ -3,11 +3,12 @@ package racingcar.service;
 import racingcar.domain.Car;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 public class RacingCarService {
-
     public List<Car> parseCarName(String name){
         if(name == null || name.isBlank()){
             throw new IllegalArgumentException("자동차 이름을 입력하시오.");
@@ -16,11 +17,10 @@ public class RacingCarService {
         String[] parseName = name.split(",");
         List<Car> cars = new ArrayList<>();
 
-        for(String names : parseName){
-            names = names.trim();
-            cars.add(new Car(names));
-        }
-        return cars;
+        return Arrays.stream(name.split(","))
+                .map(String::trim)
+                .map(Car::new)
+                .collect(Collectors.toList());
     }
 
     public void moveCars(List<Car> cars){
@@ -34,7 +34,6 @@ public class RacingCarService {
     }
 
     public List<Car> findWinners(List<Car> cars){
-
         List<Car> winnerCandidate = new ArrayList<>();
         int maxPosition = 0;
         for(Car car : cars){
