@@ -6,6 +6,8 @@ import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 @DisplayName("Parser")
 class ParserTest {
@@ -49,5 +51,18 @@ class ParserTest {
         assertThatThrownBy(() -> parser.parseCount(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("시도 횟수는 숫자로 입력해주세요.");
+    }
+
+    @ParameterizedTest(name = "입력값이 {0}일 때 예외 발생")
+    @ValueSource(strings = {"0", "-1"})
+    @DisplayName("시도할 횟수가 양수가 아닌 수로 입력할 경우 예외를 던진다")
+    void parseCountWithNotPositiveInput(String input) {
+        // given
+        Parser parser = new Parser();
+
+        // when & then
+        assertThatThrownBy(() -> parser.parseCount(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("시도 횟수는 양수로 입력해주세요.");
     }
 }
