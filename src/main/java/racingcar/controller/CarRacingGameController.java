@@ -29,6 +29,8 @@ public class CarRacingGameController {
             List<CarStatus> carStatuses = game.playRound();
             outputView.printRound(carStatuses);
         }
+
+        outputView.printWinners(game.winners());
     }
 
     private CarRacingService gameInit() {
