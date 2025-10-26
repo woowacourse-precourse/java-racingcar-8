@@ -32,7 +32,7 @@ class CarsTest {
         List<List<Car>> snapshots = cars.gamePlay(5);
 
         assertThat(snapshots).hasSize(5);
-        assertThat(snapshots.get(0)).hasSize(2);
+        assertThat(snapshots.getFirst()).hasSize(2);
     }
 
     @Test
@@ -53,11 +53,10 @@ class CarsTest {
         Cars cars = new Cars.Builder().cars(List.of(car1, car2)).build();
 
         List<List<Car>> snapshots = cars.gamePlay(1);
-        List<Car> snap = snapshots.get(0);
+        List<Car> snap = snapshots.getFirst();
 
-        assertThat(snap.get(0).getName()).isEqualTo(car1.getName());
-        assertThat(snap.get(0).getScore()).isEqualTo(car1.getScore());
-
-        assertThat(snap.get(0)).isNotSameAs(car1);
+        assertThat(snap.getFirst().getName()).isEqualTo(car1.getName());
+        assertThat(snap.getFirst().getScore()).isEqualTo(car1.getScore());
+        assertThat(snap.getFirst()).isNotSameAs(car1);
     }
 }

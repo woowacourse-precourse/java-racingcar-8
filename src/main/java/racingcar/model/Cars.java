@@ -17,7 +17,6 @@ public class Cars {
 
     public static class Builder {
         private List<Car> cars = new ArrayList<>();
-        private int playCount;
 
         public Builder cars(List<Car> cars) {
             this.cars = cars;
