@@ -12,6 +12,7 @@ public class Application {
         Map<String, Integer> carMap = new HashMap<>();
         String[] names = inputNames.split(",");
         for (String name : names) {
+            name = name.trim();
             if (name.isEmpty() || name.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 1자 이상에서 5자 이하만 가능합니다.");
             }
@@ -23,8 +24,11 @@ public class Application {
         int tryCount = 0;
         try {
             tryCount = Integer.parseInt(inputTry);
+            if (tryCount <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 1회 이상이어야 합니다.");
+            }
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자를 입력하세요.");
+            throw new IllegalArgumentException("자연수만 입력 가능합니다.");
         }
 
         for (int i = 0; i < tryCount; i++) {
