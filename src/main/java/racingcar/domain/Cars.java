@@ -32,7 +32,10 @@ public class Cars {
     }
 
     private void validateDuplicated(List<Car> cars) {
-        if (cars.stream().map(Car::getName).distinct().count() != cars.size()) {
+        if (cars.stream()
+                .map(car -> car.getCarStatus().name())
+                .distinct()
+                .count() != cars.size()) {
             throw new IllegalArgumentException();
         }
     }
@@ -47,7 +50,7 @@ public class Cars {
 
     public List<CarStatusDto> getCarStatuses() {
         return this.cars.stream()
-                .map(car -> new CarStatusDto(car.getName(), car.getPosition()))
+                .map(Car::getCarStatus)
                 .toList();
     }
 }

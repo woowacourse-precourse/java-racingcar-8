@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.dto.CarStatusDto;
 
 public class Car {
     private final String name;
@@ -26,11 +27,7 @@ public class Car {
         }
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public int getPosition() {
-        return position;
+    public CarStatusDto getCarStatus() {
+        return new CarStatusDto(name, position);
     }
 }

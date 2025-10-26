@@ -22,7 +22,7 @@ public class CarTest {
                 4, 9
         );
 
-        assertThat(car.getPosition()).isEqualTo(2);
+        assertThat(car.getCarStatus().position()).isEqualTo(2);
     }
 
     @Test
@@ -37,7 +37,7 @@ public class CarTest {
                 3, 2
         );
 
-        assertThat(car.getPosition()).isEqualTo(0);
+        assertThat(car.getCarStatus().position()).isEqualTo(0);
     }
 
     @Test
@@ -49,7 +49,7 @@ public class CarTest {
                 3
         );
 
-        assertThat(car.getPosition()).isEqualTo(0);
+        assertThat(car.getCarStatus().position()).isEqualTo(0);
     }
 
     @Test
@@ -58,7 +58,7 @@ public class CarTest {
 
         Car car = new Car(carName);
 
-        assertThat(car.getName()).isEqualTo(carName);
+        assertThat(car.getCarStatus().name()).isEqualTo(carName);
     }
 
     @Test

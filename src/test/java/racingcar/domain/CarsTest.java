@@ -18,7 +18,7 @@ public class CarsTest {
         );
 
         assertThat(cars.getCars())
-                .extracting(Car::getPosition)
+                .extracting(car -> car.getCarStatus().position())
                 .containsExactly(1, 1, 0);
     }
 
@@ -30,7 +30,7 @@ public class CarsTest {
 
         assertThat(cars.getCars().size()).isEqualTo(3);
         assertThat(cars.getCars())
-                .extracting(Car::getName)
+                .extracting(car -> car.getCarStatus().name())
                 .containsExactly("막스", "리구", "인규");
     }
 
@@ -41,7 +41,7 @@ public class CarsTest {
         Cars cars = Cars.from(inputText);
 
         assertThat(cars.getCars())
-                .extracting(Car::getName)
+                .extracting(car -> car.getCarStatus().name())
                 .containsExactly("막스", "인규", "리구");
     }
 
