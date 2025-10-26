@@ -22,9 +22,11 @@ public class GameController {
 
     public void play(int tryCount) {
         outputView.printResultMessage();
-        
+
         while (tryCount-- > 0) {
             gameService.playOneRound();
+            outputView.printOneRound(gameService.getCars());
         }
+        outputView.printResult(gameService.calculateResult());
     }
 }

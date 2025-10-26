@@ -17,4 +17,12 @@ public class Car {
             distance += MOVE_DISTANCE_ONE_TIME;
         }
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getDistance() {
+        return distance;
+    }
 }

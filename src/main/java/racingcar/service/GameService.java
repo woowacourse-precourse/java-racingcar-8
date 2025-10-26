@@ -28,4 +28,20 @@ public class GameService {
         }
     }
 
+    public List<String> calculateResult() {
+        int maxDistance = cars.stream()
+                .mapToInt(Car::getDistance)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getDistance() == maxDistance)
+                .map(Car::getName)
+                .toList();
+    }
+
+    public List<Car> getCars() {
+        return cars;
+    }
+
 }
