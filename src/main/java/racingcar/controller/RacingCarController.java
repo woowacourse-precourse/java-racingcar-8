@@ -20,6 +20,14 @@ public class RacingCarController {
     public void run() {
         List<String> carNames = readCarNames();
         int tryCount = readTryCount();
+
+        RacingCarService racingCarService = new RacingCarService(carNames);
+
+        outputView.writeResultMessage();
+        for (int i = 0; i < tryCount; i++) {
+            List<Player> players = racingCarService.playRound();
+            outputView.writeRoundResult(players);
+        }
     }
 
     private List<String> readCarNames() {
