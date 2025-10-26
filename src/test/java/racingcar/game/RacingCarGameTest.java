@@ -3,6 +3,7 @@ package racingcar.game;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.Car;
+import racingcar.domain.game.RacingCarGame;
 
 import java.util.List;
 

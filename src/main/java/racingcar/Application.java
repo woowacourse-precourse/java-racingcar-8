@@ -1,7 +1,7 @@
 package racingcar;
 
 import racingcar.controller.RacingCarController;
-import racingcar.game.RacingCarGame;
+import racingcar.domain.game.RacingCarGame;
 import racingcar.service.RacingCarService;
 import racingcar.valid.InputValidatorFacade;
 import racingcar.valid.Validator;

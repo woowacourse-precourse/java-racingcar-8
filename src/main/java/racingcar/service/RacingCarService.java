@@ -1,7 +1,7 @@
 package racingcar.service;
 
 import racingcar.domain.Car;
-import racingcar.game.RacingCarGame;
+import racingcar.domain.game.RacingCarGame;
 
 import java.util.List;
 
