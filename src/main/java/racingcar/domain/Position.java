@@ -18,12 +18,10 @@ public class Position {
         return new Position(this.value + 1);
     }
 
-    // DTO 생성을 위해 값을 반환합니다.
     public int getValue() {
         return value;
     }
 
-    // 두 위치를 비교하여 더 큰 위치를 반환합니다.
     public Position getGreater(Position other) {
         if (this.value > other.value) {
             return this;
@@ -31,7 +29,6 @@ public class Position {
         return other;
     }
 
-    // 다른 위치와 같은지 비교합니다.
     public boolean isSameAs(Position other) {
         return this.value == other.value;
     }

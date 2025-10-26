@@ -23,7 +23,6 @@ public class Car {
         moveForward(randomNumber);
     }
 
-    // 값이 4 이상이면 전진합니다.
     private void moveForward(int number) {
         if (number >= MOVE_THRESHOLD) {
             this.position = this.position.move();
@@ -35,7 +34,6 @@ public class Car {
         return new CarDto(this.name.toString(), this.position.getValue());
     }
 
-    // 우승자 비교를 위해 현재 위치가 동일한지 확인하는 메서드
     public boolean isAtSamePosition(Position maxPosition) {
         return this.position.isSameAs(maxPosition);
     }
@@ -44,7 +42,6 @@ public class Car {
         return this.name.toString();
     }
 
-    // 최대 위치를 찾기 위해 현재 차의 위치와 비교합니다.
     public Position getMaxPosition(Position currentMax) {
         return this.position.getGreater(currentMax);
     }

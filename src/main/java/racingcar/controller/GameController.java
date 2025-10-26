@@ -51,7 +51,6 @@ public class GameController {
         OutputView.printRoundResult(carSnapshots);
     }
 
-    // 최종 우승자를 찾아 출력합니다.
     private void showWinners(Cars cars) {
         List<String> winnerNames = cars.findWinners();
         OutputView.printWinners(winnerNames);
