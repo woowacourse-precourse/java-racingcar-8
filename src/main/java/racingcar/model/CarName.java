@@ -22,7 +22,10 @@ public final class CarName {
     }
 
     private String normalize(final String raw) {
-        return raw == null ? null : raw.trim();
+        if (raw == null) {
+            return null;
+        }
+        return raw.trim();
     }
 
     private void validateName(final String name) {
