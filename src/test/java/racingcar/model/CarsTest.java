@@ -91,4 +91,14 @@ public class CarsTest {
                 .extracting(CarStatementDTO::distance)
                 .containsExactly(0, 1, 1);
     }
+
+    @Test
+    @DisplayName("자동차 중복 이름 예외처리")
+    public void preventDuplicates() {
+        String a = "pobi,pobi,jun";
+        List<String> b = List.of(a.split(","));
+        assertThatThrownBy(() -> new Cars(b))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("중복 이름 불가");
+    }
 }
