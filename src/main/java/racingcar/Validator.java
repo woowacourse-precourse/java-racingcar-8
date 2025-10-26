@@ -16,7 +16,7 @@ public class Validator {
     }
 
     public static void AttemptCountValidator (int num) {
-        if (num < 0) {
+        if (num <= 0) {
             throw new IllegalArgumentException("시도할 횟수는 양수만 입력될 수 있습니다.");
         }
     }
