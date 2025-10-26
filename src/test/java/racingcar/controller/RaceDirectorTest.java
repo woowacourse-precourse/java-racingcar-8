@@ -40,9 +40,9 @@ public class RaceDirectorTest {
                 .hasSize(validAttempts);
 
         LapSnapshotGroup firstRound = result.timeline().getFirst();
-        assertThat(firstRound.getSnapshots())
+        assertThat(firstRound.snapshots())
                 .as("스냅샷 안에는 각 참가자의 상태가 기록돼야 한다")
-                .extracting(LapSnapshot::getCarName)
+                .extracting(LapSnapshot::carName)
                 .containsExactly("alp", "bra", "cha");
 
         List<String> winners = result.winners();

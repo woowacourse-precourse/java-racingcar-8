@@ -27,7 +27,7 @@ public class OutputView {
 
     private void printTimeline(RaceResult result) {
         for (LapSnapshotGroup group : result.timeline()) {
-            for (LapSnapshot snap : group.getSnapshots()) {
+            for (LapSnapshot snap : group.snapshots()) {
                 System.out.println(formatSnapshot(snap));
             }
             System.out.println();
@@ -35,7 +35,7 @@ public class OutputView {
     }
 
     private String formatSnapshot(LapSnapshot snapshot) {
-        return snapshot.getCarName() + " : " + "-".repeat(snapshot.getLaps());
+        return snapshot.carName() + " : " + "-".repeat(snapshot.laps());
     }
 
     private void printWinners(RaceResult result) {
