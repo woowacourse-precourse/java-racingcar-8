@@ -17,4 +17,8 @@ public class CarService {
         if(randomNumber >= 4)
             racingCar.increaseCarPosition();
     }
+
+    public String[] parseCarNames(String racingCarNames){
+        return racingCarNames.split(",");
+    }
 }
