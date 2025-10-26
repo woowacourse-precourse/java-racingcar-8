@@ -29,7 +29,7 @@ class InputValidatorTest {
         String errorMinNumber = "0";
         Assertions.assertThrows(IllegalArgumentException.class, () -> InputValidator.convertToInt(errorMinNumber));
         String errorNumberFormat = "afasfd";
-        Assertions.assertThrows(IllegalArgumentException.class, () -> InputValidator.convertToInt(errorMinNumber));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> InputValidator.convertToInt(errorNumberFormat));
     }
 
 }
