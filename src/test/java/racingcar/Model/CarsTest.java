@@ -33,9 +33,7 @@ public class CarsTest {
     @Test
     void Cars_GetWinnersTest() {
         List<String> expectedWinners = List.of("Car3");
-        List<String> actualWinners = cars.getWinners().stream()
-            .map(Car::getName)
-            .toList();
+        List<String> actualWinners = cars.getWinners();
         assertEquals(expectedWinners, actualWinners);
     }
 

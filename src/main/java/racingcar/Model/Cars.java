@@ -20,11 +20,12 @@ public class Cars {
             .toList();
     }
 
-    public List<Car> getWinners() {
+    public List<String> getWinners() {
         Integer maxPosition = findMaxPosition();
 
         return cars.stream()
             .filter(car -> car.getCurrentPosition().equals(maxPosition))
+            .map(Car::getName)
             .toList();
     }
 
