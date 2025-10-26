@@ -1,5 +1,7 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
 	private String name;
 	private int position;
@@ -20,5 +22,10 @@ public class Car {
 		if (moveStrategy.canMove()) {
 			position++;
 		}
+	}
+
+	public void moveWithRandom(final int threshold) {
+		final int randomNumber = Randoms.pickNumberInRange(0, 9);
+		move(new ThresholdMoveStrategy(threshold, randomNumber));
 	}
 }
