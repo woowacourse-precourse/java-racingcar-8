@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.cars;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
