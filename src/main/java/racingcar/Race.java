@@ -1,6 +1,7 @@
 package racingcar;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Race {
@@ -21,9 +22,30 @@ public class Race {
         return List.copyOf(this.cars);
     }
 
-    public void doRound(NumberGenerator numberGenerator) {
+    public void doRound() {
         for(Car car : this.cars) {
-            car.move(numberGenerator.generate());
+            car.move(this.numberGenerator.generate());
         }
+    }
+
+    public List<Car> winners() {
+        List<Car> winners = new ArrayList<>();
+        int maxPositon = this.maxPosition();
+        for(Car car : this.cars) {
+            if(car.position() == maxPositon) {
+                winners.add(car);
+            }
+        }
+        return winners;
+    }
+
+    private int maxPosition() {
+        int maxPosition = Integer.MIN_VALUE;
+        for(Car car : this.cars) {
+            if(car.position() > maxPosition) {
+                maxPosition = car.position();
+            }
+        }
+        return maxPosition;
     }
 }
