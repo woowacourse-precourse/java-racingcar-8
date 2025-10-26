@@ -1,5 +1,7 @@
 package racingcar.controller;
 
+import racingcar.exception.ApplicationException;
+import racingcar.exception.InputException;
 import racingcar.model.Cars;
 import racingcar.model.Round;
 import racingcar.view.Input;
@@ -42,7 +44,7 @@ public class RacingController {
         try {
             return Integer.parseInt(roundNumber.trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("시도할 횟수의 입력는 정수여야 합니다.");
+            throw new ApplicationException(InputException.INVALID_ROUND_NUMBER_FORMAT);
         }
     }
 
@@ -57,8 +59,7 @@ public class RacingController {
 
     private static void validateCarNamesPattern(String carNames) {
         if (!carNames.matches(CAR_NAMES_INPUT_PATTERN)) {
-            throw new IllegalArgumentException("자동차 이름의 입력은 쉼표(,)를 기준으로 구분되어야 합니다.");
+            throw new ApplicationException(InputException.INVALID_CAR_NAMES_FORMAT);
         }
     }
-
 }

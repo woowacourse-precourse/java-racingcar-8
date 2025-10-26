@@ -1,5 +1,8 @@
 package racingcar.model;
 
+import racingcar.exception.ApplicationException;
+import racingcar.exception.CarException;
+
 import java.util.Objects;
 
 public class Car {
@@ -30,19 +33,19 @@ public class Car {
 
     private static void validateNameIsNotBlank(String name) {
         if (Objects.isNull(name) || name.isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름은 공백이거나 비어있을 수 없습니다.");
+            throw new ApplicationException(CarException.NAME_CANNOT_BE_BLANK);
         }
     }
 
     private static void validateNameLength(String name) {
         if (name.length() > MAXIMUM_CAR_NAME_LENGTH) {
-            throw new IllegalArgumentException("자동차 이름은 5자를 초과할 수 없습니다.");
+            throw new ApplicationException(CarException.NAME_CANNOT_EXCEED_MAX_LENGTH, MAXIMUM_CAR_NAME_LENGTH);
         }
     }
 
     private static void validateNamePattern(String name) {
         if (!name.matches(CAR_NAME_PATTERN)) {
-            throw new IllegalArgumentException("자동차 이름은 한글 또는 알파벳만 사용 가능합니다. (특수문자, 숫자, 공백 포함 불가)");
+            throw new ApplicationException(CarException.NAME_CONTAINS_INVALID_CHARACTERS);
         }
     }
 
