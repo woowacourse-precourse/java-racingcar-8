@@ -45,7 +45,7 @@
 | - 테스트 시 더블(`AlwaysMoves`, `NeverMoves`)로 대체 가능            | ☑                                         |
 | **6. 레이스 관리 (`Race`)**                                    |                                           |
 | - `Participants`와 남은 라운드 수 보유                             | ☑                                         |
-| - `Race.of(names, rounds)`로 초기화                           | ☑ *(시グ니처 변경: `of(Participants, rounds)`)* |
+| - `Race.of(names, rounds)`로 초기화                           | ☑ *(시그니처 변경: `of(Participants, rounds)`)* |
 | - `proceedOneRound(policy)`로 이동 후 라운드 차감                  | ☑                                         |
 | - `hasNextRound()`로 진행 여부 판단                              | ☑                                         |
 | - `getWinners()`로 우승자 이름 목록 반환                            | ☑                                         |
