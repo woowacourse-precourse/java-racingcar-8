@@ -1,9 +1,11 @@
 package racingcar.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -26,5 +28,20 @@ class CarTest {
                 Arguments.of("omgwow"),
                 Arguments.of("abcdefghijk")
         );
+    }
+
+    @Test
+    @DisplayName("자동차는 한 칸씩 전진할 수 있다")
+    void 자동차는_전진_가능() {
+        //given
+        Car car = new Car("test");
+        int pastPosition = car.getPosition();
+
+        //when
+        car.drive();
+        car.drive();
+
+        //then
+        assertThat(car.getPosition()).isEqualTo(pastPosition + 2);
     }
 }
