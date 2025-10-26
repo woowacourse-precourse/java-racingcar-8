@@ -2,7 +2,6 @@ package racingcar.domain;
 
 public class Race {
 
-    private static final int ZERO = 0;
     private static final int MINIMUM_RACE_ROUND = 1;
 
     private final Participants participants;
@@ -23,7 +22,7 @@ public class Race {
     }
 
     public void start() {
-        for (int round = ZERO; round < maxRound; round++) {
+        for (int round = 0; round < maxRound; round++) {
             participants.tryToMoveForEach();
             recordResult(participants);
         }
