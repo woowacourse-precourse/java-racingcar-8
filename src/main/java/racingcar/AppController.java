@@ -29,6 +29,7 @@ public class AppController {
         Output.print(OutputMessage.INPUT_GUIDE_TRY_COUNT.getMessage());
         int tryCount = Parse.parseInt(Input.readLine());
 
+        Output.print("\n" + OutputMessage.OUTPUT_RESULT_TITLE.getMessage());
     }
 
 }
