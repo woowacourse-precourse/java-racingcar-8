@@ -5,12 +5,14 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
+import java.util.ArrayList;
 import java.util.List;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 class ApplicationTest extends NsTest {
     private static final int MOVING_FORWARD = 4;
@@ -85,6 +87,39 @@ class ApplicationTest extends NsTest {
         assertThat(result.get(0)).isEqualTo("pobi");
         assertThat(result.get(1)).isEqualTo("woni");
         assertThat(result.get(2)).isEqualTo("jun");
+
+    }
+
+    @Test
+    @DisplayName("자동차 이름 배열을 배열의 길이만큼 순환하여"
+                +"배열 내부의 모든 자동차 이름이 5자 이하인 지 검증하는 함수 구현")
+    void ValidateCarNameLengthTestSuccess() {
+        //Given
+        List<String> CarNamesArray = new ArrayList<>();
+        CarNamesArray.add("pobi");
+        CarNamesArray.add("woni");
+        CarNamesArray.add("jun");
+
+        //When & Then
+        Application app = new Application();
+        assertThatCode(() -> app.ValidateCarNameLength(CarNamesArray))
+                .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("ValidateCarNameLength함수 검증 실패")
+    void ValidateCarNameLengthTestFail() {
+        //Given
+        List<String> CarNamesArray = new ArrayList<>();
+        CarNamesArray.add("jun");
+        CarNamesArray.add("junhyeong");
+
+
+        //When  & Then
+        Application app = new Application();
+        assertThatThrownBy(() -> app.ValidateCarNameLength(CarNamesArray))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("5자 이하인 이름만 가능합니다.");
 
     }
 }
