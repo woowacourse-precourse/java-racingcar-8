@@ -17,4 +17,8 @@ public class Car {
             throw new IllegalArgumentException("이름은 5자 이내여야 합니다.");
         }
     }
+
+    public void move(int randomNum) {
+        if (randomNum >= 4) position++;
+    }
 }
