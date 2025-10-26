@@ -76,4 +76,12 @@ class ValidatorTest {
         assertThatThrownBy(() -> Validator.validateAttemptCount(attemptCount))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("제대로 된 시도 횟수를 입력하면 검증 후 int를 반환한다.")
+    @Test
+    void validate_attemptCount_success() {
+        String AttemptCount = "10";
+        int count = 10;
+        assertThat(Validator.validateAttemptCount(AttemptCount)).isEqualTo(count);
+    }
 }
