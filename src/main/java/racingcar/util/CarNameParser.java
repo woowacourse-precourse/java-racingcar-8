@@ -13,7 +13,7 @@ public final class CarNameParser {
     private CarNameParser() {
     }
 
-    public static String name() {
+    public static String delimiterName() {
         return DELIMITER_NAME_FORMAT.formatted(DELIMITER, DELIMITER_NAME);
     }
 

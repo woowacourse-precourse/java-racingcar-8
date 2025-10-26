@@ -7,7 +7,7 @@ import racingcar.util.CarNameParser;
 public class ConsoleOutputView {
 
     public void printEnterCarNames() {
-        System.out.printf("경주할 자동차 이름을 입력하세요.(이름은 %s 기준으로 구분)%n", CarNameParser.name());
+        System.out.printf("경주할 자동차 이름을 입력하세요.(이름은 %s 기준으로 구분)%n", CarNameParser.delimiterName());
     }
 
     public void printEnterMaxRound() {
