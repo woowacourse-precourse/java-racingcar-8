@@ -75,10 +75,12 @@ public class Application {
             System.out.println();
         }
     }
+
+
     static void moveCars(Map<String, Integer> cars){
         for (Map.Entry<String, Integer> car : cars.entrySet()) {
-            int pick = Randoms.pickNumberInRange(0,9);
-            if (pick>=4){
+            int pick = Randoms.pickNumberInRange(RaceRules.RAND_MIN, RaceRules.RAND_MAX);
+            if (pick>=RaceRules.MOVE_THRESHOLD) {
                 car.setValue(car.getValue()+1);
             }
         }
