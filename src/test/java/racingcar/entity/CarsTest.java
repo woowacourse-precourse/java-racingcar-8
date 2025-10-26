@@ -35,4 +35,15 @@ class CarsTest {
         assertThat(value).isEqualTo(pred);
     }
 
+    @Test
+    void 자동차_우승_판독() {
+        Cars value = new Cars(List.of(CAR1, CAR2));
+
+        // when
+        List<Car> winner = value.getWinner();
+        // then
+        assertThat(winner).contains(CAR1);
+        assertThat(winner.size()).isEqualTo(1);
+    }
+
 }

@@ -2,9 +2,8 @@ package racingcar.entity;
 
 import java.util.Objects;
 import java.util.function.Predicate;
-import java.util.function.Supplier;
 
-public class Car {
+public class Car implements Comparable<Car> {
     private final String name;
     private final Position position;
 
@@ -24,6 +23,10 @@ public class Car {
         return new Car(name, position.moveForward());
     }
 
+    public String name() {
+        return name;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {
@@ -36,5 +39,10 @@ public class Car {
     @Override
     public int hashCode() {
         return Objects.hash(name, position);
+    }
+
+    @Override
+    public int compareTo(Car o) {
+        return position.compareTo(o.position);
     }
 }

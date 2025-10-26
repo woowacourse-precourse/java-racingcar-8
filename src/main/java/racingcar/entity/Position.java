@@ -2,7 +2,7 @@ package racingcar.entity;
 
 import java.util.Objects;
 
-public class Position {
+public class Position implements Comparable<Position> {
     public static Position ZERO = new Position(0);
     private final Integer value;
 
@@ -26,5 +26,21 @@ public class Position {
     @Override
     public int hashCode() {
         return Objects.hashCode(value);
+    }
+
+    @Override
+    public int compareTo(Position o) {
+        return Integer.compare(o.value, value);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < value; i++) {
+            sb.append("-");
+        }
+
+        return sb.toString();
     }
 }

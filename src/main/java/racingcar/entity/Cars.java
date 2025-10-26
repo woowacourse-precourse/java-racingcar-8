@@ -27,6 +27,20 @@ public class Cars {
                 .toList());
     }
 
+    public List<Car> getWinner() {
+        if (values.isEmpty()) {
+            return List.of();   //todo 예외처리
+        }
+
+        Car winner = values.stream()
+                .min(Car::compareTo)
+                .orElseThrow(); //todo 예외 처리
+
+        return values.stream()
+                .filter(car -> car.compareTo(winner) == 0)
+                .toList();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) {

@@ -1,0 +1,41 @@
+package racingcar.entity;
+
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+import org.junit.jupiter.api.Test;
+
+class CarTest {
+    private static final Car CAR1 = new Car("test1", Position.ZERO);
+    private static final Car CAR2 = new Car("test2", new Position(1));
+
+    @Test
+    void 자동차_위치_비교() {
+        //given
+        List<Car> value = new ArrayList<>(List.of(CAR1, CAR2));
+
+        //when
+        Collections.sort(value);
+
+        //then
+        assertThat(value.getFirst()).isEqualTo(CAR2);
+    }
+
+    @Test
+    void 자동차_이름을_콤마로_연결() {
+        //given
+        List<Car> value = new ArrayList<>(List.of(CAR1, CAR2));
+
+        //when
+        String result = value.stream()
+                .map(Car::name)
+                .collect(Collectors.joining(","));
+
+        //then
+        assertThat(result).isEqualTo("test1,test2");
+    }
+
+}
