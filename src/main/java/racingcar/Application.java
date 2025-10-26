@@ -110,3 +110,29 @@ class InputView {
     public int getAttempts() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input = scanner.nextLine().trim();
+    }
+}
+
+/**
+ * 게임 실행 결과를 출력하는 클래스.
+ * 각 라운드별 결과와 최종 우승자를 출력한다.
+ */
+class ResultView {
+
+    /**
+     * 결과 출력 시작 메시지.
+     */
+    public void printResultTitle() {
+        System.out.println("\n실행 결과");
+    }
+
+    /**
+     * 각 라운드별 자동차 이동 결과 출력.
+     */
+    public void printRoundResult(List<Car> cars) {
+        for (Car car : cars) {
+            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+        }
+        System.out.println();
+    }
+}
