@@ -5,6 +5,11 @@ import java.util.Objects;
 import racingcar.dto.CarStatusDto;
 
 public class Car {
+    private static final int MAX_NAME_LENGTH = 5;
+    private static final int MIN_RANDOMS_NUMBER = 0;
+    private static final int MAX_RANDOMS_NUMBER = 9;
+    private static final int MOVE_THRESHOLD = 4;
+
     private final String name;
     private int position = 0;
 
@@ -17,13 +22,13 @@ public class Car {
         if (name.isBlank()) {
             throw new IllegalArgumentException();
         }
-        if (name.length() > 5) {
+        if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException();
         }
     }
 
     public void tryMove() {
-        if (Randoms.pickNumberInRange(0, 9) >= 4) {
+        if (Randoms.pickNumberInRange(MIN_RANDOMS_NUMBER, MAX_RANDOMS_NUMBER) >= MOVE_THRESHOLD) {
             position++;
         }
     }
