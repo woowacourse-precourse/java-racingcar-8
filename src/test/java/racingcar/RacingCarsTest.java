@@ -2,9 +2,9 @@ package racingcar;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.domain.Car;
-import racingcar.domain.RacingCars;
 import racingcar.global.exception.UserInputException;
+import racingcar.model.Car;
+import racingcar.model.RacingCars;
 
 import java.util.List;
 

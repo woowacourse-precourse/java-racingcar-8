@@ -5,9 +5,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import racingcar.domain.Car;
-import racingcar.domain.RacingCars;
-import racingcar.domain.RacingGame;
+import racingcar.model.Car;
+import racingcar.model.RacingCars;
+import racingcar.model.RacingGame;
 
 import java.util.List;
 import java.util.stream.Stream;
