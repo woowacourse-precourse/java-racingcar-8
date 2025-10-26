@@ -21,7 +21,7 @@ public class Application {
         if (nameInput == null || nameInput.trim().isEmpty()) {
             throw new IllegalArgumentException("이름을 입력해주세요."); // 입력 자체가 비었을 때
         }
-        String[] carNames = nameInput.split(",");
+        String[] carNames = nameInput.split(",",-1);// ""도 포함시키기!
         //입력 예외 처리
         //입력 전체에 대한 예외 처리
         if(carNames.length >10) {
