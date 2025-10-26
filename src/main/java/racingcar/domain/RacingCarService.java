@@ -11,6 +11,7 @@ public class RacingCarService {
 
         for (int i = 0; i < tryCount; i++) {
             runSingleRound(cars);
+            printCurrentPositions(cars);
         }
     }
 
@@ -24,5 +25,16 @@ public class RacingCarService {
 
     private boolean shouldCarMoveForward() {
         return Randoms.pickNumberInRange(0, 9) >= 4;
+    }
+
+    private void printCurrentPositions(Car[] cars) {
+        for (Car car : cars) {
+            System.out.print(car.getName() + " : ");
+            for (int j=0 ; j < car.getCurrentPosition() ; j++) {
+                System.out.print("-");
+            }
+            System.out.println();
+        }
+        System.out.println();
     }
 }

@@ -10,6 +10,7 @@ public class Car {
         currentPosition = 0;
     }
 
+    public String getName() { return this.name; }
     public int getCurrentPosition() {
         return this.currentPosition;
     }
