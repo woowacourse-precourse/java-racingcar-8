@@ -34,6 +34,10 @@ public class RacingCarGame {
             throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다");
         }
 
+        if (attempts <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다");
+        }
+
         // 2.3 시도 횟수만큼 실행 구현
         for(int i=0;i<attempts;i++){
             // 2.2 각 자동차별로, 랜덤값을 얻어 낸 후에 자동차 전진 또는 멈춤 판단
