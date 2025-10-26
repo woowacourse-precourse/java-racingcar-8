@@ -23,4 +23,15 @@ public class InputValidator {
             }
         }
     }
+
+    public static void validateTryCount(String input) {
+        try {
+            int count = Integer.parseInt(input);
+            if (count <= 0) {
+                throw new IllegalArgumentException();
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
+    }
 }
