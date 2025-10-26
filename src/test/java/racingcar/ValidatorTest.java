@@ -24,4 +24,12 @@ class ValidatorTest {
         assertThatThrownBy(() -> Validator.validateCarNames(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("자동차 이름의 길이가 5자 초과면 예외를 발생시킨다.")
+    @ParameterizedTest
+    @ValueSource(strings = {"pobilove", "pobi,woniwo", "pobi,woni,woowawoo"})
+    void validate_carNames_nameLength(String input) {
+        assertThatThrownBy(() -> Validator.validateCarNames(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
