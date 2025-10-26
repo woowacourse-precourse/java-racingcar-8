@@ -10,7 +10,9 @@ public class ValidateNames {
         // 추가적인 고민
         // 1. 이름에 공백이 있는 경우 공백도 하나의 글자로 볼 경우 (하나의 글자로 보고 있다.)
         // 2. 이름에 대소문자로 이루어져 있는 경우 (대소문자를 구분하고 있다.)
-
+        if (names == null) {
+            throw new IllegalArgumentException("시도 횟수 입력이 null 입니다.");
+        }
         String s = names.trim();
         if (s.isEmpty()) {
             throw new IllegalArgumentException("자동차 이름이 비어 있습니다.");
