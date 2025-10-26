@@ -22,7 +22,7 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         //경주 횟수 받기
         int racingCnt=Integer.parseInt(readLine());
-        if (racingCnt<0){
+        if (racingCnt<=0){
             throw new IllegalArgumentException("Invalid racing cnt");
         }
         //경주 진행
