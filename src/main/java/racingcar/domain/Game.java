@@ -1,8 +1,10 @@
 package racingcar.domain;
 
 import racingcar.exception.Validator;
-
-import java.util.*;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 public class Game {
     private List<Car> cars;

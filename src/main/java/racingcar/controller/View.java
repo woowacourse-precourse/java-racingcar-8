@@ -1,7 +1,6 @@
 package racingcar.controller;
 
 import camp.nextstep.edu.missionutils.Console;
-import racingcar.domain.Car;
 import racingcar.exception.ErrorMessage;
 import racingcar.exception.Validator;
 
@@ -46,8 +45,7 @@ public class View {
     }
 
     public String getInputMessage(){
-        String inputMessage = Console.readLine();
-        return inputMessage;
+        return Console.readLine();
     }
 
     public String getNotNullInputMessage(){
