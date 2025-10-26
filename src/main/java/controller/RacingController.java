@@ -1,20 +1,24 @@
 package controller;
 
+import java.util.List;
+import service.RacingService;
 import view.ConsoleView;
 
 public class RacingController {
 
     private final ConsoleView consoleView;
+    private final RacingService racingService;
 
-    public RacingController(ConsoleView consoleView) {
+    public RacingController(ConsoleView consoleView, RacingService racingService) {
         this.consoleView = consoleView;
+        this.racingService = racingService;
     }
 
     public void run() {
         try {
-            consoleView.inputCarNames();
-            consoleView.inputTryCount();
-            //validate input
+            List<String> carNames = consoleView.inputCarNames();
+            int tryCount = consoleView.inputTryCount();
+            racingService.checkInputValidity(carNames, tryCount);
             //create car instance
         } catch (RuntimeException e) {
             consoleView.printErrorMessage(e);
