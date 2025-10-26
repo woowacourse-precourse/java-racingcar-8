@@ -24,10 +24,11 @@ class CarsTest {
     void createCars_success() {
         cars.createCars("pobi,woni,jun");
 
-        List<CarScoreInfo> result = cars.racingOneChapter();
+        cars.racingOneChapter();
+        List<CarScoreInfo>result = cars.toScoreInfos();
 
         assertThat(result).hasSize(3);
-        assertThat(result.get(0).name()).isEqualTo("pobi");
+        assertThat(result.getFirst().name()).isEqualTo("pobi");
     }
 
     @DisplayName("자동차 이름이 중복되면 예외를 발생시킨다.")

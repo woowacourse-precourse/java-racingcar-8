@@ -17,9 +17,8 @@ public class Car {
         score=0;
     }
 
-    public CarScoreInfo move() {
+    public void move() {
         score += move.move();
-        return new CarScoreInfo(name, score);
     }
 
     private void validateCarName(String inputCarNames){
