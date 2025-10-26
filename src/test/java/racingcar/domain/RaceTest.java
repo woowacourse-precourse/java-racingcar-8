@@ -39,9 +39,10 @@ class RaceTest {
     @ParameterizedTest
     @ValueSource(ints = {
             -1,
-            0
+            0,
+            1001
     })
-    @DisplayName("경주 생성 실패 - 시도 횟수가 자연수가 아님")
+    @DisplayName("경주 생성 실패 - 시도 횟수가 1보다 작거나, 1000 보다 큼")
     void generateRaceFailTest(int round) {
         // given
         // when

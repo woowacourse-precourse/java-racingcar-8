@@ -31,10 +31,14 @@ class CustomApplicationTest extends NsTest {
 
     @DisplayName("예외 케이스 테스트 -  잘못된 시도 횟수")
     @ParameterizedTest
-    @ValueSource(longs = {0L, -1L, Integer.MAX_VALUE + 1L})
-    void invalidRoundNumberTest(long round) {
+    @ValueSource(strings = {
+            "0",
+            "-1",
+            "1001",
+            "10.1",
+    })
+    void invalidRoundNumberTest(String maxRound) {
         // given
-        String maxRound = Long.toString(round);
         // when
         // then
         assertSimpleTest(() ->
