@@ -35,4 +35,11 @@ public class Position {
     public boolean isSameAs(Position other) {
         return this.value == other.value;
     }
+
+    public boolean isGreaterThan(Position other) {
+        if (other == null) {
+            return false;
+        }
+        return this.value > other.value;
+    }
 }
