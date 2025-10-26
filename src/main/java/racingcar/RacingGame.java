@@ -1,8 +1,8 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class RacingGame {
     //게임 시작 메서드
@@ -22,8 +22,7 @@ public class RacingGame {
 
                 String carName = carNameList.get(i);
 
-                Random random = new Random();
-                int randNum = random.nextInt(10);
+                int randNum = Randoms.pickNumberInRange(0, 9);
                 boolean flag = (randNum >= 4);
 
                 if (flag) {
