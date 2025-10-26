@@ -22,7 +22,7 @@ public class Car {
         }
     }
 
-    private void move(int randomValue){
+    public void move(int randomValue){
         if (randomValue >= MOVE_THRESHOLD ){
             position++;
         }
