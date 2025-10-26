@@ -4,13 +4,13 @@
 
 ### 입력 기능
 
-- [ ] 자동차 이름 입력받기
-    - [ ] 쉼표로 이름 구분
-    - [ ] 이름의 앞뒤 공백 제거
+- [x] 자동차 이름 입력받기
+    - [x] 쉼표로 이름 구분
+    - [x] 이름의 앞뒤 공백 제거
 
-- [ ] 시도 횟수 입력받기
-    - [ ] 숫자가 아니면 IllegalArgumentException 발생
-    - [ ] 양의 정수가 아니면 IllegalArgumentException 발생
+- [x] 시도 횟수 입력받기
+    - [x] 숫자가 아니면 IllegalArgumentException 발생
+    - [x] 양의 정수가 아니면 IllegalArgumentException 발생
 
 ### 자동차 기능
 
