@@ -8,9 +8,10 @@ import static racingcar.global.exception.ErrorCode.INVALID_RANDOM_RANGE;
 
 public class RacingGame {
 
-    public static final int RANDOM_RANGE_START = 0;
-    public static final int RANDOM_RANGE_END = 9;
-    public static final int MOVE_FORWARD_CONDITION = 4;
+    private static final int RANDOM_RANGE_START = 0;
+    private static final int RANDOM_RANGE_END = 9;
+    private static final int MOVE_FORWARD_CONDITION = 4;
+    private static final String NEW_LINE = "\n";
 
     private final RacingCars racingCars;
     private final int tryCount;
@@ -44,11 +45,13 @@ public class RacingGame {
     }
 
     public String play() {
-        StringBuilder gameResult = new StringBuilder();
+        StringBuilder roundResult = new StringBuilder();
         for (int i = 0; i < tryCount; i++) {
-
+            decideRacingCarsMoveOrNot();
+            racingCars.getRacingCars().forEach(car -> roundResult.append(car).append(NEW_LINE));
+            roundResult.append(NEW_LINE);
         }
-        return gameResult.toString();
+        return roundResult.toString();
     }
 
 }
