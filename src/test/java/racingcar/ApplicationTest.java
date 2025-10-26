@@ -32,17 +32,27 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 예외_테스트_2() {
+    void 예외_테스트_2() { //invalid number
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,javaji", "0"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,javaji", "-1"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
 
     @Test
-    void 예외_테스트_3() {
+    void 예외_테스트_3() { //empty name
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(",,", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
