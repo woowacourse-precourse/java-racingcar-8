@@ -60,4 +60,12 @@ class ValidatorTest {
         assertThatThrownBy(() -> Validator.validateAttemptCount(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @DisplayName("시도 횟수로 숫자가 아닌 값을 입력할 경우 예외를 발생시킨다.")
+    @ParameterizedTest
+    @ValueSource(strings = {" ", "1,", "?", "1,4"})
+    void validate_attemptCount_invalidCharacter(String input) {
+        assertThatThrownBy(() -> Validator.validateAttemptCount(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
