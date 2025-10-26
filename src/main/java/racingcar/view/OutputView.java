@@ -4,26 +4,23 @@ import racingcar.domain.Car;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class OutputView {
 
     public void printProcess(List<Car> cars){
-        for(Car car : cars){
-            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
-        }
+        cars.forEach(car ->
+            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()))
+        );
         System.out.println();
     }
 
     public void printWinner(List<Car> cars){
-        List<String> winnerName = new ArrayList<>();
-
-        for(Car car : cars){
-            winnerName.add(car.getName());
-        }
-        String winners = String.join(", ", winnerName);
+        String winners = cars.stream()
+                        .map(Car::getName)
+                        .collect(Collectors.joining(", "));
 
         System.out.println(winners);
-
     }
 
 }
