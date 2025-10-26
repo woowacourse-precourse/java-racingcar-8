@@ -25,7 +25,7 @@ public class InputView {
     }
 
     List<String> parseCarNames(String input) {
-        return Arrays.stream(input.split(","))
+        return Arrays.stream(input.split(",", -1))
                 .map(String::trim)
                 .toList();
     }

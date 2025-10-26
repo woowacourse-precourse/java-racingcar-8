@@ -66,6 +66,20 @@ class InputViewTest {
         assertThat(actual).isEqualTo(expected);
     }
 
+    @DisplayName("빈 문자열(콤마만 있는 입력)일 경우 빈 문자열 리스트가 반환된다")
+    @Test
+    void shouldReturnListOfEmptyStrings_whenInputHasOnlyCommas() {
+        // given
+        String input = ",,,";
+        List<String> expected = List.of("", "", "", "");
+
+        // when
+        List<String> actual = inputView.parseCarNames(input);
+
+        // then
+        assertThat(actual).isEqualTo(expected);
+    }
+
     @DisplayName("입력값이 숫자로 변환된다")
     @Test
     void shouldReturnInteger_whenInputIsDigit() {
@@ -92,4 +106,5 @@ class InputViewTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("입력");
     }
+
 }

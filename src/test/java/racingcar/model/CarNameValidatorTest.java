@@ -33,9 +33,21 @@ class CarNameValidatorTest {
                 .hasMessageContaining("공백인 아닌");
     }
 
-    @DisplayName("자동차 이름이 공백이면 예외가 발생한다")
+    @DisplayName("자동차 이름이 빈 값이면 예외가 발생한다")
     @Test
     void should_throwException_when_nameIsEmpty() {
+        // given
+        List<String> names = List.of("", "a", "b");
+
+        // when & then
+        assertThatThrownBy(() -> CarNameValidator.validate(names))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("공백인 아닌");
+    }
+
+    @DisplayName("자동차 이름이 공백이면 예외가 발생한다")
+    @Test
+    void should_throwException_when_nameIsBlank() {
         // given
         List<String> names = List.of("pobi", "   ");
 
