@@ -1,21 +1,25 @@
 package racingcar.service;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 import racingcar.common.policy.MovePolicy;
+import racingcar.model.Car;
+import racingcar.model.CarName;
+import racingcar.model.Participants;
 import racingcar.model.Race;
-import racingcar.snapshot.CarStatus;
 import racingcar.snapshot.CurrentRaceStatus;
+import racingcar.util.NameParser;
+import racingcar.util.NumberParser;
 
 public class RacingService {
 
-    public Race createRace(String rawNames, int rounds) {
-        List<String> names = Arrays.stream(rawNames.split(","))
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .collect(Collectors.toList());
-        return Race.of(names, rounds);
+    public RacingService() {
+    }
+
+    public Race createRace(String rawNames, String rawRounds) {
+        List<String> names = NameParser.parseCommaSeparated(rawNames);
+        List<Car> cars = names.stream().map(CarName::new).map(Car::new).toList();
+        int rounds = NumberParser.parsePositiveInt(rawRounds);
+        return new Race(new Participants(cars), rounds);
     }
 
     public boolean hasNextRound(Race race) {
@@ -31,11 +35,6 @@ public class RacingService {
     }
 
     public List<String> getWinners(Race race) {
-        List<CarStatus> statuses = race.getRaceStatus().statuses();
-        int max = statuses.stream().mapToInt(CarStatus::position).max().orElse(0);
-        return statuses.stream()
-                .filter(s -> s.position() == max)
-                .map(CarStatus::name)
-                .collect(Collectors.toList());
+        return race.winners();
     }
 }
