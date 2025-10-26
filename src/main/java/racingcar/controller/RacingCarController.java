@@ -18,9 +18,13 @@ public class RacingCarController {
     }
 
     public void run() {
-        Input input = new Input(inputView.getCarNames(), inputView.getTryRound());
-        Cars cars = createCars(input.getRawCarName());
-        racingGame.play(cars, input.getRawTryRound());
+        try {
+            Input input = new Input(inputView.getCarNames(), inputView.getTryRound());
+            Cars cars = createCars(input.getRawCarName());
+            racingGame.play(cars, input.getRawTryRound());
+        } finally {
+            inputView.closeConsole();
+        }
     }
 
     private Cars createCars(String rawCarName) {

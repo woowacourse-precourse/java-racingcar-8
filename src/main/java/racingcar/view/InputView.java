@@ -16,4 +16,8 @@ public class InputView {
         System.out.println(TRY_ROUND_REQUEST);
         return Console.readLine();
     }
+
+    public void closeConsole() {
+        Console.close();
+    }
 }
