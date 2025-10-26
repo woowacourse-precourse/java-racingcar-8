@@ -3,7 +3,8 @@ package racingcar.view;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.Objects;
-import racingcar.controller.RaceRequest;
+import racingcar.controller.dto.RaceRequest;
+import racingcar.support.InputValidator;
 
 public class InputView {
 

@@ -1,4 +1,4 @@
-package racingcar.view;
+package racingcar.support;
 
 /**
  * 입력값을 유효성 검증하는 유틸리티 클래스입니다. 문자열 기반 입력을 정수로 변환하고, null/공백/음수 여부를 검사합니다.
