@@ -16,7 +16,6 @@ public class Validator {
         List<String> carEntry = validateInvalidCharacters(carNames);
         validateCarNamesCount(carEntry);
         validateCarNamesLength(carEntry);
-
         return carEntry;
     }
 
