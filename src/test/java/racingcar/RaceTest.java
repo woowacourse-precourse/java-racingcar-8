@@ -19,13 +19,13 @@ public class RaceTest {
     void setUp() {
         testValidator = new Validator();
         testGenerator = new TestGenerator();
-        testRace = new Race(testEntry, testValidator);
+        testRace = new Race(testEntry, testValidator, testGenerator);
     }
 
     @DisplayName("문자열 배열을 받아서 자동차 리스트로 저장한다.")
     @Test
     void 레이스게임_생성_테스트() {
-        Race constructorTest = new Race(testEntry, testValidator);
+        Race constructorTest = new Race(testEntry, testValidator, testGenerator);
 
         for (int i = 0; i < testEntry.length; i++) {
             String carName = constructorTest.lineUp().get(i).name();
@@ -38,7 +38,7 @@ public class RaceTest {
     @Test
     void 레이스게임_라운드진행_전진_테스트() {
         testGenerator.setForward();
-        testRace.doRound();
+        testRace.doRound(testGenerator);
         for(Car car : testRace.lineUp()) {
             assertThat(car.position()).isEqualTo(1);
         }
@@ -46,8 +46,8 @@ public class RaceTest {
 
     @Test
     void 레이스게임_라운드진행_정지_테스트() {
-        testGenerator.setForward();
-        testRace.doRound();
+        testGenerator.setStop();
+        testRace.doRound(testGenerator);
         for(Car car : testRace.lineUp()) {
             assertThat(car.position()).isEqualTo(0);
         }
