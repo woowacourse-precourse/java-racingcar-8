@@ -10,15 +10,14 @@ public class OutputView {
 
     public void moveResult(List<CarDto> carDtos) {
         carDtos.forEach(carDto -> {
-                    String moveLine = getMoveLine(carDto.getCarMoveCount());
-                    System.out.println(carDto.getCarName() + " : " + moveLine);
-                });
+            String moveLine = getMoveLine(carDto.getCarMoveCount());
+            System.out.println(carDto.getCarName() + " : " + moveLine);
+        });
 
         System.out.println();
     }
 
     public void winner(List<CarDto> cars) {
-
         List<String> winners = cars.stream().map(CarDto::getCarName).toList();
 
         System.out.println("최종 우승자 : " + String.join(", ", winners));
