@@ -6,6 +6,12 @@ import java.util.List;
 public class Race {
     private List<Car> racingCars = new ArrayList<>();
 
+    private void setRacingCars(String[] names){
+        for(String name : names){
+            racingCars.add(new Car(name));
+        }
+    }
+
     //checks input list of car names
     private String[] checkCarNames(String names){
         String[] listName = names.split(",");
