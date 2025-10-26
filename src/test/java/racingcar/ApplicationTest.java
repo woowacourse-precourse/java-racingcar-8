@@ -107,4 +107,19 @@ class ApplicationTest extends NsTest {
                 assertThatThrownBy(() -> runException(" "))
                         .isInstanceOf(IllegalArgumentException.class));
     }
+
+    @Test
+    void 시도_회수가_양의_정수가_아니거나_숫자가_아니면_예외가_발생한다() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "0"))
+                        .isInstanceOf(IllegalArgumentException.class));
+
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "-3"))
+                        .isInstanceOf(IllegalArgumentException.class));
+
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "three"))
+                        .isInstanceOf(IllegalArgumentException.class));
+    }
 }
