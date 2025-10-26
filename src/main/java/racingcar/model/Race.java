@@ -9,7 +9,6 @@ public class Race {
 
     private final List<Player> players;
     private final RaceRule raceRule;
-    private List<Player> winners;
 
     public Race(List<Player> players, RaceRule raceRule) {
         if (players == null || players.isEmpty()) {
@@ -29,15 +28,11 @@ public class Race {
         }
     }
 
-    public void setWinners() {
+    public List<Player> getWinners() {
         int max = players.stream().mapToInt(Player::getMoved).max().orElse(0);
 
-        winners = players.stream()
+        return players.stream()
                 .filter(p -> p.getMoved() == max)
                 .collect(Collectors.toList());
-    }
-
-    public List<Player> getWinners() {
-        return winners;
     }
 }

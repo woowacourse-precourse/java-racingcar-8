@@ -1,8 +1,9 @@
-package racingcar.model.service;
+package racingcar.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.model.Player;
 import racingcar.model.Race;
+import racingcar.model.RaceResult;
 import racingcar.model.raceRule.RaceRule;
 
 import java.util.ArrayList;
@@ -17,7 +18,7 @@ public class RaceService {
         this.raceRule = raceRule;
     }
 
-    public List<List<Player>> race(String rawPlayersName, int attempts) {
+    public RaceResult race(String rawPlayersName, int attempts) {
         List<Player> players = splitRawNames(rawPlayersName);
         Race race = new Race(players, raceRule);
 
@@ -33,7 +34,7 @@ public class RaceService {
             roundSnapshots.add(roundSnapshot);
         }
 
-        return roundSnapshots;
+        return new RaceResult(roundSnapshots, race.getWinners());
     }
 
     private List<Player> splitRawNames(String rawPlayersName) {
