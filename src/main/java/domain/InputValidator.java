@@ -1,4 +1,4 @@
-package model;
+package domain;
 
 import java.util.List;
 
@@ -28,5 +28,4 @@ public class InputValidator {
             throw new IllegalArgumentException(NAME_FORMAT_ERROR_MESSAGE);
         }
     }
-
 }
