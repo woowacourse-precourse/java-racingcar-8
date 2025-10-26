@@ -54,4 +54,12 @@ public class Application {
         carPositions.put(carName,carPositions.get(carName) + 1);
     }
 
+    public boolean isGreaterThanOrEqualFour(int randomNumber) {
+        if (randomNumber >= 4) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
 }
