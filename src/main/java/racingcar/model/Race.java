@@ -12,7 +12,7 @@ public class Race {
 
     public Race(List<Player> players, RaceRule raceRule) {
         if (players == null || players.isEmpty()) {
-            throw new IllegalArgumentException("players must not be empty");
+            throw new IllegalArgumentException("참가할 플레이어가 존재하지 않습니다.");
         }
         this.players = players;
         this.raceRule = raceRule;
