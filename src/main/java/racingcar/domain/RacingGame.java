@@ -16,14 +16,18 @@ public class RacingGame {
 
     public void playRound() {
         for (int i = 0; i < cars.getCars().size(); i++) {
-            if (isRandomNumberAboveMoveThreshold()) {
+            int randomNumber = generateRandomNumber();
+            if (isRandomNumberAboveMoveThreshold(randomNumber)) {
                 cars.moveForwardCar(i);
             }
         }
     }
 
-    private boolean isRandomNumberAboveMoveThreshold() {
-        int randomNumber = Randoms.pickNumberInRange(MIN_RANDOM_NUMBER, MAX_RANDOM_NUMBER);
+    private int generateRandomNumber() {
+        return Randoms.pickNumberInRange(MIN_RANDOM_NUMBER, MAX_RANDOM_NUMBER);
+    }
+
+    private boolean isRandomNumberAboveMoveThreshold(int randomNumber) {
         return randomNumber >= MOVE_THRESHOLD;
     }
 
