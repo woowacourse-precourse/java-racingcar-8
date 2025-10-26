@@ -4,7 +4,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 
 public class Random {
 
-    public int getRandomNumber() {
+    public static int getRandomNumber() {
         return Randoms.pickNumberInRange(0, 9);
     }
 }

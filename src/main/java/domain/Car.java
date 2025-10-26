@@ -3,16 +3,14 @@ package domain;
 public class Car {
     private final String name;
     private int moveCount;
-    private final Random random;
 
-    public Car(String name, Random random) {
+    public Car(String name) {
         this.name = name;
         this.moveCount = 0;
-        this.random = random;
     }
 
     public void move() {
-        int randomNum = random.getRandomNumber();
+        int randomNum = Random.getRandomNumber();
         if (randomNum >= 4) {
             moveCount++;
         }
