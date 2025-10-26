@@ -12,12 +12,20 @@ import java.util.stream.Collectors;
 public class Application {
     public static void main(String[] args) {
 
-        //자동차 이름 입력
+        // 자동차 이름 입력
         System.out.println("경주할 자동차 이름을 입력하세요. (이름은 쉼표(,) 기준으로 구분)");
-        String carNamesInput = Console.readLine();
+        String carNamesInputRaw = Console.readLine();
 
-        //자동차 이름 입력값 validation
-        if (carNamesInput == null || carNamesInput.isEmpty()) {
+        // null 또는 공백만 입력
+        if (carNamesInputRaw == null || carNamesInputRaw.trim().isEmpty()) {
+            throw new IllegalArgumentException("carNamesInput.empty");
+        }
+
+        String carNamesInput = carNamesInputRaw.trim();
+
+        // 콤마/공백만 들어온 경우도 empty로 처리 (예: ",,,", " , , ")
+        String onlyCommasAndSpacesRemoved = carNamesInput.replace(",", "").trim();
+        if (onlyCommasAndSpacesRemoved.isEmpty()) {
             throw new IllegalArgumentException("carNamesInput.empty");
         }
 
@@ -31,7 +39,7 @@ public class Application {
                 throw new IllegalArgumentException("carNamesInput.empty");
             }
             if (carName.length() > 5) {
-                throw new IllegalArgumentException("carNamesInput.long");
+                throw new IllegalArgumentException("carNamesInput.too_long");
             }
             if (!seen.add(carName)) {
                 throw new IllegalArgumentException("carNamesInput.duplicate");
