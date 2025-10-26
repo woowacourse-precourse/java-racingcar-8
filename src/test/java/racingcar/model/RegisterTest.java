@@ -46,4 +46,16 @@ class RegisterTest {
                 List.of("pobi", " ", "jun")
         );
     }
+
+    @Test
+    @DisplayName("자동차 이름이 5자를 초과할 경우 예외를 던진다")
+    void registerWithTooLongName() {
+        // given
+        List<String> carNames = List.of("pobi", "javaji", "jun");
+
+        // when & then
+        assertThatThrownBy(() -> new Register(carNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차 이름은 5자 이상으로 지정할 수 없습니다.");
+    }
 }
