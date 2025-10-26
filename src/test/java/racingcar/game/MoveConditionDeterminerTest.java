@@ -1,4 +1,4 @@
-package racingcar.util;
+package racingcar.game;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class MovementDeterminerTest {
+class MoveConditionDeterminerTest {
 
     @ParameterizedTest
     @ValueSource(ints = {4, 5, 6, 7, 8, 9})
@@ -56,5 +56,14 @@ class MovementDeterminerTest {
         // then
         assertThat(result).isFalse();
     }
-    
+
+    @Test
+    @DisplayName("반환값이 boolean 타입인지 확인한다")
+    void determineMoveCondition_ReturnType() {
+        // when
+        boolean result = MovementDeterminer.shouldMove(5);
+
+        // then
+        assertThat(result).isInstanceOf(Boolean.class);
+    }
 }

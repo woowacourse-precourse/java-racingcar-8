@@ -1,4 +1,4 @@
-package racingcar.util;
+package racingcar.input;
 
 import camp.nextstep.edu.missionutils.Console;
 
