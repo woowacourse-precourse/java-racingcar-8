@@ -55,6 +55,12 @@ class CarTest {
     }
 
     @Test
+    void 자동차의_이름에_공백이_포함되면_예외가_발생해야_한다() {
+        assertThatThrownBy(() -> Car.from("조지 러셀"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void 자동차의_이름이_한글이나_알파벳이_아니면_예외가_발생해야_한다() {
         assertThatThrownBy(() -> Car.from("^_^"))
                 .isInstanceOf(IllegalArgumentException.class);
