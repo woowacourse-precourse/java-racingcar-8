@@ -5,11 +5,12 @@ import racingcar.validation.PlayerNameValidator;
 public class Player {
 
     private final String name;
-    private int moved = 0;
+    private int moved;
 
-    public Player(String name) {
+    public Player(String name, int moved) {
         PlayerNameValidator.validateName(name);
         this.name = name;
+        this.moved = moved;
     }
 
     public String getName() {return name;}

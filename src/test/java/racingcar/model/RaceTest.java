@@ -15,7 +15,7 @@ public class RaceTest {
     @Test
     @DisplayName("Race에서 move 메서드 및 우승자 결정에 대한 테스트")
     void valid_race() {
-        List<Player> players = List.of(new Player("seo"), new Player("kim"), new Player("park"));
+        List<Player> players = List.of(new Player("seo", 0), new Player("kim", 0), new Player("park", 0));
         RaceRule raceRule = new BasicRaceRule();
         Race validRace = new Race(players, raceRule);
 

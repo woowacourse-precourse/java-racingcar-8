@@ -19,6 +19,10 @@ public class Race {
         this.raceRule = raceRule;
     }
 
+    public List<Player> getPlayers() {
+        return players;
+    }
+
     public void playOneRound(int[] randNumbers) {
         for (int i = 0; i < players.size(); i++) {
             if (raceRule.isMove(randNumbers[i])) players.get(i).move();

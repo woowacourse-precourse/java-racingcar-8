@@ -20,7 +20,7 @@ public class PlayerTest {
         @ParameterizedTest
         @ValueSource(strings = {"a", "ef", "qwer"})
         void validNamePlayerCheckTest(String validName) {
-            Player p = new Player(validName);
+            Player p = new Player(validName, 0);
 
             assertThat(p.getName()).isEqualTo(validName);
         }
@@ -30,7 +30,7 @@ public class PlayerTest {
         @ValueSource(strings = {" ", "abcdef"})
         @DisplayName("player 이름에 공백, null, 6글자 이상이 들어올 경우 예외가 발생")
         void invalidNamePlayerCheckTest(String invalidName) {
-            assertThatThrownBy(() -> new Player(invalidName))
+            assertThatThrownBy(() -> new Player(invalidName, 0))
                     .isInstanceOf(IllegalArgumentException.class);
         }
     }
@@ -42,7 +42,7 @@ public class PlayerTest {
         @Test
         @DisplayName("move() 호출 시 player의 moved 값이 1씩 증가")
         void playerMoveCheckTest() {
-            Player p = new Player("a");
+            Player p = new Player("a", 0);
 
             assertThat(p.getMoved()).isZero();
             p.move();
