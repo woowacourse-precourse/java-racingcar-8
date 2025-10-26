@@ -88,7 +88,8 @@
         - [ ]  get
             - [ ]  allCarsPosition
             - [ ]  winner
-    - [ ]  generateRandomNumber
+    - [X]  RandomNumberGenerator
+        - [X]  generate
 - [ ]  Controller
     - [ ]  start
 - [ ]  Utils
