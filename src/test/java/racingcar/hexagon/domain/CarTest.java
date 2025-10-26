@@ -20,8 +20,8 @@ public class CarTest {
         Name name = new Name("John");
         Car car = Car.newOf(name, mockDriver);
 
-        Name carName = car.getName();
-        Distance initialDistance = car.getDistance();
+        Name carName = car.name();
+        Distance initialDistance = car.distance();
 
         assertThat(carName).isEqualTo(new Name("John"));
         assertThat(initialDistance).isEqualTo(Distance.ZERO);
@@ -29,8 +29,8 @@ public class CarTest {
 
     @Test
     void 자동차_이동한다_이동횟수_오른다() {
-        car.move();
-        Distance moveCountAfterMove = car.getDistance();
+        Car moved = car.move();
+        Distance moveCountAfterMove = moved.distance();
 
         assertThat(moveCountAfterMove).isEqualTo(new Distance(1));
     }
@@ -49,13 +49,11 @@ public class CarTest {
 
     @Test
     void 차는_복사된다_영향을_주지_않는다() {
-        car.move();
+        Car movedCar = car.move();
 
-        Car copied = car.copy();
+        Car twiceMoved = movedCar.move();
 
-        car.move();
-
-        assertThat(car.getDistance()).isEqualTo(new Distance(2));
-        assertThat(copied.getDistance()).isEqualTo(new Distance(1));
+        assertThat(twiceMoved.distance()).isEqualTo(new Distance(2));
+        assertThat(movedCar.distance()).isEqualTo(new Distance(1));
     }
 }

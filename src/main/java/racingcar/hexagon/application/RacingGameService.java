@@ -25,15 +25,16 @@ public class RacingGameService implements RacingGame {
 
     @Override
     public void start() {
-        final Race race = prepare();
+        Race race = prepare();
 
         broadcaster.announceStart();
 
         while (race.isAdvanceable()) {
-            advance(race);
+            race = race.advance();
+            broadcaster.relayScore(race);
         }
 
-        broadcaster.announceResult(race.copy());
+        broadcaster.announceResult(race);
     }
 
     private Race prepare() {
@@ -57,8 +58,4 @@ public class RacingGameService implements RacingGame {
         return cars;
     }
 
-    private void advance(Race race) {
-        race.advance();
-        broadcaster.relayScore(race.copy());
-    }
 }

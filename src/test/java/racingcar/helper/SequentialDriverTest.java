@@ -22,18 +22,22 @@ public class SequentialDriverTest {
     @Test
     void 지정한대로_운전() {
 
-        Vehicle vehicle = new Vehicle() {
+        class MyVehicle implements Vehicle<MyVehicle> {
 
             @Override
-            public void move() {
+            public MyVehicle move() {
                 lastState.set(MOVE);
+                return this;
             }
 
             @Override
-            public void stop() {
+            public MyVehicle stop() {
                 lastState.set(STOP);
+                return this;
             }
-        };
+        }
+        
+        MyVehicle vehicle = new MyVehicle();
 
         driver.drive(vehicle);
         assertThat(lastState.get()).isEqualTo(MOVE);

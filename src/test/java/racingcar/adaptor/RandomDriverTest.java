@@ -16,16 +16,20 @@ public class RandomDriverTest {
         final AtomicLong moveCount = new AtomicLong(0);
         final double tolerancePercent = 1.0;
 
-        Vehicle vehicle = new Vehicle() {
+        class CountingVehicle implements Vehicle<CountingVehicle> {
             @Override
-            public void move() {
+            public CountingVehicle move() {
                 moveCount.incrementAndGet();
+                return this;
             }
 
             @Override
-            public void stop() {
+            public CountingVehicle stop() {
+                return this;
             }
-        };
+        }
+
+        CountingVehicle vehicle = new CountingVehicle();
 
         for (long i = 0; i < drivenCount; i++) {
             randomDriver.drive(vehicle);
@@ -35,5 +39,4 @@ public class RandomDriverTest {
 
         assertThat(moveRate).isCloseTo(60.0, offset(tolerancePercent));
     }
-
 }

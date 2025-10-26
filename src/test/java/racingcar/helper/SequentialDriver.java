@@ -16,15 +16,14 @@ public class SequentialDriver implements Driver {
     }
 
     @Override
-    public void drive(Vehicle vehicle) {
+    public <V extends Vehicle<V>> V drive(V vehicle) {
         MovableState state = states.poll();
 
         if (state == MovableState.MOVE) {
-            vehicle.move();
-            return;
+            return vehicle.move();
         }
 
-        vehicle.stop();
+        return vehicle.stop();
     }
 
 }

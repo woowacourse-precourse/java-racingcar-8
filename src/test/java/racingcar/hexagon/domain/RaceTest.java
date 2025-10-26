@@ -8,16 +8,14 @@ import org.junit.jupiter.api.Test;
 public class RaceTest {
     private final Cars cars = new Cars();
     private Race race;
-    private Car john;
-    private Car arya;
 
     @BeforeEach
     void setUp() {
         Driver moveDriver = Vehicle::move;
         Driver stopDriver = Vehicle::stop;
 
-        john = Car.newOf(new Name("John"), moveDriver);
-        arya = Car.newOf(new Name("Arya"), stopDriver);
+        Car john = Car.newOf(new Name("John"), moveDriver);
+        Car arya = Car.newOf(new Name("Arya"), stopDriver);
 
         cars.add(john);
         cars.add(arya);
@@ -28,47 +26,43 @@ public class RaceTest {
 
     @Test
     void 레이스_초기화한다() {
-        Cars cars = race.getCars();
+        Cars cars = race.cars();
 
-        assertThat(race.getTurn()).isEqualTo(new Turn(3));
+        assertThat(race.turn()).isEqualTo(new Turn(3));
         assertThat(cars.size()).isEqualTo(2);
     }
 
-    @Test
-    void 경기_깊은복사된다() {
-
-        Race copied = race.copy();
-
-        Cars originCars = race.getCars();
-        Cars copiedCars = copied.getCars();
-
-        Car testCar = Car.newOf(new Name("Rob"), Vehicle::move);
-        copiedCars.add(testCar);
-
-        assertThat(originCars.size()).isNotEqualTo(copiedCars.size());
-    }
 
     @Test
     void 경기를_진행한다() {
-        race.advance();
+        race = race.advance();
 
-        Turn turn = race.getTurn();
+        Turn turn = race.turn();
+
+        Cars cars = race.cars();
+
+        Car john = cars.get(0);
+        Car arya = cars.get(1);
 
         assertThat(turn).isEqualTo(new Turn(2));
-        assertThat(john.getDistance()).isEqualTo(new Distance(1));
-        assertThat(arya.getDistance()).isEqualTo(new Distance(0));
+        assertThat(john.distance()).isEqualTo(new Distance(1));
+        assertThat(arya.distance()).isEqualTo(new Distance(0));
     }
 
     @Test
     void 경기를_끝까지_진행할_수_있다() {
         while (race.isAdvanceable()) {
-            race.advance();
+            race = race.advance();
         }
 
-        Cars winners = race.getCars().getMaxDistance();
+        Cars cars = race.cars();
+        Cars winners = cars.getHasMaxDistance();
 
-        assertThat(john.getDistance()).isEqualTo(new Distance(3));
-        assertThat(arya.getDistance()).isEqualTo(new Distance(0));
+        Car john = winners.get(0);
+        Car arya = cars.get(1);
+
+        assertThat(john.distance()).isEqualTo(new Distance(3));
+        assertThat(arya.distance()).isEqualTo(new Distance(0));
         assertThat(winners.size()).isEqualTo(1);
 
     }
@@ -78,10 +72,10 @@ public class RaceTest {
         cars.add(Car.newOf(new Name("Sansa"), Vehicle::move));
 
         while (race.isAdvanceable()) {
-            race.advance();
+            race = race.advance();
         }
 
-        Cars winners = race.getCars().getMaxDistance();
+        Cars winners = race.cars().getHasMaxDistance();
 
         assertThat(winners.size()).isEqualTo(2);
     }

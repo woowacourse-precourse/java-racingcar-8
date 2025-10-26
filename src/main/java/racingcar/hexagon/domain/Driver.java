@@ -2,5 +2,5 @@ package racingcar.hexagon.domain;
 
 @FunctionalInterface
 public interface Driver {
-    void drive(Vehicle vehicle);
+    <T extends Vehicle<T>> T drive(T vehicle);
 }

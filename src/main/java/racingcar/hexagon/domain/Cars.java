@@ -2,6 +2,7 @@ package racingcar.hexagon.domain;
 
 import java.util.Iterator;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.StringJoiner;
@@ -12,8 +13,15 @@ public class Cars implements Iterable<Car> {
     public Cars() {
     }
 
-    void drive() {
-        cars.forEach(Car::drive);
+    public Cars drive() {
+        Cars newCars = new Cars();
+
+        for (Car car : cars) {
+            Car driven = car.drive();
+            newCars.add(driven);
+        }
+
+        return newCars;
     }
 
     public void add(Car car) {
@@ -21,9 +29,15 @@ public class Cars implements Iterable<Car> {
         cars.add(car);
     }
 
-    public Cars getMaxDistance() {
-        Optional<Distance> max = findMax();
-        return max.map(this::copyHas)
+    public Car get(int index) {
+        List<Car> cars = List.copyOf(this.cars);
+        return cars.get(index);
+    }
+
+    public Cars getHasMaxDistance() {
+        Optional<Distance> maxDistance = findMax();
+
+        return maxDistance.map(this::getEqual)
                 .orElseGet(Cars::new);
     }
 
@@ -31,32 +45,20 @@ public class Cars implements Iterable<Car> {
         return cars.size();
     }
 
-    public Cars copy() {
-        Cars copiedCars = new Cars();
-
-        for (Car car : cars) {
-            Car copiedCar = car.copy();
-            copiedCars.add(copiedCar);
-        }
-
-        return copiedCars;
-    }
-
     private Optional<Distance> findMax() {
         return cars.stream()
                 .max(Car::compareTo)
-                .map(Car::getDistance);
+                .map(Car::distance);
     }
 
-    private Cars copyHas(Distance target) {
+    private Cars getEqual(Distance target) {
         Cars founds = new Cars();
 
         for (Car car : cars) {
-            Distance distance = car.getDistance();
+            Distance distance = car.distance();
 
             if (distance.equals(target)) {
-                Car copied = car.copy();
-                founds.add(copied);
+                founds.add(car);
             }
         }
 
@@ -65,7 +67,7 @@ public class Cars implements Iterable<Car> {
 
     private void assertUnique(Car car) {
         if (cars.contains(car)) {
-            throw new IllegalArgumentException("중복된 차량 차량입니다 : " + car.getName());
+            throw new IllegalArgumentException("중복된 차량 차량입니다 : " + car);
         }
     }
 

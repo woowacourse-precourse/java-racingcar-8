@@ -11,14 +11,13 @@ public class RandomDriver implements Driver {
     private static final int MINIUM_FOR_MOVE = 4;
 
     @Override
-    public void drive(Vehicle vehicle) {
+    public <T extends Vehicle<T>> T drive(T vehicle) {
         int number = Randoms.pickNumberInRange(RANDOM_START, RANDOM_END);
 
         if (number >= MINIUM_FOR_MOVE) {
-            vehicle.move();
-            return;
+            return vehicle.move();
         }
 
-        vehicle.stop();
+        return vehicle.stop();
     }
 }

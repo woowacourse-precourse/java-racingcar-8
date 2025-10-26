@@ -1,6 +1,7 @@
 package racingcar.hexagon.domain;
 
-public interface Vehicle {
-    void move();
-    void stop();
+public interface Vehicle<T extends Vehicle<T>> {
+    T move();
+
+    T stop();
 }

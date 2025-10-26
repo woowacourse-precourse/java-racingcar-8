@@ -29,7 +29,7 @@ public class ApplicationOutputWriter implements RaceBroadcaster {
 
     @Override
     public void relayScore(Race race) {
-        Cars cars = race.getCars();
+        Cars cars = race.cars();
 
         for (Car car : cars) {
             String indication = getScoreIndication(car);
@@ -41,7 +41,7 @@ public class ApplicationOutputWriter implements RaceBroadcaster {
 
     @Override
     public void announceResult(Race race) {
-        Cars cars = race.getCars();
+        Cars cars = race.cars();
 
         List<String> winnerName = getWinnerName(cars);
         String formatted = format(WINNER_FORMAT, join(WINNER_DELIMITER, winnerName));
@@ -51,7 +51,7 @@ public class ApplicationOutputWriter implements RaceBroadcaster {
 
     private String getScoreIndication(Car car) {
         String name = getLiteralName(car);
-        String renderedDistance = renderScore(car.getDistance());
+        String renderedDistance = renderScore(car.distance());
 
         return format(SCORE_FORMAT, name, renderedDistance);
     }
@@ -68,7 +68,7 @@ public class ApplicationOutputWriter implements RaceBroadcaster {
     }
 
     private List<String> getWinnerName(Cars cars) {
-        Cars winners = cars.getMaxDistance();
+        Cars winners = cars.getHasMaxDistance();
 
         List<String> winnerName = new ArrayList<>();
 
@@ -81,7 +81,7 @@ public class ApplicationOutputWriter implements RaceBroadcaster {
     }
 
     private String getLiteralName(Car car) {
-        return car.getName()
+        return car.name()
                 .value();
     }
 }

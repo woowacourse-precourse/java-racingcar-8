@@ -54,19 +54,19 @@ public class ApplicationOutputWriterTest {
         ApplicationOutputWriter printer = new ApplicationOutputWriter();
         StringBuilder expectedOutput = new StringBuilder();
 
-        race.advance();
+        race = race.advance();
         printer.relayScore(race);
 
         expectedOutput.append("John : -\nArya : \nSansa : -\n\n");
         assertThat(output()).contains(expectedOutput.toString());
 
-        race.advance();
+        race = race.advance();
         printer.relayScore(race);
 
         expectedOutput.append("John : --\nArya : \nSansa : --\n\n");
         assertThat(output()).contains(expectedOutput.toString());
 
-        race.advance();
+        race = race.advance();
         printer.relayScore(race);
 
         expectedOutput.append("John : ---\nArya : \nSansa : ---\n\n");
@@ -78,9 +78,9 @@ public class ApplicationOutputWriterTest {
 
         ApplicationOutputWriter printer = new ApplicationOutputWriter();
 
-        race.advance();
-        race.advance();
-        race.advance();
+        race = race.advance();
+        race = race.advance();
+        race = race.advance();
 
         printer.announceResult(race);
         assertThat(output()).contains("최종 우승자 : John, Sansa\n");
