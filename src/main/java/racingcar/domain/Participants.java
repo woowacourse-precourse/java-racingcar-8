@@ -10,8 +10,19 @@ public class Participants {
     private final List<Car> cars;
 
     public Participants(List<Car> cars) {
-        validateDuplicateName(cars);
+        validate(cars);
         this.cars = cars;
+    }
+
+    private void validate(List<Car> cars) {
+        validateNullOrEmpty(cars);
+        validateDuplicateName(cars);
+    }
+
+    private void validateNullOrEmpty(List<Car> cars) {
+        if(cars == null || cars.isEmpty()) {
+            throw new IllegalArgumentException(ErrorCode.NULL_OR_EMPTY_CARS.message());
+        }
     }
 
     private void validateDuplicateName(List<Car> cars) {
@@ -19,7 +30,7 @@ public class Participants {
                 .map(Car::getName)
                 .collect(Collectors.toSet());
         if (nameSet.size() != cars.size()) {
-            throw new IllegalArgumentException(ErrorCode.INVALID_CAR_NAME.message());
+            throw new IllegalArgumentException(ErrorCode.DUPLICATED_CAR_NAME.message());
         }
     }
 
