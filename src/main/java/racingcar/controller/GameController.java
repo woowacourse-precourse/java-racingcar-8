@@ -2,6 +2,7 @@ package racingcar.controller;
 
 import java.util.List;
 import racingcar.domain.Cars;
+import racingcar.dto.CarDto;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -24,7 +25,6 @@ public class GameController {
         showWinners(cars);
     }
 
-
     // 사용자로부터 자동차 이름들을 입력받아 Cars 객체를 생성합니다.
     private Cars setupCars() {
         String carNamesInput = InputView.readCarNames();
@@ -41,9 +41,14 @@ public class GameController {
     // 주어진 횟수만큼 경주 라운드를 진행합니다.
     private void playRounds(int tryCount, Cars cars) {
         for (int i = 0; i < tryCount; i++) {
-            cars.moveAll();
-            OutputView.printRoundResult(cars.getCars());
+            playSingleRound(cars);
         }
+    }
+
+    private void playSingleRound(Cars cars) {
+        cars.moveAll();
+        List<CarDto> carSnapshots = cars.getCarSnapshots();
+        OutputView.printRoundResult(carSnapshots);
     }
 
     // 최종 우승자를 찾아 출력합니다.

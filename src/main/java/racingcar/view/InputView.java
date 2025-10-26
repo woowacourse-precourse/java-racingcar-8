@@ -8,7 +8,7 @@ public class InputView {
     private static final String TRY_COUNT_PROMPT = "시도할 횟수는 몇 회인가요?";
     public static final String CAR_NAME_DELIMITER = ",";
     private static final String INVALID_TRY_COUNT_MESSAGE = "시도 횟수는 숫자여야 합니다.";
-
+    private static final String EMPTY_TRY_COUNT_MESSAGE = "시도 횟수를 입력해야 합니다.";
 
     public static String readCarNames() {
         System.out.println(CAR_NAME_PROMPT);
@@ -20,19 +20,27 @@ public class InputView {
         return Console.readLine();
     }
 
-    /**
-     * 시도 횟수 입력값이 숫자인지 검증합니다.
-     *
-     * @param input 사용자의 시도 횟수 입력
-     * @throws IllegalArgumentException 유효한 숫자가 아닐 경우
-     */
     public static void validateTryCount(String input) {
-        if (input == null || input.isEmpty()) {
-            throw new IllegalArgumentException(INVALID_TRY_COUNT_MESSAGE);
-        }
+        validateNotEmpty(input);
+        validateNumeric(input);
+    }
 
-        boolean isNotNumeric = input.chars().anyMatch(c -> !Character.isDigit(c));
-        if (isNotNumeric) {
+    private static void validateNotEmpty(String input) {
+        if (input == null || input.isEmpty()) {
+            throw new IllegalArgumentException(EMPTY_TRY_COUNT_MESSAGE);
+        }
+    }
+
+    private static void validateNumeric(String input) {
+        char[] chars = input.toCharArray();
+        for (char c : chars) {
+            validateDigit(c);
+        }
+    }
+
+    // validateNumeric의 loop 본문입니다.
+    private static void validateDigit(char c) {
+        if (!Character.isDigit(c)) {
             throw new IllegalArgumentException(INVALID_TRY_COUNT_MESSAGE);
         }
     }

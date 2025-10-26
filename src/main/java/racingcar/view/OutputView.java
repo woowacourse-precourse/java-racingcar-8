@@ -1,7 +1,7 @@
 package racingcar.view;
 
 import java.util.List;
-import racingcar.domain.Car;
+import racingcar.dto.CarDto;
 
 public class OutputView {
 
@@ -17,12 +17,19 @@ public class OutputView {
     }
 
     // 한 라운드의 실행 결과를 출력합니다. 예: pobi : -- woni : ---
-    public static void printRoundResult(List<Car> cars) {
-        for (Car car : cars) {
-            String positionString = buildPositionString(car.getPosition());
-            System.out.println(car.getName() + NAME_POSITION_SEPARATOR + positionString);
+    public static void printRoundResult(List<CarDto> carDtos) {
+        for (CarDto dto : carDtos) {
+            printSingleCarStatus(dto);
         }
-        System.out.println();
+        System.out.println(); // 각 라운드 실행 후 한 줄 띄움
+    }
+
+    // printRoundResult의 loop 본문입니다.
+    private static void printSingleCarStatus(CarDto dto) {
+        String positionString = buildPositionString(dto.position());
+        String name = dto.name();
+        String statusMessage = name + NAME_POSITION_SEPARATOR + positionString;
+        System.out.println(statusMessage);
     }
 
     // 현재 위치만큼 "-" 문자열을 생성합니다.
