@@ -58,12 +58,10 @@ public class Cars {
     }
 
     public List<Car> asList() {
-        return cars;
+        return List.copyOf(cars);
     }
 
     public int count() {
-        if (cars.isEmpty())
-            return 0;
         return cars.size();
     }
 

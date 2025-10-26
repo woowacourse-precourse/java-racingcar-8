@@ -7,7 +7,7 @@ public class RandomNumberMoveStrategy implements MoveStrategy {
     public static final int MOVEABLE_NUMBER_CONDITION = 4;
 
     @Override
-    public boolean moveable() {
+    public boolean movable() {
         return RandomNumberGenerator.generateRandomNumber() >= MOVEABLE_NUMBER_CONDITION;
     }
 }

@@ -36,7 +36,7 @@ public final class Rounds {
         value--;
     }
 
-    public boolean isNotFinished() {
+    public boolean hasNext() {
         return value != 0;
     }
 }

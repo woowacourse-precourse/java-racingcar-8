@@ -22,6 +22,6 @@ public class CarRacing {
     }
 
     public boolean canContinue() {
-        return rounds.isNotFinished();
+        return rounds.hasNext();
     }
 }

@@ -16,7 +16,7 @@ public class Car {
     }
 
     public void moveIfPossible(final MoveStrategy moveStrategy) {
-        if (moveStrategy.moveable())
+        if (moveStrategy.movable())
             position.increase();
     }
 
