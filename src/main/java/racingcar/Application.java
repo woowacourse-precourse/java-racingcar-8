@@ -1,7 +1,21 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Console;
+import racingcar.model.Car;
+import racingcar.model.CarName;
+//import camp.nextstep.edu.missionutils. Randoms.pickNumberInRange(0, 9);
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+//        String userInput = Console.readLine();
+        try {
+            Car car = new Car(
+                    new CarName("as!a")
+            );
+            System.out.println(car.toString());
+        } catch (Exception e) {
+            System.out.println("Error -> " + e.getMessage());
+        }
     }
 }
+

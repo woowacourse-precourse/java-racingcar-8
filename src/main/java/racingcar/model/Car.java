@@ -1,5 +1,7 @@
 package racingcar.model;
 
-public class Car {
-
+public record Car(
+        CarName name
+//        CarPosition position
+) {
 }
