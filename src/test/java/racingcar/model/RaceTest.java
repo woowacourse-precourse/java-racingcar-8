@@ -1,6 +1,9 @@
 package racingcar.model;
 
 import org.junit.jupiter.api.*;
+import racingcar.model.raceRule.BasicRaceRule;
+import racingcar.model.raceRule.RaceRule;
+
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -13,7 +16,7 @@ public class RaceTest {
     @DisplayName("Race에서 move 메서드 및 우승자 결정에 대한 테스트")
     void valid_race() {
         List<Player> players = List.of(new Player("seo"), new Player("kim"), new Player("park"));
-        RaceRule raceRule = new BaiscRaceRule();
+        RaceRule raceRule = new BasicRaceRule();
         Race validRace = new Race(players, raceRule);
 
         int[] randNums = {0,2,6};
@@ -25,7 +28,7 @@ public class RaceTest {
 
         validRace.setWinners();
 
-        assertThat(validRace.getWinners()).isEqualTo(List.of(players.get(0)));
+        assertThat(validRace.getWinners()).isEqualTo(List.of(players.get(2)));
     }
 
     @Test
