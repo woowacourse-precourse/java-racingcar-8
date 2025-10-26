@@ -10,13 +10,18 @@ public class Car {
     private final String name;
     private int position;
 
-    public Car(String name) {
+    private Car(String name) {
         validateCarName(name);
         this.name = name;
         this.position = 0;
     }
 
-    private void validateCarName(String name) {
+    public static Car from(String name) {
+        validateCarName(name);
+        return new Car(name);
+    }
+
+    private static void validateCarName(String name) {
         validateNameIsNotBlank(name);
         validateNameLength(name);
         validateNamePattern(name);
