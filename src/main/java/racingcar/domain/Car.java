@@ -9,7 +9,7 @@ public class Car {
         this.name = name;
     }
 
-    public void move(){
+    public void move() {
         position++; // 랜덤 값이 4 이상일 경우에만 이동
     }
 
@@ -21,11 +21,11 @@ public class Car {
         return position;
     }
 
-    private void validateName(String name){
-        if(name==null || name.trim().isEmpty()){
+    private void validateName(String name) {
+        if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("차 이름은 비어 있을 수 없습니다.");
         }
-        if(name.length()>5){
+        if (name.length() > 5) {
             throw new IllegalArgumentException("차 이름은 5자 이하여야 합니다.");
         }
     }

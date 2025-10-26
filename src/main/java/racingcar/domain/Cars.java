@@ -25,10 +25,10 @@ public class Cars {
                 .orElse(0);
     }
 
-    public List<String> getWinnerNames(){
+    public List<String> getWinnerNames() {
         int maxPosition = getMaxPosition();
         return cars.stream()
-                .filter(car->car.getPosition() == maxPosition)
+                .filter(car -> car.getPosition() == maxPosition)
                 .map(Car::getName)
                 .collect(Collectors.toList());
     }
@@ -51,17 +51,17 @@ public class Cars {
         Set<String> duplicates = new HashSet<>();
         for (String name : names) {
             if (!duplicates.add(name)) {
-                    throw new IllegalArgumentException("차 이름은 중복될 수 없습니다.");
+                throw new IllegalArgumentException("차 이름은 중복될 수 없습니다.");
             }
         }
     }
 
-    public void moveAll(List<Boolean> movables){
-        if(movables.size()!=cars.size()){
+    public void moveAll(List<Boolean> movables) {
+        if (movables.size() != cars.size()) {
             throw new IllegalArgumentException("차 개수와 movables 수는 같아야 합니다.");
         }
-        for(int i=0; i<cars.size(); i++){
-            if(movables.get(i)){
+        for (int i = 0; i < cars.size(); i++) {
+            if (movables.get(i)) {
                 cars.get(i).move();
             }
         }

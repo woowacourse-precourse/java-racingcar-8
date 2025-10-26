@@ -15,7 +15,7 @@ public class RoundResultDto {
 
     public static RoundResultDto from(Cars cars) {
         List<String> results = cars.getCars().stream()
-                .map(car-> car.getName()+" : "+"-".repeat(car.getPosition()))
+                .map(car -> car.getName() + " : " + "-".repeat(car.getPosition()))
                 .collect(Collectors.toList());
         return new RoundResultDto(results);
     }

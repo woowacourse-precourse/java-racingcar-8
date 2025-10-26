@@ -16,7 +16,7 @@ public class RacingGame {
         this.randomNumberGenerator = randomNumberGenerator;
     }
 
-    public List<RoundResultDto> go(int tryCount){
+    public List<RoundResultDto> go(int tryCount) {
         List<RoundResultDto> results = new ArrayList<>();
         for (int i = 0; i < tryCount; i++) {
             cars.moveAll(randomNumberGenerator);

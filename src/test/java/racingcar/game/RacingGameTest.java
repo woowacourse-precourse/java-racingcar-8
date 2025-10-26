@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.*;
 class RacingGameTest {
     @Test
     void 다섯번_시도_모두_이동() {
-        Cars cars = Cars.from(List.of("pobi","woni","jun"));
+        Cars cars = Cars.from(List.of("pobi", "woni", "jun"));
         RandomNumberGenerator fixedNumber = new FixedNumberGenerator(5);
         RacingGame racingGame = new RacingGame(cars, fixedNumber);
 
