@@ -1,7 +1,6 @@
 package racingcar;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import racingcar.controller.RaceDirector;
 import racingcar.controller.RaceRequest;
@@ -24,8 +23,6 @@ public class Application {
 
         RaceRequest raceRequest = inputView.askRaceRequest();
 
-
-        List<String> carNames = Arrays.stream(raceRequest.getCarNames()).toList();
         int attempts = raceRequest.getAttempts();
         int trackLength = raceRequest.getTrackLength();
         Rule raceRule = new ThresholdRule(MOVING_FORWARD_RULE);
