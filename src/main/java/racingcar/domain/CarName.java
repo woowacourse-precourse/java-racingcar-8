@@ -1,7 +1,9 @@
 package racingcar.domain;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class CarName {
     private static final int MAX_NAME_LENGTH = 5;
@@ -12,8 +14,13 @@ public class CarName {
     }
 
     public static List<CarName> createListFromInput(String input) {
-        return Arrays.stream(input.split(","))
+        List<String> names = Arrays.stream(input.split(","))
                 .map(String::trim)
+                .toList();
+
+        validateDuplicateNames(names);
+
+        return names.stream()
                 .map(CarName::from)
                 .toList();
     }
@@ -49,6 +56,13 @@ public class CarName {
     private static void validateNameLength(String name) {
         if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("자동차의 이름은 다섯 글자를 초과할 수 없습니다.");
+        }
+    }
+
+    private static void validateDuplicateNames(List<String> names) {
+        Set<String> carNames = new HashSet<>(names);
+        if (carNames.size() != names.size()) {
+            throw new IllegalArgumentException("자동차의 이름은 중복될 수 없습니다.");
         }
     }
 }

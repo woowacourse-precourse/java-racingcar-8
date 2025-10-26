@@ -54,15 +54,23 @@ class CarNameTest {
 
     @Test
     @DisplayName("null 이름은 예외 발생한다")
-    void null_예외() {
+    void null_예외_처리() {
         assertThatThrownBy(() -> CarName.from(null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("빈 문자열 이름은 예외 발생한다")
-    void 빈문자열_예외() {
+    void 빈문자열_예외_처리() {
         assertThatThrownBy(() -> CarName.from(""))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("중복된 이름은 예외 발생한다.")
+    void 중복_이름_예외_처리() {
+        String input = "lion, lion,sia";
+        assertThatThrownBy(() -> CarName.createListFromInput(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
