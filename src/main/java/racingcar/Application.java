@@ -23,7 +23,7 @@ public class Application {
         System.out.println();
 
         WinnerDecider decider = new WinnerDecider();
-        List<String> winners = decider.decideWinners(cars);
+        List<String> winners = decider.findWinners(cars);
         output.printWinners(winners);
     }
 }

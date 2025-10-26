@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class WinnerDecider {
-    public List<String> decideWinners(List<Car> cars) {
+    public List<String> findWinners(List<Car> cars) {
         int furthestPosition = 0;
         for (Car car : cars) {
             if (car.getPosition() > furthestPosition) {
