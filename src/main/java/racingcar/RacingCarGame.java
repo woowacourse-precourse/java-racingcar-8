@@ -27,7 +27,7 @@ public class RacingCarGame {
         if (attemptsInput == null || attemptsInput.trim().isEmpty()) {
             throw new IllegalArgumentException("시도 횟수를 입력해야 합니다");
         }
-        int attempts;
+        final int attempts;
         try {
             attempts = Integer.parseInt(attemptsInput.trim());
         } catch (NumberFormatException e) {
