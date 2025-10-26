@@ -8,8 +8,10 @@ import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 public class RacingController {
+    private final CarFactory carFactory = new CarFactory();
+    private final RandomMoveStrategy randomMoveStrategy = new RandomMoveStrategy();
+
     public void run() {
-        CarFactory carFactory = new CarFactory();
         Cars cars = carFactory.generateCars(InputView.inputCarNames());
         Round round = new Round(InputView.inputRound());
 
@@ -19,8 +21,6 @@ public class RacingController {
     }
 
     private void race(Cars cars, Round round) {
-        RandomMoveStrategy randomMoveStrategy = new RandomMoveStrategy();
-
         OutputView.printRacingResult();
         for (int i = 0; i < round.getCount(); i++) {
             cars.moveAll(randomMoveStrategy);
