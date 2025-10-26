@@ -1,7 +1,6 @@
 package view;
 
 import camp.nextstep.edu.missionutils.Console;
-import domain.Car;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -26,9 +25,9 @@ public class ConsoleView {
         return Integer.parseInt(Console.readLine());
     }
 
-    public void printRaceResult(List<Car> cars) {
-        for (Car car : cars) {
-            System.out.println(car + " : " + car.getDistance());
+    public void printRaceResult(List<String> results) {
+        for (String result : results) {
+            System.out.println(result);
         }
         System.out.println();
     }
