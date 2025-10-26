@@ -58,7 +58,7 @@ public class RacingCarController {
         return validateAndParseNumber(input);
     }
 
-    private int validateAndParseNumber(String input) {
+    public int validateAndParseNumber(String input) {
         try {
             int number = Integer.parseInt(input);
             if (number <= 0) {
