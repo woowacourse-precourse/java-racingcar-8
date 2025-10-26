@@ -1,13 +1,13 @@
 package racingcar.view;
 
 import java.util.List;
-import racingcar.domain.RacingCars;
+import racingcar.domain.RoundResult;
 
 public interface OutputView {
 
     void printStartMessage();
 
-    void printRoundResult(RacingCars racingCars);
+    void printRoundResult(RoundResult result);
 
     void printWinners(List<String> winners);
 }

@@ -1,18 +1,22 @@
 package racingcar.view;
 
 import java.util.List;
-import racingcar.domain.RacingCars;
+import racingcar.domain.CarStatus;
+import racingcar.domain.RoundResult;
 
 public class ConsoleOutputView implements OutputView {
-    
+
     @Override
     public void printStartMessage() {
         System.out.println("\n실행 결과");
     }
 
     @Override
-    public void printRoundResult(RacingCars racingCars) {
-        System.out.println(racingCars + "\n");
+    public void printRoundResult(RoundResult roundResult) {
+        for (CarStatus status : roundResult.carStatuses()) {
+            System.out.println(status.name() + " : " + "-".repeat(status.distance()));
+        }
+        System.out.println();
     }
 
     @Override

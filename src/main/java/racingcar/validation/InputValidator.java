@@ -1,4 +1,4 @@
-package racingcar.view.validator;
+package racingcar.validation;
 
 import java.util.Arrays;
 import java.util.List;

@@ -2,7 +2,7 @@ package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
-import racingcar.view.validator.InputValidator;
+import racingcar.validation.InputValidator;
 
 public class ConsoleInputView implements InputView {
 
