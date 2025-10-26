@@ -13,4 +13,9 @@ public class Car {
     public int getCurrentPosition() {
         return this.currentPosition;
     }
+
+    public void moveForward() {
+        this.currentPosition++;
+    }
+
 }
