@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import racingcar.exception.ErrorMessage;
+
 public class Position implements Comparable<Position> {
     private final int value;
 
@@ -27,7 +29,7 @@ public class Position implements Comparable<Position> {
 
     private void validate(int value) {
         if (value < 0) {
-            throw new IllegalArgumentException("Position cannot be negative.");
+            throw new IllegalArgumentException(ErrorMessage.POSITION_LESS_THAN_ZERO);
         }
     }
 }
