@@ -18,8 +18,8 @@ public final class InputValidatorFacade {
 
     public void carNameValid(String readCarName) {
         blankValidator.valid(readCarName);
-        carNameDuplicateValidator.valid(readCarName);
         carNameFormatValidator.valid(readCarName);
+        carNameDuplicateValidator.valid(readCarName);
     }
 
     public void moveCountValid(String readMoveCount) {
