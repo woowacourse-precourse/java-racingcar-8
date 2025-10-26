@@ -23,11 +23,10 @@ public class Cars {
 
     public void createCars(String carNamesInput) {
         String [] carNames = carNamesInput.split(CAR_NAME_DELIMITER);
-        int order = 0;
 
         for(String carName : carNames) {
             validateDuplicateCarName(carName);
-            cars.add(new Car(carName, order++, move));
+            cars.add(new Car(carName, move));
         }
     }
 

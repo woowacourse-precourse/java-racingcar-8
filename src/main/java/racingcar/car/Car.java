@@ -7,21 +7,19 @@ import static racingcar.car.CarConstants.*;
 
 public class Car {
     private final String name;
-    private final int inputOrder;
     private int score;
     private final Move move;
 
-    public Car(String name, int inputOrder, Move move) {
+    public Car(String name, Move move) {
         validateCarName(name);
         this.name = name;
-        this.inputOrder = inputOrder;
         this.move = move;
         score=0;
     }
 
     public CarScoreInfo move() {
         score += move.move();
-        return new CarScoreInfo(name, inputOrder, score);
+        return new CarScoreInfo(name, score);
     }
 
     private void validateCarName(String inputCarNames){
