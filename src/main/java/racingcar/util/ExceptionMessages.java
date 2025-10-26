@@ -3,9 +3,15 @@ package racingcar.util;
 public enum ExceptionMessages {
 
     ERROR("[ERROR] : "),
+
     INPUT_EMPTY("빈 문자열이 입력되었습니다."),
     INPUT_NULL("null값이 입력되었습니다."),
     INPUT_WITHOUT_DELIMITER("구분자(,)로 이름을 구분해 입력해주세요."),
+
+    CAR_NAME_EMPTY("빈 문자열 이름이 입력되었습니다."),
+    CAR_NAME_NULL("null 이름이 입력되었습니다."),
+    CAR_NAME_LONGER_THAN_MAXIMUM(String.format("%d자 초과 길이의 이름이 입력되었습니다.",
+            Config.MAXIMUM_NAME_LENGTH.get())),
     ;
 
     private final String message;
