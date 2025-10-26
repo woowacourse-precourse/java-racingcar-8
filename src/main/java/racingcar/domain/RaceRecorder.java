@@ -6,9 +6,6 @@ public class RaceRecorder {
 
     private final StringBuilder recorder = new StringBuilder();
 
-    public RaceRecorder() {
-    }
-
     public void record(String result) {
         recorder.append(result).append(LINE_BREAK);
     }
