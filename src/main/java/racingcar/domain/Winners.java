@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import java.util.List;
+import racingcar.exception.ErrorCode;
 
 public class Winners {
 
@@ -15,7 +16,7 @@ public class Winners {
 
     private void validate(List<Car> winners) {
         if(winners == null || winners.isEmpty()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ErrorCode.NULL_OR_EMPTY_CARS.message());
         }
     }
 
