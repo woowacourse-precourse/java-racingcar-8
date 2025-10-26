@@ -47,4 +47,27 @@ public class RacingGame {
             car.move();
         }
     }
+
+    private List<String> getWinners() {
+        int maxPosition = findMaxPosition();
+        List<String> winners = new ArrayList<>();
+        for (Car car : this.cars) {
+            addWinnerIfMaxPosition(car, maxPosition, winners);
+        }
+        return winners;
+    }
+
+    private int findMaxPosition() {
+        int maxPosition = 0;
+        for (Car car : this.cars) {
+            maxPosition = Math.max(maxPosition, car.getPosition());
+        }
+        return maxPosition;
+    }
+
+    private void addWinnerIfMaxPosition(Car car, int maxPosition, List<String> winners) {
+        if (car.getPosition() == maxPosition) {
+            winners.add(car.getName());
+        }
+    }
 }
