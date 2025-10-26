@@ -8,6 +8,7 @@ import camp.nextstep.edu.missionutils.Console;
 import racingcar.repository.RacingInfo;
 
 import static racingcar.service.InputCarNamesVerification.inputCarsNameAllVerification;
+import static racingcar.service.InputTimesVerification.inputTimesAllVerification;
 
 public class InputVariable {
 
@@ -23,13 +24,14 @@ public class InputVariable {
     public static void inputTimes(){
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input = Console.readLine();
-        //입력된 값 검증
-
+        inputTimesAllVerification(input);
+        RacingInfo racingInfo = new RacingInfo();
+        int number = Integer.parseInt(input);
+        racingInfo.saveTimes(number);
     }
 
     private static List<String> listConversion(String input){
         String[] racingName = input.split(",");
         return Arrays.asList(racingName);
     }
-
 }
