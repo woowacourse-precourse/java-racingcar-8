@@ -9,7 +9,7 @@ public class Application {
         String carNameInput = Console.readLine();
         var test= new InputParser();
         List<String> x = test.parseCarName(carNameInput);
-        for (var s: x) System.out.println(s);
+
 
         Console.close();
     }
