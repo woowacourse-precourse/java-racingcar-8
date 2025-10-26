@@ -4,8 +4,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.service.InputValidator;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThatCode;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import java.util.List;
+
+import static org.assertj.core.api.AssertionsForClassTypes.*;
 
 public class InputTest {
 
@@ -30,6 +31,15 @@ public class InputTest {
     }
 
     @Test
+    @DisplayName("이름 공백 테스트")
+    void nameBlankTest() {
+        InputValidator inputValidator = new InputValidator();
+        assertThatThrownBy(() -> inputValidator.carInputValidator("po bi,woni"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("이름에는 공백이 포함될 수 없습니다.");
+    }
+
+    @Test
     @DisplayName("문자열 사이 공백 테스트")
     void blankStringTest() {
         InputValidator inputValidator = new InputValidator();
@@ -42,16 +52,13 @@ public class InputTest {
     @DisplayName("참여자가 한 명인 경우 테스트")
     void oneRacerTest() {
         InputValidator inputValidator = new InputValidator();
-        assertThatCode(() -> inputValidator.carInputValidator("pobi"))
-                .doesNotThrowAnyException();
-
+        assertThat(inputValidator.carInputValidator("pobi")).isEqualTo(List.of("pobi"));
     }
 
     @Test
     @DisplayName("정상 입력 테스트")
     void successTest() {
         InputValidator inputValidator = new InputValidator();
-        assertThatCode(() -> inputValidator.carInputValidator("pobi,woni"))
-                .doesNotThrowAnyException();
+        assertThat(inputValidator.carInputValidator("pobi,woni")).isEqualTo(List.of("pobi","woni"));
     }
 }
