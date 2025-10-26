@@ -8,6 +8,7 @@ public class Winner {
     private final List<Car> cars;
 
     public Winner(List<Car> cars) {
+        validate(cars);
         this.cars = cars;
     }
 
@@ -22,5 +23,11 @@ public class Winner {
         return winners.stream()
                 .map(Car::getName)
                 .toList();
+    }
+
+    private void validate(List<Car> cars) {
+        if (cars.size() <= 1) {
+            throw new IllegalArgumentException("자동차는 2대 이상");
+        }
     }
 }
