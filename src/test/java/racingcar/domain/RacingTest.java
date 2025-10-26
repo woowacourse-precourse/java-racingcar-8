@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("Racing 도메인 테스트")
 class RacingTest {
 
-    // Stub NumberGenerator (항상 같은 값 반환)
+    // FakeNumberGenerator: 항상 동일한 값을 반환하는 Stub
     static class FakeNumberGenerator implements NumberGenerator {
         private final int value;
 
@@ -31,20 +31,19 @@ class RacingTest {
     class Describe_race {
 
         @Test
-        @DisplayName("시도 횟수만큼 모든 자동차를 이동시킨다.")
-        void it_moves_all_cars_for_given_try_count() {
+        @DisplayName("모든 자동차를 한 번씩 이동시킨다.")
+        void it_moves_all_cars_once() {
             // Given
             List<String> names = List.of("pobi", "woni");
-            Racing racing = new Racing(names, new FakeNumberGenerator(5)); // 항상 전진
+            Racing racing = new Racing(names, new FakeNumberGenerator(9)); // 항상 전진
 
             // When
-            racing.race(3);
+            racing.race();
 
             // Then
             List<Car> cars = racing.getCars();
-            assertThat(cars).hasSize(2);
             assertThat(cars)
-                    .allSatisfy(car -> assertThat(car.getPosition()).isEqualTo(3));
+                    .allSatisfy(car -> assertThat(car.getPosition()).isEqualTo(1));
         }
 
         @Test
@@ -55,26 +54,11 @@ class RacingTest {
             Racing racing = new Racing(names, new FakeNumberGenerator(2)); // 항상 멈춤
 
             // When
-            racing.race(5);
+            racing.race();
 
             // Then
             List<Car> cars = racing.getCars();
             assertThat(cars)
-                    .allSatisfy(car -> assertThat(car.getPosition()).isZero());
-        }
-
-        @Test
-        @DisplayName("시도 횟수가 0이면 자동차는 전혀 이동하지 않는다.")
-        void it_does_not_move_when_try_count_is_zero() {
-            // Given
-            List<String> names = List.of("pobi", "woni");
-            Racing racing = new Racing(names, new FakeNumberGenerator(9));
-
-            // When
-            racing.race(0);
-
-            // Then
-            assertThat(racing.getCars())
                     .allSatisfy(car -> assertThat(car.getPosition()).isZero());
         }
     }

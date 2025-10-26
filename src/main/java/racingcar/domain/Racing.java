@@ -16,13 +16,7 @@ public class Racing {
         this.numberGenerator = numberGenerator;
     }
 
-    public void race(int tryCount) {
-        for (int i = 0; i < tryCount; i++) {
-            moveAllCarsOnce();
-        }
-    }
-
-    private void moveAllCarsOnce() {
+    public void race() {
         for (Car car : cars) {
             car.move(numberGenerator.generate());
         }
