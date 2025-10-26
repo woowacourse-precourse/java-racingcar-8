@@ -1,14 +1,21 @@
 package racingcar.model.game;
 
-import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
+import java.util.List;
+import java.util.ArrayList;
+import java.lang.StringBuilder;
 import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.exception.CarRaceError;
+import racingcar.model.utils.CarRaceInputParsing;
+import racingcar.view.CarRaceInputView;
 import racingcar.view.CarRaceOutputView;
+import racingcar.view.dto.CarRaceInputEntered;
 
+/**
+ * '우아한형제들'의 '자동차 경주' 게임의 핵심 동작을 정의한다.
+ * 동작 흐름: 사용자 입력 -> 게임 조건에 맞게 전처리 -> 게임 시작(전진 또는 후진) -> 우승자 출력
+ */
 public class WoowaCarRace extends Games {
     private static final int RANDOM_RANGE_START = 0;
     private static final int RANDOM_RANGE_END = 9;
@@ -84,7 +91,7 @@ public class WoowaCarRace extends Games {
         StringBuilder winnerNames = new StringBuilder();
 
         // ScoreBoard를 정렬 가능한 형태로 복사한다.
-        List<Entry<String, String>> ScoreBoardList = new ArrayList<>(scoreBoard.entrySet());
+        List<Map.Entry<String, String>> ScoreBoardList = new ArrayList<>(scoreBoard.entrySet());
 
         // Score 기준으로 내림차순 정렬한다 (즉, 점수가 높은 자동차 순으로 정렬한다).
         ScoreBoardList.sort(Comparator.comparingInt((Map.Entry<String, String> e) -> e.getValue().length()).reversed());
@@ -110,4 +117,25 @@ public class WoowaCarRace extends Games {
         return winnerNames.toString();
     }
 
+    @Override
+    public void RunGame() {
+        // 사용자 입력을 받는다.
+        CarRaceInputEntered carRaceInputEntered = CarRaceInputView.getInputOfCarRace();
+
+        // 입력 받은 자동차 이름과 시도 횟수를 불러온다.
+        String namesOfCarRaceEntered = carRaceInputEntered.namesOfCarRaceEntered();
+        int numberOfAttempts = carRaceInputEntered.numberOfAttemptsEntered();
+
+        // 입력을 전처리하여 게임 시작을 준비한다.
+        this.scoreBoard = CarRaceInputParsing.preprocessInput(namesOfCarRaceEntered);
+
+        // 주어진 횟수(numberOfAttempts 또는 totalGameRound) 동안 전진 또는 멈춤을 수행한다.
+        this.moveForwardOrStop(numberOfAttempts);
+
+        // 수행된 결과를 바탕으로 우승자를 가린다.
+        String winnerNames = this.aggregateGameResult();
+
+        // '자동차 경주' 게임의 우승자를 화면(console)에 출력한다.
+        CarRaceOutputView.printCarRaceWinner(winnerNames);
+    }
 }
