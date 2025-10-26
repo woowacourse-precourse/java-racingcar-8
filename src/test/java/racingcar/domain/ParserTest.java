@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import racingcar.domain.util.Parser;
 
 public class ParserTest {
     @Test
@@ -11,7 +12,7 @@ public class ParserTest {
         Parser parser = new Parser();
         String inputString = "KIA,FORD,AUDI";
 
-        CarNames parsedNames = parser.parseNames(inputString);
+        CarNames parsedNames = parser.parseName(inputString);
 
         CarName name1 = CarName.from("KIA");
         CarName name2 = CarName.from("FORD");
@@ -27,7 +28,7 @@ public class ParserTest {
         Parser parser = new Parser();
         String inputString = "  KIA,  FORD  ,  AUDI  ";
 
-        CarNames parsedNames = parser.parseNames(inputString);
+        CarNames parsedNames = parser.parseName(inputString);
 
         CarName name1 = CarName.from("KIA");
         CarName name2 = CarName.from("FORD");
