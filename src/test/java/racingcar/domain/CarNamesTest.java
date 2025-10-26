@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 import racingcar.domain.util.MovableNumberGenerator;
 
 public class CarNamesTest {
-
     @Test
     void 중복된_이름이_있으면_예외를_던진다() {
         CarName name1 = CarName.from("KIA");
@@ -35,5 +34,4 @@ public class CarNamesTest {
         List<Car> carList = List.of(car1, car2, car3);
         assertThat(cars).isEqualTo(Cars.of(carList));
     }
-
 }
