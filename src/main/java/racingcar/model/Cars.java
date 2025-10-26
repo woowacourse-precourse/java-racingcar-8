@@ -1,5 +1,7 @@
 package racingcar.model;
 
+import racingcar.dto.CarStatementDTO;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,6 +45,12 @@ public class Cars {
         return cars.stream()
                 .filter(car -> car.getDistance() == maxDistance)
                 .map(Car::getName)
+                .toList();
+    }
+
+    public List<CarStatementDTO> getStatements() {
+        return cars.stream()
+                .map(car -> new CarStatementDTO(car.getName(), car.getDistance()))
                 .toList();
     }
 }
