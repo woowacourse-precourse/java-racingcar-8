@@ -20,10 +20,8 @@ public class AppController {
 
         List<String> carNames = Parse.splitByDelimiter(carNamesInput);
 
-        // 자동차가 2대 이상인지
-        CarValidator.carCount(carNames);
-
-        CarValidator.carNameFormat(carNames);
+        // 자동차가 갯수, 이름 형식 검증
+        CarValidator.validate(carNames);
 
         Car car = new Car(carNames);
 
