@@ -20,7 +20,13 @@ public class InputView {
     public int readAttemptCount(){
         System.out.println("시도할 횟수를 입력하세요.");
         String input = Console.readLine();
-        int attemptCount = Integer.parseInt(input);
-        return attemptCount;
+
+        try {
+            int attemptCount = Integer.parseInt(input);
+            Validator.validateAttemptCount(attemptCount);
+            return attemptCount;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 정수만 입력할 수 있습니다.");
+        }
     }
 }
