@@ -27,4 +27,16 @@ public class Cars {
             Output.printRoundResult(cars);
         }
     }
+
+    public String getWinners() {
+        int maxScore = cars.stream()
+                .mapToInt(Car::getScore)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getScore() == maxScore)
+                .map(Car::getName)
+                .collect(Collectors.joining(", "));
+    }
 }
