@@ -5,7 +5,6 @@ import racingcar.domain.Car;
 import racingcar.util.CarNameParser;
 import racingcar.domain.Cars;
 import racingcar.domain.Race;
-import racingcar.domain.RaceRecorder;
 import racingcar.domain.strategy.RandomMoveStrategy;
 import racingcar.view.input.ConsoleInputView;
 import racingcar.view.output.ConsoleOutputView;
@@ -21,26 +20,26 @@ public class RacingController {
     }
 
     public void run() {
-        String names = readCarNames();
+        Race race = setUpRace();
 
-        List<String> nameList = parseParticipantNames(names);
-
-        Cars participants = generateParticipants(nameList);
-        int maxRound = readMaxRound();
-
-        Race race = new Race(participants, maxRound);
         race.start();
 
-        RaceRecorder recorder = race.getRecorder();
-        printResult(recorder);
+        printResult(race);
 
-        Cars winner = determineWinner(participants);
-
-        printWinner(winner);
+        printWinner(race);
     }
 
-    private void printResult(RaceRecorder result) {
-        outputView.printRoundResult(result);
+    private Race setUpRace( ) {
+        Cars participants = setUpParticipants();
+        int maxRound = readMaxRound();
+
+        return new Race(participants, maxRound);
+    }
+
+    private Cars setUpParticipants() {
+        String names = readCarNames();
+        List<String> nameList = parseParticipantNames(names);
+        return generateParticipants(nameList);
     }
 
     private String readCarNames() {
@@ -68,11 +67,11 @@ public class RacingController {
         return inputView.readMaxRound();
     }
 
-    private Cars determineWinner(Cars participants) {
-        return participants.frontRunner();
+    private void printResult(Race race) {
+        outputView.printRoundResult(race.getRecorder());
     }
 
-    private void printWinner(Cars winner) {
-        outputView.printWinner(winner);
+    private void printWinner(Race race) {
+        outputView.printWinner(race.winner());
     }
 }

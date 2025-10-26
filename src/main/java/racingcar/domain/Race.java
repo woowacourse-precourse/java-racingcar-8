@@ -33,6 +33,10 @@ public class Race {
         raceRecorder.record(participants.toString());
     }
 
+    public Cars winner() {
+        return participants.frontRunner();
+    }
+
     public RaceRecorder getRecorder() {
         return this.raceRecorder;
     }
