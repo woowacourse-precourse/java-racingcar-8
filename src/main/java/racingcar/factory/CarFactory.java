@@ -23,7 +23,8 @@ public final class CarFactory {
                 .collect(Collectors.toList());
     }
 
-    // 인스턴스화 방지
+    // ===== Constructor =====
+
     private CarFactory() {
     }
 }

@@ -3,7 +3,7 @@ package racingcar;
 import java.util.List;
 import racingcar.controller.RaceDirector;
 import racingcar.controller.dto.RaceRequest;
-import racingcar.controller.dto.RaceResult;
+import racingcar.dto.RaceResult;
 import racingcar.domain.Car;
 import racingcar.domain.Engine;
 import racingcar.domain.Rule;
