@@ -84,9 +84,9 @@ jun  : ---
 - [x] Rule은 난수 기반으로 전진 조건을 정의한다.
 - [x] Track은 경기의 한 바퀴 기준이 되는 길이(length)를 갖는다.
 - [x] RacingGame은 시도 횟수만큼 경기를 반복하며, 각 라운드마다 Track 기준에 따라 Lap 결과를 기록한다.
-- [ ] RaceDirector는 각 라운드마다 Lap 상태를 출력하고, 마지막 결과 기준으로 우승자를 판단하여 출력한다.
-- [ ] 잘못된 입력값이 주어지면 `IllegalArgumentException`을 발생시킨다.
-- [ ] 프로그램 종료 시 `System.exit()`는 호출하지 않는다.
+- [x] RaceDirector는 Lap 상태를 출력하고, 마지막 결과 기준으로 우승자를 판단하여 출력한다.
+- [x] 잘못된 입력값이 주어지면 `IllegalArgumentException`을 발생시킨다.
+- [x] 프로그램 종료 시 `System.exit()`는 호출하지 않는다.
 
 ## 테스트 시나리오 목록
 ### CarTest
@@ -115,6 +115,6 @@ jun  : ---
 - [x] `"pobi,pobi"`와 같이 중복된 이름의 자동차들이 등록되면 RacingGame 초기화 시 `IllegalArgumentException`이 발생한다.
 
 ### RaceDirectorTest
-- [ ] 한 라운드 시점의 각 자동차 상태를 받아, lap만큼 `-`를 붙인 `"이름 : ---"` 문자열을 생성한다.
-- [ ] 여러 자동차 상태를 입력 순서대로 조합하여 한 라운드 출력 블록을 생성한다.
-- [ ] 최종 우승자 리스트를 `pobi,jun` 형식으로 변환하여 출력한다.
+- [ ] 주어진 자동차 목록과 시도 횟수, 트랙 길이에 따라 전체 레이스를 수행하고 RaceResult를 반환한다.
+- [ ] RaceResult에는 모든 라운드의 LapSnapshotGroup 이력과 우승자 목록이 포함된다.
+- [ ] 최종 우승자 리스트가 `"pobi,jun"` 형식으로 변환되어 OutputView에서 출력된다.
