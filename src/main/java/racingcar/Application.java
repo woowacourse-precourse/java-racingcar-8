@@ -95,6 +95,7 @@ public class Application {
         for (String carName: carPositions.keySet()) {
             System.out.println(buildStringCarPosition(carName,carPositions.get(carName)));
         }
+        System.out.println();
     }
 
     public String buildStringCarPosition(String carName, int position) {
@@ -132,7 +133,7 @@ public class Application {
         }
         String result = winnerString.toString();
         if(!winners.isEmpty()) {
-            result.substring(0, result.length() - 2);
+            result = result.substring(0, result.length() - 2);
         }
         System.out.println(result);
     }
