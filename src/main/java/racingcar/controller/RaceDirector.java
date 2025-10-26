@@ -7,7 +7,7 @@ import racingcar.domain.Track;
 
 public class RaceDirector {
 
-    public RaceResult runRace(List<Car> cars, int attempts, int trackLength)  {
+    public RaceResult runRace(List<Car> cars, int attempts, int trackLength) {
         Track track = new FixedLengthTrack(trackLength);
         RacingGame game = new RacingGame(cars, track, attempts);
 

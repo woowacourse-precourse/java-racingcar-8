@@ -14,7 +14,7 @@ import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 public class Application {
-    private static final int MOVING_FORWARD_RULE  = 4;
+    private static final int MOVING_FORWARD_RULE = 4;
 
     public static void main(String[] args) {
 
