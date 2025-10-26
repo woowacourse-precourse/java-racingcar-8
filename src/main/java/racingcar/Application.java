@@ -23,13 +23,13 @@ public class Application {
 
         RaceRequest raceRequest = inputView.askRaceRequest();
 
-        int attempts = raceRequest.getAttempts();
-        int trackLength = raceRequest.getTrackLength();
+        int attempts = raceRequest.attempts();
+        int trackLength = raceRequest.trackLength();
         Rule raceRule = new ThresholdRule(MOVING_FORWARD_RULE);
         Engine raceEngine = new RuleBasedEngine(raceRule);
 
         List<Car> cars = new ArrayList<>();
-        for (String name : raceRequest.getCarNames()) {
+        for (String name : raceRequest.carNames()) {
             cars.add(new Car(name, raceEngine));
         }
 

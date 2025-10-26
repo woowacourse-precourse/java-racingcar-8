@@ -1,34 +1,21 @@
 package racingcar.controller;
 
-public final class RaceRequest {
+public record RaceRequest(String[] carNames, int attempts, int trackLength) {
     // Constants
 
-    // Fields
-    private final String[] carNames;
-    private final int attempts;
-    private final int trackLength;
-
     // Public constructor
-    public RaceRequest(String[] providedCarNames, int providedAttempts, int providedTrackLength) {
-        validateCarNames(providedCarNames);
-        validateAttempts(providedAttempts);
-        validateTrackLength(providedTrackLength);
-        this.carNames = providedCarNames;
-        this.attempts = providedAttempts;
-        this.trackLength = providedTrackLength;
+    public RaceRequest {
+        validateCarNames(carNames);
+        validateAttempts(attempts);
+        validateTrackLength(trackLength);
+
+        carNames = carNames.clone();
     }
 
     // Public methods
-    public String[] getCarNames() {
-        return carNames;
-    }
-
-    public int getAttempts() {
-        return attempts;
-    }
-
-    public int getTrackLength() {
-        return trackLength;
+    @Override
+    public String[] carNames() {
+        return carNames.clone();
     }
 
     // Private methods

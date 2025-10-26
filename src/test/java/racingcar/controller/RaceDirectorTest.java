@@ -34,17 +34,17 @@ public class RaceDirectorTest {
                 .as("RaceResult가 null이 아니고 반환된다")
                 .isNotNull();
 
-        assertThat(result.getTimeline())
+        assertThat(result.timeline())
                 .as("라운드별 기록 수는 시도 횟수와 같아야 한다")
                 .hasSize(validAttempts);
 
-        RacingGame.LapSnapshotGroup firstRound = result.getTimeline().getFirst();
+        RacingGame.LapSnapshotGroup firstRound = result.timeline().getFirst();
         assertThat(firstRound.getSnapshots())
                 .as("스냅샷 안에는 각 참가자의 상태가 기록돼야 한다")
                 .extracting(RacingGame.LapSnapshot::getCarName)
                 .containsExactly("alp", "bra", "cha");
 
-        List<String> winners = result.getWinners();
+        List<String> winners = result.winners();
         assertThat(winners)
                 .as("최종 우승자 목록은 비어 있으면 안 된다")
                 .isNotEmpty();
