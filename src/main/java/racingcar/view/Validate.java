@@ -4,8 +4,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Validate {
+
+    public static final String CAR_NUMBER_FORMAT = "^[1-9](\\\\d+)*$";
+    public static final String CAR_NAME_FORMAT = "^[a-zA-Z]{1,5}(,[a-zA-Z]{1,5}).*$";
+
     public void carNumber(String str) {
-        if (!str.matches("^[1-9](\\\\d+)*$")) {
+        if (!str.matches(CAR_NUMBER_FORMAT)) {
             throw new IllegalArgumentException("양의 정수를 입력해주세요.");
         }
     }
@@ -18,12 +22,11 @@ public class Validate {
     - 공백이 포함됨
      */
     public void carNameFormat(String str) {
-        Pattern pattern = Pattern.compile("^[a-zA-Z]{1,5}(,[a-zA-Z]{1,5}).*$");
+        Pattern pattern = Pattern.compile(CAR_NAME_FORMAT);
         Matcher matcher = pattern.matcher(str);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("입력 형식에 맞지 않습니다.");
         }
-
     }
 
     public void blank(String str) {
