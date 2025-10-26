@@ -27,6 +27,8 @@
 - `Cars`
   - `Car`에 대한 일급 컬렉션이다.
   - 입력(자동차 이름)이 비어 있지 않은지 검증한다.
+- `CarDtoMapper`
+  - `Car`를 `CarDto`로 맵핑한다.
 - `RaceProgressManager`
   - 경주를 진행한다.(자동차 각각에 전진을 시도한다)
 - `ForwardDecider`
