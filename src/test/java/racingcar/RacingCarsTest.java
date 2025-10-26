@@ -59,4 +59,21 @@ public class RacingCarsTest {
         assertThat(maxMileageCar1).isEqualTo(car1);
         assertThat(maxMileageCar2).isEqualTo(car1); // 최대 주행거리를 가지는 차가 2대 이상인 경우, 리스트 순서대로 반환한다.
     }
+
+    @Test
+    @DisplayName("특정 자동차와 주행거리가 같은 모든 자동차를 찾는다.")
+    void findSameMileageCar() {
+        // given
+        Car car1 = new Car("pobi", 10);
+        Car car2 = new Car("jun", 1);
+        Car car3 = new Car("uno", 7);
+        Car car4 = new Car("nami", 10);
+        RacingCars racingCars = new RacingCars(List.of(car1, car2, car3, car4));
+
+        // when
+        List<Car> sameMileageCars = racingCars.findSameMileageCar(car1);
+
+        // then
+        assertThat(sameMileageCars).containsExactly(car1, car4);
+    }
 }
