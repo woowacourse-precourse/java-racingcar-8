@@ -7,9 +7,9 @@
     -   [x] 자동차 이름은 쉼표(,)를 기준으로 구분한다.
     -   [x] 자동차 이름이 5자를 초과하는 경우 `IllegalArgumentException`을 발생시킨다.
     -   [x] 자동차 이름이 공백이거나 비어있는 경우 `IllegalArgumentException`을 발생시킨다.
--   [ ] 사용자로부터 시도할 횟수를 입력받는다.
-    -   [ ] 시도 횟수가 숫자가 아닌 경우 `IllegalArgumentException`을 발생시킨다.
-    -   [ ] 시도 횟수가 1 미만인 경우 `IllegalArgumentException`을 발생시킨다.
+-   [x] 사용자로부터 시도할 횟수를 입력받는다.
+    -   [x] 시도 횟수가 숫자가 아닌 경우 `IllegalArgumentException`을 발생시킨다.
+    -   [x] 시도 횟수가 1 미만인 경우 `IllegalArgumentException`을 발생시킨다.
 -   [ ] `Car` 객체를 생성하여 자동차의 이름과 위치를 관리한다.
 -   [ ] `Cars` 일급 컬렉션을 생성하여 `Car` 목록을 관리한다.
 -   [ ] 입력된 시도 횟수만큼 경주를 진행한다.
