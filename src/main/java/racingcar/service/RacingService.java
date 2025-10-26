@@ -11,7 +11,6 @@ import java.util.stream.Collectors;
 import racingcar.dto.RacingCars;
 import racingcar.entity.RacingCar;
 import racingcar.service.dto.RaceResult;
-import racingcar.service.dto.RoundHistory;
 
 public class RacingService {
 
@@ -23,7 +22,6 @@ public class RacingService {
 
     public RaceResult race(int tryCount, RacingCars racingCars){
         List<RacingCar> currentCars = new ArrayList<>(racingCars.value());
-
         Map<RacingCar, List<Boolean>> roundHistory = createRoundHistory(tryCount, currentCars);
 
         for(int i = 0; i < tryCount; i++){
@@ -58,10 +56,6 @@ public class RacingService {
             boolean result = move(racingCar);
             roundHistory.get(racingCar).add(result);
         });
-    }
-
-    private void recordMove(List<Boolean> round, boolean roundResult){
-        round.add(roundResult);
     }
 
     private boolean move(RacingCar racingCar){
