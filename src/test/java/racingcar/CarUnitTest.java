@@ -83,6 +83,18 @@ public class CarUnitTest extends NsTest {
 		});
 	}
 
+	@Test
+	void 난수_4_이상이면_전진_3_이하면_정지() {
+		assertRandomNumberInRangeTest(() -> {
+			Car car = new Car("pobi");
+			car.moveWithRandom(4);
+			assertThat(car.getPosition()).isEqualTo(1);
+
+			car.moveWithRandom(4);
+			assertThat(car.getPosition()).isEqualTo(1);
+		}, 4, 3);
+	}
+
 	@Override
 	public void runMain() {
 		Application.main(new String[] {});
