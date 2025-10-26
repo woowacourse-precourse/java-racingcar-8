@@ -1,8 +1,11 @@
 package racingcar;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class OutputView {
+    private final String progress = "-";
+
     StringBuilder sb = new StringBuilder();
 
     public void raceStart() {
@@ -12,12 +15,21 @@ public class OutputView {
     public void showRoundResult(List<Car> cars) {
         for (Car car : cars) {
             sb.append(car.name()).append(" : ");
-            for(int i = 0; i < car.position(); i++) {
-                sb.append("-");
-            }
+            sb.append(progress.repeat(car.position()));
             System.out.println(sb);
             sb.setLength(0);
         }
         System.out.println();
+    }
+
+    public void showWinners(List<Car> winners) {
+        List<String> winnerNames = new ArrayList<>();
+        for(Car car : winners) {
+            winnerNames.add(car.name());
+        }
+        sb.append("최종 우승자 : ");
+        sb.append(String.join(", ", winnerNames));
+        System.out.println(sb);
+        sb.setLength(0);
     }
 }
