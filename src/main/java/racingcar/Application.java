@@ -73,10 +73,26 @@ public class Application {
 
     }
 
-    public void printHyphen(int count) {
-        for (int i = 0; i < count; i ++) {
-            System.out.print("-");
+    public List<String> findWinners(Map<String, Integer> carPositions) {
+        int maxPosition = findMaxPosition(carPositions);
+        List<String> winners = new ArrayList<>();
+        for (String carName: carPositions.keySet()) {
+            if (carPositions.get(carName) == maxPosition) {
+                winners.add(carName);
+            }
         }
+        return winners;
     }
+
+    public int findMaxPosition(Map<String, Integer> carPositions) {
+        int winnerPositions = 0;
+        for (String carName: carPositions.keySet()) {
+            if (carPositions.get(carName) > winnerPositions) {
+                winnerPositions = carPositions.get(carName);
+            }
+        }
+        return winnerPositions;
+    }
+
 
 }
