@@ -6,16 +6,21 @@ import java.util.List;
 
 public class OutputView {
     public static void printResultTitle() {
-        System.out.println("실행 결과");
+        System.out.println(ViewMessages.RESULT_TITLE);
     }
 
     public static void printRoundResult(List<Car> cars) {
-        cars.forEach(car -> System.out.println(car.getName() + " : " + "-".repeat(car.getLocation())));
+        cars.forEach(car -> {
+            String name = car.getName();
+            String position = ViewMessages.POSITION_SYMBOL.repeat(car.getLocation());
+
+            System.out.println(name + ViewMessages.NAME_POSITION_DELIMITER + position);
+        });
         System.out.println();
     }
 
     public static void printResult(List<String> winners) {
-        String result = String.join(", ", winners);
-        System.out.println("최종 우승자 : " + result);
+        String result = String.join(ViewMessages.COMMA, winners);
+        System.out.println(ViewMessages.WINNER_PREFIX + result);
     }
 }
