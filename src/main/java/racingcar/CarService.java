@@ -20,4 +20,8 @@ public class CarService {
             outputView.currentStatusMessage(cars);
         }
     }
+
+    public List<Car> determineWinner(Cars cars) {
+        return cars.findWinners();
+    }
 }
