@@ -14,20 +14,31 @@ public class Car {
      * 생성자
      * @param name 자동차 이름
      */
-    public Car(String name) {
+    private Car(String name) {
         this.name = name;
         this.status = 0;
     }
 
     /**
-     * 자동차를 전진시킵니다.
-     * 0~9 사이의 랜덤값을 구하고, 4 이상이면 전진합니다.
+     * 자동차 객체를 생성하는 정적 팩토리 메소드
+     * @param name 자동차 이름
+     * @return 생성된 Car 객체
      */
-    public void move() {
+    public static Car createCar(String name) {
+        return new Car(name);
+    }
+
+    /**
+     * 자동차를 전진시키고 현재 상태를 반환합니다.
+     * 0~9 사이의 랜덤값을 구하고, 4 이상이면 전진합니다.
+     * @return 자동차의 현재 상태 문자열 (이름 : ---)
+     */
+    public String move() {
         int randomValue = Randoms.pickNumberInRange(0, 9);
         if (randomValue >= 4) {
             status++;
         }
+        return this.toString();
     }
 
     /**
