@@ -51,6 +51,10 @@ public class RaceService {
             if (name.isEmpty() || name.length() > 5) {
                 throw new IllegalArgumentException(RaceErrorConstant.INVALID_CAR_NAME_LENGTH);
             }
+
+            if (!isValidCarName(name)) {
+                throw new IllegalArgumentException(RaceErrorConstant.INVALID_CAR_NAME_FORMAT);
+            }
         }
     }
 
@@ -66,6 +70,10 @@ public class RaceService {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(RaceErrorConstant.INVALID_RACE_COUNT_FORMAT);
         }
+    }
+
+    private boolean isValidCarName(String name) {
+        return name.matches(RaceConstant.CAR_NAME_PATTERN);
     }
 
 }

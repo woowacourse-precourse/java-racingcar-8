@@ -22,7 +22,7 @@
   - [x] 입력된 자동차 이름이 없는 경우 `IllegalArgumentException` 발생
   - [x] 5자 초과 시 `IllegalArgumentException` 발생
   - [x] 1자 미만일 경우 `IllegalArgumentException` 발생
-  - [ ] 자동차 이름에 특수문자가 포함된 경우 `IllegalArgumentException` 발생
+  - [x] 자동차 이름에 특수문자가 포함된 경우 `IllegalArgumentException` 발생
 - [x] 시도 횟수 검증
   - [x] 파싱 과정에서 숫자 형식 검증 (`NumberFormatException` 처리)
   - [x] 1 이상의 양수 여부 확인
