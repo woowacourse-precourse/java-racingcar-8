@@ -2,39 +2,43 @@ package racingcar;
 
 import java.util.ArrayList;
 
-public class Car implements Comparable<Car>{
+public class Car implements Comparable<Car> {
     private String name;
     private int numOfProceed;
     private ArrayList<Boolean> history;
 
-    //constructor
-    public Car(String carName){
+    // constructor
+    public Car(String carName) {
         name = carName;
         numOfProceed = 0;
         history = new ArrayList<>();
     }
-    public Car(String carName,ArrayList<Boolean> gameHistory){
+
+    public Car(String carName, ArrayList<Boolean> gameHistory) {
         name = carName;
         numOfProceed = 0;
         history = gameHistory;
     }
 
-    //getter
-    public ArrayList<Boolean>getHistory(){
+    // getter
+    public ArrayList<Boolean> getHistory() {
         return history;
     }
-    public int getNumOfProceed(){
+
+    public int getNumOfProceed() {
         return numOfProceed;
     }
-    public String getName(){
+
+    public String getName() {
         return name;
     }
 
-    //setter
-    public void setNumOfProceed(int newVal){
+    // setter
+    public void setNumOfProceed(int newVal) {
         numOfProceed = newVal;
     }
-    public void setHistory(ArrayList<Boolean> newList){
+
+    public void setHistory(ArrayList<Boolean> newList) {
         history = newList;
     }
 
