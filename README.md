@@ -18,7 +18,7 @@
 
 `getWinners()` – max 진행도 계산, 공동 우승자 반환
 
-### ConsoleView
+### ConsoleView - Utility Class
 
 `promptCarNames()` – 프롬프트 출력 후 `Console.readLine()` 반환  
 문구: 경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)
@@ -34,7 +34,7 @@
 
 `buildCars()` – 파싱된 이름 목록을 `Car`로 생성하여 리스트로 반환
 
-### InputParser
+### InputParser - Utility Class
 
 `parseNames()`
 
@@ -47,6 +47,11 @@
 - `null`/`공백-only` 금지
 - 길이 `1..5` 이내(trim 이후 기준)
 - 위반 시 `IllegalArgumentException`
+
+`parseMoveCount()`
+
+- 문자열 `trim()` 후 정수 파싱
+- `> 0`인지 검증, 아니면 `IllegalArgumentException`
 
 ### Car
 
