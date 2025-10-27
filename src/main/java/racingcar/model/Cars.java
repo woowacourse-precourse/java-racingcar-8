@@ -16,8 +16,13 @@ public class Cars {
                 .forEach(Car::moveForward);
     }
 
+    public void addCar(Car car){
+        cars.add(car);
+    }
+
     public void printAllLocation() {
         cars.forEach(Car::printCurrentLocation);
+        System.out.println();
     }
 
     public Cars getAllFrontRunners() {
