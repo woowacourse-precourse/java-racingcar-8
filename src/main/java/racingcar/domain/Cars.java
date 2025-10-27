@@ -23,5 +23,20 @@ public class Cars {
             car.move(randomNumber);
         }
     }
+    public List<String> findRaceWinners() {
+        List<String> winners = new ArrayList<>();
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+        return winners;
+    }
 
 }
