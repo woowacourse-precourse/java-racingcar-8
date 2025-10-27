@@ -16,6 +16,6 @@ class ConverterTest {
         int tryCount = Converter.toInt(input);
 
         // then
-        assertEquals(tryCount, 5);
+        assertEquals(5, tryCount);
     }
 }

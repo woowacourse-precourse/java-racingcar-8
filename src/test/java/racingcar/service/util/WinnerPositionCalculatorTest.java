@@ -18,12 +18,11 @@ class WinnerPositionCalculatorTest {
 
     @BeforeEach
     void setUp() {
-        List<String> cars = CARS;
         int tryCount = TRY_COUNT;
         Stadium stadium = Stadium.getInstance();
         stadium.setTryCount(tryCount);
 
-        for(String car : cars) {
+        for(String car : CARS) {
             stadium.addCar(new Car(car));
         }
 
