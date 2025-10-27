@@ -15,4 +15,14 @@ public class InputView {
                 .toList();
     }
 
+    public int getAttemptCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = Console.readLine();
+        try {
+            int count = Integer.parseInt(input);
+            return count;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도할 횟수는 정수 타입이여야 합니다.");
+        }
+    }
 }
