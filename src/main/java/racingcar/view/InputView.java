@@ -13,7 +13,7 @@ public class InputView {
         System.out.println(INPUT_CAR_MESSAGE);
         String input = Console.readLine();
             //검증 로직
-        return StringUtils.splitbyComma(input);
+        return StringUtils.splitByComma(input);
     }
 
 
