@@ -21,6 +21,14 @@ public class Application {
             this.position = 0;
         }
 
+        public String getName() {
+            return name;
+        }
+
+        public String getPosition() {
+            return "-".repeat(position);
+        }
+
         public void move() {
             int randomNumber = RANDOM_GENERATOR.nextInt(MAX_RANDOM_VALUE);
 
@@ -51,6 +59,7 @@ public class Application {
         for (String name : carnames) {
             cars.add(new Car(name));
         }
+
         sc.close();
     }
 }
