@@ -51,10 +51,14 @@ public class RacingController {
 
     private void race(List<Car> carList){
         for (Car car : carList){
-            int randomNumber = randomMove.pickNumber();
-            if (movePolicy.move(randomNumber)){
-                car.increaseScore();
-            }
+            move(car);
+        }
+    }
+
+    private void move(Car car){
+        int randomNumber = randomMove.pickNumber();
+        if (movePolicy.move(randomNumber)){
+            car.increaseScore();
         }
     }
 
