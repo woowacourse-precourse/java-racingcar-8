@@ -43,5 +43,12 @@ public class Cars {
                 max = car.getPosition();
             }
         }
+
+        return max;
     }
+
+    public List<Car> getCars(){
+        return cars;
+    }
+
 }
