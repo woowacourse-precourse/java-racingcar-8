@@ -1,5 +1,7 @@
 package racingcar.io;
 
+import static racingcar.constants.ErrorMessage.INVALID_ATTEMPT_COUNT;
+
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
@@ -21,11 +23,19 @@ public class InputView {
         System.out.println(INPUT_ATTEMPT_COUNT_MESSAGE);
         String input = Console.readLine();
 
+        return parseAttemptCount(input);
+    }
+
+    private static Integer parseAttemptCount(String input) {
         Integer attemptCount;
         try {
             attemptCount = Integer.valueOf(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("시도 횟수는 0 이상의 정수여야 합니다.");
+            throw new IllegalArgumentException(INVALID_ATTEMPT_COUNT.getMessage());
+        }
+
+        if (attemptCount < 0) {
+            throw new IllegalArgumentException(INVALID_ATTEMPT_COUNT.getMessage());
         }
 
         return attemptCount;
