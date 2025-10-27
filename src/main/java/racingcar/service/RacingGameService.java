@@ -18,10 +18,6 @@ public class RacingGameService {
         return new RacingGame(cars, count);
     }
 
-    public void playGame(RacingGame racingGame) {
-        racingGame.play();
-    }
-
     public List<String> getWinners(RacingGame racingGame) {
         return racingGame.getWinners();
     }
