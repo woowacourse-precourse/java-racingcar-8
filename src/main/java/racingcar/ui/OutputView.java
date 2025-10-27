@@ -4,12 +4,16 @@ import java.util.List;
 import racingcar.dto.CarStatusDto;
 
 public class OutputView {
+    private static final String ROUND_HEADER_PROMPT = "\n실행 결과";
+    private static final String WINNER_PROMPT_PREFIX = "최종 우승자 : ";
+    private static final String WINNER_PROMPT_DELIMITER = ", ";
+
 
     public OutputView() {
     }
 
     public void printRoundHeader() {
-        System.out.println("\n실행 결과");
+        System.out.println(ROUND_HEADER_PROMPT);
     }
 
     public void printRoundResult(List<CarStatusDto> carStatusDtoList) {
@@ -20,6 +24,6 @@ public class OutputView {
     }
 
     public void printWinners(List<String> winners) {
-        System.out.println("최종 우승자 : " + String.join(", ", winners));
+        System.out.println(WINNER_PROMPT_PREFIX + String.join(WINNER_PROMPT_DELIMITER, winners));
     }
 }
