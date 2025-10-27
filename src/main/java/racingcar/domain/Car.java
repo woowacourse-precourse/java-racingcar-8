@@ -1,7 +1,13 @@
 package racingcar.domain;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
     private static final int MAX_NAME_LENGTH = 5;   // 자동차 이름 최대 개수
+    private static final int MOVE_BOUNDARY = 4;    // 전진 가능한 경계값
+    private static final int RANDOM_MIN = 0;  // 랜덤의 시작점
+    private static final int RANDOM_MAX = 9;  // 랜덤의 끝점
+
 
     private final String name;
     private int position;
@@ -21,6 +27,17 @@ public class Car {
         }
         if (name.trim().length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("5자 이상의 자동차 이름을 입력해주세요.");
+        }
+    }
+
+    /**
+     * 무작위 값에 따라 자동차를 전진시키기
+     * -> 4이상일 때만
+     */
+    public void move() {
+        int randomNumber = Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
+        if (randomNumber >= MOVE_BOUNDARY) {
+            this.position++;
         }
     }
 
