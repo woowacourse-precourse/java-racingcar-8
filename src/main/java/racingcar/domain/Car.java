@@ -8,11 +8,11 @@ import racingcar.dto.RoundResponse;
 public class Car {
     private static final Integer INITIAL_CAR_SCORE = 0;
 
-    private final String carName;
+    private final Name carName;
     private Integer score;
 
     private Car(String carName) {
-        this.carName = carName;
+        this.carName = Name.create(carName);
         this.score = INITIAL_CAR_SCORE;
     }
 
@@ -28,7 +28,7 @@ public class Car {
     }
 
     public RoundResponse generateResponse() {
-        return new RoundResponse(carName,score);
+        return new RoundResponse(getCarName(),score);
     }
 
     public Integer getScore() {
@@ -36,7 +36,7 @@ public class Car {
     }
 
     public String getCarName() {
-        return carName;
+        return carName.getCarName();
     }
 
     public boolean isSameScore(Integer score) {
