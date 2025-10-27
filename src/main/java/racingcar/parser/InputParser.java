@@ -1,12 +1,22 @@
 package racingcar.parser;
 
+import racingcar.validator.InputValidate;
+
 import java.util.Arrays;
 import java.util.List;
 
+import static racingcar.validator.InputValidate.validateNotBlank;
+import static racingcar.validator.InputValidate.validateSeparatorSpacing;
+
 public class InputParser {
 
-    // todo 구분자는 ,뿐이다 그럼 이름에 특수 기호가 들어가도 상관 없는가?
     public static List<String> parseInput(String input) {
-        return Arrays.stream(input.trim().split(",")).toList();
+       // validateNotBlank(input, "자동차 이름 입력");
+        validateSeparatorSpacing(input);
+
+        return Arrays.stream(input
+                        .trim()
+                        .split(","))
+                .peek(InputValidate::validateCarNameLength).toList();
     }
 }

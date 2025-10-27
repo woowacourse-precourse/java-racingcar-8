@@ -24,7 +24,7 @@ public class Car {
         this.position += 1;
     }
 
-    private void createRandomNumber(){
+    public void createRandomNumber(){
         this.randomNumber =  Randoms.pickNumberInRange(0,9);
         ImpossibleMove();
     }
