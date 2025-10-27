@@ -35,7 +35,7 @@ class CarTest {
             car.move(number);
 
             // assert
-            assertThat(car.compareTo(untouched)).isLessThan(0);
+            assertThat(car.compareTo(untouched)).isGreaterThan(0);
         }
 
         @ParameterizedTest
@@ -68,23 +68,23 @@ class CarTest {
         }
 
         @Test
-        void 더_멀리_간_자동차가_compareTo에서_앞에_온다() {
+        void 더_멀리_간_자동차가_compareTo에서_더_크다() {
             // act
             moveNTimes(pobi, 2);
             moveNTimes(jun, 1);
 
             // assert
-            assertThat(pobi.compareTo(jun)).isLessThan(0);
+            assertThat(pobi.compareTo(jun)).isGreaterThan(0);
         }
 
         @Test
-        void 덜_간_자동차는_compareTo에서_뒤에_온다() {
+        void 덜_간_자동차는_compareTo에서_더_작다() {
             // act
             moveNTimes(pobi, 1);
             moveNTimes(jun, 3);
 
             // assert
-            assertThat(pobi.compareTo(jun)).isGreaterThan(0);
+            assertThat(pobi.compareTo(jun)).isLessThan(0);
         }
 
         @Test
@@ -98,7 +98,7 @@ class CarTest {
         }
 
         @Test
-        void 정렬하면_가장_멀리_간_자동차가_리스트_앞에_온다() {
+        void 정렬하면_가장_적게_간_자동차가_리스트_앞에_온다() {
             // arrange
             moveNTimes(pobi, 2);
             moveNTimes(jun, 1);
@@ -113,9 +113,9 @@ class CarTest {
             cars.sort(null);
 
             // assert
-            assertThat(cars.get(0)).isEqualTo(woni);
+            assertThat(cars.get(0)).isEqualTo(jun);
             assertThat(cars.get(1)).isEqualTo(pobi);
-            assertThat(cars.get(2)).isEqualTo(jun);
+            assertThat(cars.get(2)).isEqualTo(woni);
         }
 
         private void moveNTimes(Car car, int times) {
