@@ -20,12 +20,13 @@ public class InputParser {
             if (carNameToken.isBlank())
                 // 빈칸은 아니지만 띄어쓰기로 이뤄진 이름은 예외 처리
                 throw new IllegalArgumentException(ErrorMessage.NAME_IS_BLANK);
+
+            carNameToken = carNameToken.strip();
             if (carNameToken.length() > 5)
                 throw new IllegalArgumentException(ErrorMessage.NAME_TOO_LONG);
             if (result.contains(carNameToken))
                 throw new IllegalArgumentException(ErrorMessage.DUPLICATE_NAME);
 
-            carNameToken = carNameToken.strip();
             result.add(carNameToken);
         }
 
