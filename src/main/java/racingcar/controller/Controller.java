@@ -5,6 +5,7 @@ import static java.util.stream.IntStream.range;
 
 import java.util.List;
 import racingcar.domain.Cars;
+import racingcar.dto.RoundResponses;
 import racingcar.parser.Parser;
 import racingcar.view.InputView;
 
@@ -23,6 +24,8 @@ public class Controller {
 
 
     private void startRounds(Cars cars, int roundCount) {
+        InputView.responseMessage();
+
         range(0, roundCount)
                 .mapToObj(round -> cars)
                 .forEach(Controller::playRound);
@@ -31,6 +34,9 @@ public class Controller {
 
     private static void playRound(Cars cars){
         cars.playOneRound();
+
+        RoundResponses roundResponses = cars.buildRoundResponses();
+
 
     }
 }

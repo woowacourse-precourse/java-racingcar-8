@@ -2,12 +2,13 @@ package racingcar.view;
 
 import static racingcar.view.Message.REQUEST_CAR_NAMES;
 import static racingcar.view.Message.REQUEST_ROUND_COUNT;
+import static racingcar.view.Message.RESPONSE_ROUND_RESULT;
 
 import camp.nextstep.edu.missionutils.Console;
 
 public class InputView {
     private static void printMessage(Message message) {
-        System.out.println(message);
+        System.out.println(message.getMessage());
     }
 
     public static String requestCarNames() {
@@ -17,6 +18,16 @@ public class InputView {
 
     public static String requestRoundCount() {
         printMessage(REQUEST_ROUND_COUNT);
-        return Console.readLine();
+        String requestRoundCount = Console.readLine();
+        printWhiteLine();
+        return requestRoundCount;
+    }
+
+    public static void responseMessage() {
+        printMessage(RESPONSE_ROUND_RESULT);
+    }
+
+    public static void printWhiteLine(){
+        System.out.println();
     }
 }

@@ -1,6 +1,8 @@
 package racingcar.domain;
 
 import java.util.List;
+import racingcar.dto.RoundResponse;
+import racingcar.dto.RoundResponses;
 import racingcar.parser.Parser;
 
 public class Cars {
@@ -25,5 +27,12 @@ public class Cars {
         for (Car car : cars) {
             car.move();
         }
+    }
+
+    public RoundResponses buildRoundResponses() {
+        List<RoundResponse> roundResponses = cars.stream()
+                .map(Car::generateResponse)
+                .toList();
+        return new RoundResponses(roundResponses);
     }
 }
