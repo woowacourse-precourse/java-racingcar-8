@@ -4,10 +4,6 @@ import java.util.List;
 import racingcar.domain.Car;
 
 public class OutputView {
-    public void outputResultHeader() {
-        System.out.println("\n실행 결과");
-    }
-
     /**
      * 경기별 실행 결과를 출력하기 ("pobi : ---")
      */
@@ -23,7 +19,7 @@ public class OutputView {
      * 최종 우승자 출력하기
      * 최종 우승자가 여러 명일 경우 쉼표(, )로 구분합니다
      */
-    public void inputWinners(List<String> winnerNames) {
+    public void outputWinners(List<String> winnerNames) {
         String winners = String.join(", ", winnerNames);
         System.out.println("최종 우승자 : " + winners);
     }
