@@ -9,10 +9,10 @@ public class Parser {
                 .splitAsStream(input)
                 .peek(name -> {
                     if (name.length() > 5) {
-                        throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다.");
+                        throw new IllegalArgumentException(ErrorMessages.INVALID_NAME_LENGTH.getMessage());
                     }
                     if (name.isBlank()) {
-                        throw new IllegalArgumentException("잘못된 입력입니다.");
+                        throw new IllegalArgumentException(ErrorMessages.INVALID_GENERAL_INPUT.getMessage());
                     }
                 })
                 .map(name -> new Car(name, 0))
@@ -24,9 +24,9 @@ public class Parser {
         try {
             number = Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("숫자만 입력 가능합니다.");
+            throw new IllegalArgumentException(ErrorMessages.INVALID_NUMBER_INPUT.getMessage());
         } catch (Exception e) {
-            throw new IllegalArgumentException("잘못된 입력입니다.");
+            throw new IllegalArgumentException(ErrorMessages.INVALID_GENERAL_INPUT.getMessage());
         }
         return number;
     }
