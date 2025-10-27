@@ -14,7 +14,6 @@ public class InputHandler {
             names.add(token.trim());
         }
 
-        validateNames(names);
         return names;
     }
 
@@ -33,6 +32,10 @@ public class InputHandler {
     }
 
     public static int parsePositiveInt(String countStr) {
+        if (countStr == null) {
+            throw new IllegalArgumentException("시도 횟수를 입력해야 합니다.");
+        }
+
         try {
             int value = Integer.parseInt(countStr.trim());
             if (value <= 0) {

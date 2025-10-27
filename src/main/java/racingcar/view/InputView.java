@@ -9,7 +9,9 @@ public class InputView {
     public List<String> readCarNames() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String line = Console.readLine();
-        return InputHandler.splitByComma(line);
+        List<String> names = InputHandler.splitByComma(line);
+        InputHandler.validateNames(names);
+        return names;
     }
 
     public int readTryCount() {
