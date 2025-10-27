@@ -58,6 +58,14 @@ class RacingCarGameTest {
         Assertions.assertThat(racingCarGame.receiceNumOfGames()).isEqualTo(5);
     }
 
+    @Test
+    void 게임횟수_읽기_예외_테스트() {
+        setInput("ㅅ");
+        Assertions.assertThatThrownBy(() -> racingCarGame.receiceNumOfGames())
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("정수가 아닌 값을 입력했습니다.");
+    }
+
     private static void setInput(String... args) {
         byte[] buf = String.join("\n", args).getBytes();
         System.setIn(new ByteArrayInputStream(buf));
