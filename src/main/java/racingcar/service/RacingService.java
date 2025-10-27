@@ -23,6 +23,7 @@ public class RacingService {
         }
 
         List<Car> winners = getWinners(cars);
+        OutputView.printFinalResult(winners);
     }
 
     private List<Car> createCars(List<String> carNames) {
