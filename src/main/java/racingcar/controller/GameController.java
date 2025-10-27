@@ -46,12 +46,12 @@ public class GameController {
     }
 
     private int parseStringToRounds(String userInput) {
-        try {
-            return Integer.parseInt(userInput);
-        } catch (NumberFormatException e) {
+        int rounds = Integer.parseInt(userInput);
+        if (rounds <= 0) {
             String message = "시도 횟수는 자연수만 입력 가능합니다.";
             throw new IllegalArgumentException(message);
         }
+        return rounds;
     }
 
     private String readRounds() {
