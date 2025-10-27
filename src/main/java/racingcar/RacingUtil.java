@@ -53,7 +53,7 @@ public class RacingUtil {
         int longestDistance = participatedCars.stream().sorted(Comparator.comparingInt(Car::getDistance)).toList().getLast().getDistance();;
         for (Car participatedCar : participatedCars) {
             if (participatedCar.getDistance() == longestDistance) {
-                System.out.println("최종 우승자: " + participatedCar.getName());
+                System.out.println("최종 우승자 : " + participatedCar.getName());
             }
         }
     }
