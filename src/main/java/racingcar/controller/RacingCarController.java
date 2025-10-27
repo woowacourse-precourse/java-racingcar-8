@@ -30,8 +30,10 @@ public class RacingCarController {
             printCurrentRoundStatus(racingGame.getCars());
         }
 
+        // 최종 우승자 출력
         List<String> winners = racingGame.getWinners();
         String winnerList = String.join(", ", winners);
+        outputView.printWinners(winnerList);
     }
 
     private List<Car> createCarsFromInput() {
