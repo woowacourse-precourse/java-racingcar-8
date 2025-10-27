@@ -13,7 +13,7 @@
 - 전진하는 조건은 **0에서 9 사이에서 무작위 값을 구한 후 무작위 값이 4 이상일 경우**이다.
 - 자동차 경주 게임을 완료한 후 **누가 우승했는지**를 알려준다. **우승자는 한 명 이상일 수 있다.**
 - **우승자가 여러 명일 경우 쉼표(,)를 이용하여 구분**한다.
-- 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시킨 후 애플리케이션은 종료되어야 한다.
+- 사용자가 잘못된 값을 입력할 경우`IllegalArgumentException`을 발생시킨 후 애플리케이션은 종료되어야 한다.
 
 ---
 
@@ -102,16 +102,16 @@ jun : -----
 
 ### **라이브러리**
 
-- `camp.nextstep.edu.missionutils`에서 제공하는  `Randoms` 및 `Console` API를 사용하여 구현해야 한다.
-    - Random 값 추출은 `camp.nextstep.edu.missionutils.Randoms`의 `pickNumberInRange()`를 활용한다.
-    - 사용자가 입력하는 값은 `camp.nextstep.edu.missionutils.Console`의 `readLine()`을 활용한다.
+- `camp.nextstep.edu.missionutils`에서 제공하는`Randoms`및`Console`API를 사용하여 구현해야 한다.
+    - Random 값 추출은`camp.nextstep.edu.missionutils.Randoms`의`pickNumberInRange()`를 활용한다.
+    - 사용자가 입력하는 값은`camp.nextstep.edu.missionutils.Console`의`readLine()`을 활용한다.
 
 ### **사용 예시**
 
 - 0에서 9까지의 정수 중 한 개의 정수 반환
 
 ```java
-Randoms.pickNumberInRange(0, 9);
+Randoms.pickNumberInRange(0,9);
 ```
 
 ---
@@ -166,6 +166,7 @@ jun : ---
 
 - 자동차의 이름은 `빈 문자열`, `공백으로만 이루어진 문자열`을 허용하지 않는다
 - 자동차의 이름은 `1자 이상 ~ 5자 이하` 이다
+- 게임을 진행시키기 위해서는 자동차는 2대 이상이여야 한다
 - 사용자가 입력하는 시도 횟수는 오직 `정수이면서 1이상`이여야 한다.
     - 실수 ❌
     - 음수 ❌
@@ -192,7 +193,6 @@ jun : ---
     최종 우승자 : pobi, jun //공동 우승인 경우
     ```
 
-
 ---
 
 ## 🔨구현할 기능 목록
@@ -214,6 +214,7 @@ jun : ---
     - 무작위 숫자를 바탕으로 전진할 지 판단
 - 자동차 전진 기능 구현
 - 게임 진행
+    - 참가 자동차 갯수 검사
     - 각 자동차의 전진/멈춤 진행
     - 차수마다 실행 결과 출력
     - 게임 종료 시 우승자 선별
