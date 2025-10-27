@@ -22,10 +22,6 @@ public class OutputView {
     }
 
     public void printWinners(List<String> winners) {
-        System.out.print("최종 우승자 : ");
-        for (int i = 0; i < winners.size() - 1; i++) {
-            System.out.print(winners.removeFirst() + ", ");
-        }
-        System.out.print(winners.removeFirst());
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
