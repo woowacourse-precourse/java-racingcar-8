@@ -32,12 +32,11 @@ public class RacingCarGame {
 
     private static void printRound(Cars cars, OutputView outputView) {
         outputView.printRoundHeader();
-
         List<String> carStatuses = cars.getCarStatuses();
         for (String status : carStatuses) {
             outputView.printCarStatus(status);
         }
-        System.out.println();
+        outputView.printBlankLine();
     }
 
     private static void printWinners(Cars cars, OutputView outputView) {

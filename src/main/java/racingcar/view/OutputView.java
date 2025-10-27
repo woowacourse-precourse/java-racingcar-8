@@ -12,4 +12,8 @@ public class OutputView {
     public void printWinners(String winners) {
         System.out.println(winners);
     }
+
+    public void printBlankLine() {
+        System.out.println();
+    }
 }
