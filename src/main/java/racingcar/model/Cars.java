@@ -19,4 +19,17 @@ public class Cars {
     public void printAllLocation() {
         cars.forEach(Car::printCurrentLocation);
     }
+
+    public Cars getAllFrontRunners() {
+        int maxLocation = cars.stream()
+                .mapToInt(Car::getCurrentLocation)
+                .max()
+                .orElse(0);
+
+        List<Car> winners = cars.stream()
+                .filter(car -> car.getCurrentLocation() == maxLocation)
+                .toList();
+
+        return new Cars(winners);
+    }
 }

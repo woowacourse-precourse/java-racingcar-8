@@ -32,6 +32,10 @@ public class Car {
         return Randoms.pickNumberInRange(0, 9) >= 4;
     }
 
+    public int getCurrentLocation(){
+        return location;
+    }
+
     public void printCurrentLocation(){
         System.out.println(name + " : " + "-".repeat(location));
     }
