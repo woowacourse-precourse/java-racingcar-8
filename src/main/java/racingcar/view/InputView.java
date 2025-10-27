@@ -40,6 +40,10 @@ public class InputView {
     }
 
     private List<String> parseCarNames(String line) {
+        if (line == null || line.isBlank()) {
+            throw new IllegalArgumentException("자동차 이름이 필요합니다.");
+        }
+
         List<String> names = new ArrayList<>();
         for (String name : line.split(",")) {
             names.add(name.trim());
@@ -48,6 +52,9 @@ public class InputView {
     }
 
     private void validateCarNames(List<String> names) {
+        if (names.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름이 필요합니다.");
+        }
         for (String name : names) {
             if (name.isEmpty() || name.length() < 1 || name.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 1자 이상 5자 이하만 가능합니다: " + name);
