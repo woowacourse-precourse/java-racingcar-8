@@ -13,7 +13,9 @@ public class InputView {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String line = scanner.nextLine();
 
-        return parseCarNames(line);
+        List<String> names = parseCarNames(line);
+        validateCarNames(names);
+        return names;
     }
 
     private List<String> parseCarNames(String line) {
@@ -22,5 +24,13 @@ public class InputView {
             names.add(name.trim());
         }
         return names;
+    }
+
+    private void validateCarNames(List<String> names) {
+        for (String name : names) {
+            if (name.isEmpty() || name.length() < 1 || name.length() > 5) {
+                throw new IllegalArgumentException("자동차 이름은 1자 이상 5자 이하만 가능합니다: " + name);
+            }
+        }
     }
 }
