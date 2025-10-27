@@ -9,6 +9,14 @@ public class Car {
         this.count = 0;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
     public void moveFront() {
         this.count++;
     }
