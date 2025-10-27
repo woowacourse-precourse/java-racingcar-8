@@ -3,6 +3,7 @@ package racingcar.view;
 import racingcar.model.Car;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 public class Output {
     public void printMoveStatus(List<Car> cars) {
@@ -17,5 +18,10 @@ public class Output {
             System.out.println();
         }
         System.out.println();
+    }
+
+    public void printWinners(Stream<Car> winnerCars) {
+        String winners = String.join(", ", winnerCars.map(Car::getName).toList());
+        System.out.println("최종 우승자 : " + winners);
     }
 }

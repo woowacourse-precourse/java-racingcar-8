@@ -3,69 +3,44 @@ package racingcar.controller;
 import racingcar.exception.InputValidator;
 import racingcar.model.Car;
 import racingcar.model.Cars;
+import racingcar.service.RacingService;
+import racingcar.utils.Parser;
 import racingcar.view.Input;
 import racingcar.view.Output;
 
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Stream;
 
 public class RacingController {
     Input inputView = new Input();
     Output outputView = new Output();
+    Parser parser = new Parser();
     InputValidator inputValidator = new InputValidator();
+
+    RacingService racingService = new RacingService();
 
     public void run() {
         try {
             String carNames = inputView.readCarName();
+
+            // 전체 자동차 문자열 체크
             inputValidator.validateCarNames(carNames);
 
-            // 쉼표 이외의 다른 구분자 사용 여부 검사 (; : | / \ 등)
-            if (carNames.matches(".*[;:\\|/\\\\!\\?\\.\\-].*")) {
-                throw new IllegalArgumentException("자동차 이름은 쉼표(,)로 구분되어야 합니다. 다른 구분자를 사용하지 마세요.");
-            }
+            // 개별 자동차 이름 체크
+            List<String> carNamesList = parser.splitCarNames(carNames, ",");
+            inputValidator.validateCarName(carNamesList);
 
-            // 구분자 쉼표(,)를 기준으로 자동차 이름을 분리
-            List<String> carNamesList = Arrays.asList(carNames.split(",", -1));
-
-            Set<String> seen = new HashSet<>();
-            for (String name : carNamesList) {
-                if (name.isEmpty()) {
-                    throw new IllegalArgumentException("자동차 이름은 빈 문자열일 수 없습니다.");
-                }
-
-                if (name.length() > 5) {
-                    throw new IllegalArgumentException("자동차 이름은 5자를 초과할 수 없습니다.");
-                }
-
-                if (!seen.add(name)) {
-                    throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
-                }
-            }
-
+            // 시도 횟수 입력
             String tryCount = inputView.readCarNumber();
+            inputValidator.validateTryCount(tryCount);
 
-            if (!tryCount.matches("\\d+")) {
-                throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
-            }
-            if (Integer.parseInt(tryCount) < 0) {
-                throw new IllegalArgumentException("시도 횟수는 0회 이상이어야 합니다.");
-            }
-
+            // 자동차 경주 게임 시작
             Cars cars = new Cars(carNamesList);
+            racingService.runRace(cars, tryCount);
 
-            System.out.println("실행 결과");
-            for (int i = 0; i < Integer.parseInt(tryCount); i++) {
-                cars.moveAll();
-                outputView.printMoveStatus(cars.getCars());
-            }
-
-            int maxPosition = cars.getMaxPosition();
-            Stream<Car> winnerCars = cars.getCars().stream().filter(car -> car.getPosition() == maxPosition);
-            String winners = String.join(", ", winnerCars.map(Car::getName).toList());
-            System.out.println("최종 우승자 : " + winners);
+            // 우승자 출력
+            Stream<Car> winnerCars = racingService.getWinners(cars);
+            outputView.printWinners(winnerCars);
         } catch(Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }
