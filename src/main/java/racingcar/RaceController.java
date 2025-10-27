@@ -16,21 +16,33 @@ public class RaceController {
     }
 
     public void run() {
+        Cars cars = setupCars();
+        int attemptCount = getAttemptCount();
+
+        runRace(cars, attemptCount);
+        showWinners(cars);
+    }
+
+    private Cars setupCars() {
         String carNames = inputView.readCarNames();
-        String attemptCount = inputView.readAttemptCount();
-
         List<String> carEntry = validateCarNames(carNames);
-        int count = validateAttemptCount(attemptCount);
+        return Cars.fromNames(carEntry);
+    }
 
-        Cars cars = Cars.fromNames(carEntry);
+    private int getAttemptCount() {
+        String attemptCount = inputView.readAttemptCount();
+        return validateAttemptCount(attemptCount);
+    }
+
+    private void runRace(Cars cars, int count) {
         outputView.printRoundResultHeader();
-
         for (int i = 0; i < count; i++) {
             cars.moveAll();
-            List<String> roundStatus = cars.getRoundStatus();
-            outputView.printRoundResult(roundStatus);
+            outputView.printRoundResult(cars.getRoundStatus());
         }
+    }
 
+    private void showWinners(Cars cars) {
         List<String> winners = cars.findWinnerNames();
         outputView.printWinners(winners);
     }
