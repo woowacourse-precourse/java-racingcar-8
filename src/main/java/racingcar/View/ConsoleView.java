@@ -16,7 +16,7 @@ public class ConsoleView {
         return input.readText();
     }
 
-    public void close() {
+    public void closeConsole() {
         Console.close();
     }
 }
