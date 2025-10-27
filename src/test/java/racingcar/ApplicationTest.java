@@ -55,7 +55,14 @@ class ApplicationTest extends NsTest {
         );
     }
 
-
+    @Test
+    void 오버플로우_입력값_예외_테스트() {
+        String inputString = "2147483648";
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", inputString))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
 
     @Override
     public void runMain() {
