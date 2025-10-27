@@ -4,7 +4,7 @@ import java.util.Objects;
 
 public class Car {
     private final CarName carName;
-    private int position;
+    private Integer position;
 
     public Car(CarName carName) {
         this.carName = Objects.requireNonNull(carName);

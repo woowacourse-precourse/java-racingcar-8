@@ -10,7 +10,6 @@ public class InputHandler {
         for (String token : tokens) {
             names.add(token.trim());
         }
-
         return names;
     }
 

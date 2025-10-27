@@ -6,17 +6,13 @@ import racingcar.util.InputHandler;
 import java.util.List;
 
 public class InputView {
-    public List<String> readCarNames() {
+    public String readCarNames() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String line = Console.readLine();
-        List<String> names = InputHandler.splitByComma(line);
-        InputHandler.validateNames(names);
-        return names;
+        return Console.readLine();
     }
 
-    public int readTryCount() {
+    public String readTryCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        String line = Console.readLine();
-        return InputHandler.parsePositiveInt(line);
+        return Console.readLine();
     }
 }

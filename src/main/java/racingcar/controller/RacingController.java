@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import racingcar.model.RacingGame;
+import racingcar.util.InputHandler;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -18,8 +19,12 @@ public class RacingController {
     }
 
     public void run() {
-        List<String> names = inputView.readCarNames();
-        int tryCount = inputView.readTryCount();
+        String nameLine = inputView.readCarNames();
+        List<String> names = InputHandler.splitByComma(nameLine);
+        InputHandler.validateNames(names);
+
+        String countLine = inputView.readTryCount();
+        Integer tryCount = InputHandler.parsePositiveInt(countLine);
 
         racingGame.initialize(names);
 
