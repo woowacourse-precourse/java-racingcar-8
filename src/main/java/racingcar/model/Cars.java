@@ -19,6 +19,7 @@ public record Cars(List<Car> cars) {
 
     public void runRound(int randomNumber) {
         for (Car car : cars) {
+            System.out.println("name: " + car.getName());
             car.moveForward(randomNumber);
         }
     }
@@ -33,6 +34,12 @@ public record Cars(List<Car> cars) {
             }
         }
         return List.copyOf(winners);
+    }
+
+    public List<racingcar.dto.CarStatusDto> getCarStatuses() {
+        return cars.stream()
+                .map(racingcar.model.Car::toStatusDto)
+                .toList();
     }
 
     public int findMaxPosition() {

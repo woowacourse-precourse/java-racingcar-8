@@ -10,26 +10,26 @@ import racingcar.util.NumberGenerator;
 import racingcar.model.Car;
 
 public class RaceController {
-    private final Input inputView;
-//    private final Output ouputView;
-
     public RaceController() {
-        this.inputView = new Input();
-//        this.outputView = new Output();
+
     }
 
     public void run() {
-        // input
-        String rawInputName = inputView.readCarNames();
+        String rawInputName = Input.readCarNames();
         List<String> names = Parser.parseInput(rawInputName);
 
-        String rawInputTryNum = inputView.readTryNums();
+        String rawInputTryNum = Input.readTryNums();
         int tryNumber = Integer.parseInt(rawInputTryNum);
 
-        // cars
         Cars cars = Cars.formNames(names);
+
+        Output.printExecutionResultMessage();
         for (int i = 0; i < tryNumber; i++) {
             cars.runRound(NumberGenerator.getRandomNumber());
+            Output.printRoundResult(cars.getCarStatuses());
         }
+
+        List<String> winners = cars.findWinnerNames();
+        Output.printWinners(winners);
     }
 }

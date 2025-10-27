@@ -33,7 +33,7 @@ public class Car {
         return this.position.value() == position;
     }
 
-    public String getStatusString() {
-        return this.name.value() + MSG_COLON + MSG_DASH.repeat(this.position.value());
+    public racingcar.dto.CarStatusDto toStatusDto() {
+        return new racingcar.dto.CarStatusDto(this.name.value(), this.position.value());
     }
 }
