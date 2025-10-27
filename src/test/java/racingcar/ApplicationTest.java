@@ -35,12 +35,12 @@ class ApplicationTest extends NsTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-            "\n3",
-            "car123,car2,car3\n5",
-            "car1,,car3\n5",
-            "car1,car2,car3\n0",
-            "car1,car2,car3\n-1",
-            "car1,car2,car3\na"
+        "\n3",
+        "car123,car2,car3\n5",
+        "car1,,car3\n5",
+        "car1,car2,car3\n0",
+        "car1,car2,car3\n-1",
+        "car1,car2,car3\na"
     })
     void 예외_테스트2(String input) {
         assertSimpleTest(() ->

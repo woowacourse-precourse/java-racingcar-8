@@ -11,22 +11,22 @@ import racingcar.View.ConsoleView;
 public class Application {
     public static void main(String[] args) {
         ConsoleView view = new ConsoleView(
-                new ConsoleInput(),new ConsoleOutput());
+            new ConsoleInput(),new ConsoleOutput());
         try {
 
             RacingCarController controller = new RacingCarController(
-                    new InputParser(),
-                    new InputValidator(),
-                    new RandomNumberGenerator(),
-                    view
+                new InputParser(),
+                new InputValidator(),
+                new RandomNumberGenerator(),
+                view
             );
 
             controller.run();
         } catch (IllegalArgumentException e) {
             throw e;
-//        } catch (Exception e) {
-//            throw new IllegalArgumentException(
-//                    "예상치 못한 오류가 발생했습니다: " + e.getMessage());
+        } catch (Exception e) {
+            throw new IllegalArgumentException(
+                "예상치 못한 오류가 발생했습니다: " + e.getMessage());
         } finally {
             view.closeConsole();
         }
