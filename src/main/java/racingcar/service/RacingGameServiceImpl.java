@@ -10,36 +10,36 @@ public class RacingGameServiceImpl implements RacingGameService {
 
     private static final int MIN_NAME_LEN = 1;
     private static final int MAX_NAME_LEN = 5;
+    private static final String DELIMITER = ",";
+    private static final int SPLIT_KEEP_TRAILING = -1;
+
+    private static final String ERR_EMPTY_NAMES = "자동차 이름이 비어있습니다.";
+    private static final String ERR_EMPTY_TOKEN = "빈 이름은 허용되지 않습니다.";
+    private static final String ERR_NAME_LENGTH = "이름 길이는 1~5자만 허용됩니다: ";
 
     @Override
     public List<String> parseNames(final String rawNames) {
-        if (rawNames == null) {
-            throw new IllegalArgumentException("자동차 이름이 비어있습니다.");
+        if (rawNames == null || rawNames.trim().isEmpty()) {
+            throw new IllegalArgumentException(ERR_EMPTY_NAMES);
         }
-        final String trimmedAll = rawNames.trim();
-        if (trimmedAll.isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름이 비어있습니다.");
-        }
+        String[] tokens = rawNames.trim().split(DELIMITER, SPLIT_KEEP_TRAILING);
 
-        final String[] tokens = trimmedAll.split(",", -1);
-        final List<String> names = new ArrayList<>(tokens.length);
-
+        List<String> names = new ArrayList<>();
         for (String token : tokens) {
-            final String name = token.trim();
+            String name = token.trim();
             validateName(name);
             names.add(name);
         }
-
-        return Collections.unmodifiableList(names);
+        return List.copyOf(names);
     }
 
     private static void validateName(final String name) {
         if (name.isEmpty()) {
-            throw new IllegalArgumentException("빈 이름은 허용되지 않습니다.");
+            throw new IllegalArgumentException(ERR_EMPTY_TOKEN);
         }
-        final int len = name.length();
-        if (len < MIN_NAME_LEN || len > MAX_NAME_LEN) {
-            throw new IllegalArgumentException("이름 길이는 1~5자만 허용됩니다: " + name);
+        if (name.length() < MIN_NAME_LEN || name.length() > MAX_NAME_LEN) {
+            throw new IllegalArgumentException(ERR_NAME_LENGTH + name);
         }
     }
+
 }
