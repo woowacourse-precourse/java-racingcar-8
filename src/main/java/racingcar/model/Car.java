@@ -1,32 +1,27 @@
 package racingcar.model;
 
-import camp.nextstep.edu.missionutils.Randoms;
+import java.math.BigInteger;
 
 public class Car {
-    private static final int MAX_NAME_LENGTH = 5;
-    private static final int DEFAULT_POSITION = 0;
+    private static final BigInteger SPEED = BigInteger.ONE;
 
-    String name;
-    int position;
+    private final CarName carName;
+    private CarPosition position;
 
-    public Car(String name) {
-        setName(name);
-        this.position = DEFAULT_POSITION;
+    public Car(CarName carName) {
+        validateCarName(carName);
+        this.carName = carName;
+        this.position = new CarPosition();
     }
 
-    private void setName(String name) {
-        if (name.length() > MAX_NAME_LENGTH) {
-            throw new IllegalArgumentException("자동차 이름이 너무 깁니다.");
-        }
-        this.name = name;
+    public void move() {
+        BigInteger currentPosition = position.position();
+        this.position = new CarPosition(currentPosition.add(SPEED));
     }
 
-    public int move() {
-        int randomValue = Randoms.pickNumberInRange(0, 9);
-        if (randomValue >= 4) {
-            position++;
+    private void validateCarName(CarName carName) {
+        if (carName == null) {
+            throw new IllegalArgumentException("자동차 이름은 필수 입니다.");
         }
-
-        return position;
     }
 }
