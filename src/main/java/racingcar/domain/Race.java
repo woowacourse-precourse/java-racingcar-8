@@ -38,6 +38,10 @@ public class Race {
         }
     }
 
+    public List<Car> getCars() {
+        return cars;
+    }
+
     public List<Car> findWinners() {
         int maxPosition = cars.stream()
                 .mapToInt(Car::getPosition)

@@ -1,7 +1,11 @@
 package racingcar.controller;
 
+import racingcar.domain.Car;
 import racingcar.domain.CarFactory;
+import racingcar.domain.Race;
 import racingcar.view.IOHandler;
+
+import java.util.List;
 
 /**
  * 자동차 경주 게임의 전체적인 흐름을 제어하는 컨트롤러.
@@ -21,6 +25,25 @@ public class GameController {
     }
 
     public void run() {
-        // TODO: 게임 로직 구현
+        List<Car> cars = carFactory.createCarsFromNames(ioHandler.readCarNames());
+        int rounds = parseRounds(ioHandler.readRounds());
+        Race race = new Race(cars, rounds, 4);
+
+        ioHandler.printResultsHeader();
+        for (int i = 0; i < rounds; i++) {
+            race.runRound();
+            ioHandler.printRoundResult(race.getCars());
+        }
+
+        List<Car> winners = race.findWinners();
+        ioHandler.printWinners(winners);
+    }
+
+    private int parseRounds(String roundsInput) {
+        try {
+            return Integer.parseInt(roundsInput);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
     }
 }

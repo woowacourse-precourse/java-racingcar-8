@@ -1,5 +1,11 @@
 package racingcar;
 
+import racingcar.controller.GameController;
+import racingcar.domain.CarFactory;
+import racingcar.domain.impl.StandardCarFactory;
+import racingcar.view.IOHandler;
+import racingcar.view.impl.ConsoleIOHandler;
+
 public class Application {
     public static void main(String[] args) {
         // 의존성 조립
