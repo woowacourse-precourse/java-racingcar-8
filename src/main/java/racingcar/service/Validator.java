@@ -1,4 +1,10 @@
-package racingcar.model;
+package racingcar.service;
+
+import racingcar.controller.dto.RacingRequest;
+import racingcar.domain.Car;
+import racingcar.domain.Delimiter;
+import racingcar.domain.ExceptionMessage;
+import racingcar.domain.Racing;
 
 public class Validator {
     public static void validateRacingRequest(RacingRequest request) {

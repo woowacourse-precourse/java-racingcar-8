@@ -4,12 +4,10 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import racingcar.model.Car;
-import racingcar.model.CarFactory;
-import racingcar.model.NameList;
-import racingcar.model.Racing;
-import racingcar.model.RacingRequest;
-import racingcar.model.Validator;
+import racingcar.domain.Car;
+import racingcar.domain.NameList;
+import racingcar.domain.Racing;
+import racingcar.controller.dto.RacingRequest;
 
 public class RacingService {
     private final Racing racing;

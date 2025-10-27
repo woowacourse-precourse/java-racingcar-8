@@ -4,8 +4,8 @@ import static org.assertj.core.api.Assertions.*;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import racingcar.model.Racing;
-import racingcar.model.RacingRequest;
+import racingcar.domain.Racing;
+import racingcar.controller.dto.RacingRequest;
 
 class RacingServiceTest {
     RacingRequest request = new RacingRequest("10", "유어진,오찬욱");

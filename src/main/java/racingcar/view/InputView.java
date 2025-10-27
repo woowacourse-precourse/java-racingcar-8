@@ -2,8 +2,8 @@ package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.text.MessageFormat;
-import racingcar.model.Delimiter;
-import racingcar.model.RacingRequest;
+import racingcar.domain.Delimiter;
+import racingcar.controller.dto.RacingRequest;
 
 public class InputView {
     public InputView() {}

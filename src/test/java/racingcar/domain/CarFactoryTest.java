@@ -1,9 +1,11 @@
-package racingcar.model;
+package racingcar.domain;
 
 import static org.assertj.core.api.Assertions.*;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import racingcar.controller.dto.RacingRequest;
+import racingcar.service.CarFactory;
 
 class CarFactoryTest {
 

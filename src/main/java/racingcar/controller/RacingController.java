@@ -2,10 +2,10 @@ package racingcar.controller;
 
 
 import java.util.List;
-import racingcar.model.NameList;
-import racingcar.model.Racing;
-import racingcar.model.RacingRequest;
-import racingcar.model.RacingResponse;
+import racingcar.domain.NameList;
+import racingcar.domain.Racing;
+import racingcar.controller.dto.RacingRequest;
+import racingcar.controller.dto.RacingResponse;
 import racingcar.service.RacingService;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;

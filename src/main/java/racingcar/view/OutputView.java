@@ -1,10 +1,10 @@
 package racingcar.view;
 
 import java.util.List;
-import racingcar.model.Car;
-import racingcar.model.NameList;
-import racingcar.model.Racing;
-import racingcar.model.RacingResponse;
+import racingcar.domain.Car;
+import racingcar.domain.NameList;
+import racingcar.domain.Racing;
+import racingcar.controller.dto.RacingResponse;
 
 public class OutputView {
 

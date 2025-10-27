@@ -1,7 +1,10 @@
-package racingcar.model;
+package racingcar.service;
 
 import java.util.Arrays;
 import java.util.List;
+import racingcar.controller.dto.RacingRequest;
+import racingcar.domain.Car;
+import racingcar.domain.Delimiter;
 
 public class CarFactory {
     public static List<Car> createCars(RacingRequest request) {
