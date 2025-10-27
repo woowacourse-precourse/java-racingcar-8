@@ -9,7 +9,8 @@ public class InputHandler {
 
     public void validateAttemptsCount(int attempts) {
         if (attempts < MINIMUM_ATTEMPTS_COUNT) {
-            ErrorCode.INVALID_ATTEMPTS_COUNT.getMessage().formatted(MINIMUM_ATTEMPTS_COUNT);
+            throw new IllegalArgumentException(
+                    ErrorCode.INVALID_ATTEMPTS_COUNT.getMessage().formatted(MINIMUM_ATTEMPTS_COUNT));
         }
     }
 }
