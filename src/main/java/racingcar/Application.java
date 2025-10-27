@@ -10,5 +10,7 @@ public class Application {
         List<String> carNames = InputView.readCarNames();
         System.out.println("입력된 자동차 이름: " + carNames);
 
+        int tryCount = InputView.readTryCount();
+        System.out.println("시도 횟수: " + tryCount);
     }
 }
