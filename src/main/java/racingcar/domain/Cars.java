@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import racingcar.constants.Messages;
 
 public class Cars {
     private static final String CAR_NAMES_DELIMITER = ",";
@@ -37,15 +38,13 @@ public class Cars {
 
     private static void validateNameCount(List<String> nameTokens) {
         if (nameTokens.size() < MIN_CAR_COUNT) {
-            String message = "자동차 이름을 2대 이상 입력해주세요.";
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(Messages.CARS_COUNT_ERROR.get());
         }
     }
 
     private static void validateDuplicateNames(List<String> nameTokens) {
         if (hasDuplicate(nameTokens)) {
-            String message = "자동차 이름이 중복되지 않게 해주세요.";
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(Messages.CARS_NAME_DUPLICATE_ERROR.get());
         }
     }
 

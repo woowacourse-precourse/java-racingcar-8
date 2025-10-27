@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import racingcar.constants.Messages;
+
 public class Car {
     private static final int MIN_ROLL_TO_MOVE = 4;
     private static final int MOVE_VALUE = 1;
@@ -21,15 +23,13 @@ public class Car {
 
     private void validateBlank(String name) {
         if (name.isBlank()) {
-            String message = "자동차 이름은 공백으로 이루어질 수 없습니다.";
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(Messages.CAR_NAME_BLANK_ERROR.get());
         }
     }
 
     private void validateNameLength(String name) {
         if (name.length() > MAX_NAME_LENGTH) {
-            String message = "자동차 이름은 최대 5자까지 가능합니다.";
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(Messages.CAR_NAME_LENGTH_ERROR.get());
         }
     }
 

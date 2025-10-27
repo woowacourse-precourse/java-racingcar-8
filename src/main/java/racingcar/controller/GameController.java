@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import racingcar.constants.Messages;
 import racingcar.domain.Cars;
 import racingcar.domain.InputValidator;
 import racingcar.service.GameManager;
@@ -48,8 +49,7 @@ public class GameController {
     private int parseStringToRounds(String userInput) {
         int rounds = Integer.parseInt(userInput);
         if (rounds <= 0) {
-            String message = "시도 횟수는 자연수만 입력 가능합니다.";
-            throw new IllegalArgumentException(message);
+            throw new IllegalArgumentException(Messages.ROUNDS_POSITIVE_INTEGER_ERROR.get());
         }
         return rounds;
     }

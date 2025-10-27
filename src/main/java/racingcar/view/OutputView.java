@@ -7,6 +7,7 @@ public class OutputView {
     private static final String REQUEST_CAR_NAMES_MESSAGE = "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)";
     private static final String REQUEST_ROUNDS_MASSAGE = "시도할 횟수는 몇 회인가요?";
     private static final String RESULT_MESSAGE = "실행 결과";
+    private static final String FINAL_WINNER_MESSAGE = "최종 우승자 : ";
 
     public void requestCarNames() {
         System.out.println(REQUEST_CAR_NAMES_MESSAGE);
@@ -30,7 +31,7 @@ public class OutputView {
     }
 
     public void printWinner(Cars winnerCars) {
-        System.out.print("최종 우승자 : ");
+        System.out.print(FINAL_WINNER_MESSAGE);
         String winners = MessageFormatter.winnerForm(winnerCars);
         System.out.println(winners);
     }
