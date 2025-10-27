@@ -16,6 +16,7 @@ public class Application {
 
         List<String> race = app.start(names);
         List<String> results = app.racing(race, number);
+        app.winner(results);
     }
 
 
@@ -37,7 +38,7 @@ public class Application {
     }
 
     public List<String> start(String[] name) {
-        System.out.println("\n실행 결과\n");
+        System.out.println("\n실행 결과");
         List<String> start = new ArrayList<>();
         for (String s : name) {
             start.add(s + " : ");
@@ -73,6 +74,51 @@ public class Application {
         String result=sb.toString();
         System.out.println(result);
         return result;
+    }
+
+    public void winner(List<String> cars) {
+        int maxLength= maxLength(cars);
+        StringBuilder winners = new StringBuilder();
+
+        for (String s : cars) {
+            String name=isWinner(maxLength,s);
+            if (isshared(winners,s,maxLength)) {
+                winners.append(", ");
+            }
+            winners.append(name);
+        }
+        System.out.println("최종 우승자 : " + winners.toString());
+    }
+
+    public String isWinner(int maxLength, String A){
+        int distance = distance(A);
+        String[] parts=A.split(":");
+        String winner="";
+        if (maxLength == distance) {
+            winner=parts[0].trim();
+        }
+        return winner;
+    }
+
+    //공동우승자 확인
+    public boolean isshared (StringBuilder s,String a,int maxLength){
+        return (maxLength == distance(a) && s.length()>0);
+    }
+
+    public int distance (String s){
+        String[] parts=s.split(":");
+        String distance=parts[1];
+        return distance.length();
+    }
+
+    public int maxLength(List<String> A){
+        int maxLength=0;
+        for (String s : A) {
+            int distance = distance(s);
+            if (distance > maxLength) {
+                maxLength = distance;
+            }
+        }return maxLength;
     }
 
     public void validateCarName(String name){
