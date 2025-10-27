@@ -1,6 +1,7 @@
 package racingcar.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -45,7 +46,7 @@ public class CarEntriesTest {
     }
 
     @Test
-    void 자동차_목록에서_가장_큰_이동거리_값_찾기_성공_테스트(){
+    void 자동차_목록에서_우승자_목록_찾기_성공_테스트(){
         CarEntries carEntries = new CarEntries();
         Car pobi = new Car("pobi");  //3
         Car woni = new Car("woni"); //5
@@ -75,5 +76,12 @@ public class CarEntriesTest {
                 .containsExactlyInAnyOrder(woni, jun);
     }
 
+    @Test
+    void 빈_자동차_목록에서_값_찾기_시_에러_테스트(){
+        CarEntries carEntries = new CarEntries();
 
+        assertThatThrownBy(() -> carEntries.getMaxMovingCars())
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("저장된 차들이 없습니다.");
+    }
 }
