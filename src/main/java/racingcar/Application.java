@@ -10,7 +10,14 @@ public class Application {
         String carNamesInput = Console.readLine();
         List<String> carNames = parseNames(carNamesInput);
         int tryCount = parseTryNumber(Console.readLine());
+        List<Car> cars = createCar(carNames);
+    }
 
+
+    static List<Car> createCar(List<String> carNames) {
+        return carNames.stream()
+                .map(Car::new)
+                .toList();
     }
 
     static int parseTryNumber(String tryNumberInput) {
@@ -44,16 +51,6 @@ public class Application {
         boolean hasEmpty = carNames.stream().anyMatch(String::isBlank);
         if (hasEmpty) {
             throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
-        }
-
-        boolean checkLength = carNames.stream().anyMatch(name -> name.length() > 5);
-        if (checkLength) {
-            throw new IllegalArgumentException("자동차 이름은 1~5자 여야 합니다.");
-        }
-
-        boolean isValidName = carNames.stream().allMatch(name -> name.matches("[0-9a-zA-Z]+"));
-        if (!isValidName) {
-            throw new IllegalArgumentException("자동차 이름은 영어와 숫자만 사용할 수 있습니다.");
         }
 
         return carNames;
