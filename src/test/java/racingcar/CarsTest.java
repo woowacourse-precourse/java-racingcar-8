@@ -98,9 +98,52 @@ class CarsTest {
         }
     }
 
+    @Test
+    void 위치_값이_가장_큰_차_찾기() {
+        // given
+        Car car1 = createMovedCar("pobi", 1);
+        Car car2 = createMovedCar("woni", 0);
+        Car car3 = createMovedCar("jun", 0);
+        List<Car> carList = List.of(car1, car2, car3);
+
+        Cars cars = Cars.of(carList);
+
+        // when
+        Position maxPosition = cars.getMaxPosition();
+
+        // then
+        assertThat(maxPosition.value()).isOne();
+    }
+
+    @Test
+    void 위치_값이_동일한_경우_가장_큰_차_찾기() {
+        // given
+        Car car1 = createMovedCar("pobi", 1);
+        Car car2 = createMovedCar("woni", 1);
+        Car car3 = createMovedCar("jun", 1);
+        List<Car> carList = List.of(car1, car2, car3);
+
+        Cars cars = Cars.of(carList);
+
+        // when
+        Position maxPosition = cars.getMaxPosition();
+
+        // then
+        assertThat(maxPosition.value()).isOne();
+    }
+
     private List<Car> createCars(int count) {
         return java.util.stream.IntStream.range(0, count)
                 .mapToObj(i -> Car.of(new Name("car" + i)))
                 .toList();
+    }
+
+    private Car createMovedCar(String name, int moveCount) {
+        Car car = Car.of(new Name(name));
+        MovingRule alwaysMove = () -> true;
+        for (int i = 0; i < moveCount; i++) {
+            car.move(alwaysMove);
+        }
+        return car;
     }
 }

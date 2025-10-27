@@ -42,6 +42,13 @@ public class Cars {
         }
     }
 
+    public Position getMaxPosition() {
+        return cars.stream()
+                .map(Car::getPosition)
+                .max(Position::compareTo)
+                .orElseThrow(() -> new IllegalArgumentException("자동차를 생성해주세요."));
+    }
+
     public List<Car> getCars() {
         return cars;
     }
