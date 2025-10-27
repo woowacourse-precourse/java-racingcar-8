@@ -1,12 +1,18 @@
 package racingcar;
 
+import racingcar.domain.Cars;
+import racingcar.policy.RandomMovePolicy;
 import racingcar.view.InputView;
+import racingcar.game.RacingGame;
 
 public class RacingApp {
 
     public void run() {
         String[] names = InputView.readCarNames();
         int tryCount = InputView.readTryCount();
-        // 이후 커밋에서 게임 실행 로직 연결
+
+        Cars cars = new Cars(names);
+        RacingGame game = new RacingGame(cars, new RandomMovePolicy(), tryCount);
+        game.play();
     }
 }
