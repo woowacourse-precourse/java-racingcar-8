@@ -14,6 +14,8 @@ public class RacingController {
     private final InputView inputView;
     private final OutputView outputView;
 
+    private static final String START_MESSAGE = "실행 결과";
+
     public RacingController(CarService carService, InputView inputView, OutputView outputView) {
         this.carService = carService;
         this.inputView = inputView;
@@ -26,6 +28,8 @@ public class RacingController {
 
         Cars cars = new Cars(inputCarNames);
 
+        System.out.println();
+        System.out.println(START_MESSAGE);
         for(int i=0; i<attemptCount; i++) {
             carService.moveCars(cars);
             outputView.currentStatusMessage(cars);
