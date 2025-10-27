@@ -13,23 +13,20 @@ public class OutputView {
     private static final String WINNER_MESSAGE = "최종 우승자";
     private static final String COMMA = ", ";
 
-    private OutputView() {
-    }
-
-    public static void printResultMessage() {
+    public void printResultMessage() {
         System.out.println(RESULT_MESSAGE);
     }
 
-    public static void printOneRoundStatus(List<Car> cars) {
-        cars.forEach(OutputView::printCarStatus);
+    public void printOneRoundStatus(List<Car> cars) {
+        cars.forEach(this::printCarStatus);
         printEmptyLine();
     }
 
-    public static void printCarStatus(Car car) {
+    public void printCarStatus(Car car) {
         System.out.println(car.getName() + COLON + HYPHEN.repeat(car.getPosition()));
     }
 
-    public static void printWinner(List<String> winners) {
+    public void printWinner(List<String> winners) {
         System.out.println(WINNER_MESSAGE + COLON + String.join(COMMA, winners));
     }
 
