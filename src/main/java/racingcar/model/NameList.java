@@ -1,7 +1,6 @@
 package racingcar.model;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class NameList {
@@ -9,11 +8,6 @@ public class NameList {
 
     public NameList(List<String> names) {
         this.names = names;
-    }
-
-    public NameList(String names) {
-        String[] nameArray = names.split(Delimiter.SYMBOL);
-        this.names = Arrays.stream(nameArray).toList();
     }
 
     public List<String> getNames() {
