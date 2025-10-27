@@ -1,9 +1,9 @@
 package racingcar.model;
 
-import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import racingcar.model.strategy.MoveStrategy;
 
 public class Cars {
     private static final int START_RANGE = 0;
@@ -14,10 +14,8 @@ public class Cars {
         this.cars = new ArrayList<>(cars);
     }
 
-    public void moveAllCars() {
-        cars.stream()
-                .filter(car->Randoms.pickNumberInRange(START_RANGE, END_RANGE) >= 4)
-                .forEach(Car::moveForward);
+    public void moveCars(MoveStrategy moveStrategy) {
+        cars.forEach(car -> car.moveForward((moveStrategy)));
     }
 
     public static Cars fromCarNames(String[] carNames) {
@@ -28,14 +26,14 @@ public class Cars {
         return new Cars(cars);
     }
 
-    public List<CarInfo> getAllCarInfos() {
+    public List<CarInfo> getCarInfos() {
         return cars.stream()
                 .map(Car::getCarInfo)
                 .toList();
     }
 
     public List<CarInfo> getWinners() {
-        List<CarInfo> carInfos = getAllCarInfos();
+        List<CarInfo> carInfos = getCarInfos();
 
         int locationOfWinners = carInfos.stream()
                 .mapToInt(CarInfo::location)

@@ -1,5 +1,6 @@
 package racingcar.model;
 
+import racingcar.model.strategy.MoveStrategy;
 import racingcar.util.ErrorCode;
 
 public class Car {
@@ -19,8 +20,10 @@ public class Car {
         return new Car(name, START_LOCATION);
     }
 
-    public void moveForward() {
-        location++;
+    public void moveForward(MoveStrategy moveStrategy) {
+        if (moveStrategy.isMovable()) {
+            location++;
+        }
     }
 
     public CarInfo getCarInfo() {
