@@ -19,4 +19,29 @@ public class Cars {
             }
         }
     }
+
+    public List<String> getWinners(){
+
+        List<String> winners = new ArrayList<>();
+        int max = getMaxPosition();
+
+        for(Car car : cars){
+            if(car.getPosition() == max){
+                winners.add(car.getName());
+            }
+        }
+
+        return winners;
+    }
+
+    private int getMaxPosition(){
+
+        int max = -1;
+
+        for(Car car: cars){
+            if(car.getPosition() > max){
+                max = car.getPosition();
+            }
+        }
+    }
 }
