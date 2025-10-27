@@ -2,6 +2,8 @@ package racingcar;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        Reader reader = new ConsoleReader();
+        Input input = Input.inputProcess(reader);
+        // TODO: 게임 로직 구현
     }
 }
