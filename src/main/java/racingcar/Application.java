@@ -6,28 +6,32 @@ import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String carNameInput = Console.readLine();
-        List<String> carNames = InputParser.parseCarNames(carNameInput);
-        Cars cars = Cars.from(carNames);
+        try {
+            System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+            String carNameInput = Console.readLine();
+            List<String> carNames = InputParser.parseCarNames(carNameInput);
+            Cars cars = Cars.from(carNames);
 
-        System.out.println("시도할 횟수는 몇 회인가요?");
-        String attemptsInput = Console.readLine();
-        int num = Integer.parseInt(attemptsInput);
-        Attempts attempts = new Attempts(num);
+            System.out.println("시도할 횟수는 몇 회인가요?");
+            String attemptsInput = Console.readLine();
+            int num = Integer.parseInt(attemptsInput);
+            Attempts attempts = new Attempts(num);
 
-        RacingGame racingGame = new RacingGame(cars, attempts);
+            RacingGame racingGame = new RacingGame(cars, attempts);
 
-        System.out.println("\n실행 결과");
+            System.out.println("\n실행 결과");
 
-        RandomMoveCondition moveCondition = new RandomMoveCondition();
-        for (int i = 0; i < attempts.getValue(); i++) {
-            racingGame.playRound(moveCondition);
-            printRoundResult(cars);
+            RandomMoveCondition moveCondition = new RandomMoveCondition();
+            for (int i = 0; i < attempts.getValue(); i++) {
+                racingGame.playRound(moveCondition);
+                printRoundResult(cars);
+            }
+
+            List<String> winners = racingGame.getWinners();
+            System.out.println("최종 우승자 : " + String.join(", ", winners));
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(e);
         }
-
-        List<String> winners = racingGame.getWinners();
-        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 
     private static void printRoundResult(Cars cars) {
