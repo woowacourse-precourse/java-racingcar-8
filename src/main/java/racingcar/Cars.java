@@ -42,6 +42,12 @@ public class Cars {
         }
     }
 
+    public List<Car> findAllByPosition(final Position position) {
+        return cars.stream()
+                .filter(car -> car.isPositionAt(position))
+                .toList();
+    }
+
     public Position getMaxPosition() {
         return cars.stream()
                 .map(Car::getPosition)

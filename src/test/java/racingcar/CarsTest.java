@@ -99,7 +99,7 @@ class CarsTest {
     }
 
     @Test
-    void 위치_값이_가장_큰_차_찾기() {
+    void 위치_값이_가장_큰_자동차_찾기() {
         // given
         Car car1 = createMovedCar("pobi", 1);
         Car car2 = createMovedCar("woni", 0);
@@ -116,7 +116,7 @@ class CarsTest {
     }
 
     @Test
-    void 위치_값이_동일한_경우_가장_큰_차_찾기() {
+    void 위치_값이_동일한_경우_가장_큰_자동차_찾기() {
         // given
         Car car1 = createMovedCar("pobi", 1);
         Car car2 = createMovedCar("woni", 1);
@@ -130,6 +130,25 @@ class CarsTest {
 
         // then
         assertThat(maxPosition.value()).isOne();
+    }
+
+    @Test
+    void 특정_위치의_자동차_찾기() {
+        // given
+        Car car1 = createMovedCar("pobi", 1);
+        Car car2 = createMovedCar("woni", 1);
+        Car car3 = createMovedCar("jun", 0);
+        List<Car> carList = List.of(car1, car2, car3);
+        Cars cars = Cars.of(carList);
+
+        // when
+        List<Car> actual = cars.findAllByPosition(new Position(1));
+
+        // then
+        assertThat(actual).hasSize(2);
+        assertThat(actual)
+                .extracting(car -> car.getName().value())
+                .containsExactlyInAnyOrder("pobi", "woni");
     }
 
     private List<Car> createCars(int count) {
