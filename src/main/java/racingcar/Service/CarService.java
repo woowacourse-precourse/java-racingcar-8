@@ -38,11 +38,9 @@ public class CarService {
         }
     }
 
-    public void doRace(List<RacingCar> racingCarList, int gameNumbers){
-        while(gameNumbers-- > 0){
-            for(RacingCar racingCar: racingCarList){
-                moveCarPosition(getRandomNumber(), racingCar);
-            }
+    public void doCarRace(List<RacingCar> racingCarList){
+        for(RacingCar racingCar: racingCarList){
+            moveCarPosition(getRandomNumber(), racingCar);
         }
     }
 

@@ -6,6 +6,7 @@ import racingcar.DTO.RacingCarListDTO;
 import racingcar.Domain.RacingCar;
 import racingcar.Service.CarService;
 import racingcar.Service.InputValidation;
+import racingcar.View.OutputView;
 
 import java.util.List;
 
@@ -34,8 +35,15 @@ public class CarController {
         return Integer.parseInt(gameNumbersInput);
     }
 
-    public void doCarRacing(RacingCarListDTO racingCarListDTO, GameNumberDTO gameNumberDTO){
-        carService.doRace(racingCarListDTO.getRacingCarListDTO(), gameNumberDTO.getGameNumbers());
+    public void doCarRace(RacingCarListDTO racingCarListDTO, GameNumberDTO gameNumberDTO){
+        for(int i = 0 ; i < gameNumberDTO.getGameNumbers() ; i++) {
+            carService.doCarRace(racingCarListDTO.getRacingCarListDTO());
+
+            RacingCarListDTO racingCarListDTO2 = new RacingCarListDTO();
+            racingCarListDTO2.setRacingCarListDTO(carService.getRacingCarList());
+
+            OutputView.outputEachGame(racingCarListDTO2.getRacingCarListDTO());
+        }
     }
 
     public List<RacingCar> getWinner(RacingCarListDTO racingCarListDTO){
