@@ -13,7 +13,7 @@ public class Car {
         this.engine = new Engine();
     }
 
-    public static Car createCarForTest(String name, Integer currentDistance){
+    public static Car createCarForTest(String name, Integer currentDistance) {
         return new Car(name, currentDistance);
     }
 
