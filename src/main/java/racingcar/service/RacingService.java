@@ -23,4 +23,20 @@ public class RacingService {
         }
     }
 
+    public List<String> findWinners(List<String> players, int[] status) {
+        List<String> winners = new ArrayList<>();
+        int maxStatus = 0;
+        for (int i = 0; i < status.length; i++) {
+            if (status[i] == maxStatus) {
+                winners.add(players.get(i));
+                continue;
+            }
+            if (status[i] > maxStatus) {
+                maxStatus = status[i];
+                winners.clear();
+                winners.add(players.get(i));
+            }
+        }
+        return winners;
+    }
 }
