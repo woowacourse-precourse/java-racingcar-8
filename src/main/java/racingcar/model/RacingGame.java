@@ -1,16 +1,14 @@
 package racingcar.model;
 
-import java.util.ArrayList;
-import java.util.List;
 import racingcar.model.rule.MoveRule;
 
 public class RacingGame {
 
-    private final List<Car> cars;
+    private final Cars cars;
     private final TrialCount trialCount;
     private final MoveRule moveRule;
 
-    public RacingGame(List<Car> cars, TrialCount trialCount, MoveRule moveRule) {
+    public RacingGame(Cars cars, TrialCount trialCount, MoveRule moveRule) {
         this.cars = cars;
         this.trialCount = trialCount;
         this.moveRule = moveRule;
@@ -20,28 +18,30 @@ public class RacingGame {
         RaceHistory raceHistory = new RaceHistory();
 
         for (int i = 0; i < trialCount.getValue(); i++) {
-            cars.forEach(car -> car.tryMove(moveRule));
-            raceHistory.add(new ArrayList<>(cars));
+            cars.moveAll(moveRule);
+            raceHistory.add(cars);
         }
 
         return raceHistory;
     }
 
-    public List<Car> getWinners() {
+    public Cars getWinners() {
         int maxPosition = findMaxPosition(cars);
         return findMaxPositionCars(cars, maxPosition);
     }
 
-    private int findMaxPosition(List<Car> cars) {
-        return cars.stream()
+    private int findMaxPosition(Cars cars) {
+        return cars.getCars()
+                .stream()
                 .mapToInt(Car::getPosition)
                 .max()
                 .orElse(0);
     }
 
-    private List<Car> findMaxPositionCars(List<Car> cars, int maxPosition) {
-        return cars.stream()
+    private Cars findMaxPositionCars(Cars cars, int maxPosition) {
+        return Cars.fromCars(cars.getCars()
+                .stream()
                 .filter(car -> car.getPosition() == maxPosition)
-                .toList();
+                .toList());
     }
 }
