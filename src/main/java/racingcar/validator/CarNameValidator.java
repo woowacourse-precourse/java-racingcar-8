@@ -12,11 +12,11 @@ public class CarNameValidator {
         if (carNames == null || carNames.isBlank()) {
             throw new IllegalArgumentException(CAR_NAME_NOT_BLANK_ERROR);
         }
-        List<String> names = Arrays.asList(carNames.split(","));
+        String[] names = carNames.split(",");
         validateEachCarName(names);
     }
 
-    private static void validateEachCarName(List<String> names) {
+    private static void validateEachCarName(String[] names) {
         for (String name : names) {
             if (name.isBlank()) {
                 throw new IllegalArgumentException(CAR_NAME_NOT_BLANK_ERROR);
