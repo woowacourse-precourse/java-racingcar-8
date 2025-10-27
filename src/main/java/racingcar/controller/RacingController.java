@@ -19,12 +19,20 @@ public class RacingController {
 
     public void run() {
         Cars cars = new Cars(readCarNames());
-        int tryCount = inputView.inputTryCount();
+        cars = runRace(readTryCount(), cars);
+        outputView.printWinner((cars.getWinner()));
+    }
+
+    private int readTryCount() {
+        return inputView.inputTryCount();
+    }
+
+    private Cars runRace(int tryCount, Cars cars) {
         for (int i = 0; i < tryCount; i++) {
             cars = cars.run(car -> Randoms.pickNumberInRange(0, 9) >= 4);
             outputView.printPosition(cars);
         }
-        outputView.printWinner((cars.getWinner()));
+        return cars;
     }
 
     private List<Car> readCarNames() {
