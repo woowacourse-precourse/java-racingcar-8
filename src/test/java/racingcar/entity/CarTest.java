@@ -1,6 +1,8 @@
 package racingcar.entity;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import static racingcar.entity.Car.EXCEPTION_MESSAGE_MAXIMUM_NAME;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,6 +38,14 @@ class CarTest {
 
         //then
         assertThat(result).isEqualTo("test1,test2");
+    }
+
+    @Test
+    void 이름_길이_예외_테스트() {
+        //then
+        assertThatThrownBy(() -> new Car("123456", Position.ZERO))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(EXCEPTION_MESSAGE_MAXIMUM_NAME);
     }
 
 }
