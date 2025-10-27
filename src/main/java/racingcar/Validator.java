@@ -8,17 +8,16 @@ public class Validator {
     private static final int NAME_LENGTH_THRESHOLD = 5;
     private static final int ROUND_THRESHOLD = 1;
 
-    public void validateCars(String[] names) {
+    public void validateCars(List<String> names) {
         validateDistinct(names);
         for (String name : names) {
             validateName(name);
         }
     }
 
-    private void validateDistinct(String[] names) {
-        List<String> namesToList = new ArrayList<>(Arrays.asList(names));
-        long distinctCount = namesToList.stream().distinct().count();
-        if (namesToList.size() != distinctCount) {
+    private void validateDistinct(List<String> names) {
+        long distinctCount = names.stream().distinct().count();
+        if (names.size() != distinctCount) {
             throw new IllegalArgumentException();
         }
     }

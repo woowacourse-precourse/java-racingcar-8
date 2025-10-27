@@ -8,7 +8,7 @@ public class Race {
     private Validator validator;
     private NumberGenerator numberGenerator;
 
-    public Race(String[] entry, Validator validator, NumberGenerator numberGenerator) {
+    public Race(List<String> entry, Validator validator, NumberGenerator numberGenerator) {
         this.validator = validator;
         this.numberGenerator = numberGenerator;
         validator.validateCars(entry);

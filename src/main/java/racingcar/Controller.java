@@ -1,5 +1,8 @@
 package racingcar;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Controller {
     private static final String DELIMITER = ",";
 
@@ -18,7 +21,7 @@ public class Controller {
 
     public void doRace() {
         String carNamesInput = inputView.askName();
-        String[] carNames = parseNamesInput(carNamesInput, DELIMITER);
+        List<String> carNames = parseNamesInput(carNamesInput, DELIMITER);
         Race race = new Race(carNames, validator, numberGenerator);
 
         String roundsInput = inputView.askRounds();
@@ -34,7 +37,12 @@ public class Controller {
         outputView.showWinners(race.winners());
     }
 
-    private String[] parseNamesInput(String namesInput, String delimiter) {
-        return namesInput.split(delimiter);
+    private List<String> parseNamesInput(String namesInput, String delimiter) {
+        String[] split = namesInput.split(delimiter);
+        List<String> processed = new ArrayList<>();
+        for(String nameInput : split) {
+            processed.add(nameInput.trim());
+        }
+        return processed;
     }
 }
