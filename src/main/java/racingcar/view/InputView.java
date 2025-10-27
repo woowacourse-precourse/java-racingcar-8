@@ -1,4 +1,6 @@
 package racingcar.view;
 
-public class InputView {
+public interface InputView {
+    String readCarName();
+    String readRounds();
 }
