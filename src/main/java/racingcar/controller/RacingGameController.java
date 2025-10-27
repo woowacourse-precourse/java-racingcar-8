@@ -1,7 +1,6 @@
 package racingcar.controller;
 
 import java.util.List;
-import racingcar.model.Car;
 import racingcar.model.Cars;
 import racingcar.model.RaceHistory;
 import racingcar.model.RacingGame;
