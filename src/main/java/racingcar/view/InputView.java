@@ -17,10 +17,6 @@ public class InputView {
     public int readTryCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String line = Console.readLine();
-        int count = InputHandler.parsePositiveInt(line);
-        if (count <= 0) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
-        }
-        return count;
+        return InputHandler.parsePositiveInt(line);
     }
 }
