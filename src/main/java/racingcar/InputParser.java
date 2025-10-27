@@ -22,7 +22,10 @@ public class InputParser {
                 throw new IllegalArgumentException(ErrorMessage.NAME_IS_BLANK);
             if (carNameToken.length() > 5)
                 throw new IllegalArgumentException(ErrorMessage.NAME_TOO_LONG);
-             carNameToken = carNameToken.strip();
+            if (result.contains(carNameToken))
+                throw new IllegalArgumentException(ErrorMessage.DUPLICATE_NAME);
+
+            carNameToken = carNameToken.strip();
             result.add(carNameToken);
         }
 
