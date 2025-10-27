@@ -1,6 +1,8 @@
 package racingcar.controller;
 
 import racingcar.view.InputView;
+import racingcar.domain.Car;
+import racingcar.domain.RacingGame;
 
 public class RacingCarController {
     private final InputView inputView;
