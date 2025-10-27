@@ -1,8 +1,9 @@
 package racingcar;
 
 public class Car {
-    private final String name;
+    private String name;
     private int stateCount = 0;
+
     public Car(String name) {
         this.name = name;
     }
