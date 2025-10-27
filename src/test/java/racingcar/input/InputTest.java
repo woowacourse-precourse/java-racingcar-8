@@ -7,7 +7,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class InputTest {
-
     record TestReader(String carNames, String round) implements Reader {
 
         @Override
