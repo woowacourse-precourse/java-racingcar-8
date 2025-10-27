@@ -19,7 +19,7 @@ public class Cars {
                 .distinct()
                 .count();
         if (distinctCount != cars.size()) {
-            throw new IllegalAccessError("자동차 이름이 중복되었습니다.");
+            throw new IllegalArgumentException("자동차 이름이 중복되었습니다.");
         }
     }
 
