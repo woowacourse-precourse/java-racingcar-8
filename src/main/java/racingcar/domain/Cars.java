@@ -3,6 +3,7 @@ package racingcar.domain;
 import static racingcar.constant.ErrorMessage.INVALID_CAR_NAME_DUPLICATE;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -36,6 +37,13 @@ public class Cars {
             System.out.println(car);
         }
         System.out.println();
+    }
+
+    public List<Car> findWinners() {
+        Car winner = Collections.max(cars);
+        return cars.stream()
+                .filter(car -> car.compareTo(winner) == 0)
+                .toList();
     }
 
     private static void validateDuplicate(List<Car> cars) {
