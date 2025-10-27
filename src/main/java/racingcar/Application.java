@@ -3,6 +3,7 @@ package racingcar;
 import racingcar.domain.model.Car;
 import racingcar.domain.model.Race;
 import racingcar.io.Input;
+import racingcar.io.Output;
 import racingcar.util.RaceConstant;
 
 
@@ -10,7 +11,7 @@ import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println(RaceConstant.ONBOARD_MESSAGE);
+        Output.printMessage(RaceConstant.ONBOARD_MESSAGE);
 
         List<String> cars = List.of(
             Input.getInput()
@@ -18,7 +19,7 @@ public class Application {
                 .split(",") // 콤마로 차량 이름 분리
         );
 
-        System.out.println(RaceConstant.COUNT_INPUT_MESSAGE);
+        Output.printMessage(RaceConstant.COUNT_INPUT_MESSAGE);
 
         int count;
         try {
@@ -36,7 +37,7 @@ public class Application {
 
         List<Car> winners = race.getWinners();
 
-        System.out.println(RaceConstant.WINNER_MESSAGE + String.join(
+        Output.printMessage(RaceConstant.WINNER_MESSAGE + String.join(
             ", ",
             winners.stream()
                 .map(Car::getName)

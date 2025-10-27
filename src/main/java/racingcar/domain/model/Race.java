@@ -1,6 +1,7 @@
 package racingcar.domain.model;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.io.Output;
 import racingcar.util.RaceConstant;
 
 import java.util.List;
@@ -32,7 +33,7 @@ public class Race {
     }
 
     public void start() {
-        System.out.println(RaceConstant.RESULT_MESSAGE);
+        Output.printMessage(RaceConstant.RESULT_MESSAGE);
         for (int i = 0; i < this.count; i++) {
             race();
         }
