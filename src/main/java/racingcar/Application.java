@@ -22,10 +22,14 @@ public class Application {
         String[] tokens = carsString.split(",");
         for (String token : tokens) {
             String name = token.trim();
-            if(name.length() > 5) {
+            if (name.length() > 5) {
                 throw new IllegalArgumentException();
             }
             positionByCar.put(name, 0);
+        }
+
+        if (tryCount <= 0) {
+            throw new IllegalArgumentException();
         }
     }
 }
