@@ -10,88 +10,83 @@ public class Racingcar {
     public void run() {
 
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String input = Console.readLine();
-        String carNames[] = parseAndValidateCarNames(input);
+        String carNameInput = Console.readLine();
+        String carNames[] = parseAndValidateCarNames(carNameInput);
 
         System.out.println("시도할 횟수는 몇 회인가요?");
-        String val = Console.readLine();
-        int tryCount = validateCount(val);
+        String countInput = Console.readLine();
+        int tryCount = validateCount(countInput);
 
-        Map<String, String> map = new HashMap<>();
+        Map<String, String> racingMap = new LinkedHashMap<>();
 
         for(String name : carNames){
-            map.put(name, "");
+            racingMap.put(name, "");
         }
 
+        System.out.println("\n실행 결과");
         for(int i=0; i<tryCount; i++){
-            racing(carNames, map);
-            printRacing(map);
+            executeRound(carNames, racingMap);
+            printRacing(racingMap);
         }
 
-        printResult(map);
-
+        printResult(racingMap);
     }
 
-    private void printResult(Map<String, String> map) {
+    private void printResult(Map<String, String> racingMap) {
         List<String> winners = new ArrayList<>();
-
-        int maxDistance = findMaxDistance(map);
-        addWinder(winners, map, maxDistance);
+        int maxDistance = findMaxDistance(racingMap);
+        addWinner(winners, racingMap, maxDistance);
 
         System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 
-    private void addWinder(List<String> winners, Map<String, String> map, int maxDistance) {
-        for(String key: map.keySet() ){
-            addIfWinder(winners, key, map, maxDistance);
+    private void addWinner(List<String> winners, Map<String, String> racingMap, int maxDistance) {
+        for(String key: racingMap.keySet() ){
+            addIfWinner(winners, key, racingMap, maxDistance);
         }
     }
 
-    private void addIfWinder(List<String> winners, String name, Map<String, String> map, int maxDistance) {
-        if(map.get(name).length() == maxDistance){
+    private void addIfWinner(List<String> winners, String name, Map<String, String> racingMap, int maxDistance) {
+        if(racingMap.get(name).length() == maxDistance){
             winners.add(name);
         }
     }
 
-    private int findMaxDistance(Map<String, String> map) {
+    private int findMaxDistance(Map<String, String> racingMap) {
         int max = 0;
-        for(String key : map.keySet()){
-            max = Math.max(max, map.get(key).length());
+        for(String key : racingMap.keySet()){
+            max = Math.max(max, racingMap.get(key).length());
         }
 
         return max;
     }
 
     private void printRacing(Map<String, String> map) {
-        System.out.println("실행 결과");
-
         for(String key : map.keySet()){
             System.out.printf("%s : %s\n", key, map.get(key));
         }
         System.out.println();
     }
 
-    private void racing(String[] carNames, Map<String, String> map) {
-
+    private void executeRound(String[] carNames, Map<String, String> racingMap) {
         for(String name : carNames){
             int rand = Randoms.pickNumberInRange(0, 9);
-            boolean b = validateMoveForward(rand);
-            moveCar(name, b, map);
-
+            boolean shouldMove = shouldMoveForward(rand);
+            moveCar(name, shouldMove, racingMap);
         }
     }
 
-    private void moveCar(String name, boolean b, Map<String, String> map) {
-        if(b){
-            moveForward(name, map);
+    private void moveCar(String name, boolean shouldMove, Map<String, String> racingMap) {
+        if(shouldMove){
+            moveForward(name, racingMap);
         }
     }
 
-    private void moveForward(String name, Map<String, String> map) {
-        map.put(name, map.getOrDefault(name, "")+"-");
+    private void moveForward(String name, Map<String, String> racingMap) {
+        racingMap.put(name, racingMap.getOrDefault(name, "")+"-");
     }
 
-    private boolean validateMoveForward(int rand) {
+    private boolean shouldMoveForward(int rand) {
         return rand >= 4;
     }
 
