@@ -7,17 +7,30 @@ import racingcar.model.Car;
 
 public class InputHandleService {
 	
-	public static List<Car> parseCars(String stringNames){
-		
-		List<Car> cars = new ArrayList<>();
-		String[] names = stringNames.split(",");
-		
-		for(int i=0; i<names.length; i++) {
-			Car car = new Car(names[i]);
-			cars.add(car);
-		}
-		
-		return cars;
-	}
+	public static List<Car> parseAndValidateCars(String stringNames) {
+        if (stringNames == null || stringNames.isBlank()) {
+            throw new IllegalArgumentException("자동차 이름을 입력해야 합니다.");
+        }
+
+        String[] names = stringNames.split(",");
+        List<Car> cars = new ArrayList<>();
+
+        for (String rawName : names) {
+            String name = rawName.trim();
+            validateName(name);
+            cars.add(new Car(name));
+        }
+
+        return cars;
+    }
+
+    private static void validateName(String name) {
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("자동차 이름이 비어 있습니다.");
+        }
+        if (name.length() > 5) {
+            throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다.");
+        }
+    }
 
 }
