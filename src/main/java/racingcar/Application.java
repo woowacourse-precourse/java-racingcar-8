@@ -5,10 +5,8 @@ import java.util.List;
 import java.util.ArrayList;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
-import racingcar.Application.Car;
 
 public class Application {
-
     public static class Car {
         private final String name;
         private int position;
@@ -40,13 +38,11 @@ public class Application {
     public static class CarNames {
 
         public static List<String> splitCarNames(String input) {
-
             return Arrays.asList(input.split(","));
         }
 
         public static void validateCarNames(List<String> names) {
             for (String name : names) {
-                // 요구 사항: 이름은 5자 이하만 가능
                 if (name.length() > 5) {
                     throw new IllegalArgumentException();
                 }
@@ -61,19 +57,19 @@ public class Application {
             String nLine = Console.readLine();
             int n;
 
-            try { 
-            n = Integer.parseInt(nLine);
-            if (n <= 0) {
+            try {
+                n = Integer.parseInt(nLine);
+                if (n <= 0) {
+                    throw new IllegalArgumentException();
+                }
+            } catch (NumberFormatException e) {
                 throw new IllegalArgumentException();
             }
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException();
-        }
 
             List<String> carnames = CarNames.splitCarNames(line);
 
             CarNames.validateCarNames(carnames);
-            
+
             List<Car> cars = new ArrayList<>();
             for (String name : carnames) {
                 cars.add(new Car(name));
