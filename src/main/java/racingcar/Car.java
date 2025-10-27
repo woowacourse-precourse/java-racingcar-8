@@ -2,12 +2,12 @@ package racingcar;
 
 public class Car {
 
-    private final String carName;
+    private final String name;
     private int position = 0;
 
     public Car(String name) {
         validateName(name);
-        this.carName = name;
+        this.name = name;
     }
 
     private void validateName(String name) {
@@ -18,5 +18,17 @@ public class Car {
         if (!name.matches("[A-Za-z0-9]+")) {
             throw new IllegalArgumentException("자동차 이름은 영어와 숫자만 사용할 수 있습니다.");
         }
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
+
+    public String getTrack() {
+        return "-".repeat(position);
     }
 }
