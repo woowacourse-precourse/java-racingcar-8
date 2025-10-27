@@ -63,4 +63,31 @@ public class RacingGameTest {
         assertThat(racingGame.getCars().get(0).getPosition()).isEqualTo(1);
         assertThat(racingGame.getCars().get(1).getPosition()).isEqualTo(1);
     }
+
+    @Test
+    void 경주가_종료되면_가장_멀리_전진한_자동차를_반환한다() {
+        Car jun = new Car("jun");
+        Car pobi = new Car("pobi");
+        NumberGenerator generator = new MoveGenerator();
+
+        RacingGame racingGame = new RacingGame(List.of(jun, pobi), generator);
+        jun.move(4);
+        pobi.move(2);
+
+        List<Car> winners = racingGame.getWinners();
+        assertThat(winners).contains(jun);
+        assertThat(winners).hasSize(1);
+    }
+
+    @Test
+    void 경주가_종료되면_가장_멀리_전진한_자동차들을_반환한다() {
+        Car jun = new Car("jun");
+        Car pobi = new Car("pobi");
+        NumberGenerator generator = new MoveGenerator();
+
+        RacingGame racingGame = new RacingGame(List.of(jun, pobi), generator);
+        racingGame.playOneRound();
+
+        assertThat(racingGame.getWinners()).contains(jun, pobi);
+    }
 }

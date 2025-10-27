@@ -1,5 +1,7 @@
 package racingcar.model;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class RacingGame {
@@ -17,6 +19,25 @@ public class RacingGame {
             int number = generator.pick();
             car.move(number);
         }
+    }
+
+    public List<Car> getWinners() {
+        int maxPosition = findMaxPositon();
+        return findWinners(maxPosition);
+    }
+
+    private List<Car> findWinners(int maxPosition) {
+        return carList.stream().filter(car -> car.getPosition() == maxPosition).toList();
+    }
+
+    private int findMaxPositon() {
+        int maxPositon = 0;
+        for (Car car : carList) {
+            if (maxPositon < car.getPosition()) {
+                maxPositon = car.getPosition();
+            }
+        }
+        return maxPositon;
     }
 
     public List<Car> getCars() {
