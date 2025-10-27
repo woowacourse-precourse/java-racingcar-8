@@ -13,6 +13,14 @@ public class InputView {
 
     public int inputTryCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        return Integer.parseInt(Console.readLine());
+        String count = Console.readLine();
+        validateCount(count);
+        return Integer.parseInt(count);
+    }
+
+    private void validateCount(String s) {
+        if (!s.chars().allMatch(Character::isDigit)) {
+            throw new IllegalArgumentException("시도할 횟수는 숫자 형식이어야 합니다.");
+        }
     }
 }
