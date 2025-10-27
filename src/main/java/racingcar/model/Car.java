@@ -23,7 +23,6 @@ public class Car {
     }
 
     public static Car of(String name) {
-        validateName(name);
         return new Car(name);
     }
 
