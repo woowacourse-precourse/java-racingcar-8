@@ -99,11 +99,9 @@
         - [ ]  parse
             - [ ]  carNames
             - [ ]  stepCount
-        - [ ]  validator
-            - [ ]  number
-            - [ ]  string
-            - [ ]  CarNamesInput
-            - [ ]  stepCount
+        - [X]  validator
+            - [X]  CarNames
+            - [X]  stepCount
 - [ ]  Exceptions
     - [ ]  CarNameException
     - [ ]  inputTypeException
