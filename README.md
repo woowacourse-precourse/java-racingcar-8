@@ -10,12 +10,12 @@
 - [x] 필요한 패키지 구조 생성 (domain, service, io, util)
 
 ### 입력 기능
-- [ ] 경주할 자동차 이름 입력받기
-  - [ ] `Console.readLine()` 사용
-  - [ ] 쉼표(`,`)를 기준으로 자동차 이름 구분
-  - [ ] 공백 제거 처리
-- [ ] 시도할 횟수 입력받기
-  - [ ] 정수 형태로 입력 받기
+- [x] 경주할 자동차 이름 입력받기
+  - [x] `Console.readLine()` 사용
+  - [x] 쉼표(`,`)를 기준으로 자동차 이름 구분
+  - [x] 공백 제거 처리
+- [x] 시도할 횟수 입력받기
+  - [x] 정수 형태로 입력 받기
 
 ### 입력값 검증
 - [ ] 자동차 이름 검증
@@ -23,10 +23,10 @@
   - [ ] 5자 초과 시 `IllegalArgumentException` 발생
   - [ ] 1자 미만일 경우 `IllegalArgumentException` 발생
   - [ ] 자동차 이름에 특수문자가 포함된 경우 `IllegalArgumentException` 발생
-- [ ] 시도 횟수 검증
-  - [ ] 파싱 과정에서 숫자 형식 검증 (`NumberFormatException` 처리)
-  - [ ] 1 이상의 양수 여부 확인
-  - [ ] 유효하지 않으면 `IllegalArgumentException` 발생
+- [x] 시도 횟수 검증
+  - [x] 파싱 과정에서 숫자 형식 검증 (`NumberFormatException` 처리)
+  - [x] 1 이상의 양수 여부 확인
+  - [x] 유효하지 않으면 `IllegalArgumentException` 발생
 
 ### 도메인 모델 구현
 - [x] Car 클래스
