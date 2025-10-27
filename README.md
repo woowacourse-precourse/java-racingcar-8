@@ -1,199 +1,126 @@
-# java-racingcar-precourse
+# 자동차 경주 (java-racingcar-precourse)
 
-## 기능 요구 사항 분석
+## 구현 기능 목록
 
-### 객체 목록
+1. 자동차 경주 게임 로직
+    -[x] Car 객체는 이름과 현재 위치(거리)를 상태로 가진다.
+    -[x] Engine은 0~9 사이의 무작위 값을 생성하여 4 이상일 경우 전진 조건을 충족한다.
+    -[x] RacingGame은 여러 대의 Car 객체와 총 라운드 수를 상태로 가진다.
+    -[x] playRound (또는 play)가 호출되면, 모든 자동차가 tryAccelerate를 시도하고 라운드가 1 차감된다.
 
-```mermaid
+2. 입력 기능 (View)
+    -[x] "경주할 자동차 이름을 입력하세요." 문구를 출력하고 쉼표(,)로 구분된 이름을 입력받는다.
+    -[x] "시도할 횟수는 몇 회인가요?" 문구를 출력하고 숫자를 입력받는다.
+    -[x] InputView는 입력 로직을 전담한다.
 
-graph TB
-    Game --> Cars
-    Cars --> Movement
+3. 출력 기능 (View)
+    -[x] "실행 결과" 문구를 출력한다.
+    -[x] 각 라운드마다 자동차의 이름과 현재 거리를 대시(-)로 표현하여 출력한다. (예: pobi : --)
+    -[x] 라운드별 출력 후 한 줄을 띄어 구분한다.
+    -[x] "최종 우승자 : " 문구와 함께 우승자를 출력한다.
+    -[x] OutputView는 출력 로직을 전담한다.
 
-```
+4. 유효성 검증 (Validator)
+    -[x] 자동차 이름이 5자를 초과할 경우 IllegalArgumentException을 발생시킨다.
+    -[x] 자동차 이름이 공백이거나 없을 경우 IllegalArgumentException을 발생시킨다.
+    -[x] 시도할 횟수가 숫자가 아닐 경우 IllegalArgumentException을 발생시킨다.
+    -[x] 시도할 횟수가 1 미만일 경우 IllegalArgumentException을 발생시킨다.
 
-### 행동 목록
+5. 우승자 판별 (Utility)
+    -[x] Ranker는 모든 자동차의 최종 거리를 비교하여 순위를 매긴다.
+    -[x] 가장 멀리 간 자동차를 우승자로 선정한다.
+    -[x] 우승자가 여러 명일 경우 쉼표(,)로 구분하여 모두 출력한다.
 
-게임의 행동
-
-1. 게임을 시작한다.
-2. 우승자들을 결정한다.
-3. 우승자들을 알린다.
-
-자동차의 행동
-
-1. 움직임을 요청한다.
-2. 위치를 반환받은 움직임에 따라 변경한다.
-
-움직임의 행동
-
-1. 움직임 요청이 들어오면 랜덤한 수를 생성한다.
-2. 생성한 수에 따라서 움직일을 반환한다.
-
-### 클래스 다이어그램
+## 클래스 다이어그램
 
 ```mermaid
 classDiagram
-    class RandomValueMaker {
-        <<utility>>
-        +makeRandomValue() Integer
+    direction TD
+
+    class Application {
+        +main(String[])
     }
 
-    class Engine {
-        +decideGoForwad()
-        -getRandomValue() Integer
-        -ignition()
-    }
-
-    class Car {
-        -String name
-        -Integer distance
-        -Engine engine
-        +getName() String
-        +getCurrentPosition() Integer
-        +activateEngine()
-    }
-
-    class WinnerAnnouncementNotifier {
-        <<utility>>
-        +announce(String) List<String>
-    }
-
-    class Ranker {
-        <<utility>>
-        +updateRanking(List~Car~) List~CarRankingDTO~
-        +getWinners(List~CarRankingDTO~) String
-    }
-
-    class CarRankingDTO {
-        -String name
-        -Integer rank
-        -Integer distance
-    }
-
-    class Game {
-        -List~Car~ racingCars
-        -Integer circuit
-        -findWinners() List~String~
-        -notifyWinners() List~String~
-        +requestCarName()
-        +registerCar()
-        +requestRacingResult()
-        +play()
+    class RacingGameController {
+        -RacingGameService racingGameService
+        +RacingGameController(RacingGameService)
+        +run()
     }
 
     class InputView {
         <<utility>>
-        +printInputDialogue()
-        +requestCarName()
+        +static List~String~ getParticipantsNames()
+        +static Integer getRoundNumber()
     }
 
     class OutputView {
         <<utility>>
-        +displayMileage()
-        +displayWinners()
+        +static printWinnerAnnouncement(List~String~)
+        +static printCurrentDistance(List~Car~)
     }
 
-    Game "1" --o "*" Car: has
-    Car "1" --* "1" Engine: has
-    Game ..> WinnerAnnouncementNotifier: uses
-    Game ..> Ranker: uses
-    Engine ..> RandomValueMaker: uses
+    class NameValidator {
+        <<utility>>
+        +static validate(List~String~)
+    }
 
-```
+    class RoundNumberValidator {
+        <<utility>>
+        +static validate(String)
+    }
 
-## TODO LIST
+    class RacingGameService {
+        +RacingGame setUpGame(int, List)
+        +playRound(RacingGame)
+        +List~CarRacingRecord~ updateRankings(RacingGame)
+        +List~String~getWinners(List~CarRacingRecord~)
+    }
 
-### View
+    class RacingGame {
+        -List~Car~ racingsCars
+        -Integer round
+        +addParticipants(Car)
+        +play()
+        +isRoundRemain()
+    }
 
-- [X] 입력을 받는 InputView 객체 생성
-    - 경주 참가자 명단 입력
-    - 레이싱 경주 라운드 입력
-- [ ] 출력 담당하는 OutputView 객체 생성
-    - 현재 이동 거리 출력
-    - 우승자 출력
+    class Ranker {
+        <<utility>>
+        +static List~CarRacingRecord~updatedCarRecord(List~Car~)
+        +static List~String~getWinners(List~CarRacingRecord~)
+    }
 
-### Model
+    class Car {
+        -String driverName
+        -Integer currentDistance
+        -Engine engine
+        +Car(String name)
+        +tryAccelerate()
+    }
 
-- [X] RacingGame 객체 생성
-    - 상태: 현재 참가자, 라운드 정보
-    - 행동: 차에게 현재 위치 요청, 각 차량 정보 요청, 한 라운드마다 위치 정보 요청, 위치 정보 제공
-- [X] Car 객체 생성
-    - 상태: 이름, 현재 위치, 엔진
-    - 행동: 엔진에게 점화 요청, 엔진이 점화되었으면 거리만큼 이동, 현재 위치 리턴
-- [X] Engine 객체 생성
-    - 상태: 점화 가능 여부(isIgnitible)
-    - 행동: 랜덤한 수를 통해 엔진의 점화 여부를 결정
+    class Engine {
+        #generateRandomNumber()
+        +checkIgnitionConditionIsMeet()
+    }
 
-### Controller
+    class CarRacingRecord {
+        <<record>>
+        +String name
+        +Integer ranking
+    }
 
-- [X] RacingGameController 객체 생성
-    - 상태: RacingGame, InputView, OutputView
-    - 행동: 입력받은 라운드별로 각 자동차 레이싱 시작
-- [X] Ranker 객체 생성
-    - 행동: 모든 자동차의 순위를 결정
-- [ ] Notifier 객체 생성
-    - 행동: 우승자 정보를 OutputView에 제공
-
-### Service
-
-- [X] RacingGameService 객체 생성
-    - 상태: RacingGame
-    - 행동: 게임 실행 로직
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#f3e5f5', 'primaryTextColor': '#333', 'lineColor': '#888', 'fontSize': '16px'}}}%%
-graph TD
-subgraph "외부 환경"
-A[⌨️ 키보드]
-C[🖥️ 콘솔 화면]
-end
-
-subgraph "Java 애플리케이션"
-B(JVM / Your Code)
-end
-
-A -- " System.in " --> B
-B -- " System.out (일반 출력) " --> C
-B -- " System.err (에러 출력) " --> C
-
-style B fill: #e1f5fe, stroke: #333,stroke-width: 2px
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e8f5e9', 'primaryTextColor': '#333', 'lineColor': '#888', 'fontSize': '16px'}}}%%
-graph TD
-    subgraph "테스트 코드 (JUnit)"
-        direction LR
-        FakeInput[<br>ByteArrayInputStream<br><i>미리 준비된 텍스트</i>]
-        OutputCaptor[<br>ByteArrayOutputStream<br><i>출력 내용 캡처</i>]
-        TestRunner(Test Logic<br>@BeforeEach<br>@AfterEach)
-    end
-    
-    subgraph "Java 애플리케이션"
-        direction LR
-        AppCode(Your Application Code)
-    end
-
-    TestRunner -- "System.setIn()" --> FakeInput
-    TestRunner -- "System.setOut()" --> OutputCaptor
-    
-    FakeInput -- "System.in" --> AppCode
-    AppCode -- "System.out" --> OutputCaptor
-    
-    subgraph " "
-      direction LR
-      style KB fill:transparent,stroke:transparent
-      style CON fill:transparent,stroke:transparent
-      KB[⌨️]
-      CON[🖥️]
-    end
-    
-    KB -.-> AppCode
-    AppCode -.-> CON
-
-    linkStyle 6 stroke-dasharray: 5 5, stroke: #ccc, stroke-width:2px
-    linkStyle 7 stroke-dasharray: 5 5, stroke: #ccc, stroke-width:2px
-    style AppCode fill:#e1f5fe,stroke:#333,stroke-width:2px
-    style TestRunner fill:#fff9c4,stroke:#333,stroke-width:2px
+%% --- 관계 정의 ---
+    Application ..> RacingGameController: creates
+    Application ..> RacingGameService: creates
+    RacingGameController o-- RacingGameService: has (DI)
+    RacingGameController ..> InputView: uses
+    RacingGameController ..> OutputView: uses
+    RacingGameController ..> NameValidator: uses
+    InputView ..> RoundNumberValidator: uses
+    RacingGameService ..> RacingGame: creates
+    RacingGameService ..> Car: creates
+    RacingGameService ..> Ranker: uses
+    RacingGame "1" *-- "N" Car: has
+    Car "1" *-- "1" Engine: has
+    Ranker ..> CarRacingRecord: creates
 ```
