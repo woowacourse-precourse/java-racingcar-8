@@ -1,9 +1,12 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Console;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -12,9 +15,18 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @DisplayName("InputView 입력 검증 테스트")
 class InputViewTest {
 
+    private final InputStream systemInBackup = System.in;
+
     private InputView createInputViewWith(String input) {
         System.setIn(new ByteArrayInputStream(input.getBytes()));
+        Console.close();
         return new InputView();
+    }
+
+    @AfterEach
+    void restoreSystemIn() {
+        System.setIn(systemInBackup);
+        Console.close();
     }
 
     @Test
