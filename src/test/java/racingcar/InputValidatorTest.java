@@ -22,7 +22,16 @@ class InputValidatorTest {
     // when
     // then
     assertThatCode(() -> validator.carNames(input)).isInstanceOf(CarNamesException.class);
+  }
 
+  @ParameterizedTest
+  @ValueSource(strings = { "pobi,woni,pobi", "pobi,pobi" })
+  @DisplayName("중복된 자동차 이름이 있을 경우 예외가 발생한다.")
+  void validateUniqueCarNames(String input) {
+    // given
+    // when
+    // then
+    assertThatCode(() -> validator.carNames(input)).isInstanceOf(CarNamesException.class);
   }
 
   @ParameterizedTest
