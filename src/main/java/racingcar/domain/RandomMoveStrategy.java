@@ -3,9 +3,13 @@ package racingcar.domain;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class RandomMoveStrategy implements MoveStrategy {
+    private static final int MIN_RANDOM = 0;
+    private static final int MAX_RANDOM = 9;
+    private static final int MOVE_THRESHOLD = 4;
+
     @Override
     public boolean movable() {
-        // 0~9에서 4 이상이면 전진
-        return Randoms.pickNumberInRange(0, 9) >= 4;
+        int n = Randoms.pickNumberInRange(MIN_RANDOM, MAX_RANDOM);
+        return n >= MOVE_THRESHOLD;
     }
 }
