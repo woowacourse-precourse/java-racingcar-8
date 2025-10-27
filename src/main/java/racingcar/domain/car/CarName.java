@@ -19,13 +19,13 @@ public class CarName {
         return new CarName(name.trim());
     }
 
-    public void validateNameIsNotBlank(String name) {
+    private void validateNameIsNotBlank(String name) {
         if (name.isBlank()) {
             throw new IllegalArgumentException(CAR_NAME_IS_NOT_BLANK.getMessage());
         }
     }
 
-    public void validateNameLength(String name) {
+    private void validateNameLength(String name) {
         if (name.length() > CAR_NAME_MAX_LENGTH) {
             throw new IllegalArgumentException(CAR_NAME_MAX_LENGTH_IS_5.getMessage());
         }
