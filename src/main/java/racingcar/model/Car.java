@@ -2,7 +2,7 @@ package racingcar.model;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-public class Car {
+public class Car implements Comparable<Car> {
 
     private String name;
     private int dist;
@@ -29,5 +29,10 @@ public class Car {
 
     private int generateRandomNumber() {
         return Randoms.pickNumberInRange(0, 9);
+    }
+
+    @Override
+    public int compareTo(Car c) {
+        return c.dist - this.dist;
     }
 }

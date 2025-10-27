@@ -2,6 +2,7 @@ package racingcar.service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import racingcar.model.Car;
 import racingcar.view.ConsoleOutput;
@@ -19,10 +20,26 @@ public class CarService {
     }
 
     public void startRace(List<Car> cars, int num) {
+        consoleOutput.printResultOutputNotice();
         for (int i = 0; i < num; i++) {
             cars.forEach(Car::move);
+            consoleOutput.printAllCarMovedDist(cars);
         }
-        consoleOutput.printAllCarMovedDist(cars);
+    }
+
+    public List<String> findWinner(List<Car> cars) {
+        List<String> winners = new ArrayList<>();
+
+        Collections.sort(cars);
+        int maxDist = cars.getFirst().getDist();
+
+        cars.forEach(car -> {
+            if (car.getDist() == maxDist) {
+                winners.add(car.getName());
+            }
+        });
+
+        return winners;
     }
 
     private String[] split(String str) {
