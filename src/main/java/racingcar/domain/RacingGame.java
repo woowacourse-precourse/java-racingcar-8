@@ -27,8 +27,12 @@ public class RacingGame {
         }
     }
 
-    private void playRound() {
+    public void playRound() {
         moveAllCars();
+    }
+
+    public int getTotalRounds() {
+        return totalRounds;
     }
 
     private void moveAllCars() {
