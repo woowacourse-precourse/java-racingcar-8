@@ -9,6 +9,7 @@ import racingcar.domain.Cars;
 public class MessageFormatter {
     private static final String POSITION_MARKER = "-";
     private static final String NAME_POSITION_SEPARATOR = " : ";
+    private static final String WINNER_SEPARATOR = ", ";
 
     public static List<String> carsForm(Cars cars) {
         List<String> messages = new ArrayList<>();
@@ -33,6 +34,6 @@ public class MessageFormatter {
     public static String winnerForm(Cars winnerCars) {
         return winnerCars.asList().stream()
                 .map(Car::getName)
-                .collect(Collectors.joining());
+                .collect(Collectors.joining(WINNER_SEPARATOR));
     }
 }
