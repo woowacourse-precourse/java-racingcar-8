@@ -27,6 +27,26 @@ public class Application {
             printRoundResult(cars);
             System.out.println();
         }
+
+        findWinners(cars);
+    }
+
+    static void findWinners(List<Car> cars) {
+        int maxPosition = cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+
+        List<String> winners = cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .toList();
+
+    }
+
+    static void printWinners(List<String> winners) {
+        String result = String.join(", ", winners);
+        System.out.print("최종 우승자 : " + result);
     }
 
     static void printRoundResult(List<Car> cars) {
