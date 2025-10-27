@@ -7,7 +7,6 @@ import racingcar.model.Car;
 public class OutputView {
 
     private static final String WINNER_NAME_ANNOUNCE_DIALOGUE = "최종 우승자 : ";
-
     private static final String RESULT_ANNOUNCE_DIALOGUE = "실행 결과";
 
     private OutputView() {
