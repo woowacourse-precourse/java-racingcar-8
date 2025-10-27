@@ -36,4 +36,17 @@ public class InputParserTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"1", "5", "  10  "})
+    void 정당한_숫자_올바르게_처리(String input) {
+        assertThat(InputParser.parseMoveCount(input)).isGreaterThan(0);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "-1", "abc", " ", ""})
+    void 정당하지_못한_숫자_예외_처리(String input) {
+        assertThatThrownBy(() -> InputParser.parseMoveCount(input))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
 }

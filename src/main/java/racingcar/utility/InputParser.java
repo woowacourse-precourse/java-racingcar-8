@@ -35,4 +35,22 @@ public final class InputParser {
         }
     }
 
+    public static int parseMoveCount(String rawInput) {
+        if (rawInput == null) {
+            throw new IllegalArgumentException("시도 횟수 입력이 null일 수 없습니다.");
+        }
+
+        String trimmed = rawInput.trim();
+
+        try {
+            int count = Integer.parseInt(trimmed);
+            if (count <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+            }
+            return count;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+    }
+
 }
