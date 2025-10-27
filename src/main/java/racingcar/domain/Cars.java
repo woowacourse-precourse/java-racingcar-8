@@ -48,4 +48,8 @@ public class Cars {
         }
         return highestPosition;
     }
+
+    public List<Car> getCars() {
+        return new ArrayList<>(cars);
+    }
 }
