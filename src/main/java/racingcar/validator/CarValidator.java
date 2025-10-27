@@ -1,6 +1,6 @@
 package racingcar.validator;
 
-public class Validator {
+public class CarValidator {
     // 자동차 이름 검증
     public static void validateName(String name) {
         if (name == null || name.trim().isEmpty()) {

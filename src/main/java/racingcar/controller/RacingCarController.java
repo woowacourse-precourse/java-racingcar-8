@@ -1,11 +1,13 @@
 package racingcar.controller;
 
-import racingcar.view.InputView;
+import racingcar.handler.InputHandler;
 
 public class RacingCarController {
     public void run() {
-        InputView inputView = new InputView();
-        String CarNames = inputView.inputCarName();
-        String tryCount = inputView.inputTryCount();
+        InputHandler inputHandler = new InputHandler();
+
+        var carNames = inputHandler.getCarNames();
+        int tryCount = inputHandler.getTryCount();
+
     }
 }
