@@ -31,6 +31,7 @@ public class RacingController {
         // 시도 횟수만큼 라운드 실행 후 결과 출력
         for (int i = 0; i < tryCount; i++) {
             racingService.runRound();
+            outputView.printRoundResult(racingService.getCars());
         }
 
         // 우승자 출력
