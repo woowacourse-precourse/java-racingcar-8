@@ -1,7 +1,16 @@
 package racingcar;
 
+import racingcar.Controller.RacingController;
+import racingcar.View.InputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+
+        InputView inputView = new InputView();
+
+        RacingController racingController = new RacingController(inputView);
+        racingController.getInfo();
+        racingController.startRace();
+
     }
 }
