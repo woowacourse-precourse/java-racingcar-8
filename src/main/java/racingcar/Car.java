@@ -28,4 +28,8 @@ public class Car {
     public CarDto toDto() {
         return new CarDto(this.name, this.position);
     }
+
+    public boolean isWinner(int maxPosition) {
+        return (this.position == maxPosition);
+    }
 }

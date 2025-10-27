@@ -31,7 +31,7 @@ public class Race {
         List<String> winners = new ArrayList<>();
         int maxPositon = this.maxPosition();
         for (Car car : this.cars) {
-            if (car.position() == maxPositon) {
+            if (car.isWinner(maxPositon)) {
                 winners.add(car.name());
             }
         }
