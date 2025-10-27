@@ -19,6 +19,10 @@ public class Car {
         this.position = new CarPosition(currentPosition.add(SPEED));
     }
 
+    public CarSnapshot getSnapshot() {
+        return new CarSnapshot(carName, position);
+    }
+
     private void validateCarName(CarName carName) {
         if (carName == null) {
             throw new IllegalArgumentException("자동차 이름은 필수 입니다.");
