@@ -13,7 +13,17 @@ public class Application {
         int tryNum = Integer.parseInt(tryCount);
 
         System.out.println("실행 결과");
+        for(int i = 0; i < tryNum; i++) {
 
+
+        }
     }
 
+    public void moveFront(Car car) {
+        int random = Randoms.pickNumberInRange(0, 9);
+
+        if (random >= 4) {
+            car.moveFront();
+        }
+    }
 }
