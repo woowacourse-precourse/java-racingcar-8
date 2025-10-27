@@ -4,6 +4,10 @@ import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.Car;
 import racingcar.domain.MoveRule;
+import racingcar.domain.Race;
+import racingcar.service.RacingService;
+
+import java.util.List;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -59,6 +63,21 @@ class ApplicationTest extends NsTest {
 
         assertThat(car.getDistance()).isEqualTo(2);
 
+    }
+
+    @Test
+    void 우승자_계산_테스트() {
+        Car pobi = new Car("pobi");
+        Car woni = new Car("woni");
+//        pobi.forward(true);
+        pobi.forward(true);
+        woni.forward(true);
+
+        Race race = new Race(List.of(pobi, woni));
+        RacingService service = new RacingService();
+
+        List<String> winners = service.decideWinner(race);
+        assertThat(winners).containsExactly("pobi","woni");
     }
 
     @Override
