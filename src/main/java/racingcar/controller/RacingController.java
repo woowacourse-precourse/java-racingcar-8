@@ -3,11 +3,13 @@ package racingcar.controller;
 import racingcar.domain.Car;
 import racingcar.domain.Cars;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 import java.util.List;
 
 public class RacingController {
-    InputView inputView = new InputView();
+    private final InputView inputView = new InputView();
+    private final OutputView outputView = new OutputView();
 
     public void start(){
         List<String> carNames = inputView.readCarNames();
@@ -18,5 +20,6 @@ public class RacingController {
                 .toList();
 
         Cars cars = new Cars(carList);
+
     }
 }
