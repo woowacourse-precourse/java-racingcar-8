@@ -43,14 +43,14 @@ public class InputHandlerTest {
     @Test
     @DisplayName("양의 정수 입력 시 정상적으로 파싱된다")
     void parse_validPositiveInt() {
-        int result = InputHandler.parsePositiveInt("5");
+        Integer result = InputHandler.parsePositiveInt("5");
         assertThat(result).isEqualTo(5);
     }
 
     @Test
     @DisplayName("문자열에 공백이 있어도 정상적으로 파싱된다")
     void parse_trimmedInput() {
-        int result = InputHandler.parsePositiveInt("   10  ");
+        Integer result = InputHandler.parsePositiveInt("   10  ");
         assertThat(result).isEqualTo(10);
     }
 
