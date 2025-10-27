@@ -18,18 +18,10 @@ public class TrialCountTest {
     }
 
     @Test
-    @DisplayName("시도 횟수 0 입력 생성")
-    void createTrialCountWithZero() {
-        TrialCount trialCount = new TrialCount("0");
-
-        assertThat(trialCount.getValue()).isEqualTo(0);
-    }
-
-    @Test
     @DisplayName("예외 - 빈 문자열로 시도 횟수 생성")
     void createTrialCountWithEmptyName() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> new Car(""))
+                assertThatThrownBy(() -> new TrialCount(""))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
@@ -38,7 +30,7 @@ public class TrialCountTest {
     @DisplayName("예외 - null로 시도 횟수 생성")
     void createTrialCountWithNullName() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> new Car(null))
+                assertThatThrownBy(() -> new TrialCount(null))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
@@ -47,7 +39,16 @@ public class TrialCountTest {
     @DisplayName("예외 - 문자열로 시도 횟수 생성")
     void createTrialCountWithNonNumericString() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> new Car("youngseo"))
+                assertThatThrownBy(() -> new TrialCount("youngseo"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("예외 - 0으로 시도 횟수 생성")
+    void createTrialCountWithZero() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> new TrialCount("0"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
@@ -56,7 +57,7 @@ public class TrialCountTest {
     @DisplayName("예외 - 음수로 시도 횟수 생성")
     void createTrialCountWithNegativeNumber() {
         assertSimpleTest(() ->
-                assertThatThrownBy(() -> new Car("-1"))
+                assertThatThrownBy(() -> new TrialCount("-1"))
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
