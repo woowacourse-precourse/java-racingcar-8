@@ -1,5 +1,7 @@
 package racingcar.io;
 
+import static racingcar.io.Message.RENDER_ROUND_HISTORY_MESSAGE;
+import static racingcar.io.Message.RENDER_WINNER_MESSAGE;
 import static racingcar.io.Message.REQUEST_CAR_NAMES_MESSAGE;
 import static racingcar.io.Message.REQUEST_TRY_COUNT_MESSAGE;
 
@@ -16,6 +18,7 @@ public class IOConsoleHandler implements IOHandler {
 
     private static final String LINE_BREAK = "\n";
     private static final String MOVE = "-";
+    private static final String WINNER_JOIN_TEXT = ", ";
 
     public String getCarNames(){
         System.out.println(REQUEST_CAR_NAMES_MESSAGE.getDisplayText());
@@ -41,7 +44,7 @@ public class IOConsoleHandler implements IOHandler {
         Map<RacingCar, Integer> moveCountByRacingCar = createMoveCountByRacingCar(roundHistoryByRacingCar);
         int totalRound = roundHistoryByRacingCar.values().stream().findFirst().map(List::size).orElse(0);
 
-        StringBuilder raceHistoryStringBuilder = new StringBuilder("실행 결과").append(LINE_BREAK);
+        StringBuilder raceHistoryStringBuilder = new StringBuilder(RENDER_ROUND_HISTORY_MESSAGE.getDisplayText()).append(LINE_BREAK);
         for (int currentRound = 0; currentRound < totalRound; currentRound++){
             raceHistoryStringBuilder
                 .append(processAndRenderOneRound(currentRound, moveCountByRacingCar, roundHistoryByRacingCar))
@@ -82,36 +85,11 @@ public class IOConsoleHandler implements IOHandler {
         return moveCountByRacingCar;
     }
 
-    private String oneRound(
-        int currentRound,
-        Map<RacingCar, List<Boolean>> roundHistory,
-        Map<RacingCar, Integer> moved
-    ){
-        StringBuilder sb = new StringBuilder();
-        for (Map.Entry<RacingCar, List<Boolean>> entry : roundHistory.entrySet()) {
-            RacingCar currentCar = entry.getKey();
-            Integer moveCount = moved.get(currentCar);
-            Boolean isMove = entry.getValue().get(currentRound);
-            if(isMove){
-                moveCount++;
-            }
-
-            sb.append(entry.getKey().getName())
-                .append(" : ")
-                .repeat("-", moveCount)
-                .append(LINE_BREAK);
-
-            moved.put(currentCar, moveCount);
-        }
-
-        return sb.toString();
-    }
-
     @Override
     public void renderWinners(RacingCars winners) {
         String winnerNames = winners.value().stream()
             .map(RacingCar::getName)
-            .collect(Collectors.joining(", "));
-        System.out.println("최종 우승자: " + winnerNames);
+            .collect(Collectors.joining(WINNER_JOIN_TEXT));
+        System.out.println(RENDER_WINNER_MESSAGE.getDisplayText() + winnerNames);
     }
 }
