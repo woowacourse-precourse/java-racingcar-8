@@ -51,5 +51,7 @@ public class Cars {
                 .orElse(0);
     }
 
-
+    public List<Car> getCarList(){
+        return carList;
+    }
 }
