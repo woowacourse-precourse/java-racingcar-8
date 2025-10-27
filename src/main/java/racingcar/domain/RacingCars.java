@@ -18,13 +18,6 @@ public class RacingCars {
                 .toList();
     }
 
-    private void validateDuplicates(List<String> carNames) {
-        Set<String> checkUnique = new HashSet<>(carNames);
-        if (checkUnique.size() != carNames.size()) {
-            throw new IllegalArgumentException("자동차 이름은 중복을 허용하지 않습니다");
-        }
-    }
-
     public void moveAll(NumberGenerator numberGenerator) {
         racingCars.stream()
                 .forEach(racingCar -> racingCar.move(numberGenerator.generateNumber()));
@@ -46,5 +39,12 @@ public class RacingCars {
         return racingCars.stream()
                 .map(RacingCar::getCarStatusDto)
                 .toList();
+    }
+
+    private void validateDuplicates(List<String> carNames) {
+        Set<String> checkUnique = new HashSet<>(carNames);
+        if (checkUnique.size() != carNames.size()) {
+            throw new IllegalArgumentException("자동차 이름은 중복을 허용하지 않습니다");
+        }
     }
 }
