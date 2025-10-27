@@ -1,5 +1,7 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 import java.util.Random;
 
 public class Car {
@@ -11,8 +13,7 @@ public class Car {
     }
 
     public void LetsGoForward() {
-        Random random = new Random();
-        int number = random.nextInt(10);
+        int number = Randoms.pickNumberInRange(0,9);
         if (number >= 4) {
             increasePosition();
         }
