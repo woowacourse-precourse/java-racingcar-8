@@ -4,7 +4,6 @@ import java.util.Objects;
 
 public class Car {
     private static final int NAME_MAX_LENGTH = 5;
-
     private final String name;
     private int position = 0;
 
@@ -28,23 +27,34 @@ public class Car {
     }
 
     private void validateName(final String candidate) {
-        if (candidate == null) {
-            throw new IllegalArgumentException("자동차 이름은 null일 수 없습니다.");
-        }
-        final String trimmed = candidate.trim();
-        if (trimmed.isEmpty()) {
+        validateNotNull(candidate);
+        String trimmed = candidate.trim();
+        validateNotEmpty(trimmed);
+        validateLength(trimmed);
+    }
+
+    private void validateNotNull(final String value) {
+        if (value == null) {
             throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
         }
-        if (trimmed.length() > NAME_MAX_LENGTH) {
-            throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + trimmed);
+    }
+
+    private void validateNotEmpty(final String value) {
+        if (value.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
+        }
+    }
+
+    private void validateLength(final String value) {
+        if (value.length() > NAME_MAX_LENGTH) {
+            throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + value);
         }
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Car)) return false;
-        Car car = (Car) o;
+        if (!(o instanceof Car car)) return false;
         return Objects.equals(name, car.name);
     }
 
