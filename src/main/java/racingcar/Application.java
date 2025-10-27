@@ -57,6 +57,9 @@ public class Application {
 
         Game game = new Game(carNames);
         game.play(count);
+
+        List<String> winners = game.getWinners();
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
 
@@ -87,6 +90,23 @@ class Game {
             }
             System.out.println();
         }
+    }
+
+    public List<String> getWinners() {
+        int maxPosition = 0;
+        List<String> winners = new ArrayList<>();
+
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+                winners.clear();
+                winners.add(car.getName());
+            } else if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+
+        return winners;
     }
 }
 
