@@ -3,11 +3,13 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class Car {
-    private final String name;
-    private int position;
+    private static final int MAX_CAR_NAME_LENGTH = 5;
     private static final int MOVING_THRESHOLD = 4;
     private static final int MIN_RANDOM_VALUE = 0;
     private static final int MAX_RANDOM_VALUE = 9;
+    
+    private final String name;
+    private int position;
 
     public Car(String name) {
         validateName(name);
@@ -20,7 +22,7 @@ public class Car {
             throw new IllegalArgumentException("자동차 이름은 빈 문자열일 수 없습니다.");
         }
 
-        if (name.length() > 5) {
+        if (name.length() > MAX_CAR_NAME_LENGTH) {
             throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다.");
         }
     }
