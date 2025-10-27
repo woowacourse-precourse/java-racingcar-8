@@ -8,7 +8,7 @@ public class Application {
         validateCarNames(carNamesInput);
 
         String attemptCountInput = getAttemptCountInput();
-        validateAttemptCount(attemptCountInput); // 시도 횟수 검증 로직 추가
+        validateAttemptCount(attemptCountInput);
     }
 
     private static String getCarNamesInput() {
@@ -46,8 +46,19 @@ public class Application {
     }
 
     private static void validateAttemptCount(String attemptCountInput) {
+        // 시도 횟수가 비어있는 경우
+        if (attemptCountInput.isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+        }
+
         for (char c : attemptCountInput.toCharArray()) {
             validateIsDigit(c);
+        }
+
+        // 시도 횟수가 0인 경우
+        int count = Integer.parseInt(attemptCountInput);
+        if (count < 1) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         }
     }
 
