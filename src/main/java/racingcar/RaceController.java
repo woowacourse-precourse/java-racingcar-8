@@ -30,12 +30,12 @@ public class RaceController {
         List<String> carNames = List.of(carNamesInput.split(","));
         Map<String, List<String>> carProgresses = new HashMap<>();
 
-        for(String carName : carNames) {
+        for (String carName : carNames) {
             carProgresses.put(carName, new ArrayList<>());
         }
 
-        for(int i=0; i<tryCount; i++) {
-            for(String carName : carNames) {
+        for (int i=0; i<tryCount; i++) {
+            for (String carName : carNames) {
                 moveCar(carProgresses.get(carName));
             }
 
@@ -59,7 +59,7 @@ public class RaceController {
         String requiredFormat = "^([a-zA-Z0-9]{1,5}(,[a-zA-Z0-9]{1,5})+)$";
 
         boolean isValidFormat = carNamesInput.matches(requiredFormat);
-        if(!isValidFormat) {
+        if (!isValidFormat) {
             throw new IllegalArgumentException();
         }
 
