@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import racingcar.utility.ConsoleView;
+import racingcar.utility.InputParser;
 
 public class RaceController {
     private List<Car> cars = new ArrayList<>();
@@ -12,6 +13,22 @@ public class RaceController {
 
     public RaceController(CarFactory carFactory) {
         this.carFactory = carFactory;
+    }
+
+    public void race() {
+        String rawNames = ConsoleView.promptCarNames();
+        this.cars = carFactory.buildCars(rawNames);
+
+        String rawMoveCount = ConsoleView.promptMoveCount();
+        int moveCount = InputParser.parseMoveCount(rawMoveCount);
+
+        ConsoleView.printRaceStatusHeader();
+        while (moveCount-- > 0) {
+            move();
+            showRaceStatus();
+        }
+        showWinner();
+
     }
 
     private void move() {

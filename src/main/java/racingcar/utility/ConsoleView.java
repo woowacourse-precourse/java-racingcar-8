@@ -15,6 +15,11 @@ public final class ConsoleView {
         return Console.readLine();
     }
 
+    public static void printRaceStatusHeader() {
+        System.out.println();
+        System.out.println("실행 결과");
+    }
+
     public static void printRaceStatus(List<String> statusLines) {
         for (String line : statusLines) {
             System.out.println(line);
