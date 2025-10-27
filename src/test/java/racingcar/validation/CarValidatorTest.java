@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import racingcar.message.ExceptionMessage;
 
 public class CarValidatorTest {
 
@@ -33,7 +34,7 @@ public class CarValidatorTest {
             List<String> names = List.of(invalidName, "woni");
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> CarValidator.validate(names))
-                    .withMessageContaining("이름은 5자 이하");
+                    .withMessageContaining(ExceptionMessage.INVALID_NAME_LENGTH.getMessage());
         }
 
         @ParameterizedTest
@@ -43,7 +44,7 @@ public class CarValidatorTest {
             List<String> names = List.of(invalidName, "woni");
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> CarValidator.validate(names))
-                    .withMessageContaining("이름은 영어와 숫자만");
+                    .withMessageContaining(ExceptionMessage.INVALID_CHARACTER.getMessage());
         }
 
     }
@@ -66,7 +67,7 @@ public class CarValidatorTest {
         void insufficientCarCount(List<String> names) {
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> CarValidator.validate(names))
-                    .withMessageContaining("자동차는 2대 이상");
+                    .withMessageContaining(ExceptionMessage.INSUFFICIENT_CAR_COUNT.getMessage());
         }
 
     }
