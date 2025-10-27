@@ -94,7 +94,22 @@ public class RacingGameServiceImpl implements RacingGameService {
 
     @Override
     public List<String> determineWinners(final Cars cars) {
-        throw new UnsupportedOperationException("아직 미구현");
+        if (cars == null) {
+            throw new IllegalArgumentException("cars must not be null");
+        }
+        int max = 0;
+        for (Car c : cars.values()) {
+            if (c.position() > max) {
+                max = c.position();
+            }
+        }
+        List<String> winners = new ArrayList<>();
+        for (Car c : cars.values()) {
+            if (c.position() == max) {
+                winners.add(c.name());
+            }
+        }
+        return List.copyOf(winners);
     }
 
 }
