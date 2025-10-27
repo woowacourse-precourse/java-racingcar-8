@@ -1,4 +1,39 @@
 package racingcar.model;
 
-public class Cars {
+import com.sun.jdi.IntegerType;
+import java.util.ArrayList;
+import java.util.List;
+
+public record Cars(List<Car> cars) {
+    public Cars(List<Car> cars) {
+        this.cars = List.copyOf(cars);
+    }
+
+    public void runRound(int randomNumber) {
+        for (Car car : cars) {
+            car.moveForward(randomNumber);
+        }
+    }
+
+    public List<Car> findWinner() {
+        int maxPosition = findMaxPosition();
+        List<Car> winners = new ArrayList<>();
+
+        for (Car car : cars) {
+            if (car.isPosition(maxPosition)) {
+                winners.add(car);
+            }
+        }
+        return List.copyOf(winners);
+    }
+
+    public int findMaxPosition() {
+        int maxPosition = Integer.MIN_VALUE;
+        for (Car car : this.cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
+    }
 }

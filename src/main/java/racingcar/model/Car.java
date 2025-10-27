@@ -25,4 +25,8 @@ public class Car {
             this.position = this.position.increment();
         }
     }
+
+    public boolean isPosition(int position) {
+        return this.position.value() == position;
+    }
 }

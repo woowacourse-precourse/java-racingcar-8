@@ -9,9 +9,9 @@
     - [x] 자동차는 이름을 가진다.
     - [x] 자동차는 위치(position)를 가진다.
   - [x] feat: Car 전진 로직 구현
-  - [ ] feat: Cars 일급 컬렉션 구현
-    - [ ] runRound() 라운드를 실행한다.
-    - [ ] findWinners() 우승자를 판별한다.
+  - [x] feat: Cars 일급 컬렉션 구현
+    - [x] runRound() 라운드를 실행한다.
+    - [x] findWinners() 우승자를 판별한다.
 - **View**
   - [ ] feat: 경주할 자동차 이름 입력받는 기능 구현
   - [ ] feat: 시도할 횟수 입력받는 기능 구현
