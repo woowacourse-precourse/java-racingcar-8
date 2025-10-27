@@ -1,5 +1,11 @@
 package racingcar.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import racingcar.model.Car;
+import racingcar.model.RacingGame;
+import racingcar.service.InputHandleService;
 import racingcar.view.InputView;
 
 public class RacingController {
@@ -7,10 +13,18 @@ public class RacingController {
 	public void start() {
 		
 		String names = InputView.inputCarNames();
+		List<Car> cars = InputHandleService.parseCars(names);
 		int tryCount = Integer.parseInt(InputView.inputTryCount());
+		
+		RacingGame racingGame = new RacingGame(cars);
+		for(int i = 0; i < tryCount; i++) {
+			racingGame.playRound();
+		}
+		
 		
 		
 		
 	}
+	
 
 }
