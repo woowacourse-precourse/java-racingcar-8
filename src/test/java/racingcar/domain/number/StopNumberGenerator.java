@@ -1,11 +1,11 @@
 package racingcar.domain.number;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
 public class StopNumberGenerator implements NumberGenerator {
+
+    private final int STOP_NUMBER_THRESHHOLD = 3;
 
     @Override
     public int generateNumber() {
-        return Randoms.pickNumberInRange(0, 3);
+        return this.STOP_NUMBER_THRESHHOLD;
     }
 }

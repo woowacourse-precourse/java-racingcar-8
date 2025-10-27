@@ -1,11 +1,11 @@
 package racingcar.domain.number;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
 public class MoveNumberGenerator implements NumberGenerator {
+
+    private final int MOVE_NUMBER_THRESHHOLD = 4;
 
     @Override
     public int generateNumber() {
-        return Randoms.pickNumberInRange(4, 9);
+        return this.MOVE_NUMBER_THRESHHOLD;
     }
 }
