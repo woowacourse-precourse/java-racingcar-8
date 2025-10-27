@@ -1,12 +1,15 @@
 package racingcar.service;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
 import racingcar.domain.Car;
 import racingcar.repository.CarRepository;
 
 public class RacingService {
-
+    private static final int RANDOM_MIN = 0;
+    private static final int RANDOM_MAX = 9;
+    private static final int THRESHOLD = 4;
     private final CarRepository carRepository;
 
     public RacingService(CarRepository carRepository) {
@@ -20,6 +23,16 @@ public class RacingService {
             cars.add(car);
         }
         carRepository.saveAll(cars);
+    }
+
+    public void raceRound() {
+        List<Car> cars = carRepository.findAll();
+        for(Car car : cars) {
+            int randomNumber = Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
+            if(randomNumber >= THRESHOLD) {
+                car.move();
+            }
+        }
     }
 
 }
