@@ -2,7 +2,7 @@ package racingcar.validator;
 
 public final class NameValidator {
 
-    public NameValidator() {
+    private NameValidator() {
     }
 
     public static void validate(String name) {
