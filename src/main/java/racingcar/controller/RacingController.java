@@ -15,7 +15,7 @@ public class RacingController {
 		
 		String names = InputView.inputCarNames();
 		List<Car> cars = InputHandleService.parseAndValidateCars(names);
-		int tryCount = Integer.parseInt(InputView.inputTryCount());
+		int tryCount = InputHandleService.parseAndValidateTryCount(InputView.inputTryCount());
 		
 		RacingGame racingGame = new RacingGame(cars);
 		for(int i = 0; i < tryCount; i++) {

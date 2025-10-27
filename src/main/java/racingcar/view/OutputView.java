@@ -8,6 +8,7 @@ import racingcar.model.Car;
 public class OutputView {
 	
 	public static void roundResultPrint(List<Car> cars) {
+		System.out.println("실행 결과");
 		for(Car car: cars) {
 			System.out.print(car.getName()+" : ");
 			for(int i = 0; i < car.getGo(); i++) {
