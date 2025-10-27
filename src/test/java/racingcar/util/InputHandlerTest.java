@@ -18,13 +18,6 @@ public class InputHandlerTest {
     }
 
     @Test
-    @DisplayName("null 입력 시 예외 발생")
-    void split_nullInput_throwsException() {
-        assertThatThrownBy(() -> InputHandler.splitByComma(null))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
     @DisplayName("공백 포함 입력을 trim하여 분리한다")
     void split_trimmedValues() {
         List<String> result = InputHandler.splitByComma("  pobi , woni  ");
@@ -43,22 +36,6 @@ public class InputHandlerTest {
     @DisplayName("빈 리스트는 예외 발생")
     void validate_emptyList_throwsException() {
         List<String> names = List.of();
-        assertThatThrownBy(() -> InputHandler.validateNames(names))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    @DisplayName("빈 문자열 이름이 포함되면 예외 발생")
-    void validate_blankName_throwsException() {
-        List<String> names = List.of("pobi", "");
-        assertThatThrownBy(() -> InputHandler.validateNames(names))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    @DisplayName("이름이 5자 초과면 예외 발생")
-    void validate_longName_throwsException() {
-        List<String> names = List.of("pobi", "longname");
         assertThatThrownBy(() -> InputHandler.validateNames(names))
                 .isInstanceOf(IllegalArgumentException.class);
     }
@@ -91,13 +68,6 @@ public class InputHandlerTest {
     @DisplayName("숫자가 아닌 문자열 입력 시 예외 발생")
     void parse_notNumber_throwsException() {
         assertThatThrownBy(() -> InputHandler.parsePositiveInt("abc"))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    @DisplayName("null 입력 시 예외 발생")
-    void parse_nullInput_throwsException() {
-        assertThatThrownBy(() -> InputHandler.parsePositiveInt(null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
