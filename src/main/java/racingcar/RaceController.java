@@ -37,6 +37,10 @@ public class RaceController {
             printProgresses(carNames, carProgresses);
         }
 
+        return findWinners(carProgresses);
+    }
+
+    private String findWinners(Map<String, List<String>> carProgresses) {
         int maxSize = carProgresses.values().stream()
                 .mapToInt(List::size)
                 .max()
