@@ -4,6 +4,8 @@ public class RacingView {
     InputView input = new InputView();
     OutputView output = new OutputView();
 
+    public RacingView() {}
+
     public InputView getInput() {
         return input;
     }
