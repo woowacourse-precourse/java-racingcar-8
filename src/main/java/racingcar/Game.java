@@ -43,7 +43,7 @@ public class Game {
     public List<Car> getCarList(){
         List<Car> result = new ArrayList<Car>();
         for (Car currentCar: carList) {
-            result.add(new Car(currentCar.getName()));
+            result.add(currentCar.copyCar());
         }
         return result;
     }
