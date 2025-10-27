@@ -15,7 +15,7 @@ public class RacingCars {
 
     public void playRound(RandomNumberMaker randomNumberMaker) {
         for (Car car : this.carList) {
-            int randomNumber = randomNumberMaker.getRandomNumber();
+            int randomNumber = randomNumberMaker.generate();
             car.moveForward(randomNumber);
         }
     }

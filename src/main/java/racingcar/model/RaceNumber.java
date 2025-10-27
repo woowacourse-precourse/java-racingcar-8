@@ -6,14 +6,14 @@ import racingcar.util.InputValidator;
 
 public class RaceNumber {
 
-    private final int raceNumber;
+    private final int value;
 
     public RaceNumber(String input) {
         InputValidator.checkNull(input, ExceptionMessages.INPUT_NULL);
         InputValidator.checkEmpty(input, ExceptionMessages.INPUT_EMPTY);
         int parsedNumber = parseNumber(input);
         checkNumericRange(parsedNumber);
-        this.raceNumber = parsedNumber;
+        this.value = parsedNumber;
     }
 
     private int parseNumber(String input) {
@@ -26,8 +26,8 @@ public class RaceNumber {
         }
     }
 
-    public int getRaceNumber() {
-        return raceNumber;
+    public int getValue() {
+        return value;
     }
 
     private void checkNumericRange(int input) {

@@ -25,7 +25,7 @@ public class RacingCarController {
         RaceNumber raceNumber = new RaceNumber(inputNumber);
 
         outputView.printResultText();
-        for (int i = 0; i < raceNumber.getRaceNumber(); i++) {
+        for (int i = 0; i < raceNumber.getValue(); i++) {
             racingCars.playRound(randomNumberMaker);
             outputView.printRoundStatus(racingCars.getCarList());
         }

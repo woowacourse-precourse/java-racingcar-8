@@ -11,7 +11,7 @@ public class CarNameParser {
 
         InputValidator.checkNull(input, ExceptionMessages.INPUT_NULL);
         InputValidator.checkEmpty(input, ExceptionMessages.INPUT_EMPTY);
-        checkSaparatorIncluded(input);
+        checkSeparatorIncluded(input);
 
         List<String> parsedNameList;
         parsedNameList = Arrays.asList(input.split(","));
@@ -19,7 +19,7 @@ public class CarNameParser {
         return parsedNameList;
     }
 
-    private void checkSaparatorIncluded(String input) {
+    private void checkSeparatorIncluded(String input) {
         if (!input.contains(",")) {
             throw new IllegalArgumentException(ExceptionMessages.ERROR.get()
                     + ExceptionMessages.INPUT_WITHOUT_DELIMITER.get());
