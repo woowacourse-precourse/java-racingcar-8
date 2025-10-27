@@ -1,4 +1,4 @@
-package racingcar.racinggame.predicate;
+package racingcar.model.predicate;
 
 public class BooleanPredicate implements MovePredicate {
     private final boolean condition;

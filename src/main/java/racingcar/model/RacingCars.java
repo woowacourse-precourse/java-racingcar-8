@@ -1,8 +1,8 @@
-package racingcar.racinggame;
+package racingcar.model;
 
 import java.util.List;
-import racingcar.racinggame.predicate.MovePredicate;
-import racingcar.racinggame.predicate.MovePredicateFactory;
+import racingcar.model.predicate.MovePredicate;
+import racingcar.model.predicate.MovePredicateFactory;
 
 public class RacingCars {
 

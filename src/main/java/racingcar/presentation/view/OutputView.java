@@ -1,9 +1,9 @@
 package racingcar.presentation.view;
 
 import java.util.List;
-import racingcar.racinggame.GameResult;
-import racingcar.racinggame.RacingCar;
-import racingcar.racinggame.SnapShot;
+import racingcar.model.GameResult;
+import racingcar.model.RacingCar;
+import racingcar.model.SnapShot;
 import racingcar.utils.StringUtils;
 
 public class OutputView {

@@ -1,4 +1,4 @@
-package racingcar.racinggame.predicate;
+package racingcar.model.predicate;
 
 public class ThresholdMovePredicate implements MovePredicate {
     private final Long value;

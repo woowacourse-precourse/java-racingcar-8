@@ -1,7 +1,6 @@
-package racingcar.racinggame;
+package racingcar.model;
 
-import racingcar.racinggame.predicate.MovePredicate;
-import racingcar.racinggame.predicate.MovePredicateFactory;
+import racingcar.model.predicate.MovePredicateFactory;
 
 public class RacingGame {
 

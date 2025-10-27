@@ -1,4 +1,4 @@
-package racingcar.racinggame.generator;
+package racingcar.model.generator;
 
 public interface ValueGenerator {
     long generate();

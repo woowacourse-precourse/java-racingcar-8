@@ -1,13 +1,13 @@
 package racingcar.config;
 
 import java.util.List;
-import racingcar.racinggame.RacingCars;
-import racingcar.racinggame.RacingGame;
-import racingcar.racinggame.RacingRound;
-import racingcar.racinggame.generator.RandomValueGenerator;
-import racingcar.racinggame.generator.ValueGenerator;
-import racingcar.racinggame.predicate.MovePredicateFactory;
-import racingcar.racinggame.predicate.ThresholdMovePredicateFactory;
+import racingcar.model.RacingCars;
+import racingcar.model.RacingGame;
+import racingcar.model.RacingRound;
+import racingcar.model.generator.RandomValueGenerator;
+import racingcar.model.generator.ValueGenerator;
+import racingcar.model.predicate.MovePredicateFactory;
+import racingcar.model.predicate.ThresholdMovePredicateFactory;
 
 public class RacingGameConfig {
 

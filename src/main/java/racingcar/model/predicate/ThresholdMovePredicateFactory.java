@@ -1,6 +1,6 @@
-package racingcar.racinggame.predicate;
+package racingcar.model.predicate;
 
-import racingcar.racinggame.generator.ValueGenerator;
+import racingcar.model.generator.ValueGenerator;
 
 public class ThresholdMovePredicateFactory implements MovePredicateFactory {
 

@@ -1,11 +1,10 @@
-package racingcar.racinggame;
+package racingcar.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import racingcar.racinggame.helper.TestRacingCarsFactory;
+import racingcar.model.helper.TestRacingCarsFactory;
 
 class SnapShotTest {
 

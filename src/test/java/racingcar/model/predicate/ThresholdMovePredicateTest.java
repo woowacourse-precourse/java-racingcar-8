@@ -1,4 +1,4 @@
-package racingcar.racinggame.predicate;
+package racingcar.model.predicate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

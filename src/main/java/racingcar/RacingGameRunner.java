@@ -4,8 +4,8 @@ import java.util.List;
 import racingcar.config.RacingGameConfig;
 import racingcar.presentation.view.InputView;
 import racingcar.presentation.view.OutputView;
-import racingcar.racinggame.GameResult;
-import racingcar.racinggame.RacingGame;
+import racingcar.model.GameResult;
+import racingcar.model.RacingGame;
 
 public class RacingGameRunner {
 

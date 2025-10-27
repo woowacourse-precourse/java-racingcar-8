@@ -1,4 +1,4 @@
-package racingcar.racinggame.predicate;
+package racingcar.model.predicate;
 
 public interface MovePredicateFactory {
 

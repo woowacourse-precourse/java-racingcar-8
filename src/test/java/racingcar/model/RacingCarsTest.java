@@ -1,12 +1,11 @@
-package racingcar.racinggame;
+package racingcar.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import racingcar.racinggame.helper.TestRacingCarsFactory;
-import racingcar.racinggame.predicate.BooleanPredicate;
+import racingcar.model.helper.TestRacingCarsFactory;
+import racingcar.model.predicate.BooleanPredicate;
 
 class RacingCarsTest {
 

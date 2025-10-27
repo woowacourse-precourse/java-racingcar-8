@@ -1,8 +1,8 @@
-package racingcar.racinggame.helper;
+package racingcar.model.helper;
 
 import java.util.ArrayList;
 import java.util.List;
-import racingcar.racinggame.RacingCar;
+import racingcar.model.RacingCar;
 
 public class TestRacingCarsFactory {
 
