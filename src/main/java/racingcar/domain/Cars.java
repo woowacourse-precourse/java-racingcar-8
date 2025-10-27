@@ -16,7 +16,7 @@ public class Cars {
         String[] names = carNames.split(",");
         List<Car> carList = new ArrayList<>();
         for (String name : names) {
-            carList.add(new Car(name));
+            carList.add(new Car(name.trim()));
         }
         return carList;
     }
