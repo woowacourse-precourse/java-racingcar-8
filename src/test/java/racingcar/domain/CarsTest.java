@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static racingcar.constant.Constant.EXCEPTION_SAME_NAME;
 
 class CarsTest {
     private Cars cars;
@@ -19,6 +19,15 @@ class CarsTest {
         actual = Arrays.asList(new Car("pobi"), new Car("jiho"), new Car("java"));
         cars = new Cars(actual);
     }
+
+    @Test
+    void 중복된_이름이_입력_되었을때() {
+        List<Car> duplicateList = Arrays.asList(new Car("pobi"), new Car("same"), new Car("same"));
+        Assertions.assertThatThrownBy(() -> new Cars(duplicateList))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(EXCEPTION_SAME_NAME);
+    }
+
 
     @Test
     void 우승자_한명인_경우() {
