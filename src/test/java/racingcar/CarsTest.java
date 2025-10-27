@@ -44,4 +44,13 @@ public class CarsTest {
 
         Assertions.assertThat(winners).containsExactly("pobi", "java");
     }
+
+    @Test
+    @DisplayName("파싱한 이름들로 Cars를 생성할 수 있다")
+    void from() {
+        List<String> names = List.of("pobi", "woni", "java");
+        Cars cars = Cars.from(names);
+
+        Assertions.assertThat(cars.size()).isEqualTo(3);
+    }
 }

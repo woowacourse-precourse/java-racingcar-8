@@ -10,6 +10,13 @@ public class Cars {
         this.cars = Arrays.asList(carArray);
     }
 
+    public static Cars from(List<String> names) {
+        Car[] carArray = names.stream()
+                .map(Car::new)
+                .toArray(Car[]::new);
+        return new Cars(carArray);
+    }
+
     public int size() {
         return cars.size();
     }
