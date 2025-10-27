@@ -19,8 +19,7 @@ public class RacingController {
 
         String tryCountInput = inputView.readTryCount();
         // 시도 횟수 유효성 검사 후 정수 변환
-        InputValidator.validateTryCount(tryCountInput);
-        int tryCount = Integer.parseInt(tryCountInput);
+        int tryCount = InputValidator.validateTryCount(tryCountInput);
 
         // Car 리스트 생성
         List<Car> cars = createCarsFromInput(carNamesInput);
