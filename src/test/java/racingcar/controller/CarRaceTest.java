@@ -73,7 +73,6 @@ class CarRaceTest {
     @Test
     @DisplayName("우승자 이름을 올바르게 설정해야 한다.")
     void setWinnerCarNames_shouldFindCorrectWinners() {
-        // given
         try {
             var names = List.of("a", "b", "c");
             var field = CarRace.class.getDeclaredField("carNames");
@@ -85,9 +84,13 @@ class CarRaceTest {
             var carsField = CarRace.class.getDeclaredField("cars");
             carsField.setAccessible(true);
             List<Car> cars = (List<Car>) carsField.get(carRace);
-            cars.get(0).tryMove();
-            cars.get(0).tryMove();
-            cars.get(1).tryMove();
+
+            // a는 2칸, b는 1칸, c는 0칸
+            var posField = Car.class.getDeclaredField("position");
+            posField.setAccessible(true);
+            posField.setInt(cars.get(0), 2); // a
+            posField.setInt(cars.get(1), 1); // b
+            posField.setInt(cars.get(2), 0); // c
 
             // when
             carRace.setWinnerCarNames();
