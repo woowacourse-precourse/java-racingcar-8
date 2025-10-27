@@ -94,14 +94,11 @@
         - [X]  generate
 - [ ]  Controller
     - [ ]  start
-- [ ]  Utils
-    - [ ]  input
-        - [ ]  parse
-            - [ ]  carNames
-            - [ ]  stepCount
+- [X]  Utils
+    - [X]  input
+        - [X]  parse
+            - [X]  carNames
+            - [X]  stepCount
         - [X]  validator
             - [X]  CarNames
             - [X]  stepCount
-- [ ]  Exceptions
-    - [ ]  CarNameException
-    - [ ]  inputTypeException
