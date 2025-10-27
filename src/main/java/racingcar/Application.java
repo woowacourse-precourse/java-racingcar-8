@@ -12,6 +12,18 @@ public class Application {
         String userInput = Console.readLine();
         InputValidator.validateUserInput(userInput);
 
+        Car[] cars = initCar(userInput);
+
+        int tryCount = Integer.parseInt(Console.readLine());
+
+        for (int i = 0; i < tryCount; i++) {
+            moveCars(cars);
+        }
+
+        WinnerDisplay.displayWinner(cars);
+    }
+
+    private static Car[] initCar(String userInput) {
         String[] userNames = userInput.split(",");
         Car[] cars = new Car[userNames.length];
 
@@ -19,14 +31,7 @@ public class Application {
             cars[i] = new Car(userNames[i], 0);
         }
 
-        int tryCount = Integer.parseInt(Console.readLine());
-
-        for (int i = 0; i < tryCount; i++) {
-            moveCars(cars);
-            System.out.println();
-        }
-
-        WinnerDisplay.displayWinner(cars);
+        return cars;
     }
 
     private static void moveCars(Car[] cars) {
@@ -34,5 +39,6 @@ public class Application {
             cars[i].move();
             CarDisplay.display(cars[i]);
         }
+        System.out.println();
     }
 }
