@@ -13,6 +13,12 @@ public class Car {
         this.name = name;
     }
 
+    public Car(final String name, final int score) {
+        validateCarName(name);
+        this.name = name;
+        this.score = score;
+    }
+
     private void validateCarName(final String name) {
         if (name.isBlank()) {
             throw new IllegalArgumentException("Car name cannot be blank.");
