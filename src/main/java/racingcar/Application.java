@@ -27,17 +27,16 @@ public class Application {
         // 입력받은 차 개수만큼, 각 자동차의 이동 거리 저장할 배열 선언
         int[] positions = new int[carNames.length];
 
+        System.out.println("\n실행결과");
         // 자동차 입력 횟수만큼 이동
         for (int i = 0; i < num; i++) {
             moveCars(carNames, positions);
+            printRoundResult(carNames, positions); // 라운드별 결과도 출력
         }
 
         // 최종 위치 출력
         System.out.println("최종 위치 결과:");
-        for (int i = 0; i < carNames.length; i++) {
-            System.out.println(carNames[i] + " : " + printResult(positions[i]));
-        }
-
+        printRoundResult(carNames, positions);
     }
 
     // 차량들 이름 유효성 검증 함수
@@ -56,7 +55,8 @@ public class Application {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도 횟수는 정수여야 합니다.");
         }
-        if (num <= 0) throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+        if (num <= 0)
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         return num;
     }
 
@@ -64,16 +64,23 @@ public class Application {
     private static void moveCars(String[] carNames, int[] positions) {
         for (int i = 0; i < carNames.length; i++) {
             int rand = Randoms.pickNumberInRange(0, 9);
-            if (rand >= 4)
-                positions[i]++; // 4 이상이면 전진
+            if (rand >= 4) positions[i]++; // 4 이상이면 전진
         }
     }
 
-    private static String printResult(int count) {
+    private static String printScore(int count) {
         String result = "";
         for (int i = 0; i < count; i++) {
             result += "-";
         }
         return result;
     }
+
+    private static void printRoundResult(String[] carNames, int[] positions) {
+        for (int i = 0; i < carNames.length; i++) {
+            System.out.println(carNames[i] + " : " + printScore(positions[i]));
+        }
+        System.out.println();
+    }
+
 }
