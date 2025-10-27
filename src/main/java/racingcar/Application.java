@@ -13,10 +13,20 @@ public class Application {
         String carNames = readCarNames();
         int tryCount = readTryCount();
         List<Player> players = createPlayers(carNames);
-        GameManager gameManager = new GameManager(players, tryCount,
-                randomNumberGenerator, outputView);
+        GameManager gameManager = new GameManager(players, tryCount, randomNumberGenerator);
 
-        gameManager.startGame();
+        playGame(gameManager);
+    }
+
+    private static void playGame(GameManager gameManager) {
+        outputView.printStartMessage();
+
+        while (!gameManager.isGameOver()) {
+            gameManager.playRound();
+            outputView.printScoreboard(gameManager.getPlayers());
+        }
+
+        outputView.printWinners(gameManager.getWinners());
     }
 
     private static String readCarNames() {
