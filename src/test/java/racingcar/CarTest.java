@@ -44,5 +44,19 @@ class CarTest {
                     Arguments.of("Genesis")
             );
         }
+
+        @Test
+        void moveOneBlock은_distance를_1_증가시킨다() {
+            //given
+            String carName = "Ray";
+            Car car = Car.create(carName);
+            int defaultDistance = car.getDistance();
+
+            //when
+            car.moveOneBlock();
+
+            //then
+            assertThat(car.getDistance()).isEqualTo(defaultDistance + 1);
+        }
     }
 }
