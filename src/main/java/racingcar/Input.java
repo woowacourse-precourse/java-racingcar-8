@@ -22,7 +22,7 @@ public class Input {
         return count;
     }
 
-    private static int parseTry(String input){
+    public static int parseTry(String input){
         try{
             return Integer.parseInt(input);
         }catch(NumberFormatException e){
@@ -30,7 +30,7 @@ public class Input {
         }
     }
 
-    private static void validationTry(int count){
+    public static void validationTry(int count){
 
         if(count <= 0) throw new IllegalArgumentException("올바른 숫자를 입력해주세요!");
     }
