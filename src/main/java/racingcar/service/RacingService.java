@@ -5,7 +5,10 @@ import racingcar.controller.RacingController;
 import racingcar.model.Car;
 import racingcar.view.OutputView;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import static java.lang.Math.max;
 
 public class RacingService {
     private final RacingController racingController = new RacingController();
@@ -19,6 +22,8 @@ public class RacingService {
             playRound(cars);
             OutputView.printRoundResult(cars);
         }
+
+        List<Car> winners = getWinners(cars);
     }
 
     private List<Car> createCars(List<String> carNames) {
@@ -32,5 +37,22 @@ public class RacingService {
             int randomNumber = Randoms.pickNumberInRange(0,9);
             car.move(randomNumber);
         }
+    }
+
+    private List<Car> getWinners(List<Car> cars){
+        int maxMoves = 0;
+        List<Car> winners = new ArrayList<Car>();
+
+        for(Car car : cars){
+            maxMoves = max(maxMoves,car.getMoves());
+        }
+
+        for(Car car : cars){
+            if(car.getMoves() == maxMoves){
+                winners.add(car);
+            }
+        }
+
+        return winners;
     }
 }
