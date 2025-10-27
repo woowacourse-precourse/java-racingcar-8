@@ -1,8 +1,11 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Racingcar {
 
@@ -14,10 +17,33 @@ public class Racingcar {
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         String val = Console.readLine();
-        int tryCount = ValidateCount(val);
+        int tryCount = validateCount(val);
+
+        Map<String, String> map = new HashMap<>();
+
+        for(String name : carNames){
+            map.put(name, "");
+        }
+
+        for(int i=0; i<tryCount; i++){
+            racing(carNames, map);
+        }
+
     }
 
-    private int ValidateCount(String val) {
+    private void racing(String[] carNames, Map<String, String> map) {
+
+        for(String name : carNames){
+            int rand = Randoms.pickNumberInRange(0, 9);
+            boolean b = validateMoveForward(rand);
+        }
+    }
+
+    private boolean validateMoveForward(int rand) {
+        return rand >= 4;
+    }
+
+    private int validateCount(String val) {
         int count = parseCount(val);
         validateCountIsPositive(count);
         return count;
@@ -33,7 +59,7 @@ public class Racingcar {
         try{
             return Integer.parseInt(val);
         } catch (NumberFormatException e){
-            throw new NumberFormatException();
+            throw new IllegalArgumentException();
         }
     }
 
