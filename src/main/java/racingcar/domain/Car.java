@@ -14,8 +14,12 @@ public class Car {
 
     // 4 이상 시 개별 Car 객체가 1칸 이동하는 코드
     public void move() {
+        position++;
+    }
+
+    public void randomRace() {
         if (Randoms.pickNumberInRange(0, 9) >= MOVE_THRESHOLD) {
-            position++;
+            this.move();
         }
     }
 

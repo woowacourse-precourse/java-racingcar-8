@@ -21,9 +21,14 @@ public class Race {
         // 매 Race마다 임의로 움직이고, 결과 출력
         for (int i = 0; i < tryCount; i++) {
             for (Car car : cars) {
-                car.move();
+                car.randomRace();
             }
             OutputView.printCars(cars);
         }
+    }
+
+    // 최종 우승자 확인
+    public List<String> getWinners() {
+        return WinnerCalculator.calculate(cars);
     }
 }
