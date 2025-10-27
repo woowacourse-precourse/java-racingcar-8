@@ -16,5 +16,10 @@ public class Application {
       throw new IllegalArgumentException("자동차 이름을 입력해야 합니다.");
     }
 
+    // split(",", -1) → 맨 끝의 빈 문자열도 감지
+    List<String> carNames = Arrays.stream(input.split(",", -1))
+        .map(String::trim)
+        .toList();
+
   }
 }
