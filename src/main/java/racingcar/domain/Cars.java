@@ -3,11 +3,13 @@ package racingcar.domain;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import racingcar.util.Validator;
 
 public class Cars {
     private final List<Car> cars;
 
     public Cars(String carNamesInput) {
+        Validator.validateCarNamesInput(carNamesInput); // 쉼표, 중복, 빈값 등 검증
         this.cars = createCarsFromNames(carNamesInput);
     }
 

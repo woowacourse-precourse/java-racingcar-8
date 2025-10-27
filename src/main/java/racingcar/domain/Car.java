@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.util.Validator;
 
 public class Car {
     private static final int MOVE_THRESHOLD = 4;
@@ -11,6 +12,7 @@ public class Car {
     private int position;
 
     public Car(String name) {
+        Validator.validateCarNameLength(name); // 이름 생성 시 5자 이하 검증
         this.name = name;
         this.position = 0;
     }
