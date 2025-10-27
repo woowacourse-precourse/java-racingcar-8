@@ -1,10 +1,7 @@
 package racingcar.app;
 
 import racingcar.adapter.input.InputParser;
-import racingcar.domain.Car;
-import racingcar.domain.CarName;
-import racingcar.domain.Cars;
-import racingcar.domain.Race;
+import racingcar.domain.*;
 import racingcar.port.NumberGenerator;
 import racingcar.view.ConsoleInput;
 import racingcar.view.ConsoleOutput;
@@ -26,8 +23,8 @@ public final class RacingController {
         Race race = new Race(cars);
         System.out.println();
         System.out.println("실행 결과");
-        List<List<Car>> snaps = race.run(rounds, gen);
 
+        List<List<CarSnapshot>> snaps = race.run(rounds, gen);
         for (int i = 0; i < snaps.size(); i++) {
             out.printRound(snaps.get(i));
             if (i < snaps.size() - 1)
