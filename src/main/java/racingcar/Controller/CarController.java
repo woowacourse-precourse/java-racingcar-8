@@ -25,8 +25,7 @@ public class CarController {
 
     public void createRacingCarList(String racingCarNames){
         carService.createRacingCars(racingCarNames);
-        RacingCarListDTO racingCarListDTO = new RacingCarListDTO();
-        racingCarListDTO.setRacingCarListDTO(carService.getRacingCarList());
+        RacingCarListDTO racingCarListDTO = new RacingCarListDTO(carService.getRacingCarList());
         InputValidation.racingCarInputValidation(racingCarListDTO.getRacingCarListDTO());
     }
 
@@ -39,8 +38,7 @@ public class CarController {
         for(int i = 0 ; i < gameNumberDTO.getGameNumbers() ; i++) {
             carService.doCarRace(racingCarListDTO.getRacingCarListDTO());
 
-            RacingCarListDTO racingCarListDTO2 = new RacingCarListDTO();
-            racingCarListDTO2.setRacingCarListDTO(carService.getRacingCarList());
+            RacingCarListDTO racingCarListDTO2 = new RacingCarListDTO(carService.getRacingCarList());
 
             OutputView.outputEachGame(racingCarListDTO2.getRacingCarListDTO());
         }
