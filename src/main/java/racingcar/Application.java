@@ -1,7 +1,21 @@
 package racingcar;
 
+import racingcar.controller.RacingController;
+import racingcar.repository.CarRepository;
+import racingcar.service.RacingService;
+import racingcar.view.InputView;
+import racingcar.view.OutputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        InputView inputView = new InputView();
+        OutputView outputView = new OutputView();
+        CarRepository carRepository = new CarRepository();
+        RacingService racingService = new RacingService(carRepository);
+
+        RacingController racingController = new RacingController(inputView, outputView, racingService);
+
+        racingController.run();
+
     }
 }
