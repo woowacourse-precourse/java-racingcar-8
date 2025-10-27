@@ -28,6 +28,6 @@ public class GameOutputManager {
 	
 	public void printFinalResult(List<String> winners) {
 		String result = String.join(", ", winners);
-		System.out.println(result);
+		System.out.println("최종 우승자 : " + result);
 	}
 }
