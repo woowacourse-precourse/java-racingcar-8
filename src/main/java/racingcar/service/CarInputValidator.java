@@ -4,7 +4,7 @@ import java.util.List;
 
 public class CarInputValidator {
 
-    public List<String> carInputValidator(String input) {
+    public static List<String> carInputValidator(String input) {
         input = input.trim(); // 입력값 앞뒤 공백 제거(사용자 실수 방지)
         commaCheck(input);
         endCheck(input);
@@ -16,17 +16,25 @@ public class CarInputValidator {
 
     private static void nameBlankCheck(String[] input) {
         for (String name : input) {
-            if (name.contains(" ")) {
-                throw new IllegalArgumentException("이름에는 공백이 포함될 수 없습니다.");
-            }
+            validateNameBlank(name);
+        }
+    }
+
+    private static void validateNameBlank(String name) {
+        if (name.contains(" ")) {
+            throw new IllegalArgumentException("이름에는 공백이 포함될 수 없습니다.");
         }
     }
 
     private static void stringBlankCheck(String[] input) {
         for (String name : input) {
-            if (name.isBlank()) {
-                throw new IllegalArgumentException("빈 문자열이 포함되어 있습니다.");
-            }
+            validateStringBlank(name);
+        }
+    }
+
+    private static void validateStringBlank(String name) {
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("빈 문자열이 포함되어 있습니다.");
         }
     }
 
