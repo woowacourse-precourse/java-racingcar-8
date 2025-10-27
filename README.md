@@ -1,4 +1,20 @@
-# java-racingcar-precourse
+# 자동차 경주
+
+## 디렉터리 구조
+```
+src/
+├── main/java/racingcar/
+│   ├── Application.java              # 메인 애플리케이션
+│   ├── input/                         
+│   │   ├── ConsoleReader.java         # 콘솔 입력 리더 구현체
+│   │   ├── Input.java                 # 입력 처리 및 검증 클래스
+│   │   └── Reader.java                # 입력 리더 인터페이스
+│   ├── racing/                        
+│   │   ├── Car.java                   # 자동차 클래스
+│   │   └── Racing.java                # 경주 진행 클래스
+│   └── output/                        
+│       └── Output.java                # 출력 유틸 클래스
+```
 
 ## 입력
 - 리더 클래스에서 입력을 받고 정적 팩토리 메서드에 리더를 주입한다. (테스트 용이를 위해 입력 클래스에서 I/O 의존을 제거하기 위함)
