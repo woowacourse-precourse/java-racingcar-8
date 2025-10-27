@@ -13,6 +13,9 @@ public class Application {
 
         String[] names = app.inputName();
         int number = app.inputNumber();
+
+        List<String> race = app.start(names);
+
     }
 
 
@@ -31,6 +34,15 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input=Console.readLine();
         return validateTryNumber(input);
+    }
+
+    public List<String> start(String[] name) {
+        System.out.println("\n실행 결과\n");
+        List<String> start = new ArrayList<>();
+        for (String s : name) {
+            start.add(s + " : ");
+        }
+        return start;
     }
 
     public void validateCarName(String name){
