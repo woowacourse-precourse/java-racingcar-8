@@ -87,6 +87,18 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 예외_자동차_이름_중복() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,pobi", "5")).isInstanceOf(IllegalArgumentException.class));
+    }
+
+    @Test
+    void 예외_자동차_이름_특수문자() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni^^", "5")).isInstanceOf(IllegalArgumentException.class));
+    }
+
+    @Test
     void 예외_시도횟수_입력_없음() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,woni", " ")).isInstanceOf(IllegalArgumentException.class));
