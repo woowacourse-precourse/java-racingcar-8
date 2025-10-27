@@ -25,6 +25,8 @@ public class Application {
             game.playRound();
             OutputView.printRound(game.getCars());
         }
+
+        OutputView.printWinners(game.getWinners());
     }
 
     public static List<String> readAndValidateCarNames() {
