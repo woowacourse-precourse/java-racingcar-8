@@ -1,0 +1,27 @@
+package racingcar.model;
+
+import racingcar.model.predicate.MovePredicateFactory;
+
+public class RacingGame {
+
+    private final RacingRound racingRound;
+    private final RacingCars cars;
+    private final MovePredicateFactory movePredicateFactory;
+    private final GameResult gameResult;
+
+    public RacingGame(RacingRound racingRound, RacingCars cars, MovePredicateFactory movePredicateFactory) {
+        this.racingRound = racingRound;
+        this.cars = cars;
+        this.movePredicateFactory = movePredicateFactory;
+        this.gameResult = new GameResult();
+    }
+
+    public GameResult play() {
+        while (racingRound.tryNextRound()) {
+            cars.moveAll(movePredicateFactory);
+            this.gameResult.addSnapShot(cars.toSnapShot());
+        }
+
+        return this.gameResult;
+    }
+}
