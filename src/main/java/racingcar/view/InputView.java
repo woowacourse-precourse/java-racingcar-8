@@ -17,7 +17,7 @@ public class InputView {
     }
 
 
-    public static int inputTryNumber() {
+    public int inputTryNumber() {
         System.out.println(INPUT_TRY_MESSAGE);
         String input = Console.readLine();
         int number = Integer.parseInt(input);

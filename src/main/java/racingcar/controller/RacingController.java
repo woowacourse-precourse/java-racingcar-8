@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import java.util.List;
 import racingcar.repository.CarRepository;
 import racingcar.service.RacingService;
 import racingcar.view.InputView;
@@ -18,6 +19,18 @@ public class RacingController {
     }
 
     public void run() {
-
+        List<String> carNames = inputView.inputCarNames();
+        int tryNumber = inputView.inputTryNumber();
+        racingService.saveCars(carNames);
+        raceStart(tryNumber);
+        //승자출력
     }
+
+    private void raceStart(int tryNumber) {
+        for(int i = 0; i < tryNumber; i++) {
+            // 라운드 진행 racingService.
+            //라운드 결과 출력
+        }
+    }
+
 }
