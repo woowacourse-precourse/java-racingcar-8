@@ -1,6 +1,5 @@
 package racingcar;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -40,14 +39,14 @@ public class Cars {
         int maxLocation = findMaxLocation();
 
         return cars.stream()
-                .filter(car -> car.getLocation() == maxLocation)
-                .map(Car::getName)
+                .filter(car -> car.location() == maxLocation)
+                .map(Car::name)
                 .collect(Collectors.toList());
     }
 
     private int findMaxLocation(){
         return cars.stream()
-                .mapToInt(Car::getLocation)
+                .mapToInt(Car::location)
                 .max()
                 .orElse(0);
     }

@@ -20,13 +20,13 @@ public class Car {
     public String printStatus() {
         return name + " : " + "-".repeat(location);
     }
-    
 
-    public int getLocation(){
+
+    int location(){
         return this.location;
     }
 
-    public String getName() {
+    String name() {
         return name;
     }
 
