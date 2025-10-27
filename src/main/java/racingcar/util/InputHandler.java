@@ -5,9 +5,6 @@ import java.util.List;
 
 public class InputHandler {
     public static List<String> splitByComma(String input) {
-        if (input == null) {
-            throw new IllegalArgumentException("입력이 비어있습니다.");
-        }
         String[] tokens = input.split(",");
         List<String> names = new ArrayList<>();
         for (String token : tokens) {
@@ -20,14 +17,6 @@ public class InputHandler {
     public static void validateNames(List<String> names) {
         if (names.isEmpty()) {
             throw new IllegalArgumentException("자동차 이름을 하나 이상 입력해야 합니다.");
-        }
-        for (String name : names) {
-            if (name.isEmpty()) {
-                throw new IllegalArgumentException("빈 이름은 허용되지 않습니다.");
-            }
-            if (name.length() > 5) {
-                throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + name);
-            }
         }
     }
 

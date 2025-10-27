@@ -3,26 +3,25 @@ package racingcar.model;
 import java.util.Objects;
 
 public class Car {
-    private final String name;
-    private int position = 0;
+    private final CarName carName;
+    private int position;
 
-    public Car(String name) {
-        this.name = Objects.requireNonNull(name);
+    public Car(CarName carName) {
+        this.carName = Objects.requireNonNull(carName);
+        this.position = 0;
     }
 
     public void move() {
         position = position + 1;
     }
 
-    public String statusLine() {
-        return name + " : " + "-".repeat(position);
-    }
-
-    public String getName() {
-        return name;
+    public String getCarName() {
+        return carName.getCarName();
     }
 
     public int getPosition() {
         return position;
     }
+
+
 }
