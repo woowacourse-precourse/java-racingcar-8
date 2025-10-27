@@ -48,6 +48,23 @@ class CarsTest {
     }
 
     @Test
+    void 다중_자동차_우승_판독() {
+        // given
+        Car a = new Car("test1", Position.ZERO);
+        Car b = new Car("test2", Position.ZERO);
+        Cars value = new Cars(List.of(a, b));
+
+        // when
+        List<Car> winner = value.getWinner();
+
+        // then
+        assertThat(winner)
+                .contains(a)
+                .contains(b);
+        assertThat(winner.size()).isEqualTo(2);
+    }
+
+    @Test
     void 문자열로_변환() {
         // given
         Cars cars = new Cars(List.of(CAR1, CAR2));
