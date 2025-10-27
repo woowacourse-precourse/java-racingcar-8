@@ -20,20 +20,17 @@ public class InputValidatorTest {
     @ParameterizedTest
     @ValueSource (strings = {"Car1,Car2,Car3","!,@#$%^,&*()" ,"ABCDE,FGHIJ,KLMNO,PQRST,UVWXY,z1234,56789,00000"})
     void InputValidator_ValidateCarNames_ValidTest(String input) {
-        List<String> expectedNames = List.of(input.split(","));
-
         assertDoesNotThrow(() -> {
-            inputValidator.validateCarNames(expectedNames);
+            inputValidator.validateCarNames(input);
         });
     }
 
     @ParameterizedTest
     @ValueSource (strings = {"Car1,,Car3","Car1, ,Car3" ,"Car1,Car2,Car003"})
     void InputValidator_ValidateCarNames_InvalidTest(String input) {
-        List<String> invalidNames = List.of(input.split(","));
 
         assertThrows(IllegalArgumentException.class, () -> {
-            inputValidator.validateCarNames(invalidNames);
+            inputValidator.validateCarNames(input);
         });
     }
 

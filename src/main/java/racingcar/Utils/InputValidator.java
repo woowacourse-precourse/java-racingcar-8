@@ -21,11 +21,13 @@ public class InputValidator {
         }
     }
 
-    public void validateCarNames(List<String> carNames) {
-        for (String name : carNames) {
+    public void validateCarNames(String carNames) {
+        List<String> nameList = List.of(carNames.split(","));
+
+        for (String name : nameList) {
             validateCarName(name);
         }
-        validateDuplicateNames(carNames);
+        validateDuplicateNames(nameList);
     }
 
     private void validateDuplicateNames(List<String> carNames) { // 깊이 1
