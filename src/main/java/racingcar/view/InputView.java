@@ -1,9 +1,6 @@
 package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
-import racingcar.util.InputHandler;
-
-import java.util.List;
 
 public class InputView {
     public String readCarNames() {
