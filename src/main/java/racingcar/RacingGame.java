@@ -1,0 +1,54 @@
+package racingcar;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class RacingGame {
+
+    private final List<Car> cars;
+    private final int tryCount;
+
+    public RacingGame(String carNamesInput, String tryCountInput) {
+        // 시행 횟수
+        this.tryCount = Integer.parseInt(tryCountInput);
+
+        // 이름들로 Car 객체 리스트 생성
+        this.cars = createCars(carNamesInput);
+    }
+
+    // 쉼표로 구분된 문자열을 받아 Car 객체 리스트를 생성
+    private List<Car> createCars(String carNamesInput) {
+        String[] names = carNamesInput.split(",");
+        List<Car> carList = new ArrayList<>();
+
+        for (String name : names) {
+            carList.add(new Car(name.trim()));
+        }
+        return carList;
+    }
+
+    // 게임 시작
+    public void run() {
+        // "실행 결과" 문구 출력
+        OutputView.printExecutionHeader();
+
+        // 시도할 횟수만큼 라운드 반복
+        for (int i = 0; i < tryCount; i++) {
+            runRound();
+            OutputView.printRoundResult(cars); // 각 라운드 결과 출력
+            OutputView.printNewLine(); // 라운드 사이 줄바꿈
+        }
+    }
+
+
+    // 한 라운드 실행
+    private void runRound() {
+        for (Car car : cars) {
+            car.move();
+        }
+    }
+
+    public List<Car> getCars() {
+        return cars;
+    }
+}
