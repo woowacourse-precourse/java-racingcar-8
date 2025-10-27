@@ -14,7 +14,11 @@ public class Application {
         RacingService racingService = new RacingService(carRepository);
 
         RacingController racingController = new RacingController(inputView, outputView, racingService);
-        racingController.run();
+        try{
+            racingController.run();
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
 
     }
 }
