@@ -19,17 +19,17 @@ public class RacingCarView {
         return Integer.parseInt(Console.readLine());
     }
 
-    public void printRacingResult() {
+    public void printRacingStart() {
         System.out.println();
         System.out.println("실행 결과");
     }
 
-    public void printRacingResultByCar(String carName, int count) {
+    public void printRacingGameByCar(String carName, int count) {
         System.out.println(carName + " : " + "-".repeat(count));
         System.out.println();
     }
 
-    public void printFinalRacingResult(String finalResult) {
+    public void printRacingResult(String finalResult) {
         System.out.println("\n최종 우승자 : " + finalResult);
     }
 }
