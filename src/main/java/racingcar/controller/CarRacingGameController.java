@@ -25,10 +25,7 @@ public class CarRacingGameController {
         CarRacingService game = gameInit();
         outputView.printStart();
 
-        while (game.canContinue()) {
-            List<CarStatus> carStatuses = game.playRound();
-            outputView.printRound(carStatuses);
-        }
+        playUntilFinish(game);
 
         outputView.printWinners(game.winners());
     }
@@ -49,6 +46,13 @@ public class CarRacingGameController {
     private Rounds initRounds() {
         String numberOfRounds = inputView.readNumberOfRounds();
         return Rounds.of(numberOfRounds);
+    }
+
+    private void playUntilFinish(final CarRacingService game) {
+        while (game.canContinue()) {
+            List<CarStatus> carStatuses = game.playRound();
+            outputView.printRound(carStatuses);
+        }
     }
 
 }

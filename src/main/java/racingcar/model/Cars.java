@@ -75,7 +75,7 @@ public class Cars {
                 .orElse(Position.zero());
     }
 
-    private List<CarName> findWinnerNames(Position max) {
+    private List<CarName> findWinnerNames(final Position max) {
         return cars.stream()
                 .filter(car -> car.isSamePosition(max))
                 .map(Car::carName).toList();
