@@ -29,4 +29,30 @@ class CarTest {
         // then
         assertThat(car.getPosition().value()).isZero();
     }
+
+    @Test
+    void 자동차_전진_가능한_경우() {
+        // given
+        Name name = new Name("pobi");
+        Car car = Car.of(name);
+
+        // when
+        car.move(() -> true);
+
+        // then
+        assertThat(car.getPosition().value()).isEqualTo(1);
+    }
+
+    @Test
+    void 자동차_전진_불가능한_경우() {
+        // given
+        Name name = new Name("pobi");
+        Car car = Car.of(name);
+
+        // when
+        car.move(() -> false);
+
+        // then
+        assertThat(car.getPosition().value()).isZero();
+    }
 }
