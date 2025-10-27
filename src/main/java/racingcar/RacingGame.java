@@ -14,4 +14,8 @@ public class RacingGame {
     public static RacingGame of(Cars cars, Round round, MovingRule movingRule) {
         return new RacingGame(cars, movingRule, round);
     }
+
+    public boolean playable() {
+        return round.hasNextRound();
+    }
 }

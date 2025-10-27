@@ -20,6 +20,18 @@ class RacingGameTest {
         assertThat(game).isNotNull();
     }
 
+    @Test
+    void 게임_진행_가능_여부_확인() {
+        // given
+        Cars cars = createCars();
+        Round round = Round.of(3);
+        MovingRule movingRule = () -> true;
+        RacingGame game = RacingGame.of(cars, round, movingRule);
+
+        // when & then
+        assertThat(game.playable()).isTrue();
+    }
+
     private Cars createCars() {
         List<Car> carList = List.of(
                 Car.of(new Name("pobi")),
