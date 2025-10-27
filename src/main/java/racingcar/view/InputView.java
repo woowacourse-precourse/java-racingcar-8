@@ -11,10 +11,19 @@ public class InputView {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String input = Console.readLine();
 
-        return Arrays.stream(input.split(","))
+        List<String> carNames = Arrays.stream(input.split(","))
                 .map(String::trim)
-                .peek(Validator::validateCarName)
+                .map(name -> {
+                    Validator.validateCarName(name);
+                    return name;
+                })
                 .toList();
+
+        if (carNames.isEmpty()) {
+            throw new IllegalArgumentException("경주할 자동차 이름은 최소 한 개 이상 입력해야 합니다.");
+        }
+
+        return carNames;
     }
 
     public int readAttemptCount(){
