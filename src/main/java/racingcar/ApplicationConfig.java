@@ -1,12 +1,18 @@
 package racingcar;
 
-import racingcar.adaptor.ApplicationInputReader;
+import racingcar.adaptor.ApplicationInputProvider;
 import racingcar.adaptor.ApplicationOutputWriter;
+import racingcar.adaptor.InputLineConverter;
+import racingcar.adaptor.InputLineReader;
+import racingcar.adaptor.NamesConverter;
 import racingcar.adaptor.RandomDriverSupplier;
+import racingcar.adaptor.TurnConverter;
 import racingcar.hexagon.application.CarFactory;
 import racingcar.hexagon.application.DriverSupplier;
 import racingcar.hexagon.application.RacingCarFactory;
 import racingcar.hexagon.application.RacingGameService;
+import racingcar.hexagon.domain.Names;
+import racingcar.hexagon.domain.Turn;
 import racingcar.hexagon.inbound.RacingGame;
 import racingcar.hexagon.outbound.RaceBroadcaster;
 import racingcar.hexagon.outbound.RaceInitializationProvider;
@@ -15,15 +21,27 @@ public class ApplicationConfig {
     private final RacingGame racingGame;
 
     public ApplicationConfig() {
-        RaceInitializationProvider initReader = new ApplicationInputReader();
+        RaceInitializationProvider initializationProvider = createRaceInitializationProvider();
         RaceBroadcaster raceBroadcaster = new ApplicationOutputWriter();
-        DriverSupplier driverSupplier = new RandomDriverSupplier();
-        CarFactory factory = new RacingCarFactory(driverSupplier);
+        CarFactory carFactory = createCarFactory();
 
-        racingGame = new RacingGameService(initReader, raceBroadcaster, factory);
+        racingGame = new RacingGameService(initializationProvider, raceBroadcaster, carFactory);
     }
 
     public RacingGame racingGame() {
         return racingGame;
+    }
+
+    private static RaceInitializationProvider createRaceInitializationProvider() {
+        InputLineReader inputLineReader = new InputLineReader();
+        InputLineConverter<Names> namesConverter = new NamesConverter();
+        InputLineConverter<Turn> turnConverter = new TurnConverter();
+
+        return new ApplicationInputProvider(inputLineReader, namesConverter, turnConverter);
+    }
+
+    private static CarFactory createCarFactory() {
+        DriverSupplier driverSupplier = new RandomDriverSupplier();
+        return new RacingCarFactory(driverSupplier);
     }
 }
