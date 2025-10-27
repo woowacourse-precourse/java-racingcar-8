@@ -1,13 +1,14 @@
 package racingcar.domain;
 
-import java.util.Objects;
+import racingcar.util.Validations;
 
 public class Car {
     private final String name;
     private int position = 0;
 
     public Car(String name) {
-        this.name = Objects.requireNonNull(name);
+        Validations.validateSingleName(name);
+        this.name = name.trim();
     }
 
     public String name() {
