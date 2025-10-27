@@ -19,7 +19,11 @@ public class Car {
         return name;
     }
 
-    public String getPosition(){
-        return "-".repeat(position);
+    public int getPosition(){
+        return position;
+    }
+
+    public String getPositionString(){
+        return ("-").repeat(position);
     }
 }
