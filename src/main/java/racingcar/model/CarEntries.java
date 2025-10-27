@@ -28,4 +28,8 @@ public class CarEntries {
                 .max()
                 .orElseThrow(() -> new IllegalArgumentException("저장된 차들이 없습니다."));
     }
+
+    public List<Car> getCars() {
+        return cars;
+    }
 }
