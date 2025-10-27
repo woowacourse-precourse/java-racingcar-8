@@ -8,8 +8,6 @@ package racingcar.domain;
  * @since 2025.10.27
  */
 public class Car {
-    private static final int MOVE_THRESHOLD = 4;
-
     private final String name;
     private int position = 0;
 
@@ -17,10 +15,8 @@ public class Car {
         this.name = name;
     }
 
-    public void move(int randomNumber) {
-        if (randomNumber >= MOVE_THRESHOLD) {
-            position++;
-        }
+    public void move() {
+        position++;
     }
 
     public String getName() {
