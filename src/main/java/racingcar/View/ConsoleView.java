@@ -3,8 +3,8 @@ package racingcar.View;
 import camp.nextstep.edu.missionutils.Console;
 
 public class ConsoleView {
-    private final ConsoleInput input;
-    private final ConsoleOutput output;
+    public final ConsoleInput input;
+    public final ConsoleOutput output;
 
     public ConsoleView(ConsoleInput input, ConsoleOutput output) {
         this.input = input;
