@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import racingcar.exception.InputValidator;
+import racingcar.model.Car;
 import racingcar.model.Cars;
 import racingcar.view.Input;
 import racingcar.view.Output;
@@ -9,6 +10,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 
 public class RacingController {
     Input inputView = new Input();
@@ -59,6 +61,11 @@ public class RacingController {
                 cars.moveAll();
                 outputView.printMoveStatus(cars.getCars());
             }
+
+            int maxPosition = cars.getMaxPosition();
+            Stream<Car> winnerCars = cars.getCars().stream().filter(car -> car.getPosition() == maxPosition);
+            String winners = String.join(", ", winnerCars.map(Car::getName).toList());
+            System.out.println("최종 우승자 : " + winners);
         } catch(Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }
