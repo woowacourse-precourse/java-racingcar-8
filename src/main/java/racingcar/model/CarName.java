@@ -30,5 +30,4 @@ public class CarName {
         return name;
     }
 
-
 }
