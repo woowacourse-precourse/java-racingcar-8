@@ -1,0 +1,24 @@
+package racingcar.view;
+
+import java.util.List;
+import racingcar.model.Car;
+
+public class Output {
+
+    private static final String PROGRESS_SYMBOL = "-";
+    private static final String RESULT_OUTPUT_MESSAGE = "실행 결과";
+
+    public void printResult() {
+        System.out.println(RESULT_OUTPUT_MESSAGE);
+    }
+
+    public void printRacingResult(List<Car> cars) {
+        cars.forEach(this::printCarProgress);
+        System.out.println();
+    }
+
+    private void printCarProgress(Car car) {
+        String progress = PROGRESS_SYMBOL.repeat(car.getDistance());
+        System.out.println(car.getName() + " : " + progress);
+    }
+}
