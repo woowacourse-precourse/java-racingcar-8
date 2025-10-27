@@ -11,7 +11,7 @@ public class OutputView {
         System.out.println(name + " : " + location);
     }
 
-    public void printWinner(List<String> winners) {
+    public void printWinners(List<String> winners) {
         System.out.print("최종 우승자 : " + String.join(", ", winners));
     }
 }

@@ -20,13 +20,13 @@ public class RacingGameController {
     }
 
     public void run(){
-        String names = inputView.getNames();
+        String carNamesInput = inputView.getCarNames();
         int attempts = inputView.getAttempts();
 
-        String [] nameArr = inputParser.parseCarNames(names);
+        String [] carNames = inputParser.parseCarNames(carNamesInput);
 
         List<Car> carList = new ArrayList<>();
-        for (String name : nameArr) {
+        for (String name : carNames) {
             carList.add(Car.from(name));
         }
 
@@ -40,7 +40,7 @@ public class RacingGameController {
         }
 
         List<String> winners = cars.getWinners();
-        outputView.printWinner(winners);
+        outputView.printWinners(winners);
     }
 
 }
