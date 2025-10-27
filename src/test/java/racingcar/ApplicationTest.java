@@ -63,6 +63,19 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 시도_횟수_1_미만_예외_테스트() {
+        assertSimpleTest(() -> {
+            // 시도 횟수가 비어있는 경우
+            assertThatThrownBy(() -> runException("pobi,woni", ""))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 시도 횟수가 0인 경우
+            assertThatThrownBy(() -> runException("pobi,woni", "0"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
