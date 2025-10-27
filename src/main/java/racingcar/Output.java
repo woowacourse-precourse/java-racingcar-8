@@ -16,10 +16,10 @@ public class Output {
 
     }
 
-    public static void printWinners(List<racingcar2.racingcar.Car> winners){
+    public static void printWinners(List<Car> winners){
 
         String winnerNames = winners.stream()
-                .map(racingcar2.racingcar.Car::getName)
+                .map(Car::getName)
                 .collect(Collectors.joining(", "));
 
         System.out.println("최종 우승자 : " + winnerNames);
