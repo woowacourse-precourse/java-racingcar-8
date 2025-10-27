@@ -17,10 +17,10 @@ public class OutputView {
     }
 
     private void printRaceHistory(RaceHistory raceHistory) {
-        for (Cars turn : raceHistory.getRaceHistory()) {
+        raceHistory.getRaceHistory().forEach(turn -> {
             turn.getCars().forEach(this::printCarStatus);
             System.out.println();
-        }
+        });
     }
 
     private void printCarStatus(Car car) {
