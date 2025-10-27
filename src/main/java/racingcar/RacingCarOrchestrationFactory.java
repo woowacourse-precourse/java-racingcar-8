@@ -1,14 +1,14 @@
 package racingcar;
 
-import racingcar.client.RacingCarView;
-import racingcar.client.converter.Converter;
-import racingcar.client.converter.StringToRacingCarsConverter;
+import racingcar.view.RacingCarView;
+import racingcar.view.converter.Converter;
+import racingcar.view.converter.StringToRacingCarsConverter;
 import racingcar.dto.RacingCars;
 import racingcar.io.IOConsoleHandler;
 import racingcar.io.IOHandler;
-import racingcar.service.MoveStrategy;
+import racingcar.service.strategy.MoveStrategy;
 import racingcar.service.RacingService;
-import racingcar.service.RandomMoveStrategy;
+import racingcar.service.strategy.RandomMoveStrategy;
 
 public final class RacingCarOrchestrationFactory {
 

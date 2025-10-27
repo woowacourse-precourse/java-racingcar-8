@@ -1,4 +1,4 @@
-package racingcar.client.converter;
+package racingcar.view.converter;
 
 public interface Converter<T, S> {
 

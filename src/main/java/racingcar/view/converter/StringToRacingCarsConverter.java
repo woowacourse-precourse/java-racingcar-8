@@ -1,4 +1,4 @@
-package racingcar.client.converter;
+package racingcar.view.converter;
 
 import java.util.Arrays;
 import java.util.HashSet;

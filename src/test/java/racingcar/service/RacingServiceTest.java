@@ -12,7 +12,8 @@ import racingcar.dto.RacingCars;
 import racingcar.dto.SetupInput;
 import racingcar.entity.RacingCar;
 import racingcar.fixture.RacingFixture;
-import racingcar.service.dto.RaceResult;
+import racingcar.dto.RaceResult;
+import racingcar.service.strategy.MoveStrategy;
 
 class RacingServiceTest {
 

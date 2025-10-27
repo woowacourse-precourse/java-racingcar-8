@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import racingcar.dto.RacingCars;
 import racingcar.entity.RacingCar;
-import racingcar.service.dto.RoundHistory;
+import racingcar.dto.RoundHistory;
 
 public class IOConsoleHandler implements IOHandler {
 

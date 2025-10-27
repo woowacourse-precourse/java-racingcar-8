@@ -1,4 +1,4 @@
-package racingcar.service.dto;
+package racingcar.dto;
 
 import java.util.List;
 import java.util.Map;

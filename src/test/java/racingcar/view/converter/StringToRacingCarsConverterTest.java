@@ -1,4 +1,4 @@
-package racingcar.client.converter;
+package racingcar.view.converter;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

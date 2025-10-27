@@ -1,10 +1,10 @@
-package racingcar.client;
+package racingcar.view;
 
-import racingcar.client.converter.Converter;
+import racingcar.view.converter.Converter;
 import racingcar.dto.RacingCars;
 import racingcar.dto.SetupInput;
 import racingcar.io.IOHandler;
-import racingcar.service.dto.RaceResult;
+import racingcar.dto.RaceResult;
 
 public class RacingCarView {
 

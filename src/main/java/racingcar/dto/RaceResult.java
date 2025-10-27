@@ -1,8 +1,7 @@
-package racingcar.service.dto;
+package racingcar.dto;
 
 import java.util.List;
 import java.util.Map;
-import racingcar.dto.RacingCars;
 import racingcar.entity.RacingCar;
 
 public record RaceResult(

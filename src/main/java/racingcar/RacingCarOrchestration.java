@@ -1,9 +1,9 @@
 package racingcar;
 
-import racingcar.client.RacingCarView;
+import racingcar.view.RacingCarView;
 import racingcar.dto.SetupInput;
 import racingcar.service.RacingService;
-import racingcar.service.dto.RaceResult;
+import racingcar.dto.RaceResult;
 
 public class RacingCarOrchestration {
 

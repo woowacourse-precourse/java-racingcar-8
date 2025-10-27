@@ -2,7 +2,7 @@ package racingcar.io;
 
 
 import racingcar.dto.RacingCars;
-import racingcar.service.dto.RoundHistory;
+import racingcar.dto.RoundHistory;
 
 public interface IOHandler {
 

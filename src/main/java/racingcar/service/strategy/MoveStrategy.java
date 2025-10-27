@@ -1,4 +1,4 @@
-package racingcar.service;
+package racingcar.service.strategy;
 
 import racingcar.entity.RacingCar;
 

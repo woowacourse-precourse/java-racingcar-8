@@ -10,7 +10,8 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import racingcar.dto.RacingCars;
 import racingcar.entity.RacingCar;
-import racingcar.service.dto.RaceResult;
+import racingcar.dto.RaceResult;
+import racingcar.service.strategy.MoveStrategy;
 
 public class RacingService {
 
