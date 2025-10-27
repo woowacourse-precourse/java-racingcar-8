@@ -33,4 +33,8 @@ public class RacingService {
             .max()
             .orElse(0);
     }
+
+    public List<Car> getCars() {
+        return cars;
+    }
 }
