@@ -25,16 +25,17 @@ public class Cars {
         System.out.println();
     }
 
-    public Cars getAllFrontRunners() {
-        int maxLocation = cars.stream()
+    public List<String> getWinners() {
+        int winnerLocation = cars.stream()
                 .mapToInt(Car::getCurrentLocation)
                 .max()
                 .orElse(0);
 
-        List<Car> winners = cars.stream()
-                .filter(car -> car.getCurrentLocation() == maxLocation)
+        List<String> winners = cars.stream()
+                .filter(car -> car.getCurrentLocation() == winnerLocation)
+                .map(Car::getName)
                 .toList();
 
-        return new Cars(winners);
+        return winners;
     }
 }

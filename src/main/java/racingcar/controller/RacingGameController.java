@@ -38,6 +38,9 @@ public class RacingGameController {
             cars.moveAllCars();
             cars.printAllLocation();
         }
+
+        List<String> winners = cars.getWinners();
+        outputView.printWinner(winners);
     }
 
 }

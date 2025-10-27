@@ -28,6 +28,10 @@ public class Car {
         }
     }
 
+    public String getName(){
+        return name;
+    }
+
     public boolean isMove() {
         return Randoms.pickNumberInRange(0, 9) >= 4;
     }
