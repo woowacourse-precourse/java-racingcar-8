@@ -23,7 +23,7 @@ public class RacingGameController {
         String names = inputView.getNames();
         int attempts = inputView.getAttempts();
 
-        String [] nameArr = inputParser.splitInput(names);
+        String [] nameArr = inputParser.parseCarNames(names);
 
         List<Car> carList = new ArrayList<>();
         for (String name : nameArr) {

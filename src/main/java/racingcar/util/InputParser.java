@@ -1,7 +1,7 @@
 package racingcar.util;
 
 public class InputParser {
-    public String[] splitInput(String input) {
+    public String[] parseCarNames(String input) {
         return input.split(",");
     }
 }
