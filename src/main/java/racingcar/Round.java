@@ -20,4 +20,8 @@ public record Round(int value) {
     public Round decrease() {
         return new Round(value - 1);
     }
+
+    public boolean hasNextRound() {
+        return value > 0;
+    }
 }

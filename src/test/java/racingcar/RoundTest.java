@@ -51,4 +51,16 @@ class RoundTest {
         // then
         assertThat(actual.value()).isEqualTo(2);
     }
+
+    @Test
+    void 라운드가_남아있는지_확인() {
+        // given
+        Round round = new Round(3);
+
+        // when
+        boolean actual = round.hasNextRound();
+
+        // then
+        assertThat(actual).isTrue();
+    }
 }
