@@ -20,7 +20,7 @@ class CarTest {
         List<Car> value = new ArrayList<>(List.of(CAR1, CAR2));
 
         //when
-        Collections.sort(value);
+        value.sort(Collections.reverseOrder());
 
         //then
         assertThat(value.getFirst()).isEqualTo(CAR2);

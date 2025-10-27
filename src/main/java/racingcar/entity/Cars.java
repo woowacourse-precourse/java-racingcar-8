@@ -20,12 +20,12 @@ public class Cars {
 
     public List<Car> getWinner() {
         if (values.isEmpty()) {
-            return List.of();   //todo 예외처리
+            return List.of();
         }
 
         Car winner = values.stream()
-                .min(Car::compareTo)
-                .orElseThrow(); //todo 예외 처리
+                .max(Car::compareTo)
+                .orElseThrow();
 
         return values.stream()
                 .filter(car -> car.compareTo(winner) == 0)

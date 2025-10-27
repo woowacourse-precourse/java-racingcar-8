@@ -38,9 +38,7 @@ public class Car implements Comparable<Car> {
     }
 
     public String position() {
-        StringBuilder sb = new StringBuilder(name).append(" : ");
-        sb.append(position.toString());
-        return sb.toString();
+        return name + " : " + position.toString();
     }
 
     @Override

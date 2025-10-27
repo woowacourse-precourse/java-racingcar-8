@@ -30,7 +30,7 @@ public class Position implements Comparable<Position> {
 
     @Override
     public int compareTo(Position o) {
-        return Integer.compare(o.value, value);
+        return Integer.compare(this.value, o.value);
     }
 
     @Override
