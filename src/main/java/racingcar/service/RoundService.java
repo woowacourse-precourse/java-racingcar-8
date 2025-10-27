@@ -5,11 +5,9 @@ import racingcar.util.RandomNumber;
 
 import java.util.List;
 
-public class RoundService {
-    private static final int START_RANDOM_NUMBER = 0;
-    private static final int END_RANDOM_NUMBER = 9;
-    private static final int FORWARD_CRITERIA = 4;
+import static racingcar.constant.Constant.*;
 
+public class RoundService {
     private final RandomNumber randomNumber;
 
     public RoundService(RandomNumber randomNumber) {
