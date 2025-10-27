@@ -18,6 +18,8 @@ public class RacingGameController {
 
         int winnerLocation = selectWinnersLocation(cars);
         List<String> winners = selectWinners(winnerLocation, cars);
+
+        OutputView.printResult(winners);
     }
 
     private void playRound(List<Car> cars) {
