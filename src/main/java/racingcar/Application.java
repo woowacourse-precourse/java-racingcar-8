@@ -28,7 +28,16 @@ public class Application {
 
     static int getRoundCount () {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        return Integer.parseInt(Console.readLine());
+        int count = 0;
+        try {
+            count = Integer.parseInt(Console.readLine());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
+        }
+        if (count < 1) {
+            throw new IllegalArgumentException();
+        }
+        return count;
     }
 
     static void game(int roundCount) {
