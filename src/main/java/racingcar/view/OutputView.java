@@ -23,6 +23,10 @@ public class OutputView {
     }
 
     public static void printWinners(List<String> names) {
-        System.out.println("최종 우승자 : " + String.join(", ", names));
+        System.out.println(joinWinners(names));
+    }
+
+    static String joinWinners(List<String> names) {
+        return "최종 우승자 : " + String.join(", ", names);
     }
 }
