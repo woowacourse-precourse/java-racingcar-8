@@ -3,7 +3,7 @@ package racingcar.service;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.Car;
 import racingcar.domain.RacingGame;
-import racingcar.domain.NameParser;
+import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 
 import java.util.List;
 
@@ -27,10 +27,15 @@ class RacingGameServiceTest {
 
         List<Car> cars = service.createCars("pobi,woni");
         RacingGame game = new RacingGame(cars, 2);
-        service.playGame(game);
 
-        boolean anyMoved = cars.stream().anyMatch(car -> car.getPosition() > 0);
-        assertThat(anyMoved).isTrue();
+        assertRandomNumberInRangeTest(
+                () -> {
+                    game.playRound();
+                    boolean anyMoved = cars.stream().anyMatch(car -> car.getPosition() > 0);
+                    assertThat(anyMoved).isTrue();
+                },
+                4, 3 // 1번째 자동차는 이동(4), 2번째는 정지(3)
+        );
     }
 
     @Test

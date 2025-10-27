@@ -10,7 +10,7 @@ class RacingGameTest {
         List<Car> cars = List.of(new Car("pobi"), new Car("woni"));
         RacingGame game = new RacingGame(cars, 3);
 
-        game.play();
+        game.playRound();
 
         assertThat(cars.get(0).getPosition()).isGreaterThanOrEqualTo(0);
         assertThat(cars.get(1).getPosition()).isGreaterThanOrEqualTo(0);
