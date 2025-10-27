@@ -2,6 +2,7 @@ package racingcar.service;
 
 import racingcar.domain.Cars;
 import racingcar.domain.MovePolicy;
+import racingcar.domain.RacingRound;
 import racingcar.domain.RandomNumberSupplier;
 import racingcar.service.RacingGameService;
 
@@ -74,7 +75,6 @@ public class RacingGameServiceImpl implements RacingGameService {
 
     @Override
     public Cars prepareCars(final List<String> names) {
-        // 아직 미구현
         throw new UnsupportedOperationException("prepareCars not implemented yet");
     }
 
@@ -83,8 +83,9 @@ public class RacingGameServiceImpl implements RacingGameService {
                           final int attempts,
                           final RandomNumberSupplier supplier,
                           final MovePolicy policy) {
-        // RED 단계: 미구현
-        throw new UnsupportedOperationException("runRounds not implemented yet");
+        for (int i = 0; i < attempts; i++) {
+            RacingRound.play(cars, supplier, policy);
+        }
     }
 
 }
