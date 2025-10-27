@@ -32,4 +32,25 @@ public class Cars {
         }
     }
 
+     // 가장 많이 이동한 자동차를 우승자로 선정
+    public List<Car> getWinners() {
+        // 1. 최대 위치 찾기
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+
+        // 2. 최대 위치와 같은 자동차를 우승자로 선정
+        List<Car> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car);
+            }
+        }
+
+        return winners;
+    }
+
 }

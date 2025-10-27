@@ -21,5 +21,6 @@ public class Application {
             cars.moveAll();               // 모든 자동차 전진 판단
             OutputView.printRaceStatus(cars); // 결과 출력
         }
+
     }
 }
