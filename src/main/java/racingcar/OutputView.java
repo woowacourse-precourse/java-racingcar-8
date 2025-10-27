@@ -14,7 +14,7 @@ public class OutputView {
     }
 
     public void printWinners(List<String> winnerNames) {
-        String winners = String.join(",", winnerNames);
+        String winners = String.join(", ", winnerNames);
         String outputMessage = String.format(Message.FINAL_WINNER.getMessage(), winners);
         System.out.println(outputMessage);
     }
