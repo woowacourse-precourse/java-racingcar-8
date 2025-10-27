@@ -1,0 +1,68 @@
+package racingcar.domain;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import camp.nextstep.edu.missionutils.test.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+public class CarTest {
+    private static final int MOVING_FORWARD = 4;
+    private static final int STOP = 3;
+
+    @Test
+    void 무작위_값이_4_이상일_경우_이동() {
+        Car car = new Car("막스");
+
+        Assertions.assertRandomNumberInRangeTest(
+                () -> {
+                    car.tryMove();
+                    car.tryMove();
+                },
+                MOVING_FORWARD, MOVING_FORWARD
+        );
+
+        assertThat(car.getCarStatus().position()).isEqualTo(2);
+    }
+
+    @Test
+    void 무작위_값이_3_이하일_경우_이동하지_않음() {
+        Car car = new Car("막스");
+
+        Assertions.assertRandomNumberInRangeTest(
+                () -> {
+                    car.tryMove();
+                    car.tryMove();
+                },
+                STOP, STOP
+        );
+
+        assertThat(car.getCarStatus().position()).isEqualTo(0);
+    }
+
+    @Test
+    void 자동차_이름으로_Car_생성() {
+        String carName = "막스";
+
+        Car car = new Car(carName);
+
+        assertThat(car.getCarStatus().name()).isEqualTo(carName);
+    }
+
+    @Test
+    void 이름이_5자를_초과하면_에러_발생() {
+        String inputText = "막스베르스타펜";
+
+        assertThatThrownBy(() -> new Car(inputText))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "\t", " ", "  ", "\n", "\r", "\f"})
+    void 이름이_비어있으면_에러_발생(String inputText) {
+        assertThatThrownBy(() -> new Car(inputText))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+}
