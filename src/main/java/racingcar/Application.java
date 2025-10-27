@@ -24,13 +24,18 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String strNum = Console.readLine().trim();
         int num = toInt(strNum); // 정수 에러체크 함수
-
         // 입력받은 차 개수만큼, 각 자동차의 이동 거리 저장할 배열 선언
         int[] positions = new int[carNames.length];
 
         // 자동차 입력 횟수만큼 이동
         for (int i = 0; i < num; i++) {
             moveCars(carNames, positions);
+        }
+
+        // 최종 위치 출력
+        System.out.println("최종 위치 결과:");
+        for (int i = 0; i < carNames.length; i++) {
+            System.out.println(carNames[i] + " : " + printResult(positions[i]));
         }
 
     }
@@ -62,5 +67,13 @@ public class Application {
             if (rand >= 4)
                 positions[i]++; // 4 이상이면 전진
         }
+    }
+
+    private static String printResult(int count) {
+        String result = "";
+        for (int i = 0; i < count; i++) {
+            result += "-";
+        }
+        return result;
     }
 }
