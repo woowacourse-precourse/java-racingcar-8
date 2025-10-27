@@ -15,4 +15,8 @@ public class Cars {
                 .filter(Car::isMove)
                 .forEach(Car::moveForward);
     }
+
+    public void printAllLocation() {
+        cars.forEach(Car::printCurrentLocation);
+    }
 }
