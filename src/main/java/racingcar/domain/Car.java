@@ -6,8 +6,11 @@ public class Car {
     private int position = 0;
     private static final String HYPHEN = "-";
     private static final String COLON = " : ";
+    private static final int MAX_CAR_NAME_LENGTH = 5;
+    private static final int MIN_CAR_NAME_LENGTH = 1;
 
     public Car(String name) {
+        validateCarNameLength(name);
         this.name = name;
     }
 
@@ -31,6 +34,12 @@ public class Car {
 
     public String displayName() {
         return name;
+    }
+
+    public void validateCarNameLength(String carName) {
+        if (carName.length() >= MAX_CAR_NAME_LENGTH || carName.length() <= MIN_CAR_NAME_LENGTH ) {
+            throw new IllegalArgumentException();
+        }
     }
 
     public String getName() { // 테스트에서만 사용
