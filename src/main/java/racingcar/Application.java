@@ -11,17 +11,13 @@ public class Application {
     private static final int MIN_ATTEMPT_COUNT = 1;
     
     public static void main(String[] args) {
-        try {
-            List<String> carNames = getAndValidateCarNames();
-            int attemptCount = getAndValidateAttemptCount();
-            
-            List<Car> cars = createCars(carNames);
-            RacingGame racingGame = new RacingGame(cars, attemptCount);
-            
-            racingGame.startGame();
-        } catch (IllegalArgumentException e) {
-            System.out.println("오류: " + e.getMessage());
-        }
+        List<String> carNames = getAndValidateCarNames();
+        int attemptCount = getAndValidateAttemptCount();
+        
+        List<Car> cars = createCars(carNames);
+        RacingGame racingGame = new RacingGame(cars, attemptCount);
+        
+        racingGame.startGame();
     }
     
     private static String getCarNamesInput() {
