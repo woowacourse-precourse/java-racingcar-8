@@ -1,0 +1,63 @@
+package racingcar;
+
+import camp.nextstep.edu.missionutils.Console;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.io.PrintStream;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
+
+
+public class ConsoleViewTest {
+
+    private PrintStream standardOut;
+    private OutputStream captor;
+
+    @BeforeEach
+    protected final void init() {
+        standardOut = System.out;
+        captor = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(captor));
+    }
+
+    @AfterEach
+    protected final void printOutput() {
+        System.setOut(standardOut);
+    }
+
+    protected final String output() {
+        return captor.toString().trim();
+    }
+
+    @Test
+    void 안내문구를_정확하게_출력(){
+        runPromptCarNames("pobi");
+        assertThat(output()).contains("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+    }
+
+    @Test
+    void 콘솔_입력_값을_그대로_반환() {
+        String result = runPromptCarNames("pobi,woni,jun");
+        assertThat(result).isEqualTo("pobi,woni,jun");
+    }
+
+    protected final String runPromptCarNames(final String... args) {
+        String result;
+        try {
+            command(args);
+            result = ConsoleView.promptCarNames();
+        } finally {
+            Console.close();
+        }
+        return result;
+    }
+
+    private void command(final String... args) {
+        final byte[] buf = String.join("\n", args).getBytes();
+        System.setIn(new ByteArrayInputStream(buf));
+    }
+}
