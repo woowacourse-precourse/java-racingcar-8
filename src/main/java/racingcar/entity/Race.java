@@ -27,6 +27,19 @@ public class Race {
         return raceHistory;
     }
 
+    public List<String> getWinners() {
+        int maxPosition = this.cars
+                .stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElseThrow(IllegalStateException::new);
+
+        return this.cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .toList();
+    }
+
     public void runSingleRound(RandomNumberGenerator randomNumberGenerator) {
         for(Car car : cars) {
             car.move(randomNumberGenerator.pickRandomNumberInRange(Config.RANDOM_NUMBER_BEGIN.getValue(), Config.RANDOM_NUMBER_END.getValue()));
