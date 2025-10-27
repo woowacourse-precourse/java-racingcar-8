@@ -1,21 +1,32 @@
 package racingcar;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class GameTest {
+    public static RandomNumberGenerator testSimulation;
+    public static List<String> testNames;
+
+    @BeforeAll
+    public static void setUpTest() {
+        testSimulation = new RandomNumberGeneratorForTests(1,5,3, 4,4,2, 1,4,3);
+        testNames = new ArrayList<String>();
+        testNames.add("pobi");
+        testNames.add("loopy");
+        testNames.add("eddie");
+    }
+
     @Test
     public void testSingleSimulation() {
-        var testSimulation = new RandomNumberGeneratorForTests(3,4,3,3,4,3,4,3,3);
-        List<String> carNames = new ArrayList<String>();
-        carNames.add("pobi");
-        carNames.add("loopy");
-        carNames.add("eddie");
-        var testGame = new Game(carNames, testSimulation);
+        var testGame = new Game(testNames, testSimulation);
 
         for (int i = 0; i < 3; i ++){
             testGame.simulateSingleRound();
@@ -27,5 +38,29 @@ public class GameTest {
         assertThat(testGame.getCarList())
                 .extracting(Car::getDist)
                 .containsExactly(1,2,0);
+    }
+
+    @Test
+    public void testStatusPrint() {
+        var testGame = new Game(testNames, testSimulation);
+
+        for (int i = 0; i < 3; i ++){
+            testGame.simulateSingleRound();
+        }
+
+        // 출력값 확인 (출처: https://velog.io/@rudnf003/Java-%EC%BD%98%EC%86%94%EC%B0%BD-%EC%B6%9C%EB%A0%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0)
+        ByteArrayOutputStream outputMessage  = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputMessage));
+
+        testGame.printGameStatus();
+
+        assertThat(outputMessage.toString())
+                .contains("pobi : -", "loopy : ---", "eddie : ");
+    }
+
+    // 출력값 확인 후 원상복구
+    @AfterEach
+    void restoresStreams() {
+        System.setOut(System.out); // 원상복귀
     }
 }
