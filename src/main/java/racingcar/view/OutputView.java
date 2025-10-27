@@ -11,11 +11,7 @@ public class OutputView {
 
     public static void printRoundResult(List<Car> carList) {
         for (Car car : carList) {
-            StringBuilder currentPosition = new StringBuilder();
-            for (int i = 0; i < car.getPosition(); i++) {
-                currentPosition.append("-");
-            }
-            System.out.printf("%s : %s\n",car.getName(), currentPosition);
+            System.out.printf("%s : %s\n",car.getName(), "-".repeat(Math.max(0, car.getPosition())));
         }
         System.out.println();
     }
