@@ -20,10 +20,10 @@
   - [x] 우승자가 여러 명일 경우 쉼표로 구분해 출력하기 ("최종 우승자 : pobi, jun") 
 
 
-- [ ] 시도 횟수 입력 기능 구현 
-  - [ ] 1 이상의 숫자만 입력받기 
-  - [ ] 숫자가 아닌 경우 `IllegalArgumentException` 
-  - [ ] 0 이하의 숫자인 경우 `IllegalArgumentException` 
+- [x] 시도 횟수 입력 기능 구현 
+  - [x] 1 이상의 숫자만 입력받기 
+  - [x] 숫자가 아닌 경우 `IllegalArgumentException` 
+  - [x] 0 이하의 숫자인 경우 `IllegalArgumentException` 
 
 
 - [ ] 자동차 경주 진행 기능 구현 
