@@ -8,7 +8,8 @@ public class StringUtils {
 
     public static List<String> splitByComma(String input) {
         return Arrays.asList(
-                input.split(",")
+                input.replaceAll("\\s+", "")
+                        .split(",")
         );
     }
 }
