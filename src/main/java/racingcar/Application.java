@@ -1,8 +1,8 @@
 package racingcar;
 
-import camp.nextstep.edu.missionutils.Console;
 import racingcar.domain.model.Car;
 import racingcar.domain.model.Race;
+import racingcar.io.Input;
 
 
 import java.util.List;
@@ -12,8 +12,7 @@ public class Application {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
 
         List<String> cars = List.of(
-            Console.readLine()
-                .trim()
+            Input.getInput()
                 .replaceAll(" ", "") // 공백 제거
                 .split(",") // 콤마로 차량 이름 분리
         );
@@ -22,7 +21,7 @@ public class Application {
 
         int count;
         try {
-            count = Integer.parseInt(Console.readLine().trim());
+            count = Integer.parseInt(Input.getInput());
 
             if (count <= 0) {
                 throw new IllegalArgumentException("시도 횟수는 1회 이상이어야 합니다.");
