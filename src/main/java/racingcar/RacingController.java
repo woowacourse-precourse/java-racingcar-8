@@ -16,6 +16,9 @@ public class RacingController {
         String carNamesInput = inputView.readCarNames();
         String tryCountInput = inputView.readTryCount();
 
+        // 자동차 이름 유효성 검사
+        InputValidator.validateCarName(carNamesInput);
+
         // 시도 횟수 파싱
         int tryCount = Integer.parseInt(tryCountInput);
 
