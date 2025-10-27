@@ -15,14 +15,15 @@ public class RaceHistoryTest {
 
         Car car1 = new Car("young", 1);
         Car car2 = new Car("pobi", 2);
-        List<Car> currentState = List.of(car1, car2);
+        List<Car> cars = List.of(car1, car2);
+        Cars currentState = Cars.fromCars(cars);
 
         raceHistory.add(currentState);
 
-        List<List<Car>> currentRaceHistory = raceHistory.getRaceHistory();
+        List<Cars> currentRaceHistory = raceHistory.getRaceHistory();
         assertThat(currentRaceHistory).hasSize(1);
 
-        List<Car> record = currentRaceHistory.get(0);
+        List<Car> record = currentRaceHistory.get(0).getCars();
         assertThat(record).hasSize(2);
 
         assertThat(record.get(0).getName()).isEqualTo("young");

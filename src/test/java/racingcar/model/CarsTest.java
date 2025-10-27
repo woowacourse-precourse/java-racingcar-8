@@ -13,8 +13,7 @@ public class CarsTest {
     @DisplayName("자동차들 생성")
     void createCars() {
         List<String> carNames = List.of("young", "pobi");
-
-        Cars cars = new Cars(carNames);
+        Cars cars = Cars.fromNames(carNames);
 
         assertThat(cars.getNames()).containsExactly("young", "pobi");
         assertThat(cars.getPositions()).containsExactly(0, 0);
@@ -25,7 +24,7 @@ public class CarsTest {
     void createCarsWithDuplicateName() {
         List<String> carNames = List.of("young", "pobi", "young");
 
-        assertThatThrownBy(() -> new Cars(carNames))
+        assertThatThrownBy(() -> Cars.fromNames(carNames))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
