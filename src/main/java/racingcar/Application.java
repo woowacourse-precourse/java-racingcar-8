@@ -15,10 +15,10 @@ public class Application {
         int tryCount = parseTryNumber(Console.readLine());
 
         List<Car> cars = createCar(carNames);
-        play(cars, tryCount);
+        playRacing(cars, tryCount);
     }
 
-    static void play(List<Car> cars, int tryCount) {
+    static void playRacing(List<Car> cars, int tryCount) {
         MovableChecker checker = new RandomMovableChecker();
 
         System.out.println("실행 결과");
