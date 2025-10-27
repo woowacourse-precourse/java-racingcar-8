@@ -7,6 +7,7 @@ import java.util.List;
 public class Application {
     private static final int MAX_CAR_NAME_LENGTH = 5;
     private static final String CAR_NAME_DELIMITER = ",";
+    private static final int MIN_ATTEMPT_COUNT = 1;
     
     public static void main(String[] args) {
         try {
@@ -14,7 +15,12 @@ public class Application {
             List<String> carNames = parseCarNames(carNamesInput);
             validateCarNames(carNames);
             
+            String attemptCountInput = getAttemptCountInput();
+            int attemptCount = parseAttemptCount(attemptCountInput);
+            validateAttemptCount(attemptCount);
+            
             System.out.println("입력된 자동차 이름들: " + carNames);
+            System.out.println("시도 횟수: " + attemptCount);
         } catch (IllegalArgumentException e) {
             System.out.println("오류: " + e.getMessage());
         }
@@ -48,6 +54,32 @@ public class Application {
             throw new IllegalArgumentException(
                 String.format("자동차 이름은 %d자 이하여야 합니다. 입력된 이름: %s", 
                     MAX_CAR_NAME_LENGTH, carName)
+            );
+        }
+    }
+    
+    private static String getAttemptCountInput() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        return Console.readLine();
+    }
+    
+    private static int parseAttemptCount(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수를 입력해주세요.");
+        }
+        
+        try {
+            return Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다. 입력된 값: " + input);
+        }
+    }
+    
+    private static void validateAttemptCount(int attemptCount) {
+        if (attemptCount < MIN_ATTEMPT_COUNT) {
+            throw new IllegalArgumentException(
+                String.format("시도 횟수는 %d 이상이어야 합니다. 입력된 값: %d", 
+                    MIN_ATTEMPT_COUNT, attemptCount)
             );
         }
     }
