@@ -1,5 +1,7 @@
 package racingcar.model;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
     private static final int START_LINE = 0;
     private static final int NAME_CHARACTER_LIMIT = 5;
@@ -16,13 +18,17 @@ public class Car {
         return new Car(name, START_LINE);
     }
 
-    public void moveForward(int movingUnit) {
-        this.location += movingUnit;
+    public void moveForward() {
+        this.location++;
     }
 
-    private void validateName(String name){
+    private void validateName(String name) {
         if (name.length() > NAME_CHARACTER_LIMIT) {
             throw new IllegalArgumentException();
         }
+    }
+
+    public boolean isMove() {
+        return Randoms.pickNumberInRange(0, 9) >= 4;
     }
 }
