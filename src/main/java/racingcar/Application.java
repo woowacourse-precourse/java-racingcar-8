@@ -1,7 +1,11 @@
 package racingcar;
 
+import racingcar.number_generator.DefaultRandomIntegerGenerator;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        GameConfigurator configurator = new GameConfigurator(new DefaultRandomIntegerGenerator());
+        RacingGame racingGame = configurator.createRacingGame();
+        racingGame.run();
     }
 }
