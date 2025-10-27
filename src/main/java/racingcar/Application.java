@@ -19,6 +19,7 @@ public class Application {
             game.printGameStatus();
             System.out.println();
         }
+
         Console.close();
     }
 }

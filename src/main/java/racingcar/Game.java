@@ -40,6 +40,11 @@ public class Game {
         }
     }
 
+    public String getWinnerString() {
+        String base = "최종 우승자 : ";
+        return base;
+    }
+
     public List<Car> getCarList(){
         List<Car> result = new ArrayList<Car>();
         for (Car currentCar: carList) {

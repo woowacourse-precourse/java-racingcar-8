@@ -2,6 +2,7 @@ package racingcar;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
@@ -14,6 +15,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GameTest {
     public static RandomNumberGenerator testSimulation;
     public static List<String> testNames;
+
+    public static Game testGame;
 
     @BeforeAll
     public static void setUpTest() {
@@ -56,6 +59,20 @@ public class GameTest {
 
         assertThat(outputMessage.toString())
                 .contains("pobi : -", "loopy : ---", "eddie : ");
+    }
+
+    @Test
+    public void testWinner() {
+        var testGame = new Game(testNames, testSimulation);
+
+        // 우승자가 여럿있을 경우 모두 촐력
+        assertThat(testGame.getWinnerString().trim())
+                .isEqualTo("최종 우승자 : pobi, loopy, eddie");
+
+        // 우승자가 한 명일 때 우승자 이름만 출력
+        testGame.simulateSingleRound();
+        assertThat(testGame.getWinnerString().trim())
+                .isEqualTo("최종 우승자 : loopy");
     }
 
     // 출력값 확인 후 원상복구
