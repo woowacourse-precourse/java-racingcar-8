@@ -5,12 +5,24 @@ import racingcar.util.ExceptionMessages;
 
 public class Car {
     private final String name;
+    private int moveNumber = 0;
 
     public Car(String name) {
         checkNullName(name);
         checkEmptyName(name);
         checkMaximumNameLength(name);
         this.name = name;
+    }
+
+    public void moveForward(int number){
+        boolean conditionSatisfied = checkMoveCondition(number);
+        if (conditionSatisfied){
+            this.moveNumber += 1;
+        }
+    }
+
+    private boolean checkMoveCondition(int number){
+        return number >= Config.CAR_MOVE_CONDITION.get();
     }
 
     private void checkMaximumNameLength(String name){
@@ -29,6 +41,10 @@ public class Car {
         if(name==null){
             throw new IllegalArgumentException(ExceptionMessages.CAR_NAME_NULL.get());
         }
+    }
+
+    public int getMoveNumber() {
+        return moveNumber;
     }
 
 }

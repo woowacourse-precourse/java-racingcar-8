@@ -1,7 +1,9 @@
 package racingcar.model;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.util.ExceptionMessages;
@@ -33,6 +35,16 @@ public class CarTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ExceptionMessages.CAR_NAME_LONGER_THAN_MAXIMUM.get());
 
+    }
+
+    @DisplayName("전진 횟수 정상 동작 확인")
+    @Test
+    void checkMoveNumber() {
+        Car testCar = new Car("pobi");
+        testCar.moveForward(4);
+        assertThat(testCar.getMoveNumber()).isEqualTo(1);
+        testCar.moveForward(1);
+        assertThat(testCar.getMoveNumber()).isEqualTo(1);
     }
 
 }
