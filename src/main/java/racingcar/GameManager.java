@@ -16,4 +16,10 @@ public class GameManager {
   private int getRandomNumber() {
     return Randoms.pickNumberInRange(0, 9);
   }
+
+  private void printScoreboard() {
+    for (Player player : players) {
+      System.out.println(player.getName() + " : " + "-".repeat(player.getPosition()));
+    }
+  }
 }
