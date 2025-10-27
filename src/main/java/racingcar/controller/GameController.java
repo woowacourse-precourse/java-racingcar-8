@@ -21,5 +21,19 @@ public class GameController {
             }
             outputView.printRoundResult(cars);
         }
+
+        List<Car> winners = findWinners(cars);
+        outputView.printWinners(winners);
+    }
+
+    private List<Car> findWinners(List<Car> cars) {
+        int maxPosition = cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .collect(Collectors.toList());
     }
 }

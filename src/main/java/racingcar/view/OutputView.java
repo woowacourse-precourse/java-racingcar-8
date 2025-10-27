@@ -3,6 +3,7 @@ package racingcar.view;
 import racingcar.model.Car;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class OutputView {
 
@@ -23,5 +24,12 @@ public class OutputView {
         for (int i = 0; i < position; i++) {
             System.out.print("-");
         }
+    }
+
+    public void printWinners(List<Car> winners) {
+        String winnerNames = winners.stream()
+                .map(Car::getName)
+                .collect(Collectors.joining(", "));
+        System.out.println("최종 우승자 : " + winnerNames);
     }
 }
