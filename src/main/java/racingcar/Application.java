@@ -5,6 +5,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Application {
 
@@ -15,6 +16,8 @@ public class Application {
     public static final int MIN_ROUND_COUNT = 1;
     private static final String ROUND_RESULT_FORMAT= " : ";
 
+    private static final String MSG_FINAL_WINNER_PREFIX= "최종 우승자 : ";
+    private static final String WINNER_DELIMETER = ", ";
     // 자동차의 이름과 위치 그리고 전진 행위
     static class Car {
         public static final int MOVE_THRESHOLD = 4;
@@ -61,6 +64,9 @@ public class Application {
 
         List<Car> cars = createCarsFromNames(carNames);
         runRounds(cars, roundCount);
+
+        List<String> winners = findWinners(cars);
+        printFinalWinners(winners);
     }
 
     private static String[] readCarNames() {
@@ -136,4 +142,28 @@ public class Application {
         System.out.println();
     }
 
+    // 최종 우승 자동차
+    private static List<String> findWinners(List<Car> cars) {
+        int maxPosition = findMaxPosition(cars);    // 최대 위치 찾기
+
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .collect(Collectors.toList());
+    }
+
+    // 가장 멀린 간 자동차의 위치
+    private static int findMaxPosition(List<Car> cars) {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            maxPosition = Math.max(maxPosition, car.getPosition());
+        }
+        return maxPosition;
+    }
+
+    // 최종 우승한 자동차의 이름
+    private static void printFinalWinners(List<String> winnerNames) {
+        String winners = String.join(WINNER_DELIMETER, winnerNames);
+        System.out.println(MSG_FINAL_WINNER_PREFIX + winners);
+    }
 }
