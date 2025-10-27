@@ -7,9 +7,13 @@ import java.util.List;
 public class Application {
 
     public static void main(String[] args) {
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String carNamesInput = Console.readLine();
         List<String> carNames = parseNames(carNamesInput);
+
+        System.out.println("시도할 횟수는 몇 회인가요?");
         int tryCount = parseTryNumber(Console.readLine());
+
         List<Car> cars = createCar(carNames);
         play(cars, tryCount);
     }
@@ -17,6 +21,7 @@ public class Application {
     static void play(List<Car> cars, int tryCount) {
         MovableChecker checker = new RandomMovableChecker();
 
+        System.out.println("실행 결과");
         for (int i = 0; i < tryCount; i++) {
             cars.forEach(car -> car.moveCar(checker));
             printRoundResult(cars);
