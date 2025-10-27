@@ -58,4 +58,15 @@ class CarTest {
         assertThat(winner)
                 .isEqualTo(car1);
     }
+
+    @Test
+    void 차_투스트링_테스트() {
+        Car car = new Car("유어진");
+        car.tryDash(9);
+        car.tryDash(9);
+        car.tryDash(9);
+
+        assertThat(car.toString())
+                .isEqualTo("유어진 : ---");
+    }
 }
