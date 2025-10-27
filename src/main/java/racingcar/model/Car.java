@@ -1,5 +1,7 @@
 package racingcar.model;
 
+import java.text.MessageFormat;
+
 public class Car implements Comparable<Car> {
     private static final String VISUALIZED_DASH = "-";
     public final static int NAME_MAX_LENGTH = 5;
@@ -42,6 +44,6 @@ public class Car implements Comparable<Car> {
     public String toString() {
         String visualizeStatus = VISUALIZED_DASH.repeat(dashStatus);
 
-        return String.format("%s : %s", name, visualizeStatus);
+        return MessageFormat.format("{0} : {1}", name, visualizeStatus);
     }
 }
