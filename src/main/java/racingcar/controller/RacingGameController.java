@@ -1,10 +1,8 @@
 package racingcar.controller;
 
-import racingcar.domain.Cars;
-import racingcar.domain.RacingRound;
-import racingcar.domain.RandomNumberSupplier;
-import racingcar.domain.MovePolicy;
+import racingcar.domain.*;
 import racingcar.service.RacingGameService;
+import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 import java.util.List;
@@ -18,7 +16,13 @@ public class RacingGameController {
     }
 
     public void run() {
-        throw new UnsupportedOperationException("아직 미구현");
+        final String rawNames = InputView.readCarNames();
+        final String rawAttempts = InputView.readAttempts();
+
+        final RandomNumberSupplier supplier = new MissionUtilsRandomNumberSupplier();
+        final MovePolicy policy = new ThresholdMovePolicy();
+
+        runWith(rawNames, rawAttempts, supplier, policy);
     }
 
     public void runWith(final String rawNames,
