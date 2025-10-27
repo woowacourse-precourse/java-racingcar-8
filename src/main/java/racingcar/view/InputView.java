@@ -5,19 +5,25 @@ import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
 
+import static racingcar.enums.ErrorMessage.*;
+import static racingcar.enums.InfoMessage.REQUEST_MOVE_NUM;
+import static racingcar.enums.InfoMessage.REQUEST_NAME;
+
 public class InputView {
+
+    private final static String DELIMITER = ",";
 
     public InputView() {
     }
 
     public List<String> getNames() {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        System.out.println(REQUEST_NAME.getMessage());
         String input = Console.readLine();
         return validateNames(input);
     }
 
     public List<String> validateNames(String rawInput) {
-        List<String> names = Arrays.stream(rawInput.split(","))
+        List<String> names = Arrays.stream(rawInput.split(DELIMITER))
                 .map(String::trim)
                 .toList();
         for (String name : names) {
@@ -28,15 +34,15 @@ public class InputView {
 
     private void nameRule(String name) {
         if (name.isBlank()) {
-            throw new IllegalArgumentException("[ERROR] 이름은 공백일 수 없습니다. 다시 입력해주세요.");
+            throw new IllegalArgumentException(NAME_IS_BLANK.getMessage());
         }
         if (name.length() > 5) {
-            throw new IllegalArgumentException("[ERROR] 이름은 최대 다섯 글자까지만 가능합니다. 다시 입력해주세요.");
+            throw new IllegalArgumentException(NAME_OVER_FIVE.getMessage());
         }
     }
 
     public Integer getMoveNum() {
-        System.out.println("시도할 횟수는 몇 회인가요?");
+        System.out.println(REQUEST_MOVE_NUM.getMessage());
         String input = Console.readLine();
         return validateMoveNum(input);
     }
@@ -45,11 +51,11 @@ public class InputView {
         try {
             int num = Integer.parseInt(rawInput);
             if (num < 0) {
-                throw new IllegalArgumentException("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+                throw new IllegalArgumentException(NUM_NOT_POSITIVE.getMessage());
             }
             return num;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+            throw new IllegalArgumentException(NUM_CONTAINS_CHAR.getMessage());
         }
     }
 }

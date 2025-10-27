@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static racingcar.enums.ErrorMessage.*;
+
 class InputViewTest {
 
     private final InputView inputView = new InputView();
@@ -31,7 +33,7 @@ class InputViewTest {
 
         // when & then
         Assertions.assertThatThrownBy(() -> inputView.validateNames(names))
-                .hasMessageContaining("[ERROR] 이름은 최대 다섯 글자까지만 가능합니다. 다시 입력해주세요.")
+                .hasMessageContaining(NAME_OVER_FIVE.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -44,7 +46,7 @@ class InputViewTest {
 
         // when & then
         Assertions.assertThatThrownBy(() -> inputView.validateNames(names))
-                .hasMessageContaining("[ERROR] 이름은 공백일 수 없습니다. 다시 입력해주세요.")
+                .hasMessageContaining(NAME_IS_BLANK.getMessage())
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -71,7 +73,7 @@ class InputViewTest {
         // when & then
         Assertions.assertThatThrownBy(() -> inputView.validateMoveNum(num))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+                .hasMessageContaining(NUM_NOT_POSITIVE.getMessage());
     }
 
     @Test
@@ -83,7 +85,7 @@ class InputViewTest {
         // when & then
         Assertions.assertThatThrownBy(() -> inputView.validateMoveNum(num))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+                .hasMessageContaining(NUM_CONTAINS_CHAR.getMessage());
     }
 
 
@@ -96,6 +98,6 @@ class InputViewTest {
         // when & then
         Assertions.assertThatThrownBy(() -> inputView.validateMoveNum(num))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("[ERROR] 자동차가 이동할 횟수는 양의 정수여야 합니다. 다시 입력해주세요.");
+                .hasMessageContaining(NUM_CONTAINS_CHAR.getMessage());
     }
 }
