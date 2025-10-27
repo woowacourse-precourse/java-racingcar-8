@@ -122,7 +122,7 @@ public class OutputHandlerTest {
         String result = OutputHandler.roundResult(carPositions);
 
         // then
-        String expected = "pobi : --\nwoni : -\njun : ---\n";
+        String expected = "pobi : --\nwoni : -\njun : ---\n\n";
         assertThat(result).isEqualTo(expected);
     }
 
@@ -136,7 +136,7 @@ public class OutputHandlerTest {
         String result = OutputHandler.roundResult(carPositions);
 
         // then
-        assertThat(result).isEqualTo("\n");
+        assertThat(result).isEqualTo("\n\n");
     }
 
     @Test
