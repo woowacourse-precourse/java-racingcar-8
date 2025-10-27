@@ -25,6 +25,9 @@ public class Application {
         Map<String, Integer> cars = new LinkedHashMap<>();
         for (String name : input.split(",")) {
             String trimmed = name.trim();
+            if (trimmed.length() > 5 || trimmed.isEmpty()) {
+                throw new IllegalArgumentException();
+            }
             cars.put(trimmed, 0);
         }
         return cars;
