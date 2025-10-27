@@ -22,4 +22,14 @@ public class GameManager {
       System.out.println(player.getName() + " : " + "-".repeat(player.getPosition()));
     }
   }
+
+  private void proceedRound() {
+    for (Player player : players) {
+      if (getRandomNumber() >= 4) {
+        player.move();
+      }
+    }
+
+    printScoreboard();
+  }
 }
