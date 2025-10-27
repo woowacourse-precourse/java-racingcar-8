@@ -1,12 +1,15 @@
 package racingcar;
 
 import racingcar.domain.Car;
+import racingcar.domain.RacingGameController;
 import racingcar.util.*;
 import racingcar.view.InputView;
 
 import java.util.List;
 
 public class RacingGame {
+    private final RacingGameController gameController = new RacingGameController();
+
     public void start() {
         String carNames = InputView.getCarNames();
         String attempts = InputView.getAttempts();
@@ -19,6 +22,7 @@ public class RacingGame {
         validateNumberOfCars(carNameList.size());
 
         List<Car> cars = setCars(carNameList);
+        gameController.playGame(cars, attemptsInt);
     }
 
     private void validateCarNames(List<String> carNameList) {
