@@ -29,6 +29,9 @@ public class Race {
         this.moveThreshold = moveThreshold;
     }
 
+    /**
+     * 경주의 한 라운드를 진행한다. 각 자동차는 무작위 값에 따라 전진하거나 멈춘다.
+     */
     public void runRound() {
         for (Car car : cars) {
             int randomNumber = Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
@@ -38,10 +41,20 @@ public class Race {
         }
     }
 
+    /**
+     * 경주에 참여하는 모든 자동차의 리스트를 반환한다.
+     *
+     * @return 자동차 리스트
+     */
     public List<Car> getCars() {
         return cars;
     }
 
+    /**
+     * 현재까지 가장 많이 전진한 자동차들을 찾아 우승자로 반환한다.
+     *
+     * @return 우승자 자동차들의 리스트
+     */
     public List<Car> findWinners() {
         int maxPosition = cars.stream()
                 .mapToInt(Car::getPosition)
