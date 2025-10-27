@@ -1,7 +1,13 @@
-package racingcar;
+package main.java.racingcar;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        try {
+            RacingGameController controller = new RacingGameController();
+            controller.run();
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            throw e;
+        }
     }
 }
