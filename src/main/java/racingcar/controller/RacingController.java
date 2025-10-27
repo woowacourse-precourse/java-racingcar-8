@@ -1,8 +1,10 @@
 package racingcar.controller;
 
+import racingcar.model.Car;
 import racingcar.service.RacingService;
 import racingcar.validator.Validator;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 import java.util.List;
 
@@ -16,6 +18,15 @@ public class RacingController {
         String trialCountInput = InputView.getTrialCount();
         int trialCount = Validator.validateAndParseTryCount(trialCountInput);
 
-        racingService.runGame(carNames, trialCount);
+        List<Car> cars = racingService.createCars(carNames);
+        OutputView.printFirst();
+
+        for (int i = 0; i < trialCount; i++) {
+            racingService.playRound(cars);
+            OutputView.printRoundResult(cars);
+        }
+
+        List<Car> winners = racingService.getWinners(cars);
+        OutputView.printFinalResult(winners);
     }
 }
