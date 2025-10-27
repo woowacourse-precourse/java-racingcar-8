@@ -7,6 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
+import racingcar.message.ExceptionMessage;
 
 public class TryCountValidatorTest {
 
@@ -17,7 +18,7 @@ public class TryCountValidatorTest {
     void empty(String input) {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> TryCountValidator.validate(input))
-                .withMessageContaining("입력값이 비어있습니다.");
+                .withMessageContaining(ExceptionMessage.EMPTY_INPUT.getMessage());
     }
 
     @ParameterizedTest
@@ -26,7 +27,7 @@ public class TryCountValidatorTest {
     void notNumeric(String input) {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> TryCountValidator.validate(input))
-                .withMessageContaining("숫자만");
+                .withMessageContaining(ExceptionMessage.NOT_NUMERIC_INPUT.getMessage());
     }
 
     @ParameterizedTest
@@ -35,7 +36,7 @@ public class TryCountValidatorTest {
     void overflow(String input) {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> TryCountValidator.validate(input))
-                .withMessageContaining("정수의 최댓값을 초과");
+                .withMessageContaining(ExceptionMessage.INTEGER_OVERFLOW.getMessage());
     }
 
     @ParameterizedTest
@@ -44,7 +45,7 @@ public class TryCountValidatorTest {
     void notPositive(String input) {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> TryCountValidator.validate(input))
-                .withMessageContaining("0보다 큰");
+                .withMessageContaining(ExceptionMessage.NOT_POSITIVE.getMessage());
     }
 
     @ParameterizedTest
