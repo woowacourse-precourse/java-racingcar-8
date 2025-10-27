@@ -1,19 +1,28 @@
 package racingcar.model;
 
 public class Car {
+    private static final int START_LINE = 0;
+    private static final int NAME_CHARACTER_LIMIT = 5;
     private final String name;
     private int location;
 
     private Car(String name, int location) {
+        validateName(name);
         this.name = name;
         this.location = location;
     }
 
-    public static Car of(String name, int location) {
-        return new Car(name, location);
+    public static Car from(String name) {
+        return new Car(name, START_LINE);
     }
 
     public void moveForward(int movingUnit) {
         this.location += movingUnit;
+    }
+
+    private void validateName(String name){
+        if (name.length() > NAME_CHARACTER_LIMIT) {
+            throw new IllegalArgumentException();
+        }
     }
 }
