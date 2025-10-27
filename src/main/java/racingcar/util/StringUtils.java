@@ -11,12 +11,11 @@ public final class StringUtils {
     }
 
     public static List<String> splitNames(String namesLine) {
-        List<String> names = Arrays.stream(namesLine.split(","))
+
+        return Arrays.stream(namesLine.split(","))
             .map(String::trim)
             .filter(s -> !s.isEmpty())
             .collect(Collectors.toList());
-
-        return names;
     }
 
     public static int parseRounds(String roundsLine) {
@@ -34,11 +33,6 @@ public final class StringUtils {
     }
 
     public static String formatStatusLine(String name, int position) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(name).append(" : ");
-        for (int i = 0; i < position; i++) {
-            sb.append("-");
-        }
-        return sb.toString();
+        return name + " : " + "-".repeat(Math.max(0, position));
     }
 }
