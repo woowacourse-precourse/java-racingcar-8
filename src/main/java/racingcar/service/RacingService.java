@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import racingcar.model.Car;
+import racingcar.model.CarFactory;
 import racingcar.model.Racing;
 import racingcar.model.RacingRequest;
 import racingcar.model.Validator;
@@ -21,7 +22,10 @@ public class RacingService {
     public static RacingService requestOf(RacingRequest request) {
         Validator.validateRacingRequest(request);
 
-        Racing racing = Racing.requestOf(request);
+        int totalTurn = Integer.parseInt(request.totalTurn());
+        List<Car> cars = CarFactory.create(request);
+
+        Racing racing = new Racing(totalTurn, cars);
 
         return new RacingService(racing);
     }
