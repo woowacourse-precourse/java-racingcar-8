@@ -23,4 +23,12 @@ public class CarTest {
                 .hasMessage("자동차 이름은 5자를 넘기만 안됩니다.");
 
     }
+
+    @Test
+    void 차의_이름과_이동거리_저장_성공_테스트(){
+        Car car = new Car("abe12");
+
+        assertThat(car.getCarName()).isEqualTo("abe12");
+        assertThat(car.getMoving()).isEqualTo(0);
+    }
 }
