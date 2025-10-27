@@ -61,22 +61,22 @@
   - [x] 공동 우승: `최종 우승자 : pobi, jun` (쉼표로 구분)
 
 ### 예외 처리
-- [ ] 잘못된 값 입력 시 `IllegalArgumentException` 발생
-- [ ] 예외 발생 시 애플리케이션 종료
+- [x] 잘못된 값 입력 시 `IllegalArgumentException` 발생
+- [x] 예외 발생 시 애플리케이션 종료
 
 ## 프로그래밍 요구사항
 
 ### 코드 작성 규칙
-- [ ] JDK 21 버전에서 실행 가능하도록 구현
-- [ ] indent depth를 2 이하로 유지
-- [ ] 3항 연산자 사용하지 않기
-- [ ] 함수(메서드)가 한 가지 일만 하도록 최대한 작게 구현
+- [x] JDK 21 버전에서 실행 가능하도록 구현
+- [x] indent depth를 2 이하로 유지
+- [x] 3항 연산자 사용하지 않기
+- [x] 함수(메서드)가 한 가지 일만 하도록 최대한 작게 구현
 - [ ] 자바 코드 컨벤션 준수 (Java Style Guide 기준)
-- [ ] `System.exit()` 호출하지 않기
+- [x] `System.exit()` 호출하지 않기
 
 ### 라이브러리 사용
-- [ ] `camp.nextstep.edu.missionutils.Randoms.pickNumberInRange()` 사용하여 무작위 값 구하기
-- [ ] `camp.nextstep.edu.missionutils.Console.readLine()` 사용하여 입력받기
+- [x] `camp.nextstep.edu.missionutils.Randoms.pickNumberInRange()` 사용하여 무작위 값 구하기
+- [x] `camp.nextstep.edu.missionutils.Console.readLine()` 사용하여 입력받기
 
 ### 테스트
 - [ ] JUnit 5와 AssertJ를 이용한 테스트 코드 작성
