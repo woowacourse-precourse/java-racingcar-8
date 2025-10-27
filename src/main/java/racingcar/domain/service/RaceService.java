@@ -15,6 +15,8 @@ public class RaceService {
 
         List<String> cars = getCarNames();
 
+        validateCarNames(cars);
+
         Output.printMessage(RaceConstant.COUNT_INPUT_MESSAGE);
         int count = getRaceCount();
 
@@ -32,6 +34,18 @@ public class RaceService {
                 .replaceAll(" ", "") // 공백 제거
                 .split(",") // 콤마로 차량 이름 분리
         );
+    }
+
+    private void validateCarNames(List<String> carNames) {
+        if (carNames.isEmpty()) {
+            throw new IllegalArgumentException("차량 이름은 최소 한 개 이상 입력되어야 합니다.");
+        }
+
+        for (String name : carNames) {
+            if (name.isEmpty() || name.length() > 5) {
+                throw new IllegalArgumentException("각 차량 이름은 1자 이상 5자 이하이어야 합니다.");
+            }
+        }
     }
 
     private int getRaceCount() {
