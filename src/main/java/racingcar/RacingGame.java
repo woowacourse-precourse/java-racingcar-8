@@ -1,5 +1,7 @@
 package racingcar;
 
+import java.util.List;
+
 public class RacingGame {
     private final Cars cars;
     private Round round;
@@ -22,5 +24,11 @@ public class RacingGame {
     public void play() {
         round = round.decrease();
         cars.moveAll(movingRule);
+    }
+
+    public List<Car> getRoundResult() {
+        return cars.getCars()
+                .stream()
+                .toList();
     }
 }

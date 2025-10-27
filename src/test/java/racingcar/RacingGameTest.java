@@ -47,6 +47,23 @@ class RacingGameTest {
         assertThat(game.playable()).isFalse();
     }
 
+    @Test
+    void 라운드_결과_조회() {
+        // given
+        Cars cars = createCars();
+        Round round = Round.of(3);
+        MovingRule alwaysMove = () -> true;
+        RacingGame game = RacingGame.of(cars, round, alwaysMove);
+        game.play();
+
+        // when
+        List<Car> actual = game.getRoundResult();
+
+        // then
+        assertThat(actual).hasSize(3)
+                .allMatch(car -> car.getPosition().value() == 1);
+    }
+
     private Cars createCars() {
         List<Car> carList = List.of(
                 Car.of(new Name("pobi")),
