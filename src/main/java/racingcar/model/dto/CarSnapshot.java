@@ -1,4 +1,4 @@
-package racingcar.model;
+package racingcar.model.dto;
 
 import java.math.BigInteger;
 

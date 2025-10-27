@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.math.BigInteger;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import racingcar.model.dto.CarSnapshot;
+import racingcar.model.dto.GameSnapshot;
 
 class RacingGameTest {
 

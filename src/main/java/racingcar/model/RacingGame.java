@@ -2,6 +2,9 @@ package racingcar.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import racingcar.model.dto.CarSnapshot;
+import racingcar.model.dto.GameSnapshot;
+import racingcar.model.dto.RoundSnapshot;
 
 public class RacingGame {
     private static final int MOVE_STANDARD = 4;

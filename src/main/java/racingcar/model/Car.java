@@ -1,6 +1,7 @@
 package racingcar.model;
 
 import java.math.BigInteger;
+import racingcar.model.dto.CarSnapshot;
 
 public class Car {
     private static final BigInteger SPEED = BigInteger.ONE;
