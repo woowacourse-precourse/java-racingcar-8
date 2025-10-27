@@ -15,6 +15,6 @@ public class InputView {
     public int getTryCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input = Console.readLine();
-        return Integer.parseInt(input);
+        return Validator.parseTryCount(input);
     }
 }

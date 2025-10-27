@@ -4,7 +4,7 @@ public class Application {
     public static void main(String[] args) {
         RacingGame racingGame = new RacingGame();
         try {
-            racingGame.start();
+            new RacingGame().start();
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
