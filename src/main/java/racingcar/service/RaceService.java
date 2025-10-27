@@ -6,6 +6,11 @@ import racingcar.view.OutputView;
 
 import java.util.List;
 
+/*
+* 실제 경주를 진행하는 핵심 서비스 클래스
+* - 주어진 이동 횟수 동안 모든 자동차를 순차적으로 이동시킴
+* - 각 라운드마다 OutputView를 통해 경주 결과 출력
+* */
 public class RaceService {
     private final OutputView outputView;
 

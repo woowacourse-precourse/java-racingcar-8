@@ -6,6 +6,10 @@ import racingcar.view.OutputView;
 import java.util.ArrayList;
 import java.util.List;
 
+/*
+* 우승자를 계산하고 출력하는 서비스 클래스
+* - 최대 이동 거리를 계산하고, 동일 거리의 자동차를 모두 우승자로 뽑음
+* */
 public class WinnerService {
     private final OutputView outputView;
 

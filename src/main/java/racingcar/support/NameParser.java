@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-// 자동차 이름 문자열을 쉼표 기준으로 파싱
+/* 자동차 이름 문자열을 쉼표 기준으로 파싱
+ */
 public class NameParser {
     public List<String> parse(String input) {
         if(input == null) {

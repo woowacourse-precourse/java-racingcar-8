@@ -1,5 +1,9 @@
 package racingcar.support;
 
+/*
+* 사용자가 입력한 이동 횟수를 검증하고 정수로 변환하는 클래스
+* - 공백, 음수, 숫자 형식 오류 등 처리
+* */
 public class MoveCountParser {
 
     public int parse(String input) {

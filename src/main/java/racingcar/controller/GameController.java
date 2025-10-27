@@ -11,6 +11,11 @@ import racingcar.view.InputView;
 
 import java.util.List;
 
+/*
+* 게임 전체의 흐름을 제어하는 컨트롤러 클래스
+* - 사용자의 입력을 받고, 각 서비스들을 조합해 경주를 진행
+* - 입력 -> 검증 -> 경주 실행 -> 우승자 출력의 전체 프로세스 관리
+* */
 public class GameController {
     private final InputView inputView;
     private final NameParser nameParser;
