@@ -1,5 +1,8 @@
 package racingcar.service;
 
+import racingcar.domain.Cars;
+import racingcar.domain.MovePolicy;
+import racingcar.domain.RandomNumberSupplier;
 import racingcar.service.RacingGameService;
 
 import java.util.ArrayList;
@@ -67,6 +70,21 @@ public class RacingGameServiceImpl implements RacingGameService {
             throw new IllegalArgumentException(ERR_ATTEMPTS_POSITIVE);
         }
         return value;
+    }
+
+    @Override
+    public Cars prepareCars(final List<String> names) {
+        // 아직 미구현
+        throw new UnsupportedOperationException("prepareCars not implemented yet");
+    }
+
+    @Override
+    public void runRounds(final Cars cars,
+                          final int attempts,
+                          final RandomNumberSupplier supplier,
+                          final MovePolicy policy) {
+        // RED 단계: 미구현
+        throw new UnsupportedOperationException("runRounds not implemented yet");
     }
 
 }
