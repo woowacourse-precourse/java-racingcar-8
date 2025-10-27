@@ -29,13 +29,7 @@ public class Game {
         }
     }
 
-    public void run(int tryCount, List<Car> cars){
-        for(int i=0;i<tryCount;i++){
-            runOneRound(cars);
-        }
-    }
-
-    private void runOneRound(List<Car> cars){
+    public void runOneRound(List<Car> cars){
         for(Car car : cars){
             boolean isMovable = isMovable(makeRandomNumber());
             if(isMovable){
