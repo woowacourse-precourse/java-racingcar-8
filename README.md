@@ -2,7 +2,7 @@
 
 ## 기능 목록
 
-- [] 문자열을 출력하는 기능
+- [x] 문자열을 출력하는 기능
 - [] 사용자에게 입력 받는 기능
 - [] 문자열을 쉼표로 구분하거나 IllegalArgumentException 발생하는 기능
 - [] 자동차 이름이 5자 초과면 IllegalArgumentException 발생하는 기능
