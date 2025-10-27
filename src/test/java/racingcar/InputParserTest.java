@@ -69,6 +69,15 @@ public class InputParserTest {
     }
 
     @Test
+    public void checkForDuplicateName(){
+        String duplicateNameInput = "pobi,pobi";
+        Throwable thrown = catchThrowable(() -> toTest.parseCarName(duplicateNameInput));
+        assertThat(thrown)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ErrorMessage.DUPLICATE_NAME);
+    }
+
+    @Test
     public void checkRoundCountParser() {
         String roundCountInput = "3";
 
