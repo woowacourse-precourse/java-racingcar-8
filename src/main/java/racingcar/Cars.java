@@ -2,6 +2,7 @@ package racingcar;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Cars {
     private List<Car> cars;
@@ -25,6 +26,20 @@ public class Cars {
     public List<Car> saveCars(List<String> carNames) {
         return carNames.stream()
                 .map(Car::new)
+                .toList();
+    }
+
+    public List<Car> findWinners() {
+        Car winner = cars.stream()
+                .max((a,b) -> {
+                    if (a.isFurtherThan(b)) return 1;
+                    if (b.isFurtherThan(a)) return -1;
+                    return 0;
+                })
+                .orElseThrow();
+
+        return cars.stream()
+                .filter(c -> c.isSamePosition(winner))
                 .toList();
     }
 
