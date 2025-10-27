@@ -26,4 +26,19 @@ public class RacingCars {
             throw new IllegalArgumentException(ExceptionMessages.ONLY_ONE_CAR.get());
         }
     }
+
+    public List<Car> winner(){
+        int maxMove = this.carList.stream()
+                .mapToInt(Car::getMoveNumber)
+                .max()
+                .orElse(0);
+
+        return this.carList.stream()
+                .filter(car -> car.getMoveNumber() == maxMove)
+                .toList();
+    }
+
+    public List<Car> getCarList() {
+        return carList;
+    }
 }
