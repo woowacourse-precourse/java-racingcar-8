@@ -12,8 +12,10 @@ public class RandomNumberGenerator {
     }
 
     public List<Integer> generateMultiple(int count) {
-        return new ArrayList<>(
-            Randoms.pickUniqueNumbersInRange(MIN_RANDOM_NUMBER, MAX_RANDOM_NUMBER, count)
-        );
+        List<Integer> randomNumbers = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            randomNumbers.add(generate());
+        }
+        return randomNumbers;
     }
 }
