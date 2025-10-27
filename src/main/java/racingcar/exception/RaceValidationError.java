@@ -1,6 +1,6 @@
 package racingcar.exception;
 
-public enum RaceValidationError {
+public enum RaceValidationError implements GlobalError{
     CARS_NULL("자동차 배열은 NULL이 될 수 없습니다."),
     CARS_EXCEED_LIMIT("자동차는 10대 이하여야 합니다."),
     CARS_DUPLICATE_NAME("자동차 이름은 중복될 수 없습니다.");
