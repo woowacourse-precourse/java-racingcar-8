@@ -3,6 +3,9 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Application {
 
     public static final String MSG_READ_CAR_NAMES = "경주하는 자동차 이름을 입력하세요 (,) 기준으로 구분합니다.";
@@ -11,11 +14,51 @@ public class Application {
     public static final int MAX_NAME_LENGTH = 5;
     public static final int MIN_ROUND_COUNT = 1;
 
+    // 자동차의 이름과 위치 그리고 전진 행위
+    static class Car {
+        public static final int MOVE_THRESHOLD = 4;
+        public static final int MAX_RANDOM_VALUE = 9;
+        public static final int MIN_RANDOM_VALUE = 0;
+        private static final String POSITION_MARKER = "-";
+
+        private final String name;
+        private int position = 0;
+
+        public Car(String name) {
+            this.name = name;
+        }
+
+        // 자동차의 전진
+        public void move() {
+            int randomNumber = Randoms.pickNumberInRange(MIN_RANDOM_VALUE, MAX_RANDOM_VALUE);
+            if (isMovable(randomNumber)) {
+                this.position++;
+            }
+    }
+    // 자동차의 전진 조건
+        private boolean isMovable(int randomNumber) {
+            return randomNumber >= MOVE_THRESHOLD;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public int getPosition() {
+            return position;
+        }
+
+        public String getPositionString() {
+            return POSITION_MARKER.repeat(this.position);
+        }
+}
     public static void main(String[] args) {
         // TODO: 프로그램 구현
         String[] carNames = readCarNames();
         validateCarNames(carNames);
         int roundCount = readRoundCount();
+
+        List<Car> cars = createCarsFromNames(carNames);
     }
 
     private static String[] readCarNames() {
@@ -58,5 +101,12 @@ public class Application {
         if (roundCount < MIN_ROUND_COUNT) {
             throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
         }
+    }
+    private static List<Car> createCarsFromNames(String[] carNames) {
+        List<Car> carList = new ArrayList<>();
+        for (String name : carNames) {
+            carList.add(new Car(name.trim()));
+        }
+        return carList;
     }
 }

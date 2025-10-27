@@ -128,6 +128,7 @@ jun : -----
 ## 🚀 자동차 경주 기능 목록
 
 ### 1. 입력 기능
+>feat(input): implement car names and round number input with validation
 -  쉼표(,)로 구분된 자동차 이름들을 입력받는다.
 -  시도할 횟수(숫자)를 입력받는다.
 
