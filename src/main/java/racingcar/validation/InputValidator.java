@@ -25,8 +25,12 @@ public class InputValidator {
     }
 
     public int validateTryCount(String input) {
+        if (!StringUtil.hasText(input)) {
+            throw new IllegalArgumentException("시도 횟수를 입력해야 합니다.");
+        }
+
         if (!input.matches("\\d+")) {
-            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+            throw new IllegalArgumentException("시도 횟수는 0 이상의 정수여야 합니다.");
         }
 
         try {
