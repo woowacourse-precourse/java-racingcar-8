@@ -1,8 +1,10 @@
 package racingcar.view;
 
 import racingcar.domain.Car;
+import racingcar.Constant;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class OutputView {
 
@@ -24,5 +26,14 @@ public class OutputView {
 
     private static String convertPositionToMarker(int position) {
         return "-".repeat(position);
+    }
+
+    public static void printWinners(List<Car> winners) {
+        List<String> winnerNames = new ArrayList<>();
+        for (Car car : winners) {
+            winnerNames.add(car.getName());
+        }
+        String result = String.join(Constant.NAME_DELIMITER, winnerNames);
+        System.out.println("최종 우승자 : " + result);
     }
 }
