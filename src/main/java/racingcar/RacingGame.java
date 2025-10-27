@@ -44,4 +44,19 @@ public class RacingGame {
             playOneRound();
         }
     }
+
+    public void startGame() {
+        System.out.println("실행 결과");
+        for (int round = 1; round <= attemptCount; round++) {
+            playOneRound();
+            printRoundResult();
+        }
+    }
+
+    private void printRoundResult() {
+        for (Car car : cars) {
+            System.out.println(car.getName() + " : " + car.getPositionString());
+        }
+        System.out.println();
+    }
 }
