@@ -3,6 +3,7 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 import java.util.ArrayList;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Application {
     public static void validateName(String name) {
@@ -53,8 +54,60 @@ public class Application {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String countInput = Console.readLine();
         int count = validateCount(countInput);
+
+        Game game = new Game(carNames);
+        game.play(count);
+    }
+}
+
+class Game {
+    private static final int MIN_MOVE = 0;
+    private static final int MAX_MOVE = 9;
+
+    private final List<Car> cars;
+
+    public Game(List<String> carNames) {
+        this.cars = new ArrayList<>();
+        for (String name : carNames) {
+            cars.add(new Car(name));
+        }
     }
 
+    public void play(int count) {
+        System.out.println("\n실행 결과");
 
+        for (int round = 0; round < count; round++) {
+            for (Car car : cars) {
+                int randomValue = Randoms.pickNumberInRange(MIN_MOVE, MAX_MOVE);
+                car.move(randomValue);
+            }
 
+            for (Car car : cars) {
+                System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+            }
+            System.out.println();
+        }
+    }
+}
+
+class Car {
+    private final String name;
+    private int position;
+
+    public Car(String name) {
+        this.name = name;
+        this.position = 0;
+    }
+
+    public void move(int randomValue) {
+        if (randomValue >= 4) {
+            position++;
+        }
+    }
+    public String getName() {
+        return name;
+    }
+    public int getPosition() {
+        return position;
+    }
 }
