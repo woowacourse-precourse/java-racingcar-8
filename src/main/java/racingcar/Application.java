@@ -1,12 +1,14 @@
 package racingcar;
 
 import racingcar.application.RacingCarController;
-import racingcar.io.RacingCarView;
+import racingcar.io.InputView;
+import racingcar.io.OutputView;
 
 public class Application {
     public static void main(String[] args) {
-        RacingCarView racingCarView = new RacingCarView();
-        RacingCarController racingCarController = new RacingCarController(racingCarView);
+        InputView inputView = new InputView();
+        OutputView outputView = new OutputView();
+        RacingCarController racingCarController = new RacingCarController(inputView, outputView);
         racingCarController.run();
     }
 }
