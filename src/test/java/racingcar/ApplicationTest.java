@@ -25,6 +25,34 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    @DisplayName("[Given] 라운드3, 자동차 3대, 난수 {4,4,3} * 3  [When] 게임 실행  [Then] pobi 우승 출력")
+    void givenThreeCarsAndThreeRounds_whenStartGame_thenPrintOneWinner() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni,jun", "3");
+                    assertThat(output())
+                            .contains("pobi : ---", "woni : ", "jun : ", "최종 우승자 : pobi");
+                },
+                MOVING_FORWARD, STOP, STOP,
+                MOVING_FORWARD, STOP, STOP,
+                MOVING_FORWARD, STOP, STOP
+        );
+    }
+
+    @Test
+    @DisplayName("[Given] 라운드1, 자동차 3대, 난수 {4,4,3}  [When] 게임 실행  [Then] pobi,woni 공동 우승 출력")
+    void givenThreeCarsAndOneRound_whenStartGame_thenPrintTwoWinnersOnTie() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni,jun", "1");
+                    assertThat(output())
+                            .contains("pobi : -", "woni : -", "jun : ", "최종 우승자 : pobi, woni");
+                },
+                MOVING_FORWARD, MOVING_FORWARD, STOP
+        );
+    }
+
+    @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,javaji", "1"))
