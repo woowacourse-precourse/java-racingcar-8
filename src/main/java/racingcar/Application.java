@@ -9,13 +9,17 @@ public class Application {
         // TODO: 프로그램 구현
         Scanner scanner = new Scanner(System.in);
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String name = scanner.nextLine();
-        String[] names = name.split(",");
-        ArrayList<String> namesList= new ArrayList<String>(Arrays.asList(names));
+        String nameString = scanner.nextLine();
+        String[] names = nameString.split(",");
+
+        ArrayList<Car> carList = new ArrayList<>();
+        for (String name: names) {
+            carList.add(new Car(name));
+        }
 
         try {
-            namesList.forEach(nameItem -> {
-                if (nameItem.length() > 5) {
+            carList.forEach(nameItem -> {
+                if (nameItem.getName().length() > 5) {
                     throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다: " + nameItem);
                 }
             });
@@ -24,15 +28,25 @@ public class Application {
             System.exit(1);
         }
 
+        int times = 0;
         try {
             System.out.println("시도할 횟수는 몇 회인가요?");
-            int times = scanner.nextInt();
+            times = scanner.nextInt();
+            System.out.println();
 
-            if (times < 0) throw new IllegalArgumentException("[ERROR] 이동 횟수는 0 이상이어야 합니다.");
+            if (times < 0) {
+                throw new IllegalArgumentException("[ERROR] 이동 횟수는 0 이상이어야 합니다.");
+            }
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("[ERROR] 이동 횟수는 숫자만 입력 가능합니다.");
         }
 
+
+        for (Car car: carList) {
+            car.LetsGoForward();
+            car.printMyPosition();
+        }
+        System.out.println();
 
     }
 }
