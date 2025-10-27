@@ -12,6 +12,10 @@ public class InputParser {
     }
 
     public int parsePlayCount(String input) {
-        return Integer.parseInt(input.trim());
+        try {
+            return Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("숫자만 입력가능합니다.");
+        }
     }
 }
