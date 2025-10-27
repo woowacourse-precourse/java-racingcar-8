@@ -11,4 +11,12 @@ public class Cars {
             cars.add(new Car(name));
         }
     }
+
+    public void move(RandomNumber random, MoveRule move){
+        for(Car car : cars){
+            if(move.canMove(random.generateNumber())){
+                car.move();
+            }
+        }
+    }
 }
