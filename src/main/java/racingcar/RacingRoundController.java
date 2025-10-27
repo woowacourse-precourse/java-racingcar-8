@@ -32,8 +32,8 @@ public class RacingRoundController {
     //자동차 이름을 유저에게 입력받는 함수
     private List<Car> setTheCarFromUser() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String nameInput =Console.readLine();
-        List<String> carNames = Collections.singletonList(nameInput);//검증을 여기서 진행해야겠네
+        String nameInput = Console.readLine();
+        List<String> carNames = Validator.parseCarName(nameInput);
 
         return carNames.stream()
                 .map(Car::new)
@@ -43,11 +43,11 @@ public class RacingRoundController {
     //게임을 세팅하는 함수
     private int setRoundsFromUser() {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        return readRoundCount(); //검증은 나중에
+        return Validator.parseRoundCount(readRoundCount());
     }
 
-    public static int readRoundCount() {
-        return Integer.parseInt(Console.readLine());
+    public static String readRoundCount() {
+        return Console.readLine();
     }
 
     /*
