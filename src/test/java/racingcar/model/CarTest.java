@@ -14,7 +14,7 @@ class CarTest {
     @DisplayName("자동차 생성 테스트")
     class Create {
 
-        @DisplayName("1~5자 이름으로 자동차 객체를 생성한다.")
+        @DisplayName("1~5자 이름으로 자동차 객체를 생성한다")
         @Test
         void shouldCreateCar_whenValidNameLength() {
             // given
@@ -30,7 +30,7 @@ class CarTest {
     @DisplayName("자동차 이동 테스트")
     class AttemptMove {
 
-        @DisplayName("난수가 MOVE_THRESHOLD 이상이면 1칸 이동한다.")
+        @DisplayName("난수가 MOVE_THRESHOLD 이상이면 1칸 이동한다")
         @Test
         void shouldMove_whenRandomNumberIsGreaterThanOrEqualToMoveThreshold() {
             // given
@@ -45,7 +45,7 @@ class CarTest {
             assertThat(car.getDistance()).isEqualTo(before + 1);
         }
 
-        @DisplayName("난수가 MOVE_THRESHOLD 미만이면 이동하지 않는다.")
+        @DisplayName("난수가 MOVE_THRESHOLD 미만이면 이동하지 않는다")
         @Test
         void shouldNotMove_whenRandomNumberIsLessThanMoveThreshold() {
             // given
@@ -61,9 +61,9 @@ class CarTest {
             assertThat(car.getDistance()).isEqualTo(before);
         }
 
-        @DisplayName("난수가 0~9 범위를 벗어나면 예외를 던진다.")
+        @DisplayName("난수가 0~9 범위를 벗어나면 예외를 던진다")
         @Test
-        void shouldThrow_whenRandomNumberOutOfRange() {
+        void shouldThrowException_whenRandomNumberOutOfRange() {
             // given
             String validName = "car";
             Car car = Car.create(validName);

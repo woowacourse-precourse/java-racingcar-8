@@ -57,7 +57,7 @@ class RaceGameTest {
 
         @DisplayName("경기를 한 번 실행하면 자동차들이 이동한다")
         @Test
-        void shouldMoveCarsAfterPlay_whenRaceIsPlayedOnce() {
+        void shouldMoveCars_whenRaceIsPlayedOnce() {
             // given
             List<String> carNames = List.of("carA", "carB", "carC", "carD");
             int rounds = 1;

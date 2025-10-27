@@ -80,7 +80,7 @@ class InputViewTest {
         assertThat(actual).isEqualTo(expected);
     }
 
-    @DisplayName("입력값이 숫자로 변환된다")
+    @DisplayName("입력값이 정수로 변환된다")
     @Test
     void shouldReturnInteger_whenInputIsDigit() {
         // given
@@ -94,17 +94,21 @@ class InputViewTest {
         assertThat(result).isEqualTo(parsedInput);
     }
 
-    @DisplayName("입력값이 숫자가 아닌 경우 예외가 발생한다.")
+    @DisplayName("입력값이 정수가 아닌 경우 예외가 발생한다.")
     @Test
     void shouldThrowException_whenInputIsInvalid() {
         // given & when & then
         assertThatThrownBy(() -> inputView.parseToInteger("2.5"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("입력");
+                .hasMessageContaining("입력값은 정수여야 합니다");
 
         assertThatThrownBy(() -> inputView.parseToInteger("a"))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("입력");
+                .hasMessageContaining("입력값은 정수여야 합니다");
+
+        assertThatThrownBy(() -> inputView.parseToInteger("2147483648"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("입력값은 정수여야 합니다");
     }
 
 }
