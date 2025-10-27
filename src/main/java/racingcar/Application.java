@@ -48,6 +48,59 @@ public class Application {
                 }
             }
         }
+    
+    public static class RaceExecutor {
+        public static void runRace(List<Car> cars, int n) {
+            System.out.println("\n실행 결과");
+            for (int i = 0; i < n; i++) {
+                moveAllCars(cars);
+                printRoundResult(cars);
+                System.out.println();
+            }
+        }
+
+        private static void moveAllCars(List<Car> cars) {
+            for (Car car : cars) {
+                car.move();
+            }
+        }
+
+        private static void printRoundResult(List<Car> cars) {
+            for (Car car : cars) {
+                System.out.printf("%s : %s\n", car.getName(), car.getPosition());
+            }
+        }
+    }
+
+    public static class RaceResultCalculator {
+        public static void printWinners(List<Car> cars) {
+            int maxPosition = findMaxPosition(cars);
+            List<String> winners = findWinners(cars, maxPosition);
+            
+            System.out.println("최종 우승자 : " + String.join(", ", winners));
+        }
+
+        private static int findMaxPosition(List<Car> cars) {
+            int maxPosition = 0;
+            for (Car car : cars) {
+                int currentPosition = car.getPosition().length();
+                if (currentPosition > maxPosition) {
+                    maxPosition = currentPosition;
+                }
+            }
+            return maxPosition;
+        }
+
+        private static List<String> findWinners(List<Car> cars, int maxPosition) {
+            List<String> winners = new ArrayList<>();
+            for (Car car : cars) {
+                if (car.getPosition().length() == maxPosition) {
+                    winners.add(car.getName());
+                }
+            }
+            return winners;
+        }
+    }
 
         public static void main(String[] args) {
             System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
@@ -75,35 +128,9 @@ public class Application {
                 cars.add(new Car(name));
             }
 
-            System.out.println();
-            System.out.println("실행 결과");
+            RaceExecutor.runRace(cars, n);
 
-            for (int i = 0; i < n; i++) {
-                for (Car car : cars) {
-                    car.move();
-                }
-                for (Car car : cars) {
-                    System.out.printf("%s : %s\n", car.getName(), car.getPosition());
-                }
-                System.out.println();
-            }
-
-            int maxPosition = 0;
-            for (Car car : cars) {
-                int currentPosition = car.getPosition().length();
-                if (currentPosition > maxPosition) {
-                    maxPosition = currentPosition;
-                }
-            }
-
-            List<String> winners = new ArrayList<>();
-            for (Car car : cars) {
-                if (car.getPosition().length() == maxPosition) {
-                    winners.add(car.getName());
-                }
-            }
-
-            System.out.println("최종 우승자 : " + String.join(", ", winners));
+            RaceResultCalculator.printWinners(cars);
         }
     }
 }
