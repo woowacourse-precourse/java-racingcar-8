@@ -8,6 +8,8 @@ import java.util.List;
 public class Game {
     public void run() {
         List<String> carNames = getCarNames();
+
+        int tryCount = getTryCount();
     }
 
     private List<String> getCarNames() {
@@ -31,7 +33,7 @@ public class Game {
     }
 
     private void validateNameFormat(String name) {
-        if(name.isEmpty()) {
+        if(name.isEmpty() || name.isBlank()) {
             throw new IllegalArgumentException("자동차 이름은 비어있을 수 없습니다.");
         }
 
@@ -42,6 +44,28 @@ public class Game {
         if(name.contains(" ")) {
             throw new IllegalArgumentException("자동차 이름에 공백이 포함될 수 없습니다.");
         }
-        
+
+
+    }
+
+    private int getTryCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = Console.readLine();
+
+        return Integer.parseInt(input);
+    }
+
+    private void validateTryCount(String input) {
+        int number;
+
+        try {
+            number = Integer.parseInt(input);
+        } catch(NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+
+        if(number <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+        }
     }
 }
