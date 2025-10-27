@@ -15,7 +15,11 @@ public class Validator {
     }
     public static void trialCount(String count) {
         try {
-            int trialCount = Integer.parseInt(count);
+            long trialCount = Long.parseLong(count);
+
+            if(trialCount > Integer.MAX_VALUE) {
+                throw new IllegalArgumentException("입력값이 너무 큽니다.");
+            }
             if(trialCount < 1) {
                 throw new IllegalArgumentException("시도 횟수는 1회 이상 이어야 합니다.");
             }
