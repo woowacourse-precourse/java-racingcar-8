@@ -3,6 +3,7 @@ package racingcar.view;
 import racingcar.domain.Car;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public final class OutputView {
     private OutputView() {}
@@ -21,10 +22,12 @@ public final class OutputView {
     }
 
     public static String formatCarProgress(final Car car) {
-        throw new UnsupportedOperationException("아직 미구현");
+        String dashes = "-".repeat(car.position());
+        return car.name() + " : " + dashes;
     }
 
     public static String formatWinners(final List<String> winners) {
-        throw new UnsupportedOperationException("아직 미구현");
+        String joined = winners.stream().collect(Collectors.joining(", "));
+        return "최종 우승자 : " + joined;
     }
 }
