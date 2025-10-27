@@ -37,12 +37,7 @@ public class RaceService {
 
         List<Car> winners = race.getWinners();
 
-        Output.printMessage(RaceConstant.WINNER_MESSAGE + String.join(
-            ", ",
-            winners.stream()
-                .map(Car::getName)
-                .toList()
-        ));
+        Output.printWinners(winners);
     }
 
 }

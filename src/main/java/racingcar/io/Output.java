@@ -1,6 +1,10 @@
 package racingcar.io;
 
+import racingcar.domain.model.Car;
 import racingcar.domain.model.Race;
+import racingcar.util.RaceConstant;
+
+import java.util.List;
 
 public class Output {
 
@@ -14,6 +18,15 @@ public class Output {
                 car -> System.out.println(car.getName() + " : " + "-".repeat(Math.max(0, car.getPosition())))
             );
         System.out.println();
+    }
+
+    public static void printWinners(List<Car> winners) {
+        System.out.println(RaceConstant.WINNER_MESSAGE + String.join(
+            ", ",
+            winners.stream()
+                .map(Car::getName)
+                .toList()
+        ));
     }
 
 }
