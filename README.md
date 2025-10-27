@@ -12,10 +12,10 @@
 - [X] 시도할 횟수 입력 받기
 
 ### 2. 유효성 검사 기능
-- [ ] [예외] 자동차 이름이 5자를 초과하는 경우 `IllegalArgumentException` 발생
-- [ ] [예외] 자동차 이름에 공백이 포함되거나 이름이 없는 경우 `IllegalArgumentException` 발생
-- [ ] [예외] 시도할 횟수가 숫자가 아닌 경우 `IllegalArgumentException` 발생
-- [ ] [예외] 시도할 횟수가 1 미만의 숫자인 경우 `IllegalArgumentException` 발생
+- [x] [예외] 자동차 이름이 5자를 초과하는 경우 `IllegalArgumentException` 발생
+- [x] [예외] 자동차 이름에 공백이 포함되거나 이름이 없는 경우 `IllegalArgumentException` 발생
+- [x] [예외] 시도할 횟수가 숫자가 아닌 경우 `IllegalArgumentException` 발생
+- [x] [예외] 시도할 횟수가 1 미만의 숫자인 경우 `IllegalArgumentException` 발생
 
 ### 3. 게임 실행 기능
 - [x] "실행 결과" 문구 출력

@@ -10,10 +10,27 @@ public class RacingGame {
 
     public RacingGame(String carNamesInput, String tryCountInput) {
         // 시행 횟수
-        this.tryCount = Integer.parseInt(tryCountInput);
+        this.tryCount = validateTryCount(tryCountInput);
 
         // 이름들로 Car 객체 리스트 생성
         this.cars = createCars(carNamesInput);
+    }
+
+    private int validateTryCount(String tryCountInput) {
+        int tryCount;
+
+        // 숫자인지 검사
+        try {
+            tryCount = Integer.parseInt(tryCountInput);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도할 횟수는 숫자여야 합니다.");
+        }
+
+        // 1 이상인지 검사
+        if (tryCount < 1) {
+            throw new IllegalArgumentException("시도할 횟수는 1 이상이어야 합니다.");
+        }
+        return tryCount;
     }
 
     // 쉼표로 구분된 문자열을 받아 Car 객체 리스트 생성
@@ -39,7 +56,6 @@ public class RacingGame {
             OutputView.printNewLine(); // 라운드 사이 줄바꿈
         }
     }
-
 
     // 한 라운드 실행
     private void runRound() {
