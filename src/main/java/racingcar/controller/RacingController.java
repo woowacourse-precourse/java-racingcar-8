@@ -25,5 +25,25 @@ public class RacingController {
         List<String> carNames = parser.parseCarNames(input.readCarNames());
         Register register = new Register(carNames);
         List<Car> cars = register.createCars();
+
+        race(cars);
+    }
+
+    private void race(List<Car> cars) {
+        int count = parser.parseCount(input.readCount());
+
+        List<Driver> drivers = getDrivers(cars);
+
+        output.printResult();
+        for (int i = 0; i < count; i++) {
+            drivers.forEach(Driver::controlCar);
+            output.printRacingResult(cars);
+        }
+    }
+
+    private static List<Driver> getDrivers(List<Car> cars) {
+        return cars.stream()
+                .map(Driver::new)
+                .toList();
     }
 }
