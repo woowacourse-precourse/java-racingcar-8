@@ -46,7 +46,8 @@ public class Car {
     }
 
     private void validateLength(final String value) {
-        if (value.length() > NAME_MAX_LENGTH) {
+        int codePointLen = value.codePointCount(0, value.length());
+        if (codePointLen > NAME_MAX_LENGTH) {
             throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + value);
         }
     }

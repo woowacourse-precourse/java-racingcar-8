@@ -1,10 +1,11 @@
 package racingcar;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.assertThat;
 
 @DisplayName("Car 이름 검증 테스트")
 class CarTest {
@@ -50,5 +51,19 @@ class CarTest {
         assertThatThrownBy(() -> new Car(null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("자동차 이름은 비어 있을 수 없습니다.");
+    }
+
+    @Test
+    @DisplayName("한글 5글자는 허용")
+    void allowFiveKoreanCharacters() {
+        assertThatCode(() -> new Car("가나다라마")) // 5자
+                .doesNotThrowAnyException();
+    }
+
+    @Test
+    @DisplayName("이모지 5개는 허용")
+    void allowFiveEmojis() {
+        assertThatCode(() -> new Car("🚗🚗🚗🚗🚗")) // 5 code points
+                .doesNotThrowAnyException();
     }
 }
