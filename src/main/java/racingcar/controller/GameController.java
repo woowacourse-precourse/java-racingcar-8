@@ -4,6 +4,7 @@ import racingcar.model.Car;
 import racingcar.service.CarFactory;
 import racingcar.service.RaceService;
 import racingcar.service.WinnerService;
+import racingcar.service.move.RandomMoveStrategy;
 import racingcar.support.MoveCountParser;
 import racingcar.support.NameParser;
 import racingcar.view.InputView;
@@ -35,7 +36,7 @@ public class GameController {
         String rawMoveCount = inputView.readMoveCount();
         int moveCount = moveCountParser.parse(rawMoveCount);
 
-        raceService.runRace(cars, moveCount);
+        raceService.runRace(cars, moveCount, new RandomMoveStrategy());
         winnerService.printWinners(cars);
     }
 }
