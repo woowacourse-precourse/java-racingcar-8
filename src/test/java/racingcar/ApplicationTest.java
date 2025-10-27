@@ -15,20 +15,31 @@ class ApplicationTest extends NsTest {
     @Test
     void 기능_테스트() {
         assertRandomNumberInRangeTest(
-            () -> {
-                run("pobi,woni", "1");
-                assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
-            },
-            MOVING_FORWARD, STOP
+                () -> {
+                    run("pobi,woni", "1");
+                    assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
+                },
+                MOVING_FORWARD, STOP
         );
     }
 
     @Test
     void 예외_테스트() {
         assertSimpleTest(() ->
-            assertThatThrownBy(() -> runException("pobi,javaji", "1"))
-                .isInstanceOf(IllegalArgumentException.class)
+                assertThatThrownBy(() -> runException("pobi,javaji", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
         );
+    }
+
+    @Test
+    void 입력_프롬프트_테스트() {
+        assertSimpleTest(() -> {
+            run("pobi", "1"); // 테스트를 위해 임시 입력값 제공
+            assertThat(output()).contains(
+                    "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)",
+                    "시도할 횟수는 몇 회인가요?"
+            );
+        });
     }
 
     @Override
