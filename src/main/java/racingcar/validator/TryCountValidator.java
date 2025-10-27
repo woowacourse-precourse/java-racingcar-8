@@ -1,6 +1,6 @@
 package racingcar.validator;
 
-public class TryCountValidator {
+public final class TryCountValidator {
 
     public TryCountValidator() {
     }
