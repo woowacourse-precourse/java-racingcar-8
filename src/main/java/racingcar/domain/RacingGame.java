@@ -9,6 +9,11 @@ public class RacingGame {
 
     public RacingGame(String carNames) {
         String[] tokens = carNames.split(",");
+
+        if (tokens.length == 0) {
+            throw new IllegalArgumentException("자동차 이름을 최소 1개 이상 입력해야 합니다.");
+        }
+
         for (String token : tokens) {
             racingCars.add(new RacingCar(token));
         }
