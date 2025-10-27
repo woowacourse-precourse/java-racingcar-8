@@ -22,5 +22,9 @@ public class Application {
             OutputView.printRaceStatus(cars); // 결과 출력
         }
 
+        // 최종 우승자 출력
+        List<Car> winners = cars.getWinners();
+        OutputView.printWinners(winners);
+
     }
 }
