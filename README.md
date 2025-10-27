@@ -1,5 +1,30 @@
 # 우아한테크코스 프리코스 2주차 - java racing car
 
+## 학습 목표
+
+- 여러 역할을 수행하는 큰 함수를 단일 역할을 수행하는 작은 함수로 분리한다.
+- 테스트 도구를 사용하는 방법을 배우고 프로그램이 제대로 작동하는지 테스트한다. 
+- 1주 차 공통 피드백(디스코드 참고)을 최대한 반영한다.
+
+
+## 패키지 구조
+```
+racingcar
+├── controller
+│   └── GameController
+├── domain
+│   ├── Car
+│   ├── CarName
+│   ├── Cars
+│   ├── CarStatus
+│   └── GameCount
+├── util
+│   └── RandomNumberGenerator
+└── view
+    ├── InputView
+    └── OutputView
+```
+
 ## 기능 구현 목록
 
 ### 입력 기능
