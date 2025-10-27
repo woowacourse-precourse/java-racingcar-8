@@ -7,7 +7,7 @@
 5. [x] test: MovePolicy 경계 테스트(3 정지, 4 전진)
 6. [x] feat(io): InputView—자동차 이름 입력/파싱/검증
 7. [x] feat(io): InputView—시도 횟수 입력/검증(정수, ≥1)
-8. [ ] feat(domain): RacingGame—시도 횟수만큼 진행(랜덤 주입)
+8. [x] feat(domain): RacingGame—시도 횟수만큼 진행(랜덤 주입)
 9. [ ] feat(io): OutputView—라운드별 `이름 : ---` 출력
 10. [ ] feat(domain): Winners—최대 위치 기반 우승자 목록 계산
 11. [ ] feat(io): 최종 우승자 출력(단독/복수)
