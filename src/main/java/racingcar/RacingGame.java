@@ -18,4 +18,9 @@ public class RacingGame {
     public boolean playable() {
         return round.hasNextRound();
     }
+
+    public void play() {
+        round = round.decrease();
+        cars.moveAll(movingRule);
+    }
 }
