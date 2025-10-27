@@ -30,6 +30,17 @@ class ApplicationTest extends NsTest {
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
+    
+    @Test
+    void 공동_우승자_테스트() {
+        assertRandomNumberInRangeTest(
+            () -> {
+                run("pobi,jun", "1");
+                assertThat(output()).contains("최종 우승자 : pobi, jun");
+            },
+            MOVING_FORWARD, MOVING_FORWARD
+        );
+    }
 
     @Override
     public void runMain() {
