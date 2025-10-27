@@ -26,4 +26,10 @@ public class Cars {
         return Collections.unmodifiableList(cars);
     }
 
+    public void moveAll() {
+        for (Car car : cars) {
+            car.tryMove();
+        }
+    }
+
 }

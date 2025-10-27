@@ -1,5 +1,6 @@
 package racingcar;
 
+import racingcar.model.Car;
 import racingcar.model.Cars;
 import racingcar.view.InputView;
 
@@ -13,5 +14,12 @@ public class Application {
         Cars cars = new Cars(carNames);
 
         int tryCount = InputView.readTryCount();
+
+        System.out.println("실행 결과");
+        for (int i = 0; i < tryCount; i++) {  // 5회 반복
+            cars.getCars().forEach(Car::tryMove);
+            cars.getCars().forEach(System.out::println);
+            System.out.println();
+        }
     }
 }

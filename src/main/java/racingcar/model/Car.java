@@ -1,6 +1,7 @@
 package racingcar.model;
 
 import racingcar.utils.CarNameValidator;
+import racingcar.utils.RandomGenerator;
 
 public class Car {
     private final String name;
@@ -16,6 +17,13 @@ public class Car {
 
     public int getPosition() {
         return position;
+    }
+
+    public void tryMove() {
+        int randomNumber = RandomGenerator.generate();
+        if (randomNumber >= 4) {
+            move();
+        }
     }
 
     public void move() {
