@@ -2,10 +2,10 @@ package racingcar.util;
 
 import java.util.Objects;
 
-public class CarNameValidator {
+public class Validator {
     private static final int NAME_MAX_LEN = 5;
 
-    private CarNameValidator() {}
+    private Validator() {}
 
     public static void validateCarName(String value) {
         validateEmpty(value);

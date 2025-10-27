@@ -24,7 +24,7 @@ public class Car {
     }
 
     public void moveForward(int randomNumber) {
-        if (randomNumber <= MOVING_FORWARD) {
+        if (randomNumber >= MOVING_FORWARD) {
             this.position = this.position.increment();
         }
     }

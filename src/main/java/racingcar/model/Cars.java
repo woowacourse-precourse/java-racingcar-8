@@ -3,6 +3,7 @@ package racingcar.model;
 import com.sun.jdi.IntegerType;
 import java.util.ArrayList;
 import java.util.List;
+import racingcar.util.NumberGenerator;
 
 public record Cars(List<Car> cars) {
     public Cars(List<Car> cars) {
@@ -17,9 +18,9 @@ public record Cars(List<Car> cars) {
         return new Cars(carList);
     }
 
-    public void runRound(int randomNumber) {
+    public void runRound() {
         for (Car car : cars) {
-            System.out.println("name: " + car.getName());
+            int randomNumber = NumberGenerator.getRandomNumber();
             car.moveForward(randomNumber);
         }
     }

@@ -1,8 +1,7 @@
 package racingcar.util;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
-import racingcar.util.CarNameValidator;
 
 public class Parser {
     private static final String DELIMITERS = ",";
@@ -11,9 +10,14 @@ public class Parser {
 
     public static List<String> parseInput(String rawInput) {
         String[] names = rawInput.split(DELIMITERS, -1);
+
+        List<String> trimmedAndValidateNames = new ArrayList<>();
+
         for (String name : names) {
-            CarNameValidator.validateCarName(name.trim());
+            String trimmedName = name.trim();
+            Validator.validateCarName(trimmedName);
+            trimmedAndValidateNames.add(trimmedName);
         }
-        return List.of(names);
+        return List.copyOf(trimmedAndValidateNames);
     }
 }
