@@ -6,7 +6,7 @@ import racingcar.domain.Cars;
 import java.util.List;
 import java.util.StringJoiner;
 
-public class OutputView {
+public final class OutputView {  // ← final 추가
 
     private OutputView() { }
 

@@ -11,8 +11,7 @@ public class Cars {
     private final List<Car> values;
 
     private Cars(List<Car> values) {
-        //  내부 보관 시에도 불변 리스트로 방어적 복사
-        this.values = List.copyOf(values);
+        this.values = List.copyOf(values); // ← 방어적 복사로 내부 불변 보관
     }
 
     public static Cars from(List<String> names) {
@@ -38,7 +37,7 @@ public class Cars {
 
     public int maxPosition() {
         return values.stream()
-                .mapToInt(Car::position)
+                .mapToInt(Car::position) // ← primitive stream으로 미세 일관화
                 .max()
                 .orElse(0);
     }
