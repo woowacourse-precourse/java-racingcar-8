@@ -11,4 +11,8 @@ public class OutputView {
         System.out.println();
     }
 
+    public void printWinner(List<String> winners) {
+        String result = String.join(", ", winners);
+        System.out.println(String.format("최종 우승자 : %s", result));
+    }
 }
