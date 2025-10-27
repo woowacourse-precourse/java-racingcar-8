@@ -8,13 +8,15 @@ import java.util.List;
 public class Game {
     private List<Car> carList;
     private int carCount;
+    private RandomNumberGenerator randomNumberGenerator;
 
     private int maxDist;
 
     private Game(){};
-    public Game(List<String> carNames){
+    public Game(List<String> carNames, RandomNumberGenerator inputRandomNumberGeneratorImpl){
         maxDist = 0;
         carList = new ArrayList<Car>();
+        randomNumberGenerator = inputRandomNumberGeneratorImpl;
 
         carCount = carNames.size();
         for (String newCarName: carNames) {
@@ -25,7 +27,7 @@ public class Game {
 
     public void simulateSingleRound() {
         for (Car currentCar: carList){
-            int randomNumber = Randoms.pickNumberInRange(0,9);
+            int randomNumber = randomNumberGenerator.getRandomInt();
             currentCar.goForward(randomNumber);
 
             maxDist = Math.max(maxDist, currentCar.getDist());

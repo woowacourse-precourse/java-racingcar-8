@@ -12,7 +12,7 @@ public class Application {
         List<String> x = inputParser.parseCarName(carNameInput);
         int roundCount = Integer.parseInt(Console.readLine());
 
-        var game = new Game(x);
+        var game = new Game(x, new RandomNumberGeneratorImpl());
         System.out.println("실행 결과");
         for (int i = 0; i < roundCount; i ++){
             game.simulateSingleRound();
