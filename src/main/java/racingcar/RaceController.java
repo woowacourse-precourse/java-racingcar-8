@@ -33,10 +33,31 @@ public class RaceController {
             for(String carName : carNames) {
                 moveCar(carProgresses.get(carName));
             }
+
+            printProgresses(carNames, carProgresses);
         }
 
+        int maxSize = carProgresses.values().stream()
+                .mapToInt(List::size)
+                .max()
+                .orElse(0);
 
-        return "";
+        List<String> winners = carProgresses.entrySet().stream()
+                .filter(entry -> entry.getValue().size() == maxSize)
+                .map(Map.Entry::getKey)
+                .toList();
+
+        return String.join(",", winners);
+    }
+
+    private void printProgresses(List<String> carNames, Map<String, List<String>> carProgresses) {
+        System.out.println("실행 결과");
+        for (String carName : carNames) {
+            List<String> progress = carProgresses.get(carName);
+            String printFormat = String.join("", progress);
+
+            System.out.println(carName + " : " + printFormat);
+        }
     }
 
     public void moveCar(List<String> eachCarProgress) {
