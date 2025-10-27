@@ -1,5 +1,7 @@
 package racingcar;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,7 +20,7 @@ public class CarsTest {
         woni.move(3);
 
         Cars cars = new Cars(List.of(pobi, woni));
-        assertThat(Cars.findWinnerNames()).isEqualTo("pobi");
+        assertThat(cars.findWinnerNames()).containsExactly("pobi");
     }
 
     @DisplayName("가장 많이 전진한 자동차가 두개 이상일 경우 여러개의 우승자를 반환한다.")
@@ -33,7 +35,7 @@ public class CarsTest {
         woni.move(5);
 
         Cars cars = new Cars(List.of(pobi, woni));
-        assertThat(Cars.findWinnerNames()).isEqualTo("pobi", "woni");
+        assertThat(cars.findWinnerNames()).containsExactly("pobi", "woni");
     }
 
     @DisplayName("한 라운드 진행 후 라운드 결과를 반환한다.")
@@ -48,6 +50,6 @@ public class CarsTest {
         woni.move(6);
 
         Cars cars = new Cars(List.of(pobi, woni));
-        assertThat(Cars.getRoundStatus()).isEqualTo("pobi : ---", "woni : -");
+        assertThat(cars.getRoundStatus()).containsExactly("pobi : ---", "woni : -");
     }
 }
