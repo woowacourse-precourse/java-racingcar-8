@@ -22,19 +22,26 @@ public class RacingGameController {
     }
 
     public void run() {
-        List<String> carNames = inputView.readCarNames();
-        List<Car> cars = carNames.stream()
-                .map(Car::new)
-                .toList();
-
-        String trialCountInput = inputView.readTrialCount();
-        TrialCount trialCount = new TrialCount(trialCountInput);
+        List<Car> cars = readNamesAndCreateCars();
+        TrialCount trialCount = readTrialCount();
 
         RacingGame racingGame = new RacingGame(cars, trialCount, moveRule);
         RaceHistory raceHistory = racingGame.start();
 
         List<Car> winners = racingGame.getWinners();
-
         outputView.printRacingGameResult(raceHistory, winners);
+    }
+
+    private List<Car> readNamesAndCreateCars() {
+        List<String> carNames = inputView.readCarNames();
+
+        return carNames.stream()
+                .map(Car::new)
+                .toList();
+    }
+
+    private TrialCount readTrialCount() {
+        String trialCountInput = inputView.readTrialCount();
+        return new TrialCount(trialCountInput);
     }
 }
