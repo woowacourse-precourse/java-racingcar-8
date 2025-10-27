@@ -33,10 +33,12 @@ public final class OutputView {
     }
 
     public static void printProgressOf(final Cars cars) {
-        throw new UnsupportedOperationException("아직 미구현");
+        for (Car car : cars.values()) {
+            System.out.println(formatCarProgress(car));
+        }
     }
 
     public static void printWinners(final List<String> winners) {
-        throw new UnsupportedOperationException("아직 미구현");
+        System.out.println(formatWinners(winners));
     }
 }
