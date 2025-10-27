@@ -1,23 +1,19 @@
 package racingcar.domain;
 
 import java.util.List;
-import java.util.Random;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Race {
 	private static final int MOVE_CONDITION = 4;
 	private final List<Car> cars;
-	private final Round round;
-	private final Random random = new Random();
 
-	public Race(List<Car> cars, Round round) {
+	public Race(List<Car> cars ) {
 		this.cars = cars;
-		this.round = round;
 	}
 
 	public void start() {
-		for (int i = 0; i < round.getTryCount(); i++) {
-			moveAllCars();
-		}    }
+		moveAllCars();
+	}
 
 	public void moveAllCars(){
 		for(Car car:cars){
@@ -28,11 +24,7 @@ public class Race {
 	}
 
 	public boolean isMovable(){
-		int randomValue = random.nextInt(10);
+		int randomValue = Randoms.pickNumberInRange(0, 9);
 		return randomValue >= MOVE_CONDITION;
-	}
-
-	public List<Car> getCars(){
-		return cars;
 	}
 }
