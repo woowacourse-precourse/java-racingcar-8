@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import racingcar.exception.InputValidator;
+import racingcar.model.Cars;
 import racingcar.view.Input;
 
 import java.util.Arrays;
@@ -47,6 +48,12 @@ public class RacingController {
             }
             if (Integer.parseInt(tryCount) < 0) {
                 throw new IllegalArgumentException("시도 횟수는 0회 이상이어야 합니다.");
+            }
+
+            Cars cars = new Cars(carNamesList);
+
+            for (int i = 0; i < Integer.parseInt(tryCount); i++) {
+                cars.moveAll();
             }
         } catch(Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
