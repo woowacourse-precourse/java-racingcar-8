@@ -1,7 +1,6 @@
 package racingcar.Service;
 
 import camp.nextstep.edu.missionutils.Randoms;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import racingcar.Domain.RacingCar;
 
