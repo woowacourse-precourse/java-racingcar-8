@@ -2,8 +2,11 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class RacingCarGame {
     Map<String, Integer> carMap = new HashMap<>();
@@ -19,6 +22,7 @@ public class RacingCarGame {
         for (int i = 0; i < numOfGames; i++) {
             playOneRound();
         }
+        announceWinners();
     }
 
     public void playOneRound() {
@@ -65,5 +69,25 @@ public class RacingCarGame {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("정수가 아닌 값을 입력했습니다.");
         }
+    }
+
+    private List<String> calculateWinners() {
+        if (carMap.isEmpty()) return Collections.emptyList();
+        int max = carMap.values().stream().mapToInt(Integer::intValue).max().orElse(0);
+        return carMap.entrySet().stream()
+                .filter(e -> e.getValue() == max)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toList());
+    }
+
+    public String getWinnersLine() {
+        List<String> winners = calculateWinners();
+        return "최종 우승자 : " + String.join(", ", winners);
+    }
+
+
+    public void announceWinners() {
+        System.out.println();
+        System.out.println(getWinnersLine());
     }
 }
