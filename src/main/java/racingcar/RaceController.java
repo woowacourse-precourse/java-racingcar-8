@@ -23,6 +23,10 @@ public class RaceController {
             throw new IllegalArgumentException();
         }
 
+        if (tryCount <= 0) {
+            throw new IllegalArgumentException();
+        }
+
         List<String> carNames = List.of(carNamesInput.split(","));
         Map<String, List<String>> carProgresses = new HashMap<>();
 
