@@ -9,15 +9,24 @@ class CarTest {
     void 자동차_생성() {
         // given
         Name name = new Name("pobi");
-        Position position = new Position(1);
 
         // when
-        Car car = new Car(name, position);
+        Car car = Car.of(name);
 
         // then
         assertThat(car.getName()).isEqualTo(name);
         assertThat(car.getName().value()).isEqualTo("pobi");
-        assertThat(car.getPosition()).isEqualTo(position);
-        assertThat(car.getPosition().value()).isEqualTo(1);
+    }
+
+    @Test
+    void 자동차_초기_위치는_0() {
+        // given
+        Name name = new Name("pobi");
+
+        // when
+        Car car = Car.of(name);
+
+        // then
+        assertThat(car.getPosition().value()).isZero();
     }
 }
