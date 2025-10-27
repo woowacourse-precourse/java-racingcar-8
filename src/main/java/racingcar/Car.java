@@ -31,7 +31,15 @@ public class Car {
         }
     }
 
+    public boolean isMaxPosition(int maxPosition) {
+        return position == maxPosition;
+    }
+
     public int getPosition() {
         return position;
+    }
+
+    public String getName() {
+        return name;
     }
 }
