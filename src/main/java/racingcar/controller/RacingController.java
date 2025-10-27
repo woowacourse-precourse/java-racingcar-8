@@ -9,5 +9,6 @@ public class RacingController {
 
     public void run() {
         List<String> names = input.readCarNames();
+        int tryCount = input.readTryCount();
     }
 }

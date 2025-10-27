@@ -18,6 +18,27 @@ public class InputView {
         return names;
     }
 
+    public int readTryCount() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String input = scanner.nextLine();
+
+        return parsePositiveInteger(input);
+    }
+
+    private int parsePositiveInteger(String input) {
+        try {
+            int value = Integer.parseInt(input.trim());
+            if (value <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+            }
+            return value;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자만 입력해야 합니다.");
+        }
+    }
+
     private List<String> parseCarNames(String line) {
         List<String> names = new ArrayList<>();
         for (String name : line.split(",")) {
