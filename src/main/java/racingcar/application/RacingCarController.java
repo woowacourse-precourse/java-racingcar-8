@@ -1,5 +1,7 @@
 package racingcar.application;
 
+import java.util.List;
+import racingcar.domain.RacingCar;
 import racingcar.domain.RacingGame;
 import racingcar.io.RacingCarView;
 
@@ -19,7 +21,8 @@ public class RacingCarController {
         int attemptCount = racingCarView.readInputAttemptCount();
         // TODO: 자동차 경주
         racingCarView.printRacingStart();
-        racingCarView.printRacingGameByCar("carName", attemptCount);
+        List<RacingCar> result = racingGame.start(attemptCount);
+        racingCarView.printRacingGame(result);
         racingCarView.printRacingResult("carName");
     }
 }

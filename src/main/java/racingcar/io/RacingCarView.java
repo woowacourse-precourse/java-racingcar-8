@@ -1,5 +1,7 @@
 package racingcar.io;
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
+import racingcar.domain.RacingCar;
 
 public class RacingCarView {
 
@@ -24,8 +26,10 @@ public class RacingCarView {
         System.out.println("실행 결과");
     }
 
-    public void printRacingGameByCar(String carName, int count) {
-        System.out.println(carName + " : " + "-".repeat(count));
+    public void printRacingGame(List<RacingCar> result) {
+        for (RacingCar racingCar : result) {
+            System.out.println(racingCar.getCarName() + " : " + "-".repeat(racingCar.getForwardCount()));
+        }
         System.out.println();
     }
 

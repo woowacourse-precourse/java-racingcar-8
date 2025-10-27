@@ -13,4 +13,13 @@ public class RacingGame {
             racingCars.add(new RacingCar(token));
         }
     }
+
+    public List<RacingCar> start(int tryCount) {
+        for (int i = 0; i < tryCount; i++) {
+            for (RacingCar racingCar : racingCars) {
+                racingCar.race();
+            }
+        }
+        return new ArrayList<>(racingCars);
+    }
 }
