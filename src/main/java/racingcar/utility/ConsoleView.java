@@ -10,6 +10,11 @@ public final class ConsoleView {
         return Console.readLine();
     }
 
+    public static String promptMoveCount() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        return Console.readLine();
+    }
+
     public static void printRaceStatus(List<String> statusLines) {
         for (String line : statusLines) {
             System.out.println(line);

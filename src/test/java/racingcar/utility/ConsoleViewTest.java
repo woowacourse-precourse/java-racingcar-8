@@ -35,15 +35,27 @@ public class ConsoleViewTest {
     }
 
     @Test
-    void 안내문구를_정확하게_출력() {
+    void 자동차_이름_입력_안내문구를_정확하게_출력() {
         runPromptCarNames("pobi");
         assertThat(output()).contains("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
     }
 
     @Test
-    void 콘솔_입력_값을_그대로_반환() {
+    void 자동차_이름_입력_값을_그대로_반환() {
         String result = runPromptCarNames("pobi,woni,jun");
         assertThat(result).isEqualTo("pobi,woni,jun");
+    }
+
+    @Test
+    void 경주_스텝_횟수_입력_안내문구를_정확하게_출력() {
+        runPromptMoveCount("3");
+        assertThat(output()).contains("시도할 횟수는 몇 회인가요?");
+    }
+
+    @Test
+    void 경주_스텝_입력_값을_그대로_반환() {
+        String result = runPromptCarNames("5");
+        assertThat(result).isEqualTo("5");
     }
 
     @Test
@@ -67,6 +79,17 @@ public class ConsoleViewTest {
         try {
             command(args);
             result = ConsoleView.promptCarNames();
+        } finally {
+            Console.close();
+        }
+        return result;
+    }
+
+    protected final String runPromptMoveCount(final String... args) {
+        String result;
+        try {
+            command(args);
+            result = ConsoleView.promptMoveCount();
         } finally {
             Console.close();
         }
