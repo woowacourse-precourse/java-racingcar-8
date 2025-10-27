@@ -5,13 +5,13 @@ public class RacingGame {
     private Round round;
     private final MovingRule movingRule;
 
-    public RacingGame(Cars cars, MovingRule movingRule, Round round) {
+    public RacingGame(final Cars cars, final MovingRule movingRule, final Round round) {
         this.cars = cars;
         this.movingRule = movingRule;
         this.round = round;
     }
 
-    public static RacingGame of(Cars cars, Round round, MovingRule movingRule) {
+    public static RacingGame of(final Cars cars, final Round round, final MovingRule movingRule) {
         return new RacingGame(cars, movingRule, round);
     }
 
