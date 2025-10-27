@@ -79,6 +79,5 @@
 - [x] `camp.nextstep.edu.missionutils.Console.readLine()` 사용하여 입력받기
 
 ### 테스트
-- [ ] JUnit 5와 AssertJ를 이용한 테스트 코드 작성
-- [ ] 기능 목록이 정상 작동하는지 테스트로 검증
-
+- [x] JUnit 5와 AssertJ를 이용한 테스트 코드 작성
+- [x] 기능 목록이 정상 작동하는지 테스트로 검증
