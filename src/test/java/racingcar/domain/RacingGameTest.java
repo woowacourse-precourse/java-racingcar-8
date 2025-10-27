@@ -16,7 +16,7 @@ public class RacingGameTest {
         RacingGame game = new RacingGame(cars);
 
         game.playOneRound(List.of(new AlwaysMove(), new NeverMove(), new NeverMove())); // pobi:+1
-        game.playOneRound(List.of(new AlwaysMove(), new NeverMove(), new AlwaysMove())); // pobi:+1, jun:+1
+        game.playOneRound(List.of(new NeverMove(), new NeverMove(), new AlwaysMove())); // jun:+1
 
         Winners winners = game.findWinners();
         assertThat(winners.names()).containsExactlyInAnyOrder("pobi", "jun");
