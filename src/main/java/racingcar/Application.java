@@ -1,6 +1,5 @@
 package racingcar;
 
-import camp.nextstep.edu.missionutils.Console;
 import java.util.List;
 
 public class Application {
@@ -18,11 +17,11 @@ public class Application {
         List<String> names = inputView.readCarNames();
         int attemptCount = inputView.readAttemptCount();
 
-        Cars cars = game.prepareCars(names);
-        startGame(game, cars, attemptCount, outputView);
+        RacingCars racingCars = game.prepareCars(names);
+        startGame(game, racingCars, attemptCount, outputView);
     }
 
-    private void startGame(RacingGameService game, Cars cars, int attemptCount, OutputView outputView) {
-        game.play(attemptCount, cars, outputView);
+    private void startGame(RacingGameService game, RacingCars racingCars, int attemptCount, OutputView outputView) {
+        game.play(attemptCount, racingCars, outputView);
     }
 }

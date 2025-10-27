@@ -10,8 +10,8 @@ public class OutputView {
         System.out.println("실행 결과");
     }
 
-    public void printRound(final Cars cars) {
-        for (Car car : cars.asList()) {
+    public void printRound(final RacingCars racingCars) {
+        for (Car car : racingCars.asList()) {
             printCarProgress(car);
         }
         System.out.println();

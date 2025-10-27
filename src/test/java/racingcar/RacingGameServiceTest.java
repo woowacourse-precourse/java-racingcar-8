@@ -13,9 +13,9 @@ class RacingGameServiceTest {
     @DisplayName("자동차 이름 리스트를 Car 객체로 변환해야 한다")
     void prepareCars_createsCarsSuccessfully() {
         RacingGameService service = new RacingGameService(new TestRandomGenerator(4));
-        Cars cars = service.prepareCars(List.of("pobi", "woni", "jun"));
+        RacingCars racingCars = service.prepareCars(List.of("pobi", "woni", "jun"));
 
-        assertThat(cars.asList())
+        assertThat(racingCars.asList())
                 .extracting(Car::name)
                 .containsExactly("pobi", "woni", "jun");
     }
@@ -25,11 +25,11 @@ class RacingGameServiceTest {
     void play_allCarsMoveWhenRandomIsGreaterOrEqualTo4() {
         // 항상 4 이상 반환 → 모든 자동차 전진
         RacingGameService service = new RacingGameService(new TestRandomGenerator(9, 8, 4, 5));
-        Cars cars = service.prepareCars(List.of("pobi", "woni"));
+        RacingCars racingCars = service.prepareCars(List.of("pobi", "woni"));
         OutputViewStub output = new OutputViewStub();
 
-        service.play(3, cars, output); // 3회 시도
-        assertThat(cars.asList())
+        service.play(3, racingCars, output); // 3회 시도
+        assertThat(racingCars.asList())
                 .allMatch(car -> car.position() == 3);
     }
 
@@ -38,11 +38,11 @@ class RacingGameServiceTest {
     void play_allCarsStopWhenRandomIsLessThan4() {
         // 항상 3 이하 반환 → 이동 안 함
         RacingGameService service = new RacingGameService(new TestRandomGenerator(0, 1, 2, 3));
-        Cars cars = service.prepareCars(List.of("pobi", "woni"));
+        RacingCars racingCars = service.prepareCars(List.of("pobi", "woni"));
         OutputViewStub output = new OutputViewStub();
 
-        service.play(5, cars, output);
-        assertThat(cars.asList())
+        service.play(5, racingCars, output);
+        assertThat(racingCars.asList())
                 .allMatch(car -> car.position() == 0);
     }
 
@@ -51,11 +51,11 @@ class RacingGameServiceTest {
     void play_shouldDetermineWinnersCorrectly() {
         // pobi는 계속 전진(5 이상), woni는 멈춤(0)
         RacingGameService service = new RacingGameService(new TestRandomGenerator(9, 9, 9, 1, 1, 1));
-        Cars cars = service.prepareCars(List.of("pobi", "woni"));
+        RacingCars racingCars = service.prepareCars(List.of("pobi", "woni"));
         OutputViewStub output = new OutputViewStub();
 
-        service.play(3, cars, output);
-        List<Car> winners = cars.findWinners();
+        service.play(3, racingCars, output);
+        List<Car> winners = racingCars.findWinners();
 
         assertThat(winners).extracting(Car::name).containsExactly("pobi");
     }
@@ -80,8 +80,8 @@ class RacingGameServiceTest {
         private final StringBuilder captured = new StringBuilder();
 
         @Override
-        public void printRound(Cars cars) {
-            for (Car car : cars.asList()) {
+        public void printRound(RacingCars racingCars) {
+            for (Car car : racingCars.asList()) {
                 captured.append(car.name())
                         .append(":")
                         .append("-".repeat(car.position()))

@@ -10,32 +10,32 @@ public class RacingGameService {
         this.rng = rng;
     }
 
-    public Cars prepareCars(final List<String> names) {
+    public RacingCars prepareCars(final List<String> names) {
         List<Car> cars = new ArrayList<>();
         for (String name : names) {
             cars.add(new Car(name));
         }
-        return new Cars(cars);
+        return new RacingCars(cars);
     }
 
-    public void play(final int attemptCount, final Cars cars, final OutputView outputView) {
+    public void play(final int attemptCount, final RacingCars racingCars, final OutputView outputView) {
         outputView.printExecutionHeader();
-        runAllRounds(attemptCount, cars, outputView);
-        printFinalWinners(cars, outputView);
+        runAllRounds(attemptCount, racingCars, outputView);
+        printFinalWinners(racingCars, outputView);
     }
 
-    private void runAllRounds(final int attemptCount, final Cars cars, final OutputView outputView) {
+    private void runAllRounds(final int attemptCount, final RacingCars racingCars, final OutputView outputView) {
         for (int i = 0; i < attemptCount; i++) {
-            executeSingleRound(cars, outputView);
+            executeSingleRound(racingCars, outputView);
         }
     }
 
-    private void executeSingleRound(final Cars cars, final OutputView outputView) {
-        cars.advanceAll(rng);
-        outputView.printRound(cars);
+    private void executeSingleRound(final RacingCars racingCars, final OutputView outputView) {
+        racingCars.advanceAll(rng);
+        outputView.printRound(racingCars);
     }
 
-    private void printFinalWinners(final Cars cars, final OutputView outputView) {
-        outputView.printWinners(cars.findWinners());
+    private void printFinalWinners(final RacingCars racingCars, final OutputView outputView) {
+        outputView.printWinners(racingCars.findWinners());
     }
 }

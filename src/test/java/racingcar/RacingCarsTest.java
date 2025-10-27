@@ -7,12 +7,12 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 @DisplayName("Cars 이름 중복 검증 테스트")
-class CarsTest {
+class RacingCarsTest {
 
     @Test
     @DisplayName("이름이 중복될 경우 예외 발생")
     void duplicateNamesThrowsException() {
-        assertThatThrownBy(() -> new Cars(List.of(
+        assertThatThrownBy(() -> new RacingCars(List.of(
                 new Car("pobi"),
                 new Car("pobi")
         )))

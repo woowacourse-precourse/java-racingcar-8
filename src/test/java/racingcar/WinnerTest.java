@@ -1,11 +1,10 @@
 package racingcar;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 @DisplayName("우승자 판별 테스트")
 class WinnerTest {
@@ -16,9 +15,9 @@ class WinnerTest {
         Car pobi = new Car("pobi");
         Car jun = new Car("jun");
         pobi.moveIfCanAdvance(5); // 전진
-        Cars cars = new Cars(List.of(pobi, jun));
+        RacingCars racingCars = new RacingCars(List.of(pobi, jun));
 
-        List<Car> winners = cars.findWinners();
+        List<Car> winners = racingCars.findWinners();
         assertThat(winners).extracting(Car::name).containsExactly("pobi");
     }
 
@@ -29,9 +28,9 @@ class WinnerTest {
         Car jun = new Car("jun");
         pobi.moveIfCanAdvance(4);
         jun.moveIfCanAdvance(4);
-        Cars cars = new Cars(List.of(pobi, jun));
+        RacingCars racingCars = new RacingCars(List.of(pobi, jun));
 
-        List<Car> winners = cars.findWinners();
+        List<Car> winners = racingCars.findWinners();
         assertThat(winners).extracting(Car::name).containsExactlyInAnyOrder("pobi", "jun");
     }
 
@@ -40,9 +39,9 @@ class WinnerTest {
     void allZeroDistanceAllWinners() {
         Car pobi = new Car("pobi");
         Car jun = new Car("jun");
-        Cars cars = new Cars(List.of(pobi, jun));
+        RacingCars racingCars = new RacingCars(List.of(pobi, jun));
 
-        List<Car> winners = cars.findWinners();
+        List<Car> winners = racingCars.findWinners();
         assertThat(winners).hasSize(2);
     }
 }

@@ -7,10 +7,10 @@ import java.util.Set;
 import java.util.HashSet;
 import java.util.stream.Collectors;
 
-public class Cars {
+public class RacingCars {
     private final List<Car> values;
 
-    public Cars(final List<Car> cars) {
+    public RacingCars(final List<Car> cars) {
         validateNoDuplicateNames(cars);
         this.values = new ArrayList<>(cars);
     }

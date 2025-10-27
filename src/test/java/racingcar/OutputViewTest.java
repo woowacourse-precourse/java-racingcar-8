@@ -1,13 +1,12 @@
 package racingcar;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 @DisplayName("OutputView 출력 형식 테스트")
 class OutputViewTest {
@@ -18,13 +17,13 @@ class OutputViewTest {
         Car pobi = new Car("pobi");
         pobi.moveIfCanAdvance(5);
 
-        Cars cars = new Cars(List.of(pobi));
+        RacingCars racingCars = new RacingCars(List.of(pobi));
         OutputView view = new OutputView();
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         System.setOut(new PrintStream(out));
 
-        view.printRound(cars);
+        view.printRound(racingCars);
 
         String printed = out.toString().trim();
         assertThat(printed).contains("pobi : -");
