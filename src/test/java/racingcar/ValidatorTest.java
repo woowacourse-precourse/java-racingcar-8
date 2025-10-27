@@ -1,5 +1,6 @@
 package racingcar;
 
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -12,7 +13,7 @@ public class ValidatorTest {
     @DisplayName("5글자 이상의 자동차 이름 입력에 오류를 발생한다.")
     @Test
     void 자동차이름_글자수_테스트() {
-        String[] names = new String[]{"minjuu", "pobi"};
+        List<String> names = List.of("minjuu", "pobi");
 
         assertThatThrownBy(() -> testValidator.validateCars(names))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -21,7 +22,7 @@ public class ValidatorTest {
     @DisplayName("공백인 자동차 이름 입력에 오류를 발생한다.")
     @Test
     void 자동차이름_공백_테스트() {
-        String[] names = new String[]{"", "pobi"};
+        List<String> names = List.of("", "pobi");
 
         assertThatThrownBy(() -> testValidator.validateCars(names))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -29,7 +30,7 @@ public class ValidatorTest {
 
     @Test
     void 자동차이름_스페이스_테스트() {
-        String[] names = new String[]{" ", "pobi"};
+        List<String> names = List.of(" ", "pobi");
 
         assertThatThrownBy(() -> testValidator.validateCars(names))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -37,7 +38,7 @@ public class ValidatorTest {
 
     @Test
     void 자동차이름_탈출문자_테스트() {
-        String[] names = new String[]{"\\n", "pobi"};
+        List<String> names = List.of("\\n", "pobi");
 
         assertDoesNotThrow(
                 () -> testValidator.validateCars(names)
@@ -46,7 +47,7 @@ public class ValidatorTest {
 
     @Test
     void 자동차이름_정규식표현_테스트() {
-        String[] names = new String[]{"[0-9]", "pobi"};
+        List<String> names = List.of("[0-9]", "pobi");
 
         assertDoesNotThrow(
                 () -> testValidator.validateCars(names)
@@ -56,7 +57,7 @@ public class ValidatorTest {
     @DisplayName("공백인 자동차 이름 입력에 오류를 발생한다.")
     @Test
     void 중복된_자동차_이름_입력() {
-        String[] names = new String[]{"pobi", "minju", "pobi"};
+        List<String> names = List.of("pobi", "pobi");
 
         assertThatThrownBy(() -> testValidator.validateCars(names))
                 .isInstanceOf(IllegalArgumentException.class);

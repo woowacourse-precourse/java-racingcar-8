@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class RaceTest {
     private Validator testValidator;
-    private String[] testEntry = new String[]{"pobi", "minju"};
+    private List<String> testEntry = List.of("minju","pobi");
     private Race testRace;
     private TestGenerator testGenerator;
 
@@ -25,9 +25,9 @@ public class RaceTest {
     void 레이스게임_생성_테스트() {
         Race constructorTest = new Race(testEntry, testValidator, testGenerator);
 
-        for (int i = 0; i < testEntry.length; i++) {
+        for (int i = 0; i < testEntry.size(); i++) {
             String carName = constructorTest.lineUp().get(i).name();
-            String entryName = testEntry[i];
+            String entryName = testEntry.get(i);
             assertThat(carName).isEqualTo(entryName);
         }
     }
@@ -58,7 +58,7 @@ public class RaceTest {
         testRace.doRound();
         List<String> winnerNames = testRace.winners();
         for (String winnerName : winnerNames) {
-            assertThat(winnerName).isEqualTo("pobi");
+            assertThat(winnerName).isEqualTo("minju");
         }
     }
 
@@ -67,8 +67,8 @@ public class RaceTest {
         testGenerator.setForward();
         testRace.doRound();
         List<String> winnerNames = testRace.winners();
-        for (int i = 0; i < testEntry.length; i++) {
-            assertThat(winnerNames.get(i)).isEqualTo(testEntry[i]);
+        for (int i = 0; i < testEntry.size(); i++) {
+            assertThat(winnerNames.get(i)).isEqualTo(testEntry.get(i));
         }
     }
 }

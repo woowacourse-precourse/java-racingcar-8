@@ -10,11 +10,11 @@ public class OutputView {
         System.out.println("\n실행 결과");
     }
 
-    public void showRoundResult(List<Car> cars) {
+    public void showRoundResult(List<CarDto> roundStatus) {
         StringBuilder sb = new StringBuilder();
-        for (Car car : cars) {
-            sb.append(car.name()).append(" : ");
-            sb.append(PROGRESSBAR.repeat(car.position()));
+        for (CarDto status : roundStatus) {
+            sb.append(status.name()).append(" : ");
+            sb.append(PROGRESSBAR.repeat(status.position()));
             System.out.println(sb);
             sb.setLength(0);
         }
