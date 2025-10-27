@@ -8,7 +8,8 @@ public class OutputView {
 
     public static void printRoundResult(List<Car> cars){
         for(Car car : cars) {
-            System.out.println(car.getName()+ " : " + car.getDistance());
+            String progress = "-".repeat(car.getDistance());
+            System.out.println(car.getName() + " : " + progress);
         }
         System.out.println();
     }
