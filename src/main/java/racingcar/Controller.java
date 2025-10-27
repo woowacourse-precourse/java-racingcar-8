@@ -1,7 +1,7 @@
 package racingcar;
 
 public class Controller {
-    private static final String DELIMITER = "-";
+    private static final String DELIMITER = ",";
 
     private final InputView inputView;
     private final OutputView outputView;
@@ -18,7 +18,7 @@ public class Controller {
 
     public void doRace() {
         String carNamesInput = inputView.askName();
-        String[] carNames = carNamesInput.split(DELIMITER);
+        String[] carNames = parseNamesInput(carNamesInput, DELIMITER);
         Race race = new Race(carNames, validator, numberGenerator);
 
         String roundsInput = inputView.askRounds();
@@ -32,5 +32,9 @@ public class Controller {
         }
 
         outputView.showWinners(race.winners());
+    }
+
+    private String[] parseNamesInput(String namesInput, String delimiter) {
+        return namesInput.split(delimiter);
     }
 }
