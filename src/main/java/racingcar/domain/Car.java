@@ -23,4 +23,13 @@ public class Car {
             throw new IllegalArgumentException("5자 이상의 자동차 이름을 입력해주세요.");
         }
     }
+
+    // getter 메서드 추가하기
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
 }
