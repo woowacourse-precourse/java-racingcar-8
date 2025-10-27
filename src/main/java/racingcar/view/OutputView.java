@@ -31,7 +31,7 @@ public class OutputView {
         String result = winners.getCars()
                 .stream()
                 .map(Car::getName)
-                .collect(Collectors.joining(","));
+                .collect(Collectors.joining(", "));
         System.out.println(FINAL_WINNER + result);
     }
 }
