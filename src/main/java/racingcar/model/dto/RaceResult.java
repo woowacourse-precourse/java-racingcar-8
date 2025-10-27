@@ -1,6 +1,4 @@
-package racingcar.model;
-
-import racingcar.model.dto.RaceSnapshotDTO;
+package racingcar.model.dto;
 
 import java.util.List;
 

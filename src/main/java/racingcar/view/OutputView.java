@@ -1,7 +1,8 @@
 package racingcar.view;
 
 import racingcar.model.Player;
-import racingcar.model.RaceResult;
+import racingcar.model.dto.RaceResult;
+import racingcar.model.dto.RaceSnapshotDTO;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,18 +17,18 @@ public class OutputView {
         printWinners(result.winners());
     }
 
-    private void printRoundSnapshots(List<List<Player>> snapshots) {
-        for (List<Player> snapshot : snapshots) {
-            for (Player player : snapshot) {
-                System.out.println(player.getName() + " : " + "-".repeat(player.getMoved()));
+    private void printRoundSnapshots(List<List<RaceSnapshotDTO>> snapshots) {
+        for (List<RaceSnapshotDTO> snapshot : snapshots) {
+            for (RaceSnapshotDTO player : snapshot) {
+                System.out.println(player.name() + " : " + "-".repeat(player.moved()));
             }
             System.out.println();
         }
     }
 
-    private void printWinners(List<Player> winners) {
+    private void printWinners(List<RaceSnapshotDTO> winners) {
         String winner = winners.stream().
-                map(Player::getName).
+                map(RaceSnapshotDTO::name).
                 collect(Collectors.joining(", "));
 
         System.out.println("최종 우승자 : " + winner);

@@ -3,7 +3,8 @@ package racingcar.service;
 import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.model.Player;
 import racingcar.model.Race;
-import racingcar.model.RaceResult;
+import racingcar.model.dto.RaceResult;
+import racingcar.model.dto.RaceSnapshotDTO;
 import racingcar.model.raceRule.RaceRule;
 
 import java.util.ArrayList;
@@ -22,19 +23,23 @@ public class RaceService {
         List<Player> players = splitRawNames(rawPlayersName);
         Race race = new Race(players, raceRule);
 
-        List<List<Player>> roundSnapshots = new ArrayList<>();
+        List<List<RaceSnapshotDTO>> roundSnapshots = new ArrayList<>();
 
         for (int i = 0; i < attempts; i++) {
             race.playOneRound(getRandNumberList(players.size()));
 
-            List<Player> roundSnapshot = race.getPlayers().stream()
-                    .map(p -> new Player(p.getName(), p.getMoved()))
+            List<RaceSnapshotDTO> roundSnapshot = race.getPlayers().stream()
+                    .map(p -> new RaceSnapshotDTO(p.getName(), p.getMoved()))
                     .toList();
 
             roundSnapshots.add(roundSnapshot);
         }
 
-        return new RaceResult(roundSnapshots, race.getWinners());
+        List<RaceSnapshotDTO> winners = race.getWinners().stream()
+                .map(p -> new RaceSnapshotDTO(p.getName(), p.getMoved()))
+                .toList();
+
+        return new RaceResult(roundSnapshots, winners);
     }
 
     private List<Player> splitRawNames(String rawPlayersName) {

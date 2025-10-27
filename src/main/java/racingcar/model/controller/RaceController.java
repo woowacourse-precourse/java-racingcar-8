@@ -1,6 +1,6 @@
 package racingcar.model.controller;
 
-import racingcar.model.RaceResult;
+import racingcar.model.dto.RaceResult;
 import racingcar.service.RaceService;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
