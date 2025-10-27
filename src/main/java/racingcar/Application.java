@@ -35,8 +35,7 @@ public class Application {
             List<RacingCar> winnerList = carController.getWinner(racingCarListDTO);
 
             OutputView.outputWinners(winnerList);
-        }
-        catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
             throw e;
         }

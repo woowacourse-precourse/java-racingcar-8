@@ -18,7 +18,7 @@ class CarServiceTest {
         //when
         int randomNumber = Randoms.pickNumberInRange(1, 9);
         //then
-        assertThat(randomNumber).isBetween(1,9);
+        assertThat(randomNumber).isBetween(1, 9);
     }
 
     @Test
@@ -52,7 +52,7 @@ class CarServiceTest {
         carService.createRacingCars(racingCarNames);
         //then
         assertThat(carService.getRacingCarList().stream()
-                .map(RacingCar::getRacingCarName).toList()).containsExactlyInAnyOrder("woo","wa","brothers") ;
+                .map(RacingCar::getRacingCarName).toList()).containsExactlyInAnyOrder("woo", "wa", "brothers");
     }
 
     @Test

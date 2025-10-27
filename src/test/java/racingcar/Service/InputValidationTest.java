@@ -9,6 +9,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.*;
+
 class InputValidationTest {
 
     @Test
@@ -18,7 +19,7 @@ class InputValidationTest {
         RacingCar racingCar = new RacingCar("woowa");
         racingCarList.add(racingCar);
         //when
-        IllegalArgumentException e =assertThrows(IllegalArgumentException.class, ()-> InputValidation.racingCarInputValidation(racingCarList));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> InputValidation.racingCarInputValidation(racingCarList));
         //then
         assertThat(e.getMessage()).isEqualTo("자동차는 2대 이상이어야 합니다.");
     }
@@ -33,7 +34,7 @@ class InputValidationTest {
         racingCarList.add(racingCar1);
         racingCarList.add(racingCar2);
         //when
-        IllegalArgumentException e =assertThrows(IllegalArgumentException.class, ()-> InputValidation.racingCarInputValidation(racingCarList));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> InputValidation.racingCarInputValidation(racingCarList));
         //then
         assertThat(e.getMessage()).isEqualTo("차량의 이름은 5자 이하여야 합니다.");
     }
@@ -43,7 +44,7 @@ class InputValidationTest {
         //given
         String racingCarNames = "";
         //when
-        IllegalArgumentException e =assertThrows(IllegalArgumentException.class, ()-> InputValidation.checkIsEmpty(racingCarNames));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> InputValidation.checkIsEmpty(racingCarNames));
         //then
         assertThat(e.getMessage()).isEqualTo("입력이 없습니다.");
     }

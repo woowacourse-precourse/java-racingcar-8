@@ -14,37 +14,37 @@ public class CarService {
         return racingCarList;
     }
 
-    public int getRandomNumber(){
+    public int getRandomNumber() {
         return Randoms.pickNumberInRange(0, 9);
     }
 
-    public void moveCarPosition(int randomNumber, RacingCar racingCar){
-        if(randomNumber >= 4)
+    public void moveCarPosition(int randomNumber, RacingCar racingCar) {
+        if (randomNumber >= 4)
             racingCar.increaseCarPosition();
     }
 
-    public String[] parseCarNames(String racingCarNames){
+    public String[] parseCarNames(String racingCarNames) {
         return racingCarNames.split(",");
     }
 
-    public RacingCar createRacingCar(String racingCarName){
+    public RacingCar createRacingCar(String racingCarName) {
         return new RacingCar(racingCarName);
     }
 
-    public void createRacingCars(String racingCarInput){
+    public void createRacingCars(String racingCarInput) {
         String[] racingCarNames = parseCarNames(racingCarInput);
-        for(String racingCarName : racingCarNames){
+        for (String racingCarName : racingCarNames) {
             racingCarList.add(createRacingCar(racingCarName));
         }
     }
 
-    public void doCarRace(List<RacingCar> racingCarList){
-        for(RacingCar racingCar: racingCarList){
+    public void doCarRace(List<RacingCar> racingCarList) {
+        for (RacingCar racingCar : racingCarList) {
             moveCarPosition(getRandomNumber(), racingCar);
         }
     }
 
-    public List<RacingCar> getWinner(List<RacingCar> racingCarList){
+    public List<RacingCar> getWinner(List<RacingCar> racingCarList) {
         int maxCarPosition = racingCarList.stream()
                 .mapToInt(RacingCar::getCarPosition)
                 .max()

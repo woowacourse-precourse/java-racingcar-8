@@ -13,23 +13,23 @@ import java.util.List;
 public class CarController {
     private final CarService carService;
 
-    public CarController(CarService carService){
+    public CarController(CarService carService) {
         this.carService = carService;
     }
 
-    public String inputCarName(){
+    public String inputCarName() {
         String carNames = Console.readLine();
         InputValidation.checkIsEmpty(carNames);
         return carNames;
     }
 
-    public void createRacingCarList(String racingCarNames){
+    public void createRacingCarList(String racingCarNames) {
         carService.createRacingCars(racingCarNames);
         RacingCarListDTO racingCarListDTO = new RacingCarListDTO(carService.getRacingCarList());
         InputValidation.racingCarInputValidation(racingCarListDTO.getRacingCarListDTO());
     }
 
-    public int inputGameNumbers(){
+    public int inputGameNumbers() {
         String gameNumbersInput = Console.readLine();
         InputValidation.checkIsEmpty(gameNumbersInput);
         int gameNumbers = Integer.parseInt(gameNumbersInput);
@@ -38,9 +38,9 @@ public class CarController {
         return gameNumbers;
     }
 
-    public void doCarRace(RacingCarListDTO racingCarListDTO, GameNumberDTO gameNumberDTO){
+    public void doCarRace(RacingCarListDTO racingCarListDTO, GameNumberDTO gameNumberDTO) {
         OutputView.outputExecuteResultInfo();
-        for(int i = 0 ; i < gameNumberDTO.getGameNumbers() ; i++) {
+        for (int i = 0; i < gameNumberDTO.getGameNumbers(); i++) {
             carService.doCarRace(racingCarListDTO.getRacingCarListDTO());
 
             RacingCarListDTO racingCarListDTO2 = new RacingCarListDTO(carService.getRacingCarList());
@@ -49,7 +49,7 @@ public class CarController {
         }
     }
 
-    public List<RacingCar> getWinner(RacingCarListDTO racingCarListDTO){
+    public List<RacingCar> getWinner(RacingCarListDTO racingCarListDTO) {
         return carService.getWinner(racingCarListDTO.getRacingCarListDTO());
     }
 }

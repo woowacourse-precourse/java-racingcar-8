@@ -4,7 +4,7 @@ public class RacingCar {
     private String racingCarName;
     private int carPosition = 0;
 
-    public RacingCar(String racingCarName){
+    public RacingCar(String racingCarName) {
         this.racingCarName = racingCarName;
     }
 
@@ -20,7 +20,7 @@ public class RacingCar {
         return carPosition;
     }
 
-    public void increaseCarPosition(){  //carPosition은 setter 사용 없이 해당 메소드를 통해 차의 위치만 이동
+    public void increaseCarPosition() {  //carPosition은 setter 사용 없이 해당 메소드를 통해 차의 위치만 이동
         carPosition++;
     }
 }
