@@ -13,8 +13,8 @@ public class Application {
     public static void main(String[] args) {
         String carNames = readCarNames();
         parseAndValidateCarName(carNames);
-        String attemptCount = readAttemptCount();
-        parseAndValidateAttemptCount(attemptCount);
+        String attemptCountInput = readAttemptCount();
+        int attemptCount = parseAndValidateAttemptCount(attemptCountInput);
     }
 
     private static String readCarNames() {
@@ -59,14 +59,15 @@ public class Application {
         }
     }
 
-    private static void parseAndValidateAttemptCount(String attemptCount) {
-        if (attemptCount == null || attemptCount.isBlank()) {
+    private static int parseAndValidateAttemptCount(String input) {
+        if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 시도 횟수는 비어 있을 수 없습니다.");
         }
-        int count = toInt(attemptCount);
-        if (count <= 0 || count > MAX_ATTEMPT_COUNT) {
+        int attemptCount = toInt(input);
+        if (attemptCount <= 0 || attemptCount > MAX_ATTEMPT_COUNT) {
             throw new IllegalArgumentException("[ERROR] 시도 횟수가 올바르지 않습니다.");
         }
+        return attemptCount;
     }
 
     private static int toInt(String input) {
