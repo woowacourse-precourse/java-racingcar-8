@@ -20,7 +20,8 @@ class MoveCountTest {
         }
 
         // then
-        assertThat(moveCount.getCount()).isEqualTo(n);
+        assertThat(moveCount).isEqualTo(MoveCount.of(n));
+        assertThat(moveCount.hashCode()).isEqualTo(MoveCount.of(n).hashCode());
     }
 
 }
