@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import racingcar.domain.Racing;
 import racingcar.handler.InputHandler;
 
 public class RacingCarController {
@@ -9,5 +10,7 @@ public class RacingCarController {
         var carNames = inputHandler.getCarNames();
         int tryCount = inputHandler.getTryCount();
 
+        Racing racing = new Racing();
+        racing.start(carNames, tryCount);
     }
 }
