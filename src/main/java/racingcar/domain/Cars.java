@@ -13,7 +13,19 @@ public class Cars {
     private final List<Car> cars;
 
     public Cars(List<Car> cars) {
+        validateNoDuplicateNames(cars);
         this.cars = List.copyOf(cars);
+    }
+
+    private void validateNoDuplicateNames(List<Car> cars) {
+        long uniqueNameCount = cars.stream()
+                .map(Car::getName)
+                .distinct()
+                .count();
+
+        if (uniqueNameCount != cars.size()) {
+            throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
+        }
     }
 
     public void moveAll() {
