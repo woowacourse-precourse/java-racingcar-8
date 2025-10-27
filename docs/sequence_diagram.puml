@@ -1,0 +1,115 @@
+@startuml 전체 시퀀스 다이어그램
+
+participant "Application" as app
+participant "DIFactory" as diFactory
+participant "RacingGameController" as controller
+participant "InputView" as inputView
+participant "Parser" as parser
+participant "Race" as race
+participant "WinnerJudge" as winnerJudge
+participant "NumberProvider" as numberProvider
+participant "MoveStrategy" as moveStrategy
+participant "AttemptCount" as attemptCount
+participant "OutputView" as outputView
+
+== 초기화 ==
+activate app
+app -> diFactory : createRacingGameController()
+activate diFactory
+diFactory --> app : RacingGameController 반환
+deactivate diFactory
+app -> controller : run()
+deactivate app
+
+== 게임 실행 ==
+activate controller
+
+controller -> controller : initializeRace()
+controller -> inputView : readCarNames()
+activate inputView
+inputView --> controller : 차 이름 문자열
+deactivate inputView
+
+controller -> parser : parse(carNames)
+activate parser
+parser --> controller : List<CarName>
+deactivate parser
+
+controller -> winnerJudge : (의존성 주입)
+controller -> numberProvider : (의존성 주입)
+controller -> moveStrategy : (의존성 주입)
+controller -> race : create(carNames, ...)
+activate race
+race --> controller : Race 객체
+deactivate race
+
+controller -> controller : getAttemptCount()
+controller -> inputView : readAttemptCount()
+activate inputView
+inputView --> controller : 시도 횟수 문자열
+deactivate inputView
+
+controller -> attemptCount : create(count)
+activate attemptCount
+attemptCount --> controller : AttemptCount 객체
+deactivate attemptCount
+
+controller -> controller : playRounds(race, attemptCount)
+activate controller
+
+loop 시도 횟수만큼 반복
+    controller -> race : playRound()
+    activate race
+    
+    loop 모든 Car에 대해
+        race -> numberProvider : generate()
+        activate numberProvider
+        numberProvider --> race : 랜덤 숫자
+        deactivate numberProvider
+        
+        race -> moveStrategy : decideMovement(number)
+        activate moveStrategy
+        moveStrategy --> race : 이동 거리
+        deactivate moveStrategy
+        
+        race -> race : Car.movePosition(movement)
+    end
+    
+    race -> race : toRoundResult()
+    race --> controller : 업데이트된 Race
+    deactivate race
+    
+    controller -> outputView : printRoundResult(roundResult)
+    activate outputView
+    outputView --> controller : 출력 완료
+    deactivate outputView
+end
+
+controller -> controller : printWinners(race)
+controller -> race : findWinners()
+activate race
+race -> winnerJudge : findWinners(cars)
+activate winnerJudge
+winnerJudge --> race : List<Car> 우승자
+deactivate winnerJudge
+race --> controller : WinnerResult
+deactivate race
+
+controller -> outputView : printWinners(winnerResult)
+activate outputView
+outputView --> controller : 출력 완료
+deactivate outputView
+
+deactivate controller
+
+note right of controller
+  전체 게임 흐름:
+  1. 게임 초기화
+  2. 차 이름 입력
+  3. 시도 횟수 입력
+  4. 각 라운드 실행 및 결과 출력
+  5. 최종 우승자 출력
+end note
+
+@enduml
+
