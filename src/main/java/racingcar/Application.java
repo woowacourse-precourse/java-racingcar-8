@@ -3,6 +3,8 @@ package racingcar;
 import java.util.Scanner;
 import java.util.Arrays;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Random;
 
 public class Application {
 
@@ -10,9 +12,21 @@ public class Application {
         private final String name;
         private int position;
 
+        private static final int FORWARD_THRESHOLD = 4;
+        private static final int MAX_RANDOM_VALUE = 10;
+        private static final Random RANDOM_GENERATOR = new Random();
+
         public Car(String name) {
             this.name = name;
             this.position = 0;
+        }
+
+        public void move() {
+            int randomNumber = RANDOM_GENERATOR.nextInt(MAX_RANDOM_VALUE);
+
+            if (randomNumber >= FORWARD_THRESHOLD) {
+                this.position++;
+            }
         }
     }
 
