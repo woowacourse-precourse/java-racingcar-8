@@ -2,6 +2,7 @@ package racingcar.domain;
 
 import racingcar.strategy.MoveStrategy;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -9,7 +10,7 @@ public final class RacingGame {
     private final List<Car> cars;
 
     public RacingGame(List<Car> cars) {
-        this.cars = cars;
+        this.cars = new ArrayList<>(cars);
     }
 
 

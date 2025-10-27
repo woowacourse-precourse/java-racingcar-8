@@ -15,7 +15,8 @@ public final class Car {
     public void move(MoveStrategy strategy) {
         if (strategy.moveable()) {
             position++;
-        }    }
+        }
+    }
 
     public String name() {
         return name;

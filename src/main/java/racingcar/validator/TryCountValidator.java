@@ -2,7 +2,7 @@ package racingcar.validator;
 
 public final class TryCountValidator {
 
-    public TryCountValidator() {
+    private TryCountValidator() {
     }
 
     public static int parseAndValidate(String input) {

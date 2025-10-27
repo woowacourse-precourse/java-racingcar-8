@@ -3,7 +3,7 @@ package racingcar.domain;
 import java.util.List;
 
 public final class Winners {
-    public final List<String> names;
+    private final List<String> names;
 
     public Winners(List<String> names) {
         this.names = List.copyOf(names);
