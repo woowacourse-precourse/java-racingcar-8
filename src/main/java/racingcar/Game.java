@@ -39,4 +39,12 @@ public class Game {
             System.out.println(currentCar.statusString());
         }
     }
+
+    public List<Car> getCarList(){
+        List<Car> result = new ArrayList<Car>();
+        for (Car currentCar: carList) {
+            result.add(new Car(currentCar.getName()));
+        }
+        return result;
+    }
 }
