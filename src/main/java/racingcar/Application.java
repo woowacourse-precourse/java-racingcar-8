@@ -3,6 +3,7 @@ package racingcar;
 import racingcar.model.Car;
 import racingcar.model.Cars;
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 import java.util.List;
 
@@ -15,11 +16,10 @@ public class Application {
 
         int tryCount = InputView.readTryCount();
 
-        System.out.println("실행 결과");
-        for (int i = 0; i < tryCount; i++) {  // 5회 반복
-            cars.getCars().forEach(Car::tryMove);
-            cars.getCars().forEach(System.out::println);
-            System.out.println();
+        OutputView.printStart();
+        for (int i = 0; i < tryCount; i++) {
+            cars.moveAll();               // 모든 자동차 전진 판단
+            OutputView.printRaceStatus(cars); // 결과 출력
         }
     }
 }
