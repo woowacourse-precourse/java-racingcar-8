@@ -30,6 +30,46 @@ class ApplicationTest extends NsTest {
                 .isInstanceOf(IllegalArgumentException.class)
         );
     }
+//
+//    @Test
+//    void 여러_라운드_테스트() {
+//        assertRandomNumberInRangeTest(
+//                () -> {
+//                    run("pobi,woni,jun", "3");
+//                    assertThat(output())
+//                            .contains("실행 결과")
+//                            .contains("pobi :")
+//                            .contains("woni :")
+//                            .contains("jun :")
+//                            .contains("최종 우승자");
+//                },
+//                MOVING_FORWARD, STOP, MOVING_FORWARD, MOVING_FORWARD, STOP, MOVING_FORWARD
+//        );
+//    }
+//
+//    @Test
+//    void 공동_우승자_테스트() {
+//        assertRandomNumberInRangeTest(
+//                () -> {
+//                    run("pobi,woni", "1");
+//                    // pobi와 woni 둘 다 이동 → 공동 우승
+//                    assertThat(output()).contains("최종 우승자 : pobi, woni");
+//                },
+//                MOVING_FORWARD, MOVING_FORWARD
+//        );
+//    }
+//
+//    @Test
+//    void 이름_공백_포함_입력_테스트() {
+//        assertRandomNumberInRangeTest(
+//                () -> {
+//                    run(" pobi , woni ", "1");
+//                    assertThat(output()).contains("최종 우승자");
+//                },
+//                MOVING_FORWARD, STOP
+//        );
+//    }
+
 
     @Override
     public void runMain() {
