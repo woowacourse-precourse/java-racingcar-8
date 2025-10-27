@@ -45,3 +45,7 @@
 - [x] 잘못된 입력 시 `IllegalArgumentException` 발생 후 종료
 
 ### 8. 테스트 코드 작성
+- [x] CarTest - 자동차 클래스 단위 테스트
+- [x] RacingGameTest - 경주 게임 클래스 단위 테스트
+- [x] InputValidatorTest - 입력 검증 클래스 단위 테스트
+- [x] ApplicationTest - 통합 테스트 및 예외 처리 테스트
