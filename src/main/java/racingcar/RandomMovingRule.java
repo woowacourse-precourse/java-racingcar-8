@@ -3,6 +3,7 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class RandomMovingRule implements MovingRule {
+    private static final int MOVABLE_NUMBER = 4;
     private static final int RANDOM_MAX_NUMBER = 9;
     private static final int RANDOM_MIN_VALUE = 0;
 
@@ -15,7 +16,8 @@ public class RandomMovingRule implements MovingRule {
 
     @Override
     public boolean movable() {
-        return false;
+        int randomNumber = getRandomNumber();
+        return MOVABLE_NUMBER <= randomNumber;
     }
 
     private int getRandomNumber() {
