@@ -15,7 +15,7 @@ public class Application {
     }
 
     //시도 횟수 입력을 읽는 함수
-    public static String readRoundCount() {
+    public static int readRoundCount() {
         return Console.readLine();
     }
 
