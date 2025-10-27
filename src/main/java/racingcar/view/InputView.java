@@ -13,11 +13,14 @@ public class InputView {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String line = scanner.nextLine();
 
+        return parseCarNames(line);
+    }
+
+    private List<String> parseCarNames(String line) {
         List<String> names = new ArrayList<>();
         for (String name : line.split(",")) {
             names.add(name.trim());
         }
-
         return names;
     }
 }
