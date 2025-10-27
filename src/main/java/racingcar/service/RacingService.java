@@ -7,9 +7,10 @@ import racingcar.validator.NumberValidator;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-import static racingcar.exception.RacingcarException.INVALID_ROUND_VALUE;
-import static racingcar.exception.RacingcarException.NO_PARTICIPATING_CAR;
+import static racingcar.exception.RacingcarException.*;
+import static racingcar.validator.CommonValidator.requireNonEmptyList;
 
 public class RacingService {
 
@@ -33,6 +34,17 @@ public class RacingService {
         return records;
     }
 
+    public List<String> getWinners(Record lastRecord) {
+        CommonValidator.requireNonNull(lastRecord, EMPTY_RECORD.getMessage());
+
+        int highestScore = getHighestScore(lastRecord.getScore());
+
+        List<Car> cars = getWinnerCars(highestScore, lastRecord);
+        requireNonEmptyList(cars, EMPTY_WINNER_CAR.getMessage());
+
+        return getCarNames(cars);
+    }
+
     private Record runRace(Record previousRecord, List<Car> cars) {
         Record record = Record.of();
 
@@ -49,5 +61,36 @@ public class RacingService {
             record.addScore(car, score);
         }
         return record;
+    }
+
+    private int getHighestScore(Map<Car, Integer> score) {
+        int highScore = Integer.MIN_VALUE;
+
+        for (int value : score.values()) {
+            if (value <= highScore) {
+                continue;
+            }
+            highScore = value;
+        }
+        return highScore;
+    }
+
+    private List<Car> getWinnerCars(int value, Record record) {
+        List<Car> winner = new ArrayList<>();
+        Map<Car, Integer> carScore = record.getScore();
+
+        for (Map.Entry<Car, Integer> score : carScore.entrySet()) {
+            if (score.getValue() != value) {
+                continue;
+            }
+            winner.add(score.getKey());
+        }
+        return winner;
+    }
+
+    private List<String> getCarNames(List<Car> cars) {
+        return cars.stream()
+                .map(Car::getName)
+                .toList();
     }
 }
