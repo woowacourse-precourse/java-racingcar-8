@@ -9,10 +9,9 @@ public class OutputView {
     }
 
     public void printCurrentLocation(List<CarInfo> carInfos) {
-        carInfos.stream()
-                .forEach(carInfo ->
-                        System.out.println(carInfo.name() + " : " + "-".repeat(carInfo.location()))
-                );
+        carInfos.forEach(carInfo ->
+                System.out.println(carInfo.name() + " : " + "-".repeat(carInfo.location()))
+        );
         System.out.println();
     }
 
