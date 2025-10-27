@@ -10,12 +10,6 @@ public class RacingService {
         this.cars = cars;
     }
 
-    public void play(int tryCount) {
-        for (int count = 0; count < tryCount; count++) {
-            moveCars();
-        }
-    }
-
     public void moveCars() {
         cars.forEach(car -> {
             if (canMove()) {
