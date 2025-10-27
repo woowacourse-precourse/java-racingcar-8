@@ -8,4 +8,9 @@ public class InputView {
         System.out.println(Constants.NAME_INPUT_MESSAGE.get());
         return Console.readLine();
     }
+
+    public String readRaceNumberInput(){
+        System.out.println(Constants.RACE_NUMBER_INPUT_MESSAGE.get());
+        return Console.readLine();
+    }
 }
