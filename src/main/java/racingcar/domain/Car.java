@@ -19,6 +19,6 @@ public class Car {
     }
 
     public void move() {
-        throw new UnsupportedOperationException("아직 구현안함");
+        this.position += 1;
     }
 }
