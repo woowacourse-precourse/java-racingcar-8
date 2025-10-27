@@ -18,12 +18,40 @@ public class Game {
         this.cars = createCars(carNames);
 
         runRace(tryCount);
+
+        List<String> winners = findWinners(); // 우승자 판별
+        printWinners(winners); // 우승자 출력
+    }
+
+    private List<String> findWinners() {
+        int maxPosition = findMaxPosition();
+
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .collect(Collectors.toList());
+    }
+
+    private int findMaxPosition() {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
     }
 
     private List<Car> createCars(List<String> carNames) {
         return carNames.stream()
                 .map(Car::new) // 각 이름을 Car 객체로 변환
                 .collect(Collectors.toList());
+    }
+
+    private void printWinners(List<String> winners) {
+        // String.join을 사용해 단독/공동 우승자 모두 처리
+        String winnerNames = String.join(", ", winners);
+        System.out.println("최종 우승자 : " + winnerNames);
     }
 
     /**
