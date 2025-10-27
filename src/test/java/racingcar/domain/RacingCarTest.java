@@ -16,6 +16,18 @@ class RacingCarTest {
     private final MoveNumberGenerator moveNumberGenerator = new MoveNumberGenerator();
 
     @Test
+    void racingCar() {
+        assertDoesNotThrow(() -> new RacingCar("Pobi"));
+    }
+
+    @Test
+    void racingCar_Fail() {
+        assertThatThrownBy(() -> new RacingCar("PPPobi"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("이름은 1자 이상 5자 이하여야 합니다");
+    }
+
+    @Test
     void move_MoveSuccess() {
         RacingCar pobi = new RacingCar("Pobi");
 
@@ -67,17 +79,4 @@ class RacingCarTest {
 
         assertThat(crong.compareTo(woni)).isEqualTo(0);
     }
-
-    @Test
-    void racingCar() {
-        assertDoesNotThrow(() -> new RacingCar("Pobi"));
-    }
-
-    @Test
-    void racingCar_Fail() {
-        assertThatThrownBy(() -> new RacingCar("PPPobi"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("이름은 1자 이상 5자 이하여야 합니다");
-    }
-
 }
