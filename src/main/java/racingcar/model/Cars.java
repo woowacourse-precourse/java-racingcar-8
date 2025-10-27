@@ -1,6 +1,5 @@
 package racingcar.model;
 
-import com.sun.jdi.IntegerType;
 import java.util.ArrayList;
 import java.util.List;
 import racingcar.util.NumberGenerator;
