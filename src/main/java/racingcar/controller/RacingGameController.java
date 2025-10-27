@@ -13,12 +13,10 @@ import racingcar.view.Output;
 public class RacingGameController {
     private final Input input;
     private final Output output;
-    private final InputParser inputParser;
 
     public RacingGameController() {
         this.input = new Input();
         this.output = new Output();
-        this.inputParser = new InputParser();
     }
 
     public void run() {
@@ -34,7 +32,7 @@ public class RacingGameController {
 
     private String[] readAndValidateCarNames() {
         String carNamesInput = input.inputCarName();
-        String[] carNames = inputParser.parseCarNames(carNamesInput);
+        String[] carNames = InputParser.parseCarNames(carNamesInput);
         CarNameValidator.validateAll(carNames);
         return carNames;
     }
