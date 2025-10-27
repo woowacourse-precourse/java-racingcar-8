@@ -32,4 +32,8 @@ public class Round {
             throw new IllegalArgumentException();
         }
     }
+
+    public int getTotalRound() {
+        return totalRound;
+    }
 }
