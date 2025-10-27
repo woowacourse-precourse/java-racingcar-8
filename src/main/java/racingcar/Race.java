@@ -47,4 +47,12 @@ public class Race {
         }
         return maxPosition;
     }
+
+    public List<CarDto> status() {
+        List<CarDto> roundStatus = new ArrayList<>();
+        for(Car car : this.cars) {
+            roundStatus.add(car.toDto());
+        }
+        return roundStatus;
+    }
 }

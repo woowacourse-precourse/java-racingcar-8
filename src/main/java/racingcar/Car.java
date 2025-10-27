@@ -24,4 +24,8 @@ public class Car {
     public int position() {
         return this.position;
     }
+
+    public CarDto toDto() {
+        return new CarDto(this.name, this.position);
+    }
 }

@@ -31,8 +31,7 @@ public class Controller {
         outputView.raceStart();
         for (int i = 0; i < roundNumber; i++) {
             race.doRound();
-            List<CarDto> roundStatus = makeStatus(race.lineUp());
-            outputView.showRoundResult(roundStatus);
+            outputView.showRoundResult(race.status());
         }
 
         outputView.showWinners(race.winners());
@@ -45,14 +44,5 @@ public class Controller {
             processed.add(nameInput.trim());
         }
         return processed;
-    }
-
-    private List<CarDto> makeStatus(List<Car> lineUp) {
-        List<CarDto> roundStatus = new ArrayList<>();
-        for (Car car : lineUp) {
-            CarDto status = new CarDto(car.name(), car.position());
-            roundStatus.add(status);
-        }
-        return roundStatus;
     }
 }
