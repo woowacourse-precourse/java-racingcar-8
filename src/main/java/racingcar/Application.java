@@ -4,14 +4,20 @@ import camp.nextstep.edu.missionutils.Console;
 
 import java.util.Arrays;
 import java.util.List;
-
+import integer
 public class Application {
 
   public static void main(String[] args) {
     String carNamesInput = Console.readLine();
     List<String> carNames = parseNames(carNamesInput);
-    String tryCount = Console.readLine();
+    int tryCount = parseTryNumber(Console.readLine());
 
+  }
+
+  static int parseTryNumber(String tryNumberinput) {
+    if(tryNumberinput == null || tryNumberinput.isBlank()) {
+      throw new IllegalArgumentException("시도할 숫자를 입력해야 합니다.");
+    }
   }
 
   static List<String> parseNames(String input) {
