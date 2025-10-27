@@ -1,7 +1,9 @@
 package racingcar.model;
 
+import java.math.BigInteger;
+
 public record CarSnapshot(
-        CarName carName,
-        CarPosition position
+        String name,
+        BigInteger position
 ) {
 }

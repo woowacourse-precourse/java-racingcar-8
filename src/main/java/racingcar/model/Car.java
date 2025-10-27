@@ -20,7 +20,7 @@ public class Car {
     }
 
     public CarSnapshot getSnapshot() {
-        return new CarSnapshot(carName, position);
+        return new CarSnapshot(carName.name(), position.position());
     }
 
     private void validateCarName(CarName carName) {
