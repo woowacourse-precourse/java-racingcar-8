@@ -28,6 +28,7 @@ public class Application {
             OutputView.printWinners(winners);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+            throw e;
         }
     }
 }
