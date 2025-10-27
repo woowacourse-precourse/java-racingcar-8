@@ -11,7 +11,7 @@ public class InputView {
     }
 
     public RoundRequest requestRound() {
-        final String input = input("\n시도할 회수는 몇회인가요?");
+        final String input = input("시도할 회수는 몇회인가요?");
         return RoundRequest.of(input);
     }
 
