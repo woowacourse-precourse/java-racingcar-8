@@ -25,7 +25,7 @@ public class InputView {
         try {
             int plusValue = Integer.parseInt(inputCount.trim());
 
-            if (plusValue < 0) {
+            if (plusValue <= 0) {
                 throw new IllegalArgumentException("이동 횟수는 1 이상이어야 합니다.");
             }
 
