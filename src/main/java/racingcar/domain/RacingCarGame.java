@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class RacingCarGame {
@@ -56,5 +57,17 @@ public class RacingCarGame {
             playOneTurn();
             recordTurn();
         }
+    }
+
+    public void decideWinner() {
+        if (players.isEmpty()) {
+            throw new IllegalArgumentException("우승자를 결정할 자동차들이 존재하지 않습니다. ");
+        }
+
+        Car leader = Collections.max(players);  // Comparable 활용
+
+        this.winners = players.stream()
+                .filter(car -> car.compareTo(leader) == 0)  // 오버라이드한 Comparable로 비교
+                .toList();
     }
 }

@@ -2,7 +2,7 @@ package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-public class Car {
+public class Car implements Comparable<Car> {
     private String name;
     private int totalDistance = 0;
 
@@ -33,5 +33,10 @@ public class Car {
         } else {
             stop();
         }
+    }
+
+    @Override
+    public int compareTo(Car c) {
+        return Integer.compare(this.totalDistance, c.totalDistance);
     }
 }
