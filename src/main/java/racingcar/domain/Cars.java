@@ -32,11 +32,10 @@ public class Cars {
         }
     }
 
-    public void printStatus() {
-        for (Car car : cars) {
-            System.out.println(car);
-        }
-        System.out.println();
+    public List<String> statusLines() {
+        return cars.stream()
+                .map(Car::toString)
+                .toList();
     }
 
     public List<Car> findWinners() {

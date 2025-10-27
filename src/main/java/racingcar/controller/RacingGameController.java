@@ -27,7 +27,7 @@ public class RacingGameController {
         Cars cars = InputParser.parseToCars(carNames);
 
         RacingGame racingGame = RacingGame.of(cars, RoundCount.from(roundCount));
-        racingGame.start();
-        racingGame.printResult();
+        outputView.printRoundResult(racingGame.play());
+        outputView.printWinners(racingGame.winnerNames());
     }
 }

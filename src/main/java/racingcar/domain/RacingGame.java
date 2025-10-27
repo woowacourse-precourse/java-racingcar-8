@@ -1,7 +1,7 @@
 package racingcar.domain;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class RacingGame {
 
@@ -17,19 +17,20 @@ public class RacingGame {
         return new RacingGame(cars, roundCount);
     }
 
-    public void start() {
+    public List<List<String>> play() {
+        List<List<String>> roundResults = new ArrayList<>();
+
         roundCount.forEachRound(round -> {
             cars.moveAll();
-            cars.printStatus();
+            roundResults.add(cars.statusLines());
         });
+
+        return roundResults;
     }
 
-    public void printResult() {
-        List<Car> winners = cars.findWinners();
-        String winnerNames = winners.stream()
+    public List<String> winnerNames() {
+        return cars.findWinners().stream()
                 .map(Car::nameAsString)
-                .collect(Collectors.joining(", "));
-
-        System.out.println("최종 우승자 : " + winnerNames);
+                .toList();
     }
 }
