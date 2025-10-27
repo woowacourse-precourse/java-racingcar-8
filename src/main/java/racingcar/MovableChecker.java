@@ -1,5 +1,6 @@
 package racingcar;
 
-public class MovableChecker {
+public interface MovableChecker {
 
+    boolean isMovable();
 }
