@@ -1,0 +1,40 @@
+package racingcar.domain;
+
+import racingcar.domain.strategy.MoveStrategy;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class Cars {
+
+    private final List<Car> values;
+
+    private Cars(List<Car> values) {
+        this.values = values;
+    }
+
+    public static Cars from(List<String> names) {
+        if (names == null || names.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름 목록이 비어 있습니다.");
+        }
+        List<Car> cars = names.stream()
+                .map(Car::new)
+                .collect(Collectors.toList());
+        return new Cars(cars);
+    }
+
+    public void moveAll(MoveStrategy strategy) {
+        for (Car car : values) {
+            car.move(strategy);
+        }
+    }
+
+    public List<Car> asList() {
+        return Collections.unmodifiableList(values);
+    }
+
+    public int size() {
+        return values.size();
+    }
+}
