@@ -93,8 +93,8 @@
         - [X]  getWinner
     - [X]  RandomNumberGenerator
         - [X]  generate
-- [ ]  Controller
-    - [ ]  start
+- [X]  Controller
+    - [X]  run
 - [X]  Utils
     - [X]  input
         - [X]  parse
