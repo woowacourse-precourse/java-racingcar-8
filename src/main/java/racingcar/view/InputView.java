@@ -23,5 +23,4 @@ public class InputView {
         }
         return count;
     }
-
 }

@@ -1,13 +1,9 @@
 package racingcar.controller;
 
-import racingcar.model.Car;
-import racingcar.model.CarName;
 import racingcar.model.RacingGame;
-import racingcar.util.RandomMoveStrategy;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class RacingController {

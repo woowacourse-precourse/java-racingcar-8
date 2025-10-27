@@ -48,5 +48,4 @@ public class RacingGame {
     public List<Car> getCars() {
         return Collections.unmodifiableList(cars);
     }
-
 }

@@ -15,5 +15,4 @@ public class RandomMoveStrategy {
     private static Integer generateRandomNumber() {
         return Randoms.pickNumberInRange(MIN, MAX);
     }
-
 }
