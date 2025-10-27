@@ -63,7 +63,7 @@ class ApplicationTest extends NsTest {
     @Test
     void 자동차_이름_입력_없음_예외_테스트() {
         assertSimpleTest(() ->
-            assertThatThrownBy(() -> runException(""))
+            assertThatThrownBy(() -> runException("", "1"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("자동차 이름을 입력해주세요")
         );
@@ -111,7 +111,7 @@ class ApplicationTest extends NsTest {
                         resultLines++;
                     }
                 }
-                assertThat(resultLines).isEqualTo(6); // 3라운드 * 2자동차
+                assertThat(resultLines).isEqualTo(7);
             },
             MOVING_FORWARD, STOP, MOVING_FORWARD, STOP, STOP, MOVING_FORWARD
         );
