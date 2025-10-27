@@ -12,9 +12,7 @@ public class OutputView {
     }
 
     public void printRoundResult(Cars cars) {
-        for (Car car : cars.getCars()) {
-            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
-        }
+        cars.getCars().forEach(car -> System.out.println(car.status()));
         System.out.println();
     }
 
