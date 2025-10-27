@@ -23,6 +23,10 @@ public class Race {
         validate(cars);
     }
 
+    public RaceHistory getRaceHistory() {
+        return raceHistory;
+    }
+
     public void runSingleRound(RandomNumberGenerator randomNumberGenerator) {
         for(Car car : cars) {
             car.move(randomNumberGenerator.pickRandomNumberInRange(Config.RANDOM_NUMBER_BEGIN.getValue(), Config.RANDOM_NUMBER_END.getValue()));
