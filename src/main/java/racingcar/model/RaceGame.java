@@ -8,15 +8,17 @@ public class RaceGame {
 
     private final List<Car> cars;
     private final int roundCount;
+    private final RandomNumberGenerator randomNumberGenerator;
 
-    private RaceGame(List<Car> cars, int roundCount) {
-        this.cars = List.copyOf(cars); // 불변 리스트로 변경
+    public RaceGame(List<Car> cars, int roundCount, RandomNumberGenerator randomNumberGenerator) {
+        this.cars = List.copyOf(cars);
         this.roundCount = roundCount;
+        this.randomNumberGenerator = randomNumberGenerator;
     }
 
     public static RaceGame create(List<String> carNames, int rounds) {
-        List<Car> cars = createCarsFromNames(carNames);
-        return new RaceGame(cars, rounds);
+        List<Car> cars = carNames.stream().map(Car::create).toList();
+        return new RaceGame(cars, rounds, new DefaultRandomNumberGenerator());
     }
 
     public List<Car> getCars() {
@@ -28,7 +30,7 @@ public class RaceGame {
     }
 
     public List<Car> playRound() {
-        cars.forEach(car -> car.attemptMove(getRandomNumber()));
+        cars.forEach(car -> car.attemptMove(randomNumberGenerator.generate()));
         return getCars();
     }
 
@@ -43,13 +45,14 @@ public class RaceGame {
                 .toList();
     }
 
-    private static List<Car> createCarsFromNames(List<String> carNames) {
-        return carNames.stream()
-                .map(Car::create)
-                .toList();
+    public interface RandomNumberGenerator {
+        int generate();
     }
 
-    private int getRandomNumber() {
-        return Randoms.pickNumberInRange(GameConstants.MIN_RANDOM, GameConstants.MAX_RANDOM);
+    private static class DefaultRandomNumberGenerator implements RandomNumberGenerator {
+        @Override
+        public int generate() {
+            return Randoms.pickNumberInRange(GameConstants.MIN_RANDOM, GameConstants.MAX_RANDOM);
+        }
     }
 }
