@@ -12,7 +12,11 @@ public class RacingGame {
     }
 
     private static void printPosition(List<Car> cars){
-
+        for (Car car : cars) {
+            String positionBar = "-".repeat(car.getPosition());
+            System.out.println(car.getName() + " : " + positionBar);
+        }
+        System.out.println(); // 라운드 간 공백
     }
 
     public static void race(List<Car> cars){
