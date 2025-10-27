@@ -1,6 +1,8 @@
 package racingcar;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
@@ -20,6 +22,38 @@ public class GameManager {
       proceedRound();
     }
 
+    printWinners();
+  }
+
+  private void printWinners() {
+    int maxPosition = getMaxPosition();
+    List<Player> winners = getWinners(maxPosition);
+
+    System.out.println("최종 우승자 : " + winners.stream().map(Player::getName).collect(Collectors.joining(", ")));
+  }
+
+  private List<Player> getWinners(int maxPosition) {
+    List<Player> winners = new ArrayList<>();
+
+    for (Player player : players) {
+      if (player.getPosition() == maxPosition) {
+        winners.add(player);
+      }
+    }
+
+    return winners;
+  }
+
+  private int getMaxPosition() {
+    int maxPosition = 0;
+
+    for (Player player : players) {
+      if (player.getPosition() > maxPosition) {
+        maxPosition = player.getPosition();
+      }
+    }
+
+    return maxPosition;
   }
 
   private int getRandomNumber() {
