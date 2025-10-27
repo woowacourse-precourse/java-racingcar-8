@@ -1,6 +1,7 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
@@ -29,6 +30,15 @@ class ApplicationTest extends NsTest {
             assertThatThrownBy(() -> runException("pobi,javaji", "1"))
                 .isInstanceOf(IllegalArgumentException.class)
         );
+    }
+
+    @Test
+    @DisplayName("공동 우승자 출력이 올바르게 표시된다")
+    void printWinners_test() {
+        assertRandomNumberInRangeTest(() -> {
+            run("pobi,woni,jun", "3");
+            assertThat(output()).contains("최종 우승자 : pobi, woni, jun");
+        }, 9, 9, 9, 0, 0, 0, 9, 9, 9);
     }
 
     @Override
