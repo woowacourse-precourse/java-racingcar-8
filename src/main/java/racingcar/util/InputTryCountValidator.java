@@ -3,7 +3,7 @@ package racingcar.util;
 import java.util.regex.Pattern;
 
 public class InputTryCountValidator {
-    private static final String INTEGER_PATTERN = "^[0-9]+$";
+    private static final String INTEGER_PATTERN = "^-?[0-9]+$";
 
     public static int validateTryCount(String input) {
         if(input == null || input.isBlank()){
