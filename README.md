@@ -1,4 +1,4 @@
-#java-racingcar-precourse
+# java-racingcar-precourse
 
 ## 구현할 기능 목록
 
