@@ -4,6 +4,9 @@ import static racingcar.exception.ExceptionMessage.INVALID_CAR_NAME;
 
 public class Car {
 
+    public static final int MAX_NAME_LENGTH = 5;
+    public static final int DEFAULT_POSITION = 0;
+    
     private final String name;
     private int position;
 
@@ -14,7 +17,7 @@ public class Car {
     }
 
     private void validateIsValidName(String name) {
-        if (name.isEmpty() || name.length() > 5) {
+        if (name.isEmpty() || name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException(INVALID_CAR_NAME);
         }
     }
@@ -34,7 +37,7 @@ public class Car {
     }
 
     public void resetPosition() {
-        this.position = 0;
+        this.position = DEFAULT_POSITION;
     }
 
 }
