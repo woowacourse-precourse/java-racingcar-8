@@ -36,4 +36,12 @@ class NameParserTest {
         assertThatThrownBy(() -> NameParser.parseNames(null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("중복 이름이 있으면 예외")
+    void parseNames_duplicate() {
+        assertThatThrownBy(() -> NameParser.parseNames("pobi,woni,pobi"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
 }
