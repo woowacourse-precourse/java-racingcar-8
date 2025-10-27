@@ -1,8 +1,8 @@
 package racingcar;
 
 public class Car {
-    String name;
-    int count;
+    private String name;
+    private int count;
 
     public Car(String name) {
         if (name.isBlank() || name.length() > 5) {
