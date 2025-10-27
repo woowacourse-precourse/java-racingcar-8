@@ -11,7 +11,7 @@ public class Engine {
     public Engine() {
     }
 
-    public boolean checkIgnitionConditionIsMeet() {
+    public boolean canIgnitionForMove() {
         int generatedNumberForIgnition = generateRandomNumber();
         return generatedNumberForIgnition >= MINIMUM_NUMBER_FOR_IGNITION;
     }

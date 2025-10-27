@@ -13,7 +13,7 @@ class EngineTest {
     @ValueSource(ints = {4, 5, 6, 7, 8, 9})
     void moveWhenNumberIsBiggerThanThreeTest(int providedFixedNumber) {
         Engine engine = new TestEngine(providedFixedNumber);
-        assertThat(engine.checkIgnitionConditionIsMeet()).isTrue();
+        assertThat(engine.canIgnitionForMove()).isTrue();
     }
 
     @ParameterizedTest(name = "입력: \"{0}\" -> 기대값: {1}")
@@ -22,7 +22,7 @@ class EngineTest {
     @ValueSource(ints = {0, 1, 2, 3})
     void stopWhenNumberIsSmallerThanFourTest(int providedFixedNumber) {
         TestEngine testEngine = new TestEngine(providedFixedNumber);
-        assertThat(testEngine.checkIgnitionConditionIsMeet()).isFalse();
+        assertThat(testEngine.canIgnitionForMove()).isFalse();
     }
 
     static class TestEngine extends Engine {

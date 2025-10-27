@@ -24,7 +24,7 @@ public class Car {
     }
 
     public void tryAccelerate() {
-        if (engine.checkIgnitionConditionIsMeet()) {
+        if (engine.canIgnitionForMove()) {
             this.currentDistance += MOVEMENT_DISTANCE;
         }
     }
