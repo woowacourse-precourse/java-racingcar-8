@@ -18,6 +18,7 @@ public class Application {
         var game = new Game(parsedCarNameList, new RandomNumberGeneratorImpl());
 
         System.out.println("실행 결과");
+        // 시뮬레이션 한 번 --> 현환 출력 한 번 을 parsedRoundCount 만큼 반복
         for (int i = 0; i < parsedRoundCount; i ++){
             game.simulateSingleRound();
             game.printGameStatus();

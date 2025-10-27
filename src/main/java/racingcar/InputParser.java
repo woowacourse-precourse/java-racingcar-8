@@ -21,7 +21,7 @@ public class InputParser {
                 // 빈칸은 아니지만 띄어쓰기로 이뤄진 이름은 예외 처리
                 throw new IllegalArgumentException(ErrorMessage.NAME_IS_BLANK);
 
-            carNameToken = carNameToken.strip();
+            carNameToken = carNameToken.strip(); // 불필요한 빈칸 삭제
             if (carNameToken.length() > 5)
                 throw new IllegalArgumentException(ErrorMessage.NAME_TOO_LONG);
             if (result.contains(carNameToken))
