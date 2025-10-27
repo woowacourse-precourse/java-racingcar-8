@@ -9,6 +9,14 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class Application {
 
+    private static void printRoundResult() {
+        for (Map.Entry<String, Integer> e : positionByCar.entrySet()) {
+            String name = e.getKey();
+            int pos = e.getValue();
+            System.out.println(name + " : " + "-".repeat(pos));
+        }
+        System.out.println(); // 라운드 사이 빈 줄
+    }
     private static void moveCarsOneRound() {
         for (Map.Entry<String, Integer> e : positionByCar.entrySet()) {
             int draw = pick0to9();
@@ -49,7 +57,7 @@ public class Application {
 
         for (int i = 0; i < tryCount; i++) {
             moveCarsOneRound();
-            //Todo 출력함수 만들기
+            printRoundResult();
         }
     }
 
