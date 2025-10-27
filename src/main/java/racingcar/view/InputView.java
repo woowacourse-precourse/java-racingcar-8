@@ -9,4 +9,9 @@ public class InputView {
         String input = Console.readLine();
         return input.split(",");
     }
+
+    public static int getRaceCount() {
+        System.out.println("시도할 회수는 몇 회인가요?");
+        return Integer.parseInt(Console.readLine());
+    }
 }
