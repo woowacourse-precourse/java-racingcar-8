@@ -74,6 +74,26 @@ public class ConsoleViewTest {
                 .contains("jun : ----");
     }
 
+    @Test
+    void 단독_우승자_출력() {
+
+        List<String> winners = java.util.List.of("pobi");
+
+        ConsoleView.printWinner(winners);
+
+        assertThat(output()).contains("최종 우승자 : pobi");
+    }
+
+    @Test
+    void 공동_우승자_출력() {
+
+        List<String> winners = java.util.List.of("pobi", "jun");
+
+        ConsoleView.printWinner(winners);
+
+        assertThat(output()).contains("최종 우승자 : pobi, jun");
+    }
+
     protected final String runPromptCarNames(final String... args) {
         String result;
         try {
