@@ -23,6 +23,7 @@ public class TrialCount {
     private void validate(String value) {
         validateEmpty(value);
         validateNumeric(value);
+        validateNonNegative(value);
     }
 
     private void validateEmpty(String value) {
@@ -45,4 +46,13 @@ public class TrialCount {
         return TRIAL_COUNT_FORMAT.matcher(value).matches();
     }
 
+    private void validateNonNegative(String value) {
+        if (isNegative(value)) {
+            throw new IllegalArgumentException(MessageFormat.format(TRIAL_COUNT_FORMAT_ERROR_MESSAGE, value));
+        }
+    }
+
+    private boolean isNegative(String value) {
+        return Integer.parseInt(value) < 0;
+    }
 }
