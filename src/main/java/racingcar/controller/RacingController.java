@@ -23,10 +23,8 @@ public class RacingController {
 			OutputView.roundResultPrint(cars);
 		}
 		
-		
-		
+		OutputView.winnerPrint(racingGame.selectWinner());
 		
 	}
 	
-
 }
