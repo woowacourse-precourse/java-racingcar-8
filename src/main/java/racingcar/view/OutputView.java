@@ -11,9 +11,9 @@ public class OutputView {
     public void printResult(RaceResult result) {
         System.out.println("실행 결과");
 
-        printRoundSnapshots(result.getSnapshots());
+        printRoundSnapshots(result.snapshots());
 
-        printWinners(result.getWinners());
+        printWinners(result.winners());
     }
 
     private void printRoundSnapshots(List<List<Player>> snapshots) {
