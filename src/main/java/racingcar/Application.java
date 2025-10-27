@@ -19,31 +19,52 @@ public class Application {
 
     static String[] getCars () {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String carsString = Console.readLine();
-        if (carsString.isEmpty()) {
+        String input = Console.readLine();
+
+        validateInputNotEmpty(input);
+
+        String[] cars = input.split(",");
+        validateCarNames(cars);
+
+        return cars;
+    }
+
+    private static void validateInputNotEmpty(String input) {
+        if (input == null || input.trim().isEmpty()) {
             throw new IllegalArgumentException("자동차 이름이 입력되지 않았습니다.");
         }
-        String[] cars = carsString.split(",");
+    }
+
+    private static void validateCarNames(String[] cars) {
         for (String car : cars) {
+            if (car.trim().isEmpty()) {
+                throw new IllegalArgumentException("입력된 자동차 이름 중 공백이 있습니다.");
+            }
             if (car.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다. --> " + car);
             }
         }
-        return cars;
     }
 
     static int getRoundCount () {
         System.out.println("시도할 횟수는 몇 회인가요?");
         int count = 0;
+
         try {
             count = Integer.parseInt(Console.readLine());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도할 횟수는 양의 정수 값만 입력해주세요.");
         }
+
+        validateRoundCount(count);
+
+        return count;
+    }
+
+    private static void validateRoundCount(int count) {
         if (count < 1) {
             throw new IllegalArgumentException("시도할 횟수는 1 이상으로 입력해주세요.");
         }
-        return count;
     }
 
     static void game(int roundCount) {
