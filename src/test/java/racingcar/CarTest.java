@@ -55,4 +55,15 @@ class CarTest {
         // then
         assertThat(car.getPosition().value()).isZero();
     }
+
+    @Test
+    void 자동차가_특정_위치의_존재할_경우() {
+        // given
+        Name name1 = new Name("pobi");
+        Car car = Car.of(name1);
+
+        // expected
+        assertThat(car.isPositionAt(new Position(0)))
+                .isTrue();
+    }
 }

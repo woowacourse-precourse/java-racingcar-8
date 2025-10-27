@@ -16,17 +16,21 @@ public class Car {
         return new Car(name, position);
     }
 
+    public void move(final MovingRule movingRule) {
+        if (movingRule.movable()) {
+            this.position = this.position.increase();
+        }
+    }
+
+    public boolean isPositionAt(final Position otherPosition) {
+        return this.position.equals(otherPosition);
+    }
+
     public Name getName() {
         return name;
     }
 
     public Position getPosition() {
         return position;
-    }
-
-    public void move(MovingRule movingRule) {
-        if (movingRule.movable()) {
-            this.position = this.position.increase();
-        }
     }
 }
