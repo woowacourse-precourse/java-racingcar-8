@@ -3,9 +3,7 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class Racingcar {
 
@@ -27,9 +25,50 @@ public class Racingcar {
 
         for(int i=0; i<tryCount; i++){
             racing(carNames, map);
+            printRacing(map);
         }
 
+        printResult(map);
 
+    }
+
+    private void printResult(Map<String, String> map) {
+        List<String> winners = new ArrayList<>();
+
+        int maxDistance = findMaxDistance(map);
+        addWinder(winners, map, maxDistance);
+
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
+    }
+
+    private void addWinder(List<String> winners, Map<String, String> map, int maxDistance) {
+        for(String key: map.keySet() ){
+            addIfWinder(winners, key, map, maxDistance);
+        }
+    }
+
+    private void addIfWinder(List<String> winners, String name, Map<String, String> map, int maxDistance) {
+        if(map.get(name).length() == maxDistance){
+            winners.add(name);
+        }
+    }
+
+    private int findMaxDistance(Map<String, String> map) {
+        int max = 0;
+        for(String key : map.keySet()){
+            max = Math.max(max, map.get(key).length());
+        }
+
+        return max;
+    }
+
+    private void printRacing(Map<String, String> map) {
+        System.out.println("실행 결과");
+
+        for(String key : map.keySet()){
+            System.out.printf("%s : %s\n", key, map.get(key));
+        }
+        System.out.println();
     }
 
     private void racing(String[] carNames, Map<String, String> map) {
