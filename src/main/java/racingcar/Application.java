@@ -1,7 +1,7 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
-import camp.nextstep.edu.missionutils.Randoms; // Randoms API 임포트
+import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.Arrays;
 import java.util.List;
@@ -15,8 +15,10 @@ public class Application {
         String attemptCountInput = getAttemptCountInput();
         int attemptCount = parseAndValidateAttemptCount(attemptCountInput);
 
-        System.out.println("\n실행 결과"); // 4. 출력 - "실행 결과" 문구 출력
+        System.out.println("\n실행 결과");
         runRacingGame(cars, attemptCount);
+
+        printFinalWinners(cars); // --- 최종 우승자 출력 로직 추가 ---
     }
 
     private static String getCarNamesInput() {
@@ -30,7 +32,7 @@ public class Application {
     }
 
     // --- 자동차 생성 및 검증 로직 ---
-    // (이전 단계에서 작성한 코드는 변경 없음)
+
     private static List<Car> createCarsFromInput(String carNamesInput) {
         validateCarNamesNotEmpty(carNamesInput);
         String[] names = carNamesInput.split(",");
@@ -61,7 +63,7 @@ public class Application {
     }
 
     // --- 시도 횟수 파싱 및 검증 로직 ---
-    // (이전 단계에서 작성한 코드는 변경 없음)
+
     private static int parseAndValidateAttemptCount(String attemptCountInput) {
         validateAttemptCountNumeric(attemptCountInput);
 
@@ -94,9 +96,6 @@ public class Application {
 
     // --- 레이싱 로직 ---
 
-    /**
-     * 3. 핵심 로직 - 시도할 횟수만큼 레이싱 실행
-     */
     private static void runRacingGame(List<Car> cars, int attemptCount) {
         for (int i = 0; i < attemptCount; i++) {
             runSingleRound(cars);
@@ -104,27 +103,21 @@ public class Application {
         }
     }
 
-    /**
-     * 3. 핵심 로직 - 1회의 레이싱 라운드 실행 (모든 차가 1회 시도)
-     */
     private static void runSingleRound(List<Car> cars) {
         for (Car car : cars) {
-            int randomNumber = Randoms.pickNumberInRange(0, 9); // 3. 핵심 로직 - 랜덤 값 구하기
-            car.tryMove(randomNumber); // 3. 핵심 로직 - 전진/정지
+            int randomNumber = Randoms.pickNumberInRange(0, 9);
+            car.tryMove(randomNumber);
         }
     }
 
     // --- 출력 로직 ---
 
-    /**
-     * 4. 출력 - 라운드별 실행 결과 출력
-     */
     private static void printRoundResult(List<Car> cars) {
         for (Car car : cars) {
             String positionBar = generatePositionBar(car.getPosition());
             System.out.println(car.getName() + " : " + positionBar);
         }
-        System.out.println(); // 라운드 구분을 위한 공백
+        System.out.println();
     }
 
     private static String generatePositionBar(int position) {
@@ -133,5 +126,39 @@ public class Application {
             bar.append("-");
         }
         return bar.toString();
+    }
+
+    // --- 최종 우승자 결정 및 출력 ---
+
+    /**
+     * 4. 출력 - 최종 우승자 출력
+     */
+    private static void printFinalWinners(List<Car> cars) {
+        List<String> winnerNames = findWinners(cars);
+        String winnerString = String.join(", ", winnerNames); // 공동 우승자 처리
+        System.out.println("최종 우승자 : " + winnerString);
+    }
+
+    /**
+     * 4. 출력 - 최종 우승자 결정 (가장 멀리 이동한 자동차)
+     */
+    private static List<String> findWinners(List<Car> cars) {
+        int maxPosition = findMaxPosition(cars);
+
+        // Java API(stream)를 활용하여 maxPosition과 동일한 모든 우승자를 찾음
+        return cars.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
+                .collect(Collectors.toList());
+    }
+
+    private static int findMaxPosition(List<Car> cars) {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
     }
 }
