@@ -1,6 +1,9 @@
 package racingcar.service;
 
+import racingcar.domain.Car;
 import racingcar.util.RandomNumber;
+
+import java.util.List;
 
 public class RoundService {
     private static final int START_RANDOM_NUMBER = 0;
@@ -11,6 +14,14 @@ public class RoundService {
 
     public RoundService(RandomNumber randomNumber) {
         this.randomNumber = randomNumber;
+    }
+
+    public void moveCarsByRandom(List<Car> cars){
+        for(Car car:cars){
+            if(randomMoveSelect()){
+                car.moveForward();
+            }
+        }
     }
 
     public Boolean randomMoveSelect(){
