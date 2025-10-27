@@ -5,15 +5,15 @@ import racingcar.dto.CarRacingRecord;
 import racingcar.model.RacingGame;
 import racingcar.service.RacingGameService;
 import racingcar.validator.NameValidator;
-import racingcar.validator.RoundNumberValidator;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 public class RacingGameController {
 
-    private final RacingGameService racingGameService = new RacingGameService();
+    private final RacingGameService racingGameService;
 
-    public RacingGameController() {
+    public RacingGameController(RacingGameService racingGameService) {
+        this.racingGameService = racingGameService;
     }
 
     public void run() {
@@ -22,14 +22,15 @@ public class RacingGameController {
 
         int roundNumber = InputView.getRoundNumber();
 
-        RacingGame racingGame = racingGameService.getRacingGame(roundNumber, participantsNames);
+        RacingGame racingGame = racingGameService.
+            setUpGame(roundNumber, participantsNames);
         OutputView.printResultDialogue();
-        while (racingGameService.hasNextRound()) {
-            racingGameService.play();
+        while (racingGame.isRoundRemain()) {
+            racingGameService.playRound(racingGame);
             OutputView.printCurrentDistance(racingGame.getRacingsCars());
         }
 
-        List<CarRacingRecord> carRacingRecords = racingGameService.updateRankings();
+        List<CarRacingRecord> carRacingRecords = racingGameService.updateRankings(racingGame);
         OutputView.printWinnerAnnouncement(racingGameService.getWinners(carRacingRecords));
     }
 
