@@ -20,7 +20,14 @@ public class RacingCarGame {
         String input = Console.readLine();
         String[] carNames = input.split(",");
         for (String carName : carNames) {
+            validateCarName(carName);
             carMap.put(carName, 0);
+        }
+    }
+
+    private static void validateCarName(String carName) {
+        if (carName.length() > 5) {
+            throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
         }
     }
 }
