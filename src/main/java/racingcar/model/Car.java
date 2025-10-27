@@ -1,5 +1,6 @@
 package racingcar.model;
 
+import java.util.Objects;
 import racingcar.model.rule.MoveRule;
 
 public class Car {
@@ -35,5 +36,22 @@ public class Car {
 
     public int getPosition() {
         return position;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Car car = (Car) o;
+        return Objects.equals(getName(), car.getName());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 }

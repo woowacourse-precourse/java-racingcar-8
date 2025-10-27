@@ -1,6 +1,7 @@
 package racingcar.model;
 
 import java.text.MessageFormat;
+import java.util.Objects;
 import java.util.regex.Pattern;
 
 public class Name {
@@ -57,5 +58,22 @@ public class Name {
 
     private boolean isOverMaxLength(String value) {
         return NAME_MAX_LENGTH < value.length();
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        final Name name = (Name) o;
+        return Objects.equals(getValue(), name.getValue());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getValue());
     }
 }
