@@ -1,5 +1,6 @@
 package racingcar;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class RacingGame {
@@ -51,6 +52,7 @@ public class RacingGame {
             playOneRound();
             printRoundResult();
         }
+        printWinner();
     }
 
     private void printRoundResult() {
@@ -58,5 +60,34 @@ public class RacingGame {
             System.out.println(car.getName() + " : " + car.getPositionString());
         }
         System.out.println();
+    }
+
+    private void printWinner() {
+        List<String> winners = findWinners();
+        String winnerNames = String.join(", ", winners);
+        System.out.println("최종 우승자 : " + winnerNames);
+    }
+
+    private List<String> findWinners() {
+        int maxPosition = findMaxPosition();
+        List<String> winners = new ArrayList<>();
+        
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+        
+        return winners;
+    }
+
+    private int findMaxPosition() {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
     }
 }
