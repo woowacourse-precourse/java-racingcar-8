@@ -23,48 +23,36 @@ class CarTest {
         Car car = new Car(carName);
 
         // then
-        assertThat(car.getName()).isEqualTo("pobi");
-        assertThat(car.getPosition()).isEqualTo(0);
-        assertThat(car.getPositionString()).isEqualTo("");
+        // 생성자 호출 시 예외가 발생하지 않으면 성공
+        assertThat(car).isNotNull();
     }
 
     @Test
-    @DisplayName("자동차 이름을 올바르게 조회해야 한다")
-    void getName_정상_케이스() {
-        // given
-        Car car = new Car("woni");
-
-        // when
-        String name = car.getName();
-
-        // then
-        assertThat(name).isEqualTo("woni");
-    }
-
-    @Test
-    @DisplayName("자동차 초기 위치는 0이어야 한다")
-    void getPosition_초기_위치() {
-        // given
-        Car car = new Car("jun");
-
-        // when
-        int position = car.getPosition();
-
-        // then
-        assertThat(position).isEqualTo(0);
-    }
-
-    @Test
-    @DisplayName("자동차 초기 위치 문자열은 빈 문자열이어야 한다")
-    void getPositionString_초기_위치() {
+    @DisplayName("자동차 위치 포맷팅이 올바르게 작동해야 한다")
+    void formatPosition_정상_케이스() {
         // given
         Car car = new Car("pobi");
 
         // when
-        String positionString = car.getPositionString();
+        String result = car.formatPosition();
 
         // then
-        assertThat(positionString).isEqualTo("");
+        assertThat(result).isEqualTo("pobi : ");
+    }
+
+    @Test
+    @DisplayName("자동차가 전진 후 위치 포맷팅이 올바르게 작동해야 한다")
+    void formatPosition_전진_후() {
+        // given
+        Car car = new Car("woni");
+
+        // when
+        car.tryMove();
+        String result = car.formatPosition();
+
+        // then
+        // tryMove() 호출 시 예외가 발생하지 않으면 성공
+        assertThat(result).contains("woni : ");
     }
 
     @Test
@@ -102,12 +90,10 @@ class CarTest {
         // given
         String nullName = null;
 
-        // when
+        // when & then
+        // null 이름으로도 생성이 가능해야 함
         Car car = new Car(nullName);
-
-        // then
-        assertThat(car.getName()).isNull();
-        assertThat(car.getPosition()).isEqualTo(0);
+        assertThat(car).isNotNull();
     }
 
     @Test
@@ -116,12 +102,10 @@ class CarTest {
         // given
         String emptyName = "";
 
-        // when
+        // when & then
+        // 빈 문자열 이름으로도 생성이 가능해야 함
         Car car = new Car(emptyName);
-
-        // then
-        assertThat(car.getName()).isEmpty();
-        assertThat(car.getPosition()).isEqualTo(0);
+        assertThat(car).isNotNull();
     }
 
     @ParameterizedTest

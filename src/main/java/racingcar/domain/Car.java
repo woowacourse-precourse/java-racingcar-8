@@ -31,26 +31,27 @@ public class Car {
     }
 
     /**
-     * 자동차의 현재 위치를 대시로 표현한 문자열을 반환한다.
-     * @return 위치에 따른 대시 문자열 (예: "---")
+     * 자동차의 이름과 위치를 포맷팅된 문자열로 반환한다.
+     * @return "이름 : ---" 형식의 문자열
      */
-    public String getPositionString() {
-        return "-".repeat(position);
+    public String formatPosition() {
+        return name + " : " + "-".repeat(position);
     }
 
     /**
-     * 자동차의 이름을 반환한다.
-     * @return 자동차 이름
+     * 현재 위치가 주어진 위치와 같은지 확인한다.
+     * @param targetPosition 비교할 위치
+     * @return 위치가 같으면 true, 다르면 false
      */
-    public String getName() {
-        return name;
+    public boolean isAtPosition(int targetPosition) {
+        return position == targetPosition;
     }
 
     /**
-     * 자동차의 현재 위치를 반환한다.
+     * 현재 위치를 반환한다. (우승자 결정을 위해 필요)
      * @return 현재 위치
      */
-    public int getPosition() {
+    public int currentPosition() {
         return position;
     }
 }

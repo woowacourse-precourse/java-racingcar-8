@@ -30,7 +30,7 @@ public class Cars {
      */
     public List<String> getCarPositionStrings() {
         return cars.stream()
-                .map(car -> car.getName() + " : " + car.getPositionString())
+                .map(Car::formatPosition)
                 .collect(Collectors.toList());
     }
     
@@ -40,21 +40,14 @@ public class Cars {
      */
     public List<String> getWinners() {
         int maxPosition = cars.stream()
-                .mapToInt(Car::getPosition)
+                .mapToInt(Car::currentPosition)
                 .max()
                 .orElse(0);
         
         return cars.stream()
-                .filter(car -> car.getPosition() == maxPosition)
-                .map(Car::getName)
+                .filter(car -> car.isAtPosition(maxPosition))
+                .map(car -> car.formatPosition().split(" : ")[0])
                 .collect(Collectors.toList());
     }
     
-    /**
-     * 자동차 목록을 반환한다.
-     * @return 자동차 목록
-     */
-    public List<Car> getCars() {
-        return new ArrayList<>(cars);
-    }
 }
