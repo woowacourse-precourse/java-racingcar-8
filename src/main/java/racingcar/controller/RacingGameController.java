@@ -1,7 +1,7 @@
 package racingcar.controller;
 
 import racingcar.domain.RacingGame;
-import racingcar.domain.Winner;
+import racingcar.domain.WinnerDeterminer;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -23,7 +23,7 @@ public class RacingGameController {
         }
 
         System.out.print("최종 우승자 : ");
-        Winner winner = racingGame.getWinner();
+        WinnerDeterminer winner = racingGame.getWinner();
         OutputView.printWinners(winner.getWinnersNames());
     }
 }

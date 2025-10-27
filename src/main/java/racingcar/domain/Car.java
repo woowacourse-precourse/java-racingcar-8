@@ -1,6 +1,6 @@
 package racingcar.domain;
 
-import racingcar.util.RandomGenerator;
+import racingcar.util.CarMoveRandomGenerator;
 
 import static racingcar.util.InputCarNameValidator.validateCarNameToken;
 
@@ -16,7 +16,7 @@ public class Car {
     }
 
     public void move() {
-        int number = RandomGenerator.generate();
+        int number = CarMoveRandomGenerator.generate();
         if (number >= MOVE_CONDITION) {
             distance++;
         }

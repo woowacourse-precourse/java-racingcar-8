@@ -3,11 +3,11 @@ package racingcar.domain;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class Winner {
+public class WinnerDeterminer {
 
     private final List<Car> winners;
 
-    public Winner(List<Car> cars) {
+    public WinnerDeterminer(List<Car> cars) {
         int maxDistance = calculateMaxDistance(cars);
         this.winners = cars.stream()
                 .filter(car -> car.getDistance() == maxDistance)

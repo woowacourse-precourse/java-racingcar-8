@@ -2,7 +2,7 @@ package racingcar.util;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-public class RandomGenerator {
+public class CarMoveRandomGenerator {
 
     private static final int MIN_NUMBER = 0;
     private static final int MAX_NUMBER = 9;

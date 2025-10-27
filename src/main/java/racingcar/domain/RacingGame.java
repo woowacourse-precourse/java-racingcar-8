@@ -22,7 +22,7 @@ public class RacingGame {
         return cars;
     }
 
-    public Winner getWinner() {
-        return new Winner(cars);
+    public WinnerDeterminer getWinner() {
+        return new WinnerDeterminer(cars);
     }
 }
