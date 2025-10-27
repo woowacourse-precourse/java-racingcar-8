@@ -13,6 +13,12 @@ public class GameManager {
     this.tryCount = tryCount;
   }
 
+  public void startGame() {
+    while (!isGameOver()) {
+      proceedRound();
+    }
+  }
+
   private int getRandomNumber() {
     return Randoms.pickNumberInRange(0, 9);
   }
@@ -36,4 +42,5 @@ public class GameManager {
   private boolean isGameOver() {
     return tryCount == 0;
   }
+
 }
