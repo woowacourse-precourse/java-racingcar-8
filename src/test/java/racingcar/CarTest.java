@@ -22,4 +22,11 @@ public class CarTest {
         Assertions.assertThatThrownBy(() -> new Car(name))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("자동차의 위치는 0이상이어야 한다")
+    void car_position_non_negative() {
+        Assertions.assertThatThrownBy(() -> new Car("test", -1))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }
