@@ -8,6 +8,11 @@ public final class RacingRound {
     public static void play(final Cars cars,
                             final RandomNumberSupplier supplier,
                             final MovePolicy policy) {
-        throw new UnsupportedOperationException("아직 미구현");
+        for (Car car : cars.values()) {
+            int value = supplier.next0to9();
+            if (policy.canMove(value)) {
+                car.move();
+            }
+        }
     }
 }
