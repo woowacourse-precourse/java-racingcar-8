@@ -33,4 +33,21 @@ public final class InputView {
         }
         return cars;
     }
+
+    // 시도 횟수 읽기/파싱
+    public static int readAttempts() {
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String line = Console.readLine();
+        return parseAttempts(line);
+    }
+
+    public static int parseAttempts(final String line) {
+        try {
+            int n = Integer.parseInt(line.trim());
+            if (n < 1) throw new NumberFormatException();
+            return n;
+        } catch (Exception e) {
+            throw new IllegalArgumentException("[ERROR] 시도 횟수는 1 이상의 정수여야 합니다.");
+        }
+    }
 }
