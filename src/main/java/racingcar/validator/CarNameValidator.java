@@ -18,6 +18,7 @@ public class CarNameValidator {
 
     private static void validateEachCarName(String[] names) {
         for (String name : names) {
+            name = name.trim();
             if (name.isBlank()) {
                 throw new IllegalArgumentException(CAR_NAME_NOT_BLANK_ERROR);
             }
