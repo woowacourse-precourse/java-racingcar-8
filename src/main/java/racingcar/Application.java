@@ -60,6 +60,14 @@ public class Application {
             cars.add(new Car(name));
         }
 
+        for (int i = 0; i < n; i++) {
+            for (Car car : cars) {
+                car.move(); 
+            }
+            for (Car car : cars) {
+                System.out.printf("%s : %s\n", car.getName(), car.getPosition());
+            }
+        }
         sc.close();
     }
 }
