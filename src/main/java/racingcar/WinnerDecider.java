@@ -7,14 +7,14 @@ public class WinnerDecider {
     public List<String> findWinners(List<Car> cars) {
         int furthestPosition = 0;
         for (Car car : cars) {
-            if (car.getPosition() > furthestPosition) {
+            if (car.isFurtherThan(furthestPosition)) {
                 furthestPosition = car.getPosition();
             }
         }
 
         List<String> winners = new ArrayList<>();
         for (Car car : cars) {
-            if (car.getPosition() == furthestPosition) {
+            if (car.isAtPosition(furthestPosition)) {
                 winners.add(car.getName());
             }
         }

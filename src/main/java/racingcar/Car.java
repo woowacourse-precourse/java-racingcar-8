@@ -32,6 +32,14 @@ public class Car {
         move(randomValue);
     }
 
+    public boolean isAtPosition(int position) {
+        return this.position == position;
+    }
+
+    public boolean isFurtherThan(int position) {
+        return this.position > position;
+    }
+
     public String getName() {
         return name;
     }
