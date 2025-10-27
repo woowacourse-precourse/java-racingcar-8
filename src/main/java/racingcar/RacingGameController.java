@@ -4,9 +4,12 @@ import java.util.List;
 
 public class RacingGameController {
     private final InputView inputView;
+    private final OutputView outputView;
 
-    public RacingGameController(final InputView inputView) {
+    public RacingGameController(final InputView inputView,
+                                final OutputView outputView) {
         this.inputView = inputView;
+        this.outputView = outputView;
     }
 
     public void run() {
@@ -15,10 +18,12 @@ public class RacingGameController {
         final MovingRule movingRule = getMovingRule();
 
         final RacingGame racingGame = RacingGame.of(cars, round, movingRule);
+        outputView.printResultTitle();
         while (racingGame.playable()) {
             racingGame.play();
+            outputView.printRoundResult(racingGame.getRoundResult());
         }
-
+        outputView.printWinners(racingGame.getWinners());
     }
 
     private Cars getCars() {
