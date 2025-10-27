@@ -29,7 +29,7 @@
 - [ ] move() 호출 시 position이 1 증가하는지 확인
 
 #### RaceTest
-- [ ] 중복된 자동차 이름 입력 시 예외 발생
+- [x] 중복된 자동차 이름 입력 시 예외 발생
 - [ ] 최대 position을 기준으로 단독/공동 우승자 계산 검증
 
 #### RaceServiceTest
