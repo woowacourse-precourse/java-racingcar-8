@@ -24,28 +24,20 @@ public class Race {
         return new Race(cars, tryNumber);
     }
 
-    private List<Car> runCars() {
+    public void proceed() {
+        assert isNotFinished();
+        tryNumber--;
         for (Car car : cars) {
             car.run();
         }
-        return cars;
     }
 
-    public List<CarRecordDto> play() {
-        Map<String, List<Integer>> history = new LinkedHashMap<>();
+    public boolean isNotFinished() {
+        return tryNumber > 0;
+    }
 
-        for (int i = 0; i < tryNumber; i++) {
-            List<Car> result = runCars();
-            for (Car car : result) {
-                history
-                        .computeIfAbsent(car.getName(), k -> new ArrayList<>())
-                        .add(car.getPosition());
-            }
-        }
-
-        return history.entrySet().stream()
-                .map(e -> new CarRecordDto(e.getKey(), e.getValue()))
-                .toList();
+    public List<Car> snapshot() {
+        return cars;
     }
 
 }

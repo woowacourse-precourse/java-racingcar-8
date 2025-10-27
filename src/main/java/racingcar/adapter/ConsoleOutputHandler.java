@@ -1,31 +1,35 @@
 package racingcar.adapter;
 
-import racingcar.domain.CarRecordDto;
+import racingcar.application.required.RaceProgressPort;
+import racingcar.domain.Car;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class ConsoleOutputHandler {
-    public void printResult(List<CarRecordDto> result) {
+public class ConsoleOutputHandler implements RaceProgressPort {
+
+    @Override
+    public void onRaceStart() {
         System.out.println("\n실행 결과");
-        for (int i = 0; i < result.get(0).positions().size(); i++) {
-            for (CarRecordDto carRecordDto : result) {
-                Integer currentPosition = carRecordDto.positions().get(i);
-                System.out.println(carRecordDto.carName() + " : " + "-".repeat(currentPosition));
-            }
-            System.out.println();
-        }
     }
 
-    public void printWinner(List<CarRecordDto> result) {
-        int maxPosition = result.stream()
-                .mapToInt(dto -> dto.positions().getLast())
+    @Override
+    public void onRaceProgress(List<Car> snapshot) {
+        for (Car car : snapshot) {
+            System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
+        }
+        System.out.println();
+    }
+
+    @Override
+    public void onRaceFinished(List<Car> finalSnapshot) {
+        int maxPosition = finalSnapshot.stream()
+                .mapToInt(Car::getPosition)
                 .max()
                 .orElseThrow();
 
-        List<String> winners = result.stream()
-                .filter(dto -> dto.positions().getLast() == maxPosition)
-                .map(CarRecordDto::carName)
+        List<String> winners = finalSnapshot.stream()
+                .filter(car -> car.getPosition() == maxPosition)
+                .map(Car::getName)
                 .toList();
 
         System.out.println("최종 우승자 : " + String.join(", ", winners));
