@@ -19,4 +19,13 @@ public class Cars {
         }
     }
 
+    public int getMaxScore() {
+        int max = 0;
+        for (Car car : cars) {
+            if (car.getScore() > max) {
+                max = car.getScore();
+            }
+        }
+        return max;
+    }
 }
