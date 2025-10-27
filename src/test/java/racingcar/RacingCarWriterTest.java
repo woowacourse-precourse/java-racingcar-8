@@ -12,12 +12,15 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import racingcar.io.RacingCarWriter;
 import racingcar.model.Car;
+import racingcar.utils.FixedNumberGenerator;
+import racingcar.utils.NumberGenerator;
 
 public class RacingCarWriterTest {
 
     private final RacingCarWriter racingCarWriter = new RacingCarWriter();
     private ByteArrayOutputStream outputMessage;
     private final PrintStream standardOut = System.out;
+    private final NumberGenerator generator = new FixedNumberGenerator();
 
     @BeforeEach
     void setUpStreams() {
@@ -42,34 +45,34 @@ public class RacingCarWriterTest {
         assertThat(outputMessage.toString()).isEqualTo(expected);
     }
 
-    @Test
-    void 중간_결과_출력_테스트() {
-        // given
-        Car pobi = new Car("pobi");
-        pobi.move();
-        pobi.move();
-        Car woni = new Car("woni");
-        woni.move();
-        List<Car> currentResult = Arrays.asList(pobi, woni);
+        @Test
+        void 중간_결과_출력_테스트() {
+            // given
+            Car pobi = new Car("pobi", generator);
+            pobi.move();
+            pobi.move();
+            Car woni = new Car("woni", generator);
+            woni.move();
+            List<Car> currentResult = Arrays.asList(pobi, woni);
 
-        // 예상 출력
-        String expected = "pobi : --" + System.lineSeparator()
-                + "woni : -" + System.lineSeparator()
-                + System.lineSeparator();
+            // 예상 출력
+            String expected = "pobi : --" + System.lineSeparator()
+                    + "woni : -" + System.lineSeparator()
+                    + System.lineSeparator();
 
-        // when
-        racingCarWriter.currentResults(currentResult);
+            // when
+            racingCarWriter.currentResults(currentResult);
 
-        // then
-        assertThat(outputMessage.toString()).isEqualTo(expected);
-    }
+            // then
+            assertThat(outputMessage.toString()).isEqualTo(expected);
+        }
 
     @Test
     void 최종_결과_단일_우승자_출력_테스트() {
         // given
-        Car pobi = new Car("pobi");
+        Car pobi = new Car("pobi", generator);
         pobi.move(); pobi.move();
-        Car woni = new Car("woni");
+        Car woni = new Car("woni", generator);
         woni.move();
         List<Car> result = Arrays.asList(pobi, woni);
 
@@ -85,11 +88,11 @@ public class RacingCarWriterTest {
     @Test
     void 최종_결과_공동_우승자_출력_테스트() {
         //given
-        Car pobi = new Car("pobi");
+        Car pobi = new Car("pobi", generator);
         pobi.move();
         pobi.move();
 
-        Car woni = new Car("woni");
+        Car woni = new Car("woni", generator);
         woni.move();
         woni.move();
         List<Car> result = Arrays.asList(pobi, woni);
