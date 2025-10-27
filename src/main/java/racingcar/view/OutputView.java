@@ -3,7 +3,7 @@ package racingcar.view;
 import java.util.List;
 
 public class OutputView {
-    public void printPhrase() {
+    public void printResultHeader() {
         System.out.println("실행 결과");
     }
 

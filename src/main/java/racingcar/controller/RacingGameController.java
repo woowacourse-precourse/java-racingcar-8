@@ -1,9 +1,6 @@
 package racingcar.controller;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import racingcar.model.Car;
 import racingcar.model.Cars;
 import racingcar.util.InputParser;
 import racingcar.view.InputView;
@@ -28,7 +25,7 @@ public class RacingGameController {
 
         Cars cars = Cars.fromCarNames(carNames);
 
-        outputView.printPhrase();
+        outputView.printResultHeader();
 
         for (int i = 0; i < attempts; i++) {
             cars.moveAllCars();
