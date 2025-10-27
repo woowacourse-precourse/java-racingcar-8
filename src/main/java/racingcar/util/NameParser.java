@@ -31,6 +31,10 @@ public final class NameParser {
             String name = token.trim();
             // 이름 길이 검사
             Validators.validateNameLength(name);
+            // 중복 여부 검사
+            if(names.contains(name)) {
+                throw new IllegalArgumentException("중복된 이름: " + name);
+            }
 
             names.add(name);
         }
