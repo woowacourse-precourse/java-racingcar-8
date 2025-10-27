@@ -8,8 +8,9 @@ import java.util.Map;
 
 public class RaceController {
     public String race(String carNamesInput, String tryCountInput) {
+
         int tryCount;
-        String requiredFormat = "^([a-z]{1,5}(,[a-z]{1,5})+)$";
+        String requiredFormat = "^([a-zA-Z0-9]{1,5}(,[a-zA-Z0-9]{1,5})+)$";
 
         boolean isValidFormat = carNamesInput.matches(requiredFormat);
         if(!isValidFormat) {
@@ -41,6 +42,7 @@ public class RaceController {
     }
 
     private String findWinners(Map<String, List<String>> carProgresses) {
+
         int maxSize = carProgresses.values().stream()
                 .mapToInt(List::size)
                 .max()
@@ -55,7 +57,9 @@ public class RaceController {
     }
 
     private void printProgresses(List<String> carNames, Map<String, List<String>> carProgresses) {
+
         System.out.println("실행 결과");
+
         for (String carName : carNames) {
             List<String> progress = carProgresses.get(carName);
             String printFormat = String.join("", progress);
@@ -65,6 +69,7 @@ public class RaceController {
     }
 
     public void moveCar(List<String> eachCarProgress) {
+
         int randomNumber = Randoms.pickNumberInRange(0, 9);
 
         if(randomNumber >= 4) {
