@@ -13,27 +13,29 @@ public class InputView {
 
         List<String> carNames = Arrays.stream(input.split(","))
                 .map(String::trim)
-                .map(name -> {
-                    Validator.validateCarName(name);
-                    return name;
-                })
                 .toList();
 
-        if (carNames.isEmpty()) {
-            throw new IllegalArgumentException("경주할 자동차 이름은 최소 한 개 이상 입력해야 합니다.");
-        }
+        validateNotEmpty(carNames);
 
         return carNames;
     }
 
+    private void validateNotEmpty(List<String> carNames) {
+        if (carNames.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름을 입력해주세요.");
+        }
+
+        if (carNames.stream().allMatch(String::isEmpty)) {
+            throw new IllegalArgumentException("자동차 이름을 입력해주세요.");
+        }
+    }
+
     public int readAttemptCount(){
-        System.out.println("시도할 횟수를 입력하세요.");
+        System.out.println("시도할 횟수는 몇 회인가요?");
         String input = Console.readLine();
 
         try {
-            int attemptCount = Integer.parseInt(input);
-            Validator.validateAttemptCount(attemptCount);
-            return attemptCount;
+            return Integer.parseInt(input);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도 횟수는 정수만 입력할 수 있습니다.");
         }
