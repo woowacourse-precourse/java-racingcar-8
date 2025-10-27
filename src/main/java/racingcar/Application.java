@@ -17,6 +17,8 @@ public class Application {
         for (int i = 0; i < rounds; i++) {
             runRound(cars);
         }
+
+        System.out.println("최종 우승자 : " + String.join(", ", findWinners(cars)));
     }
 
     private static Map<String, Integer> createCars(String input) {
@@ -52,5 +54,18 @@ public class Application {
         System.out.println();
     }
 
+    private static List<String> findWinners(Map<String, Integer> cars) {
+        // 최대값 찾기
+        int maxPosition = Collections.max(cars.values());
 
+        // 우승자들 찾기
+        List<String> winners = new ArrayList<>();
+        for (String carName : cars.keySet()) {
+            if (cars.get(carName) == maxPosition) {
+                winners.add(carName);
+            }
+        }
+
+        return winners;
+    }
 }
