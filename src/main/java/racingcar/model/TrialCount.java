@@ -7,7 +7,7 @@ public class TrialCount {
 
     private static final Pattern TRIAL_COUNT_FORMAT = Pattern.compile("\\d+");
     private static final String TRIAL_COUNT_EMPTY_ERROR_MESSAGE = "입력값이 null 이거나 비어있을 수 없습니다.";
-    private static final String TRIAL_COUNT_FORMAT_ERROR_MESSAGE = "시도 횟수는 0 이상의 정수만 가능합니다. 현재 입력: {0}";
+    private static final String TRIAL_COUNT_FORMAT_ERROR_MESSAGE = "시도 횟수는 양수만 가능합니다. 현재 입력: {0}";
 
     private final int value;
 
