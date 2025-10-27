@@ -7,6 +7,8 @@ import racingcar.domain.CarFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 
@@ -47,5 +49,14 @@ class StandardCarFactoryTest {
         assertThat(cars.size()).isEqualTo(2);
         assertThat(cars.get(0).getName()).isEqualTo("pobi");
         assertThat(cars.get(1).getName()).isEqualTo("woni");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"pobi,,woni", "pobi, ,woni"})
+    @DisplayName("자동차 이름에 공백 또는 빈 이름이 포함되면 예외를 발생시킨다.")
+    void createCars_With_Blank_Or_Empty_Name_Should_Throw_Exception(String invalidInput) {
+        // when & then
+        assertThatThrownBy(() -> carFactory.createCarsFromNames(invalidInput))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

@@ -24,10 +24,14 @@ public class StandardCarFactory implements CarFactory {
     public List<Car> createCarsFromNames(String carNames) {
         return Arrays.stream(carNames.split(","))
                 .map(name -> {
-                    if (name.length() > maxNameLength) {
+                    String trimmedName = name.trim();
+                    if (trimmedName.isBlank()) {
+                        throw new IllegalArgumentException("자동차 이름은 공백이거나 비어있을 수 없습니다.");
+                    }
+                    if (trimmedName.length() > maxNameLength) {
                         throw new IllegalArgumentException("자동차 이름은 " + maxNameLength + "자를 초과할 수 없습니다.");
                     }
-                    return new Car(name);
+                    return new Car(trimmedName);
                 })
                 .toList();
     }
