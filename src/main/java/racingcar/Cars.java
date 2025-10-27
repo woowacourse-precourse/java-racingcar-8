@@ -9,7 +9,8 @@ public class Cars {
     private final List<Car> cars;
 
     private Cars(final List<Car> cars) {
-        validate(cars);
+        validateCarCount(cars);
+        validateDuplicateCarNames(cars);
         this.cars = cars;
     }
 
@@ -17,12 +18,23 @@ public class Cars {
         return new Cars(cars);
     }
 
-    private static void validate(List<Car> cars) {
+    private void validateCarCount(final List<Car> cars) {
         if (cars.size() < MIN_CAR_COUNT) {
             throw new IllegalArgumentException("경주를 하기 위해서는 자동차가 최소 2대 이상 있어야해요.");
         }
         if (cars.size() > MAX_CAR_COUNT) {
             throw new IllegalArgumentException("자동차는 최대 10대까지 생성할 수 있어요.");
+        }
+    }
+
+    private void validateDuplicateCarNames(final List<Car> cars) {
+        final long uniqueNameCount = cars.stream()
+                .map(Car::getName)
+                .distinct()
+                .count();
+
+        if (uniqueNameCount != cars.size()) {
+            throw new IllegalArgumentException("자동차 이름은 중복될 수 없어요.");
         }
     }
 

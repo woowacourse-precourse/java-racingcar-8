@@ -68,6 +68,20 @@ class CarsTest {
         assertThat(cars.getCars()).hasSize(10);
     }
 
+    @Test
+    void 같은_이름의_자동차가_있을_경우_예외처리() {
+        // given
+        List<Car> carList = List.of(
+                Car.of(new Name("pobi")),
+                Car.of(new Name("pobi"))
+        );
+
+        // expected
+        assertThatThrownBy(() -> Cars.of(carList))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("자동차 이름은 중복될 수 없어요.");
+    }
+
     private List<Car> createCars(int count) {
         return java.util.stream.IntStream.range(0, count)
                 .mapToObj(i -> Car.of(new Name("car" + i)))
