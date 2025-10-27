@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public class Validate {
 
     public static final String CAR_NUMBER_FORMAT = "^[1-9](\\\\d+)*$";
-    public static final String CAR_NAME_FORMAT = "^[a-zA-Z]{1,5}(,[a-zA-Z]{1,5}).*$";
+    public static final String CAR_NAME_FORMAT = "^[a-zA-Z]{1,5}(,[a-zA-Z]{1,5})+$";
 
     public void carNumber(String str) {
         if (!str.matches(CAR_NUMBER_FORMAT)) {
