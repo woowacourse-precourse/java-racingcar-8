@@ -7,14 +7,22 @@ import java.util.Set;
 public class CarNameValidator {
     private static final int MAX_NAME_LENGTH = 5;
 
-    private CarNameValidator() {
-        // 인스턴스화 방지 (정적 유틸리티 클래스)
-    }
+    private CarNameValidator() {}
 
     public static void validate(List<String> names) {
         checkEmptyNames(names);
         checkNameLength(names);
         checkDuplicateNames(names);
+    }
+
+    public static void validateDuplicateNames(String[] names) {
+        Set<String> uniqueNames = new HashSet<>();
+        for (String name : names) {
+            String trimmed = name.trim();
+            if (!uniqueNames.add(trimmed)) {
+                throw new IllegalArgumentException("중복된 자동차 이름이 있습니다: " + trimmed);
+            }
+        }
     }
 
     private static void checkEmptyNames(List<String> names) {
