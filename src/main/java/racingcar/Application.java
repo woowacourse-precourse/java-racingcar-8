@@ -13,11 +13,18 @@ public class Application {
         String carNames = Console.readLine();
         System.out.println("시도할 횟수는 몇 회인가요?");
         String tryCount = Console.readLine();
-        int tryNum = Integer.parseInt(tryCount);
+        int tryNum;
 
-        if (tryNum <= 0) {
-            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        try {
+            tryNum = Integer.parseInt(tryCount);
+
+            if (tryNum <= 0) {
+                throw new IllegalArgumentException("1 이상의 양수만 입력할 수 있습니다.");
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자로만 입력해야 합니다.");
         }
+
 
         System.out.println("실행 결과");
 
