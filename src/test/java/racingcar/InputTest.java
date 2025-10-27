@@ -4,8 +4,6 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
-import racingcar.domain.Car;
-import racingcar.utils.CarFactory;
 import racingcar.utils.InputPreProcessor;
 
 public class InputTest {
@@ -16,29 +14,6 @@ public class InputTest {
 
         String[] names = InputPreProcessor.processCarNames(input);
         assertThat(names).containsExactly("pobi", "woni", "crong");
-    }
-
-    @Test
-    void 이름이_5자_초과일_경우_예외처리() {
-        String input = "pobiiii,woni,crong";
-
-        assertThatThrownBy(() -> InputPreProcessor.processCarNames(input)).isInstanceOf(IllegalArgumentException.class)
-          .hasMessageContaining("자동차 이름은 5자를 초과할 수 없습니다.");
-    }
-
-    @Test
-    void 이름이_공백일_경우_예외처리() {
-        String input = "";
-
-        assertThatThrownBy(() -> InputPreProcessor.processCarNames(input)).isInstanceOf(IllegalArgumentException.class)
-          .hasMessageContaining("자동차 이름은 공백일 수 없습니다.");
-    }
-
-    @Test
-    void 자동차_이름_목록을_바탕으로_자동차_객체를_생성한다() {
-        String[] carNames = {"pobi", "woni", "crong"};
-        Car[] cars = CarFactory.makeCars(carNames);
-        assertThat(cars.length).isEqualTo(3);
     }
 
     @Test

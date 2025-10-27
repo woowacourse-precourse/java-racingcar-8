@@ -5,9 +5,6 @@ public class InputPreProcessor {
         String[] names = input.split(",");
         for (int i = 0; i < names.length; i++) {
             String carName = names[i].trim();
-
-            validateCarName(carName);
-
             names[i] = carName;
         }
         return names;
@@ -19,16 +16,6 @@ public class InputPreProcessor {
         validateTryCount(trimmedInput);
 
         return Integer.parseInt(trimmedInput);
-    }
-
-    private static void validateCarName(String carName) {
-        if (carName.length() > 5) {
-            throw new IllegalArgumentException("자동차 이름은 5자를 초과할 수 없습니다.");
-        }
-
-        if (carName.isBlank()) {
-            throw new IllegalArgumentException("자동차 이름은 공백일 수 없습니다.");
-        }
     }
 
     private static void validateTryCount(String tryCount) {
