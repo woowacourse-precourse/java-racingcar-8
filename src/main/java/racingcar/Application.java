@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import camp.nextstep.edu.missionutils.Console;
 import camp.nextstep.edu.missionutils.Randoms;
 
+
 public class Application {
     public static class Car {
         private final String name;
@@ -36,7 +37,6 @@ public class Application {
     }
 
     public static class CarNames {
-
         public static List<String> splitCarNames(String input) {
             return Arrays.asList(input.split(","));
         }
@@ -48,7 +48,8 @@ public class Application {
                 }
             }
         }
-    
+    }
+
     public static class RaceExecutor {
         public static void runRace(List<Car> cars, int n) {
             System.out.println("\n실행 결과");
@@ -76,7 +77,6 @@ public class Application {
         public static void printWinners(List<Car> cars) {
             int maxPosition = findMaxPosition(cars);
             List<String> winners = findWinners(cars, maxPosition);
-            
             System.out.println("최종 우승자 : " + String.join(", ", winners));
         }
 
@@ -102,35 +102,32 @@ public class Application {
         }
     }
 
-        public static void main(String[] args) {
-            System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-            String line = Console.readLine();
+    public static void main(String[] args) {
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        String line = Console.readLine();
 
-            System.out.println("시도할 횟수는 몇 회인가요?");
-            String nLine = Console.readLine();
-            int n;
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String nLine = Console.readLine();
+        int n;
 
-            try {
-                n = Integer.parseInt(nLine);
-                if (n <= 0) {
-                    throw new IllegalArgumentException();
-                }
-            } catch (NumberFormatException e) {
+        try {
+            n = Integer.parseInt(nLine);
+            if (n <= 0) {
                 throw new IllegalArgumentException();
             }
-
-            List<String> carnames = CarNames.splitCarNames(line);
-
-            CarNames.validateCarNames(carnames);
-
-            List<Car> cars = new ArrayList<>();
-            for (String name : carnames) {
-                cars.add(new Car(name));
-            }
-
-            RaceExecutor.runRace(cars, n);
-
-            RaceResultCalculator.printWinners(cars);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException();
         }
+
+        List<String> carnames = CarNames.splitCarNames(line);
+        CarNames.validateCarNames(carnames);
+
+        List<Car> cars = new ArrayList<>();
+        for (String name : carnames) {
+            cars.add(new Car(name));
+        }
+
+        RaceExecutor.runRace(cars, n);
+        RaceResultCalculator.printWinners(cars);
     }
 }
