@@ -1,0 +1,32 @@
+package racingcar.io;
+
+import java.util.List;
+import racingcar.domain.RacingCar;
+
+public class OutputView {
+
+    public void printInputCarNames() {
+        System.out.println("경주할 자동차 이름(이름은 쉼표(,) 기준으로 구분)");
+    }
+
+    public void printInputAttemptCount() {
+        System.out.println("시도할 횟수");
+    }
+
+    public void printRacingStart() {
+        System.out.println();
+        System.out.println("실행 결과");
+    }
+
+    public void printRacingGame(List<RacingCar> result) {
+        for (RacingCar racingCar : result) {
+            System.out.println(racingCar.getCarName() + " : " + "-".repeat(racingCar.getForwardCount()));
+        }
+        System.out.println();
+    }
+
+    public void printRacingResult(List<String> winners) {
+        String winnerString = String.join(", ", winners);
+        System.out.println("최종 우승자 : " + winnerString);
+    }
+}
