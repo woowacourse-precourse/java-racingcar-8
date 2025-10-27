@@ -8,12 +8,11 @@ public class Cars {
 
     private final List<Car> carList = new ArrayList<>();
 
-    public Cars(InputView inputView){
+    public Cars(List<String> nameList){
 
-        List<String> nameOfCars = inputView.getNameOfCars();
-        doExceptionHandling(nameOfCars);
+        doExceptionHandling(nameList);
 
-        for (String nameOfCar : nameOfCars) {
+        for (String nameOfCar : nameList) {
             Car car = new Car(nameOfCar);
             carList.add(car);
         }
@@ -67,13 +66,16 @@ public class Cars {
 
     }
 
-    public boolean isThereOnlyOneCar(){
-        return carList.size() == 1;
+    private void doExceptionHandling(List<String> nameList){
+        isThereOnlyOneCar(nameList);
+        isValidName(nameList);
+        checkSameName(nameList);
     }
 
-    private void doExceptionHandling(List<String> nameOfCars){
-        isValidName(nameOfCars);
-        checkSameName(nameOfCars);
+    private void isThereOnlyOneCar(List<String> nameList){
+        if (nameList.size() == 1){
+            throw new IllegalArgumentException("출전 자동차가 2대 이상이어야 경주가 가능합니다.");
+        }
     }
 
     private void isValidName(List<String> nameOfCars){

@@ -17,6 +17,7 @@ public class RacingController {
     private RaceResult raceResult;
 
     private Cars cars;
+    private TrialNumber trialNumber;
 
     public RacingController(InputView inputView){
         this.inputView = inputView;
@@ -24,25 +25,25 @@ public class RacingController {
 
     public void getInfo(){
         inputView.getInput();
-        cars = new Cars(inputView);
+
+        List<String> nameList = inputView.getNameOfCars();
+        cars = new Cars(nameList);
+        String numberOfTrials = inputView.getNumberOfTrials();
+        trialNumber = new TrialNumber(numberOfTrials);
+
     }
 
     public void startRace(){
 
-        if (cars.isThereOnlyOneCar()){
-            throw new IllegalArgumentException("출전 자동차가 2대 이상이어야 경주가 가능합니다.");
-        }
-
         List<Car> carList = cars.getCarList();
 
         System.out.println("\n" + "실행 결과");
-        for (int i=0; i< inputView.getNumberOfTrials(); i++){
+        for (int i=0; i< trialNumber.getNumberOfTrials(); i++){
             race(carList);
             outputView.printResultByOrder(carList);
         }
 
-        raceResult = new RaceResult(inputView);
-        raceResult.setWinner(cars);
+        raceResult = new RaceResult(cars);
 
         outputView.printResult(raceResult);
 
