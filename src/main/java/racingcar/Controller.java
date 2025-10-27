@@ -1,6 +1,8 @@
 package racingcar;
 
 public class Controller {
+    private static final String DELIMITER = "-";
+
     private final InputView inputView;
     private final OutputView outputView;
     private final Validator validator;
@@ -16,7 +18,7 @@ public class Controller {
 
     public void doRace() {
         String carNamesInput = inputView.askName();
-        String[] carNames = carNamesInput.split(",");
+        String[] carNames = carNamesInput.split(DELIMITER);
         Race race = new Race(carNames, validator, numberGenerator);
 
         String roundsInput = inputView.askRounds();

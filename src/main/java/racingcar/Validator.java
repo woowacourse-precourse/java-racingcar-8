@@ -5,6 +5,9 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Validator {
+    private static final int NAME_LENGTH_THRESHOLD = 5;
+    private static final int ROUND_THRESHOLD = 1;
+
     public void validateCars(String[] names) {
         validateDistinct(names);
         for (String name : names) {
@@ -21,7 +24,7 @@ public class Validator {
     }
 
     private void validateName(String name) {
-        if (name.length() > 5) {
+        if (name.length() > NAME_LENGTH_THRESHOLD) {
             throw new IllegalArgumentException();
         }
         if (name.isBlank()) {
@@ -39,7 +42,7 @@ public class Validator {
     }
 
     private void validatePositive(int number) {
-        if (number < 1) {
+        if (number < ROUND_THRESHOLD) {
             throw new IllegalArgumentException();
         }
     }

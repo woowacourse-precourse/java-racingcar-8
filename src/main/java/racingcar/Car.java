@@ -1,6 +1,8 @@
 package racingcar;
 
 public class Car {
+    private static final int STOP_THRESHOLD = 3;
+
     private String name;
     private int position;
 
@@ -10,7 +12,7 @@ public class Car {
     }
 
     public void move(int number) {
-        if (number > 3) {
+        if (number > STOP_THRESHOLD) {
             this.position += 1;
         }
     }
