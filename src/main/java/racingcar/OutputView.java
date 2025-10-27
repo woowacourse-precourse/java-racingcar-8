@@ -9,7 +9,8 @@ public class OutputView {
     public void printRoundResult(List<Car> cars) {
         System.out.println(ROUND_RESULT_MESSAGE);
         for (Car car : cars) {
-            System.out.println(car.toString());
+            String positionToString = "-".repeat(car.getPosition());
+            System.out.println(car.getName() + " : " + positionToString);
         }
         System.out.println();
     }

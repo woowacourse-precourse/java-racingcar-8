@@ -28,10 +28,4 @@ public class Car {
             moveForward();
         }
     }
-
-    @Override
-    public String toString() {
-        return name + " : " + "-".repeat(position);
-    }
-
 }
