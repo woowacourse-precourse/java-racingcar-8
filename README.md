@@ -144,6 +144,21 @@ src
 └─ OutputView.java
 ```
 ---
+## 🧾 커밋 컨벤션 (AngularJS Style)
+
+| 타입          | 설명     | 예시                                                |
+| ----------- |--------|---------------------------------------------------|
+| `docs:`     | 문서 작업  | `docs: README.MD 초안작성`                            |
+| `feat:`     | 도메인 추가 | `feat(domain): Car/Cars 생성 및 검증 로직 구현`            |
+| `feat:`     | 전략 패턴  | `feat(domain): MoveStrategy/RandomMoveStrategy 구현` |
+| `feat:`     | 라운드 실행 | `feat(app): RacingGame 라운드 실행 및 상태 갱신`            |
+| `feat:`     | 입출력    | `feat(view): InputView/OutputView 구현`             |
+| `feat:`     | 흐름 연결  | `feat(controller): GameController 연결 및 메인 연동`     |
+| `test:`     | 테스트    | `test: 이름/횟수 검증, 이동/우승자, 출력 형식 테스트 추가`            |
+| `refactor:` | 구조 개선  | `refactor: 들여쓰기 감소 및 메서드 분리(SRP)`                 |
+| `fix:`      | 버그 수정  | `fix: 경계값(이름 길이/빈 입력/공백) 처리 보완`                   |
+
+---
 ## 💡 개발 진행 방식
 
 1. **README.md에 기능 목록 작성**  
@@ -164,3 +179,14 @@ src
 6. **예외 발생 시 프로그램 종료**  
    → 잘못된 입력은 `IllegalArgumentException`을 던지고 종료한다.  
 ---
+## ⚙️ 개발 환경
+
+- 언어: Java 21
+- 빌드 도구: Gradle
+- 테스트 프레임워크: JUnit 5
+- IDE: IntelliJ IDEA  
+---
+## 📚 참고 자료
+
+- [커밋 메시지 가이드](https://gist.github.com/stephenparish/9941e89d80e2bc58a153)
+- [자바 스타일 가이드](https://github.com/woowacourse/woowacourse-docs/tree/main/styleguide/java)
