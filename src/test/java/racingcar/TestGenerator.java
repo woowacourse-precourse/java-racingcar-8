@@ -1,6 +1,5 @@
 package racingcar;
 
-import java.lang.management.ManagementFactory;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;

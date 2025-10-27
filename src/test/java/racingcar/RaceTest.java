@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class RaceTest {
     private Validator testValidator;
-    private List<String> testEntry = List.of("minju","pobi");
+    private List<String> testEntry = List.of("minju", "pobi");
     private Race testRace;
     private TestGenerator testGenerator;
 

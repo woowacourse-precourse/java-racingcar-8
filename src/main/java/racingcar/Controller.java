@@ -41,7 +41,7 @@ public class Controller {
     private List<String> parseNamesInput(String namesInput, String delimiter) {
         String[] split = namesInput.split(delimiter);
         List<String> processed = new ArrayList<>();
-        for(String nameInput : split) {
+        for (String nameInput : split) {
             processed.add(nameInput.trim());
         }
         return processed;
@@ -49,7 +49,7 @@ public class Controller {
 
     private List<CarDto> makeStatus(List<Car> lineUp) {
         List<CarDto> roundStatus = new ArrayList<>();
-        for(Car car : lineUp) {
+        for (Car car : lineUp) {
             CarDto status = new CarDto(car.name(), car.position());
             roundStatus.add(status);
         }
