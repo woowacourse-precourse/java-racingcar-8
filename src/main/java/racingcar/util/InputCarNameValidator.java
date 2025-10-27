@@ -34,7 +34,7 @@ public class InputCarNameValidator {
         Set<String> uniqueNames = new HashSet<>();
         for (String name : names) {
             if (!uniqueNames.add(name)) {
-                throw new IllegalArgumentException("중복된 자동차 이름이 존재합니다." + name);
+                throw new IllegalArgumentException("중복된 자동차 이름이 존재합니다: " + name);
             }
         }
     }
