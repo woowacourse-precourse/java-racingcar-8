@@ -14,7 +14,7 @@ public class Application {
         List<String> x = inputParser.parseCarName(carNameInput);
 
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int roundCount = Integer.parseInt(Console.readLine());
+        int roundCount = inputParser.parseRoundCount(Console.readLine());
 
         var game = new Game(x, new RandomNumberGeneratorImpl());
         System.out.println("실행 결과");

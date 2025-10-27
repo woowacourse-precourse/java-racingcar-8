@@ -28,6 +28,16 @@ public class InputParser {
     }
 
     public int parseRoundCount(String roundCountInput) {
-        return 0;
+        int result;
+        try{
+            result = Integer.parseInt(roundCountInput);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("시도할 횟수로 정수를 입력해주세요");
+        }
+
+        if (result <= 0)
+            throw new IllegalArgumentException("시도할 횟수는 양수인 정수만 가능합니다!");
+
+        return result;
     }
 }
