@@ -48,6 +48,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 자동차_이름이_하나만_들어온_경우() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 구분자가_쉼표가_아니면_예외() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi:woni", "1"))
