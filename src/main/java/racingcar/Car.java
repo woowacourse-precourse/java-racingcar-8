@@ -10,7 +10,7 @@ public class Car {
     }
 
     private static void validateName(String name) {
-        if (name.length() > 5) {
+        if (name == null || name.isBlank() || name.length() > 5) {
             throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
         }
     }
