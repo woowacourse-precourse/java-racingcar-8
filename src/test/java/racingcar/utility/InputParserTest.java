@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.utility;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -10,13 +10,11 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 public class InputParserTest {
 
-    private final InputParser parser = new InputParser();
-
     @Test
     void 쉽표로_분리하고_원본을_입력_순으로_반환() {
         String input = "  pobi ,  woni,jun  ";
 
-        List<String> names = parser.parseNames(input);
+        List<String> names = InputParser.parseNames(input);
 
         assertThat(names).containsExactly("pobi", "woni", "jun");
     }
@@ -34,7 +32,7 @@ public class InputParserTest {
             "pobi,abcdef"     // 유효 + 초과 혼합
     })
     void 잘못된_입력은_예외를_던짐(String input) {
-        assertThatThrownBy(() -> parser.parseNames(input))
+        assertThatThrownBy(() -> InputParser.parseNames(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

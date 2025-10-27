@@ -1,15 +1,15 @@
-package racingcar;
+package racingcar.utility;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 import camp.nextstep.edu.missionutils.Console;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.assertj.core.api.Assertions.assertThat;
 
 
 public class ConsoleViewTest {
@@ -34,7 +34,7 @@ public class ConsoleViewTest {
     }
 
     @Test
-    void 안내문구를_정확하게_출력(){
+    void 안내문구를_정확하게_출력() {
         runPromptCarNames("pobi");
         assertThat(output()).contains("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
     }

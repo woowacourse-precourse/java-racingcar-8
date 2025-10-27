@@ -1,11 +1,11 @@
-package racingcar;
+package racingcar.utility;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class InputParser {
-    public List<String> parseNames(String rawInput) {
+public final class InputParser {
+    public static List<String> parseNames(String rawInput) {
         if (rawInput == null) {
             throw new IllegalArgumentException("입력이 null일 수 없습니다.");
         }
@@ -25,7 +25,7 @@ public class InputParser {
         return names;
     }
 
-    private void validateName(String name) {
+    private static void validateName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("자동차 이름은 공백일 수 없습니다.");
         }

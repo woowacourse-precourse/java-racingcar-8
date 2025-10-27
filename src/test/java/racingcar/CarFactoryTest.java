@@ -6,8 +6,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 public class CarFactoryTest {
-    private final InputParser parser = new InputParser();
-    private final CarFactory factory = new CarFactory(parser);
+    private final CarFactory factory = new CarFactory();
 
     @Test
     void 입력에_맞는_자동차_생성() {
