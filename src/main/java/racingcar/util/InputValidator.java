@@ -4,6 +4,7 @@ import java.util.List;
 
 public class InputValidator {
     private static final int MAX_NAME_LENGTH = 5;
+    private static final int MIN_ATTEMPT_COUNT = 1;
 
     public void ValidateCarName(List<String> carNames) {
         if (carNames.isEmpty()) {
@@ -19,4 +20,11 @@ public class InputValidator {
         }
     }
 
+    public void ValidateAttemptCount(int count) {
+        if (count < MIN_ATTEMPT_COUNT) {
+            throw new IllegalArgumentException(
+                    String.format("시도 횟수는 %d회 이상이여야 합니다. 현재 시도 횟수: %d",
+                            MIN_ATTEMPT_COUNT, count));
+        }
+    }
 }
