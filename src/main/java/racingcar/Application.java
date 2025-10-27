@@ -6,6 +6,16 @@ import java.util.List;
 
 public class Application {
 
+    public static class Car {
+        private final String name;
+        private int position;
+
+        public Car(String name) {
+            this.name = name;
+            this.position = 0;
+        }
+    }
+
     public static class CarNames {
 
         public static List<String> splitCarNames(String input) {
