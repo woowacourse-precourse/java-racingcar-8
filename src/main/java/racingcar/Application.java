@@ -14,14 +14,10 @@ public class Application {
         try {
             carNames = view.readCarNames();
             validator.carNames(carNames);
-        } catch (CarNamesException e) {
-            throw new IllegalArgumentException(e.getMessage());
-        }
 
-        try {
             tryCount = view.readTryCount();
             validator.tryCount(tryCount);
-        } catch (TryCountException e) {
+        } catch (CarNamesException | TryCountException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
 
