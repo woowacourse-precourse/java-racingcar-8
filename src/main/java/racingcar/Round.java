@@ -1,14 +1,21 @@
 package racingcar;
 
-public record Round(int value) {
+public class Round {
     private static final int MIN_ROUND = 1;
     private static final int MAX_ROUND = 100;
 
-    public Round {
-        validate(value);
+    private final int value;
+
+    private Round(final int value) {
+        this.value = value;
     }
 
-    private void validate(final int value) {
+    public static Round of(final int value) {
+        validate(value);
+        return new Round(value);
+    }
+
+    private static void validate(final int value) {
         if (value < MIN_ROUND) {
             throw new IllegalArgumentException("시도할 횟수는 최소 1번 이상이어야 해요.");
         }
@@ -23,5 +30,9 @@ public record Round(int value) {
 
     public boolean hasNextRound() {
         return value > 0;
+    }
+
+    public int getValue() {
+        return value;
     }
 }
