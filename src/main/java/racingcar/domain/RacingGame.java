@@ -14,12 +14,29 @@ public class RacingGame {
         }
     }
 
-    public List<RacingCar> start(int tryCount) {
-        for (int i = 0; i < tryCount; i++) {
-            for (RacingCar racingCar : racingCars) {
-                racingCar.race();
-            }
+    public List<RacingCar> start() {
+        for (RacingCar racingCar : racingCars) {
+            racingCar.race();
         }
         return new ArrayList<>(racingCars);
+    }
+
+    public List<String> getWinners() {
+        int maxForwardCount = findMaxForwardCount();
+        return findCarsByForwardCount(maxForwardCount);
+    }
+
+    private int findMaxForwardCount() {
+        return racingCars.stream()
+                .mapToInt(RacingCar::getForwardCount)
+                .max()
+                .orElse(0);
+    }
+
+    private List<String> findCarsByForwardCount(int forwardCount) {
+        return racingCars.stream()
+                .filter(car -> car.getForwardCount() == forwardCount)
+                .map(RacingCar::getCarName)
+                .toList();
     }
 }

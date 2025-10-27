@@ -16,13 +16,17 @@ public class RacingCarController {
         racingCarView.printInputCarNames();
         String carNames = racingCarView.readInputCarNames();
         RacingGame racingGame = new RacingGame(carNames);
-        // TODO: 자동차 클래스 생성
+
         racingCarView.printInputAttemptCount();
         int attemptCount = racingCarView.readInputAttemptCount();
-        // TODO: 자동차 경주
+
         racingCarView.printRacingStart();
-        List<RacingCar> result = racingGame.start(attemptCount);
-        racingCarView.printRacingGame(result);
-        racingCarView.printRacingResult("carName");
+        for (int i = 0; i < attemptCount; i++) {
+            List<RacingCar> result = racingGame.start();
+            racingCarView.printRacingGame(result);
+        }
+
+        List<String> winners = racingGame.getWinners();
+        racingCarView.printRacingResult(winners);
     }
 }
