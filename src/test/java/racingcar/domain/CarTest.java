@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class CarTest {
     @Test
@@ -27,5 +28,17 @@ class CarTest {
         assertThatThrownBy(() -> new Car("   "))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("비어");
+    }
+
+    @Test
+    @DisplayName("move() 호출 시 position이 1 증가하는지 확인")
+    void moveIncrementsPositionWhenCanMove() {
+        Car car = new Car("pobi");
+
+        MoveStrategy alwaysMove = () -> true;
+
+        car.move(alwaysMove);
+
+        assertThat(car.getPosition()).isEqualTo(1);
     }
 }
