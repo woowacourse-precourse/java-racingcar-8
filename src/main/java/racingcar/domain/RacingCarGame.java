@@ -1,5 +1,6 @@
 package racingcar.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class RacingCarGame {
@@ -7,6 +8,7 @@ public class RacingCarGame {
     private final List<Car> players;
     private final int totalTurn;
     private int currentTurn;
+    private final List<TurnSnapshot> history = new ArrayList<>();
 
     public RacingCarGame(List<Car> cars, int totalTurn) {
         this.players = cars;
@@ -25,6 +27,10 @@ public class RacingCarGame {
         return this.totalTurn;
     }
 
+    public List<TurnSnapshot> getHistory() {
+        return history;
+    }
+
     public void updateCurrentTurn(int turn) {
         this.currentTurn = turn;
     }
@@ -34,10 +40,21 @@ public class RacingCarGame {
             car.chooseAction();
     }
 
+    public void recordTurn() {
+        for (Car car : players) {
+            history.add(new TurnSnapshot(
+                    currentTurn,
+                    car,
+                    car.getTotalDistance()
+            ));
+        }
+    }
+
     public void play() {
         for (int turn = 0; turn < getTotalTurn(); turn++) {
             updateCurrentTurn(turn);
             playOneTurn();
+            recordTurn();
         }
     }
 }
