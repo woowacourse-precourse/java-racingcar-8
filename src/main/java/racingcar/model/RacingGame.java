@@ -10,9 +10,9 @@ public class RacingGame {
     private final List<Car> cars = new ArrayList<>();
 
     public void initialize(List<String> names) {
-        for (String name : names) {
+        names.forEach(name -> {
             cars.add(new Car(new CarName(name)));
-        }
+        });
     }
 
     public void playOneRound() {
