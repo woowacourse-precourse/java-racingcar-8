@@ -23,3 +23,6 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+ext['assertj.version'] = '3.27.3'
+
+
