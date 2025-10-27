@@ -31,21 +31,27 @@ class ApplicationTest extends NsTest {
     void shouldMoveCarsCorrectly_whenMultipleRounds() {
         assertRandomNumberInRangeTest(
                 () -> {
-                    run("pobi,woni", "2");
+                    run("pobi,woni", "3");
                     assertThat(output())
-                            .contains("pobi : --", "woni : ", "최종 우승자 : pobi");
+                            .contains("pobi : --", "woni : -", "최종 우승자 : pobi");
                 },
-                MOVING_FORWARD, STOP, MOVING_FORWARD, STOP
+                MOVING_FORWARD, MOVING_FORWARD,
+                MOVING_FORWARD, STOP,
+                MOVING_FORWARD, STOP
         );
     }
 
-    @DisplayName("자동차 이름 입력이 비어있으면 예외 발생")
+    @DisplayName("모든 자동차가 동일 거리만큼 이동하면 공동 우승자를 출력한다")
     @Test
-    void shouldThrowException_whenCarNamesInputEmpty() {
-        assertSimpleTest(() ->
-                assertThatThrownBy(() -> runException("", "2"))
-                        .isInstanceOf(IllegalArgumentException.class)
-                        .hasMessageContaining("입력값이 null이거나 비어있습니다.")
+    void shouldPrintMultipleWinners_whenCarsHaveSameDistance() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni,jun", "2");
+                    assertThat(output())
+                            .contains("pobi : --", "woni : --", "jun : --", "최종 우승자 : pobi, woni, jun");
+                },
+                MOVING_FORWARD, MOVING_FORWARD, MOVING_FORWARD,
+                MOVING_FORWARD, MOVING_FORWARD, MOVING_FORWARD
         );
     }
 
