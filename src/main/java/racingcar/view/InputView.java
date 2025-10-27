@@ -16,7 +16,7 @@ public class InputView {
 
         List<String> names = Arrays.asList(input.split(","));
 
-        Validator.validateCarNames(names);
+        names = Validator.validateCarNames(names);
 
         return names;
     }
