@@ -129,22 +129,24 @@ jun : -----
 
 ### 1. 입력 기능
 >feat(input): implement car names and round number input with validation
--  쉼표(,)로 구분된 자동차 이름들을 입력받는다.
--  시도할 횟수(숫자)를 입력받는다.
 
-### 2. 유효성 검사 기능
--  입력된 자동차 이름이 5자를 초과하는 경우 `IllegalArgumentException`을 발생시킨다.
--  자동차 이름에 중복이 있는 경우 `IllegalArgumentException`을 발생시킨다. (기능 요구 사항 외 추가)
--  시도할 횟수가 1 이상의 숫자가 아닌 경우 `IllegalArgumentException`을 발생시킨다.
+- 쉼표(,)로 구분된 자동차 이름들을 입력받는다.
+- 시도할 횟수(숫자)를 입력받는다.
+- 입력된 자동차 이름이 5자를 초과하거나 1자 미만인 경우 IllegalArgumentException을 발생시킨다.
+- 시도할 횟수가 1 이상의 숫자가 아닌 경우 IllegalArgumentException을 발생시킨다.
 
-### 3. 핵심 로직 및 객체
--  `Car` 객체를 생성한다. (이름과 현재 위치를 상태로 가짐)
--  `Car` 객체는 0에서 9 사이의 무작위 값을 기준으로 4 이상일 경우 1칸 전진`move`한다.
+### 2. Car 객체 생성 및 전진 로직
+> feat(car): implement Car class and move logic
 
-### 4. 게임 진행 및 출력
--  입력된 시도 횟수만큼 `Car` 객체들의 `move`를 반복 실행한다.
--  매 라운드마다 각 자동차의 현재 위치를 출력한다. 
+- Car 객체를 생성한다. (이름과 현재 위치 0을 상태로 가짐)
+- Car 객체는 0에서 9 사이의 무작위 값을 기준으로 4 이상일 경우 1칸 전진(move)한다.
 
-### 5. 결과 산정 및 출력
--  가장 많이 전진한 자동차를 최종 우승자로 선정한다.
--  최종 우승자가 여러 명일 경우 쉼표(,)로 구분하여 모두 출력한다.
+### 3. 경주 라운드 진행
+> feat(game): implement game round execution logic
+-  입력된 시도 횟수만큼 모든 Car 객체의 move를 반복 실행한다.
+-  매 라운드(시도)마다 각 자동차의 이름과 현재 위치를 출력한다.
+- 
+### 4. 최종 우승자 판별 및 출력
+> feat(game): determine and print final winners
+- 가장 많이 전진한 자동차를 최종 우승자로 선정한다.
+- 최종 우승자가 여러 명일 경우 쉼표(,)로 구분하여 모두 출력한다.

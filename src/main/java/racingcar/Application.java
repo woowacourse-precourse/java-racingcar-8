@@ -59,6 +59,7 @@ public class Application {
         int roundCount = readRoundCount();
 
         List<Car> cars = createCarsFromNames(carNames);
+        runRounds(cars, roundCount);
     }
 
     private static String[] readCarNames() {
@@ -109,4 +110,20 @@ public class Application {
         }
         return carList;
     }
+
+    // 경주를 진행하고 결과를 출력
+    private static void runRounds(List<Car> cars, int roundCount) {
+        System.out.println("\n실행 결과");
+        for (int i = 0; i < roundCount; i++) {
+            runSingleRound(cars);
+        }
+    }
+
+    // 한 라운드 진행
+    private static void runSingleRound(List<Car> cars) {
+        for (Car car : cars) {
+            car.move();
+        }
+    }
+
 }
