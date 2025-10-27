@@ -2,9 +2,7 @@ package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class InputView {
     public List<String> readCarNames() {
@@ -15,6 +13,8 @@ public class InputView {
 
         List<String> names = parseCarNames(line);
         validateCarNames(names);
+        validateDuplicateNames(names);
+
         return names;
     }
 
@@ -30,6 +30,15 @@ public class InputView {
         for (String name : names) {
             if (name.isEmpty() || name.length() < 1 || name.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 1자 이상 5자 이하만 가능합니다: " + name);
+            }
+        }
+    }
+
+    private void validateDuplicateNames(List<String> names) {
+        Set<String> set = new HashSet<>();
+        for (String n : names) {
+            if (!set.add(n)) {
+                throw new IllegalArgumentException("자동차 이름이 중복됩니다: " + n);
             }
         }
     }
