@@ -3,23 +3,7 @@ package racingcar.model;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-class Car{
-    private String carName;
-    private int moving;
-
-    public Car(String carName){
-        validate(carName);
-    }
-
-    private void validate(String carName) {
-        if(carName.length() > 5){
-            throw new IllegalArgumentException("자동차 이름은 5자를 넘기만 안됩니다.");
-        }
-    }
-}
 
 public class CarTest {
 
