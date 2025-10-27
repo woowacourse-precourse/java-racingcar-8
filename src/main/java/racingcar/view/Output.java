@@ -10,6 +10,7 @@ public class Output {
     private static final String FINAL_WINNERS_OUTPUT_MESSAGE = "최종 우승자";
 
     public void printResult() {
+        System.out.println();
         System.out.println(RESULT_OUTPUT_MESSAGE);
     }
 
