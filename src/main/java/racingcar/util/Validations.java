@@ -12,8 +12,15 @@ public final class Validations {
         if (names == null || names.isEmpty()) {
             throw new IllegalArgumentException("자동차 이름이 비어있습니다.");
         }
+        // 중복 검사용(트리밍 후 동일 이름 금지) — 기본: 대소문자 구분
+        var seen = new java.util.LinkedHashSet<String>();
+
         for (String raw : names) {
-            validateSingleName(raw);
+            validateSingleName(raw);             // null/blank/6자 이상 방지
+            String normalized = raw.trim();
+            if (!seen.add(normalized)) {         // 이미 존재하면 false
+                throw new IllegalArgumentException("중복된 자동차 이름이 있습니다: " + normalized);
+            }
         }
     }
 
