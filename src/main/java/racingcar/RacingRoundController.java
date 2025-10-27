@@ -11,13 +11,9 @@ public class RacingRoundController {
     private int rounds;
 
     public void startGame() {
-        try {
-            initializeGame();
-            playGame();
-            showResult();
-        } catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
-        }
+        initializeGame();
+        playGame();
+        showResult();
     }
 
     /*
