@@ -29,4 +29,14 @@ public class CarTest {
         Assertions.assertThatThrownBy(() -> new Car("test", -1))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    @DisplayName("자동차가 전진 조건을 만족하면 전진한다")
+    void car_go() {
+        Car goCar = new Car("test", 1);
+
+        goCar.move(() -> true);
+
+        Assertions.assertThat(goCar.getPosition()).isEqualTo(2);
+    }
 }

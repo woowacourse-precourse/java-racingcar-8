@@ -24,4 +24,14 @@ public class Car {
     public Car(String name) {
         this(name, 0);
     }
+
+    public void move(MoveCondition moveCondition) {
+        if (moveCondition.canMove()) {
+            position++;
+        }
+    }
+
+    public int getPosition() {
+        return position;
+    }
 }
