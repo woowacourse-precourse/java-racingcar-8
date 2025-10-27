@@ -1,13 +1,32 @@
 package racingcar;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static racingcar.OutputView.printGameResult;
 import static racingcar.OutputView.printWinners;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.List;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class OutputViewTest {
+
+    private final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+    private PrintStream originalOut;
+
+    @BeforeEach
+    void setUp() {
+        originalOut = System.out;
+        System.setOut(new PrintStream(outputStream));
+    }
+
+    @AfterEach
+    void tearDown() {
+        System.setOut(originalOut);
+    }
 
     @Test
     @DisplayName("실행 결과 출력 테스트")
@@ -20,6 +39,11 @@ class OutputViewTest {
         );
 
         printGameResult(cars);
+
+        String output = outputStream.toString().trim();
+        assertThat(output).contains("abc : --");
+        assertThat(output).contains("cde : ---");
+        assertThat(output).contains("efg :");
     }
 
     @Test
@@ -32,6 +56,9 @@ class OutputViewTest {
         );
 
         printWinners(winners);
+
+        String output = outputStream.toString().trim();
+        assertThat(output).isEqualTo("최종 우승자 : abc, cde");
     }
 
 
@@ -44,6 +71,9 @@ class OutputViewTest {
         );
 
         printWinners(winners);
+
+        String output = outputStream.toString().trim();
+        assertThat(output).isEqualTo("최종 우승자 : abc");
     }
 
 }
