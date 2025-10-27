@@ -14,7 +14,7 @@ public class Application {
         RacingService racingService = new RacingService(carRepository);
 
         RacingController racingController = new RacingController(inputView, outputView, racingService);
-        //raccingController.run();
+        racingController.run();
 
     }
 }

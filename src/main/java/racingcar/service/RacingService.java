@@ -39,4 +39,21 @@ public class RacingService {
         return carRepository.findAll();
     }
 
+    public List<Car> findWinners() {
+        int max = getMaxPosition();
+        return carRepository.findAll().stream()
+                .filter(c -> c.getPosition() == max)
+                .toList();
+    }
+
+    private int getMaxPosition(){
+        List<Car> cars = carRepository.findAll();
+        int maxPosition = 0;
+        for(Car car : cars) {
+            if(car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
+    }
 }

@@ -23,7 +23,7 @@ public class RacingController {
         int tryNumber = inputView.inputTryNumber();
         racingService.saveCars(carNames);
         raceStart(tryNumber);
-        //승자출력
+        outputView.printFinalWinner(racingService.findWinners());
     }
 
     private void raceStart(int tryNumber) {

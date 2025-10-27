@@ -13,7 +13,7 @@ public class OutputView {
 
     public void printRound(List<Car> cars) {
         System.out.println();
-        for(Car car : cars) {
+        for (Car car : cars) {
             System.out.print(car.getName() + " : ");
             System.out.println("-".repeat(car.getPosition()));
         }
@@ -22,8 +22,8 @@ public class OutputView {
     public void printFinalWinner(List<Car> winners) {
         System.out.print('\n' + FINAL_WINNER_MESSAGE);
         StringBuilder sb = new StringBuilder();
-        for(Car winner : winners) {
-            if(!sb.isEmpty()) {
+        for (Car winner : winners) {
+            if (sb.length() > 0) {
                 sb.append(", ");
             }
             sb.append(winner.getName());
