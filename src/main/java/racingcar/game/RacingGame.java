@@ -29,4 +29,8 @@ public final class RacingGame {
             }
         }
     }
+
+    public List<String> winners() {
+        return cars.winnerNames();
+    }
 }
