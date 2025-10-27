@@ -40,7 +40,8 @@ class RacingGame {
             runRound();
             printRoundResult();
         }
-        findWinnerAndPrint();
+        List<String> winnerList = findWinner();
+        printWinner(winnerList);
     }
 
     private void runRound() {
@@ -60,17 +61,19 @@ class RacingGame {
         System.out.println();
     }
 
-    private void findWinnerAndPrint() {
+    private List<String> findWinner() {
         int maxScore = carPointsMap.values().stream()
                 .mapToInt(Integer::intValue)
                 .max()
                 .orElse(0);
 
-        List<String> winners = carPointsMap.entrySet().stream()
+        return carPointsMap.entrySet().stream()
                 .filter(entry -> entry.getValue() == maxScore)
                 .map(Map.Entry::getKey)
                 .collect(Collectors.toList());
+    }
 
+    private void printWinner(List<String> winners) {
         System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
