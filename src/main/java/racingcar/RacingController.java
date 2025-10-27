@@ -14,12 +14,12 @@ public class RacingController {
 
     public void run() {
         String carNamesInput = inputView.readCarNames();
-        String tryCountInput = inputView.readTryCount();
-
         // 자동차 이름 유효성 검사
         InputValidator.validateCarName(carNamesInput);
 
-        // 시도 횟수 파싱
+        String tryCountInput = inputView.readTryCount();
+        // 시도 횟수 유효성 검사 후 정수 변환
+        InputValidator.validateTryCount(tryCountInput);
         int tryCount = Integer.parseInt(tryCountInput);
 
         // Car 리스트 생성

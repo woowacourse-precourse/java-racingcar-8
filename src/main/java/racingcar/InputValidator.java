@@ -18,4 +18,23 @@ public class InputValidator {
             }
         }
     }
+
+    public static void validateTryCount(String tryCountInput){
+        if (!isInteger(tryCountInput)) {
+            throw new IllegalArgumentException("시도 횟수는 정수여야 합니다.");
+        }
+        int tryCount = Integer.parseInt(tryCountInput);
+        if (tryCount < 0) {
+            throw new IllegalArgumentException("시도 횟수는 음수일 수 없습니다.");
+        }
+    }
+
+    private static boolean isInteger(String str) {
+        try {
+            Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
 }
