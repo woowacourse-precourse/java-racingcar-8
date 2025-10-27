@@ -28,4 +28,15 @@ class RoundTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("시도할 횟수는 최소 1번 이상이어야 해요.");
     }
+
+    @Test
+    void 라운드_생성_시_최대_횟수를_초과하면_예외처리() {
+        // given
+        int input = 101;
+
+        // expected
+        assertThatThrownBy(() -> new Round(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도할 횟수는 최대 100번까지 가능해요.");
+    }
 }
