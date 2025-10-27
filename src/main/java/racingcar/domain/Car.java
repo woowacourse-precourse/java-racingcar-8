@@ -38,7 +38,7 @@ public class Car {
 
     public void validateCarNameLength(String carName) {
         if (carName.length() >= MAX_CAR_NAME_LENGTH || carName.length() <= MIN_CAR_NAME_LENGTH ) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("이름의 길이는 5자를 초과할 수 없습니다.");
         }
     }
 
