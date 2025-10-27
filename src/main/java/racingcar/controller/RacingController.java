@@ -4,7 +4,9 @@ import racingcar.exception.InputValidator;
 import racingcar.view.Input;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class RacingController {
     Input inputView = new Input();
@@ -18,6 +20,7 @@ public class RacingController {
             // 구분자 쉼표(,)를 기준으로 자동차 이름을 분리
             List<String> carNamesList = Arrays.asList(carNames.split(",", -1));
 
+            Set<String> seen = new HashSet<>();
             for (String name : carNamesList) {
                 if (name.isEmpty()) {
                     throw new IllegalArgumentException("자동차 이름은 빈 문자열일 수 없습니다.");
@@ -26,7 +29,13 @@ public class RacingController {
                 if (name.length() > 5) {
                     throw new IllegalArgumentException("자동차 이름은 5자를 초과할 수 없습니다.");
                 }
+
+                if (!seen.add(name)) {
+                    throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
+                }
             }
+
+
         } catch(Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }
