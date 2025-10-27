@@ -1,11 +1,9 @@
 package racingcar.domain;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
@@ -39,13 +37,13 @@ class CarNameTest {
         assertDoesNotThrow(() -> new CarName(carName));
     }
 
-   @Test
-   void equalsTest() {
-       CarName carName = new CarName("Pobi");
-       CarName sameCarName = new CarName("Pobi");
-       CarName diffCarName = new CarName("boPi");
+    @Test
+    void equalsTest() {
+        CarName carName = new CarName("Pobi");
+        CarName sameCarName = new CarName("Pobi");
+        CarName diffCarName = new CarName("boPi");
 
-       assertThat(carName.equals(sameCarName)).isTrue();
-       assertThat(carName.equals(diffCarName)).isFalse();
-   }
+        assertThat(carName.equals(sameCarName)).isTrue();
+        assertThat(carName.equals(diffCarName)).isFalse();
+    }
 }

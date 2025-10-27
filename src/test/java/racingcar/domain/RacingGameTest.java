@@ -1,17 +1,13 @@
 package racingcar.domain;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.event.OneRoundFinishEvent;
 import racingcar.domain.event.OneRoundFinishListener;
 import racingcar.domain.number.MoveNumberGenerator;
-import racingcar.domain.number.RandomNumberGenerator;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,7 +24,6 @@ class RacingGameTest {
             this.callCount++;
         }
     }
-
 
     @BeforeEach
     void setUp() {

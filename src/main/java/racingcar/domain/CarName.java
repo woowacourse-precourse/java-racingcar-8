@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 public record CarName(String carName) {
+
     private static final int NAME_MIN_LENGTH = 1;
     private static final int NAME_MAX_LENGTH = 5;
 

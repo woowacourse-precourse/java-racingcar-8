@@ -1,23 +1,16 @@
 package racingcar.domain;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.dto.CarStatusDto;
 import racingcar.domain.number.MoveNumberGenerator;
-import racingcar.domain.number.NumberGenerator;
-import racingcar.domain.number.RandomNumberGenerator;
 import racingcar.domain.number.StopNumberGenerator;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.tuple;
-import static org.junit.jupiter.api.Assertions.*;
 
 class RacingCarsTest {
 

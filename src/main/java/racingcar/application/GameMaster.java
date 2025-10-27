@@ -1,7 +1,6 @@
 package racingcar.application;
 
 import racingcar.domain.RacingGame;
-import racingcar.domain.event.OneRoundFinishListener;
 import racingcar.domain.number.NumberGenerator;
 import racingcar.ui.InputView;
 import racingcar.ui.OutputView;
@@ -9,6 +8,7 @@ import racingcar.ui.OutputView;
 import java.util.List;
 
 public class GameMaster {
+
     private final CarNameParser carNameParser;
     private final RoundParser roundParser;
 
@@ -17,7 +17,8 @@ public class GameMaster {
 
     private final NumberGenerator numberGenerator;
 
-    public GameMaster(CarNameParser carNameParser, RoundParser roundParser, InputView inputView, OutputView outputView, NumberGenerator numberGenerator) {
+    public GameMaster(CarNameParser carNameParser, RoundParser roundParser, InputView inputView, OutputView outputView,
+                      NumberGenerator numberGenerator) {
         this.carNameParser = carNameParser;
         this.roundParser = roundParser;
         this.inputView = inputView;

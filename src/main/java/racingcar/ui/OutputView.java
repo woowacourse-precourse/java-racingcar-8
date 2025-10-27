@@ -6,6 +6,7 @@ import racingcar.domain.event.OneRoundFinishListener;
 import java.util.List;
 
 public class OutputView implements OneRoundFinishListener {
+
     @Override
     public void onRoundFinish(OneRoundFinishEvent event) {
         event.getCarStatusDtos()

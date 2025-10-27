@@ -14,7 +14,6 @@ public class RacingGame {
     private final int roundNumber;
     private final List<OneRoundFinishListener> listeners = new ArrayList<>();
 
-
     public RacingGame(List<String> carNames, int roundNumber, NumberGenerator numberGenerator) {
         this.numberGenerator = numberGenerator;
         this.racingCars = new RacingCars(carNames);

@@ -1,13 +1,10 @@
 package racingcar.domain;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.domain.dto.CarStatusDto;
 import racingcar.domain.number.MoveNumberGenerator;
 import racingcar.domain.number.StopNumberGenerator;
 
-import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,7 +13,6 @@ class RacingCarTest {
 
     private final StopNumberGenerator stopNumberGenerator = new StopNumberGenerator();
     private final MoveNumberGenerator moveNumberGenerator = new MoveNumberGenerator();
-
 
     @Test
     void move() {

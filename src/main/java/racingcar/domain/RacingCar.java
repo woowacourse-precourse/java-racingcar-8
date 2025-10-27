@@ -3,6 +3,7 @@ package racingcar.domain;
 import racingcar.domain.dto.CarStatusDto;
 
 public class RacingCar implements Comparable<RacingCar> {
+
     private final CarName carName;
 
     private Position position;
@@ -22,6 +23,10 @@ public class RacingCar implements Comparable<RacingCar> {
         return new CarStatusDto(this.carName.carName(), this.position.position());
     }
 
+    private boolean isMoveable(int value) {
+        return value >= 4;
+    }
+
     String getName() {
         return this.carName.carName();
     }
@@ -32,10 +37,6 @@ public class RacingCar implements Comparable<RacingCar> {
 
     boolean isSamePosition(Position winnerPosition) {
         return this.position.equals(winnerPosition);
-    }
-
-    private boolean isMoveable(int value) {
-        return value >= 4;
     }
 
     @Override
