@@ -1,8 +1,11 @@
 package racingcar;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class RoundTest {
     @Test
@@ -15,5 +18,14 @@ class RoundTest {
 
         // then
         assertThat(round.value()).isEqualTo(input);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 0})
+    void 라운드_생성_시_양수가_아니면_예외처리(int input) {
+        // expected
+        assertThatThrownBy(() -> new Round(input))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도할 횟수는 최소 1번 이상이어야 해요.");
     }
 }
