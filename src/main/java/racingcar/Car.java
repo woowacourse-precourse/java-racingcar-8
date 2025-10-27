@@ -15,8 +15,8 @@ public class Car {
             throw new IllegalArgumentException("자동차 이름은 1~5자 여야 합니다.");
         }
 
-        if (!name.matches("[A-Za-z0-9]+")) {
-            throw new IllegalArgumentException("자동차 이름은 영어와 숫자만 사용할 수 있습니다.");
+        if (!name.matches("[A-Za-z0-9 ]+")) {
+            throw new IllegalArgumentException("자동차 이름은 영어와 숫자, 그 사이 공백만 사용할 수 있습니다.");
         }
     }
 

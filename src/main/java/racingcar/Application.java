@@ -42,6 +42,7 @@ public class Application {
                 .map(Car::getName)
                 .toList();
 
+        printWinners(winners);
     }
 
     static void printWinners(List<String> winners) {
@@ -92,6 +93,18 @@ public class Application {
         boolean hasEmpty = carNames.stream().anyMatch(String::isBlank);
         if (hasEmpty) {
             throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
+        }
+
+        // 이름 길이 1~5자 (공백 포함)
+        boolean invalidLength = carNames.stream().anyMatch(n -> n.length() < 1 || n.length() > 5);
+        if (invalidLength) {
+            throw new IllegalArgumentException("자동차 이름은 공백 포함 1~5자여야 합니다.");
+        }
+
+        // 이름은 영어, 숫자, 공백만 가능
+        boolean invalidChar = carNames.stream().anyMatch(n -> !n.matches("[0-9a-zA-Z ]+"));
+        if (invalidChar) {
+            throw new IllegalArgumentException("자동차 이름은 영어와 숫자, 그 사이 공백만 사용할 수 있습니다.");
         }
 
         return carNames;
