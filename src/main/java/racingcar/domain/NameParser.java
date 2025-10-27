@@ -1,23 +1,21 @@
 package racingcar.domain;
 
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
 
 public class NameParser {
-    private static final int MAX_NAME_LANGTH = 5;
-
+    private static final int MAX_NAME_LENGTH = 5;
     private static final Pattern VALID_INPUT_PATTERN =
-            Pattern.compile("^([a-zA-Z0-9가-힣]+)(,[a-zA-Z0-9가-힣]+)*$");
+            Pattern.compile("^[^,]+(,[^,]+)*$");
 
     private static final Pattern VALID_NAME_PATTERN =
-            Pattern.compile("^[a-zA-Z0-9가-힣]{1," + MAX_NAME_LANGTH + "}$");
+            Pattern.compile("^[a-zA-Z0-9가-힣]{1," + MAX_NAME_LENGTH + "}$");
 
     public static List<String> parseNames(String input) {
-        validateInputFormat(input); // 전체 문자열 형태 검증
+        validateInputFormat(input); // 쉼표 구분 구조 검사
         List<String> names = splitNames(input); // 문자열 분리
-        validateNames(names); // 개별 이름 검증
+        validateNames(names); // 개별 이름, 중복, 길이 검사
         return names;
     }
 
@@ -30,11 +28,13 @@ public class NameParser {
         }
     }
 
+
     private static List<String> splitNames(String input) {
         return Arrays.stream(input.split(","))
                 .map(String::trim)
                 .toList();
     }
+
 
     private static void validateNames(List<String> names) {
         if (names.stream().distinct().count() != names.size()) {
@@ -42,7 +42,7 @@ public class NameParser {
         }
 
         if (names.stream().anyMatch(name -> !VALID_NAME_PATTERN.matcher(name).matches())) {
-            throw new IllegalArgumentException("잘못된 이름이 포함되어 있습니다.");
+            throw new IllegalArgumentException("자동차 이름은 한글, 영어, 숫자로 구성된 1~5자의 문자열이어야 합니다.");
         }
     }
 }
