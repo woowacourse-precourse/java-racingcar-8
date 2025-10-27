@@ -1,10 +1,9 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
-
 import java.util.Arrays;
 import java.util.List;
-import integer
+
 public class Application {
 
   public static void main(String[] args) {
@@ -15,9 +14,21 @@ public class Application {
   }
 
   static int parseTryNumber(String tryNumberinput) {
-    if(tryNumberinput == null || tryNumberinput.isBlank()) {
+    if (tryNumberinput == null || tryNumberinput.isBlank()) {
       throw new IllegalArgumentException("시도할 숫자를 입력해야 합니다.");
     }
+
+    int tryCount;
+    try {
+      tryCount = Integer.parseInt(tryNumberinput);
+      if (tryCount <= 0) {
+        throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+      }
+    } catch (NumberFormatException e) {
+      throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+    }
+
+    return tryCount;
   }
 
   static List<String> parseNames(String input) {
