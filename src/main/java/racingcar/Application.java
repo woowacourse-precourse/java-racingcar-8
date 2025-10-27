@@ -6,56 +6,56 @@ import java.util.List;
 
 public class Application {
 
-  public static void main(String[] args) {
-    String carNamesInput = Console.readLine();
-    List<String> carNames = parseNames(carNamesInput);
-    int tryCount = parseTryNumber(Console.readLine());
+    public static void main(String[] args) {
+        String carNamesInput = Console.readLine();
+        List<String> carNames = parseNames(carNamesInput);
+        int tryCount = parseTryNumber(Console.readLine());
 
-  }
-
-  static int parseTryNumber(String tryNumberinput) {
-    if (tryNumberinput == null || tryNumberinput.isBlank()) {
-      throw new IllegalArgumentException("시도할 숫자를 입력해야 합니다.");
     }
 
-    int tryCount;
-    try {
-      tryCount = Integer.parseInt(tryNumberinput);
-      if (tryCount <= 0) {
-        throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
-      }
-    } catch (NumberFormatException e) {
-      throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+    static int parseTryNumber(String tryNumberInput) {
+        if (tryNumberInput == null || tryNumberInput.isBlank()) {
+            throw new IllegalArgumentException("시도할 숫자를 입력해야 합니다.");
+        }
+
+        int tryCount;
+        try {
+            tryCount = Integer.parseInt(tryNumberInput);
+            if (tryCount <= 0) {
+                throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+
+        return tryCount;
     }
 
-    return tryCount;
-  }
+    static List<String> parseNames(String input) {
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("자동차 이름을 입력해야 합니다.");
+        }
 
-  static List<String> parseNames(String input) {
-    if (input == null || input.isBlank()) {
-      throw new IllegalArgumentException("자동차 이름을 입력해야 합니다.");
+        // split(",", -1) → 맨 끝의 빈 문자열도 감지
+        List<String> carNames = Arrays.stream(input.split(",", -1))
+                .map(String::trim)
+                .toList();
+
+        boolean hasEmpty = carNames.stream().anyMatch(String::isBlank);
+        if (hasEmpty) {
+            throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
+        }
+
+        boolean checkLength = carNames.stream().anyMatch(name -> name.length() > 5);
+        if (checkLength) {
+            throw new IllegalArgumentException("자동차 이름은 1~5자 여야 합니다.");
+        }
+
+        boolean isValidName = carNames.stream().allMatch(name -> name.matches("[0-9a-zA-Z]+"));
+        if (!isValidName) {
+            throw new IllegalArgumentException("자동차 이름은 영어와 숫자만 사용할 수 있습니다.");
+        }
+
+        return carNames;
     }
-
-    // split(",", -1) → 맨 끝의 빈 문자열도 감지
-    List<String> carNames = Arrays.stream(input.split(",", -1))
-        .map(String::trim)
-        .toList();
-
-    boolean hasEmpty = carNames.stream().anyMatch(String::isBlank);
-    if (hasEmpty) {
-      throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
-    }
-
-    boolean checkLength = carNames.stream().anyMatch(name -> name.length() > 5);
-    if (checkLength) {
-      throw new IllegalArgumentException("자동차 이름은 1~5자 여야 합니다.");
-    }
-
-    boolean isValidName = carNames.stream().allMatch(name -> name.matches("[0-9a-zA-Z]+"));
-    if (!isValidName) {
-      throw new IllegalArgumentException("자동차 이름은 영어와 숫자만 사용할 수 있습니다.");
-    }
-
-    return carNames;
-  }
 }
