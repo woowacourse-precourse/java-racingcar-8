@@ -27,6 +27,11 @@ public class InputParser {
                 throw new IllegalArgumentException("자동차 이름이 중복되었습니다");
             }
         }
+
+        if(names.length<2){
+            throw new IllegalArgumentException("자동차가 하나 뿐입니다.");
+        }
+
         return names;
     }
 
