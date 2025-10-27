@@ -92,7 +92,7 @@ public class Application {
             for (String carName : carNames) {
                 int position = carPositions.get(carName);
                 int num = Randoms.pickNumberInRange(0, 9);
-                if (num > 4) {
+                if (num >= 4) {
                     carPositions.put(carName, position + 1);
                 }
                 // 해쉬맵에 따른 실행결과 출력
