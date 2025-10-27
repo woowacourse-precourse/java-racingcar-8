@@ -7,7 +7,6 @@ import java.util.List;
 
 public class Game {
     private List<Car> carList;
-    private int carCount;
     private RandomNumberGenerator randomNumberGenerator;
 
     private int maxDist;
@@ -18,7 +17,6 @@ public class Game {
         carList = new ArrayList<Car>();
         randomNumberGenerator = inputRandomNumberGeneratorImpl;
 
-        carCount = carNames.size();
         for (String newCarName: carNames) {
             var newCar = new Car(newCarName);
             carList.add(newCar);
@@ -44,7 +42,6 @@ public class Game {
         String base = "최종 우승자 : ";
 
         List<String> winnerNames = new ArrayList<String>();
-
         for (Car currentCar: carList) {
             if (currentCar.getDist() == maxDist)
                 winnerNames.add(currentCar.getName());
@@ -54,14 +51,15 @@ public class Game {
             return base + winnerNames.getFirst();
         else
             return base + String.join(", ", winnerNames);
-
     }
 
     public List<Car> getCarList(){
         List<Car> result = new ArrayList<Car>();
+
         for (Car currentCar: carList) {
             result.add(currentCar.copyCar());
         }
+        
         return result;
     }
 }

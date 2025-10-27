@@ -8,20 +8,21 @@ public class Application {
     public static void main(String[] args) {
         var inputParser= new InputParser();
 
-
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String carNameInput = Console.readLine();
-        List<String> x = inputParser.parseCarName(carNameInput);
+        List<String> parsedCarNameList = inputParser.parseCarName(Console.readLine());
 
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int roundCount = inputParser.parseRoundCount(Console.readLine());
+        int parsedRoundCount = inputParser.parseRoundCount(Console.readLine());
 
-        var game = new Game(x, new RandomNumberGeneratorImpl());
+        // 게임 생성
+        var game = new Game(parsedCarNameList, new RandomNumberGeneratorImpl());
+
         System.out.println("실행 결과");
-        for (int i = 0; i < roundCount; i ++){
+        for (int i = 0; i < parsedRoundCount; i ++){
             game.simulateSingleRound();
             game.printGameStatus();
-            System.out.println();
+
+            System.out.println(); // 각 실행마다의 상태 출력을 구분하기 위해 빈줄 출력
         }
 
         System.out.println(game.getWinnerString());

@@ -13,15 +13,17 @@ public class InputParser {
 
         String[] parsedInput = userInput.split(",");
 
-        for (String x: parsedInput) {
-            if (x.isEmpty())
+        for (String carNameToken: parsedInput) {
+            if (carNameToken.isEmpty())
+                //,가 여러개 연속으로 있을 때 x는 빈칸
                 throw new IllegalArgumentException(ErrorMessage.COMMAS_IN_A_ROW);
-            if (x.isBlank())
+            if (carNameToken.isBlank())
+                // 빈칸은 아니지만 띄어쓰기로 이뤄진 이름은 예외 처리
                 throw new IllegalArgumentException(ErrorMessage.NAME_IS_BLANK);
-            if (x.length() > 5)
+            if (carNameToken.length() > 5)
                 throw new IllegalArgumentException(ErrorMessage.NAME_TOO_LONG);
-            x = x.strip();
-            result.add(x);
+             carNameToken = carNameToken.strip();
+            result.add(carNameToken);
         }
 
         return result;
