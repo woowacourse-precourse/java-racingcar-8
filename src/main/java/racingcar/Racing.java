@@ -12,6 +12,7 @@ public class Racing {
 
     // 정적 팩토리 메소드
     public static Racing getInstance(Cars cars, int tryCount){
+        Input.validationTry(tryCount);
         return new Racing(cars, tryCount);
     }
 
