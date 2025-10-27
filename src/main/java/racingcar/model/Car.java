@@ -37,9 +37,12 @@ public class Car {
     }
 
     /**
-     * threshold보다 큰 경우 전진이 가능함을 반환하는 함수
-     * @param randomNumber
-     * @return
+     * 주어진 난수가 이동 임계값(threshold) 이상인지 판단하여
+     * 자동차가 전진할 수 있는지를 반환한다.
+     *
+     * @param randomNumber 이동 가능 여부를 판단할 난수 값
+     * @return {@code true} - randomNumber가 MOVE_THRESHOLD 이상인 경우(전진 가능)<br>
+     *         {@code false} - MOVE_THRESHOLD 미만인 경우(전진 불가능)
      */
     private boolean canMove(int randomNumber) {
         return randomNumber >= MOVE_THRESHOLD;
