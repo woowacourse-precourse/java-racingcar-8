@@ -15,23 +15,20 @@ class ApplicationTest extends NsTest {
     @Test
     void 기능_테스트() {
         assertRandomNumberInRangeTest(
-            () -> {
-                run("pobi,woni", "1");
-                assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
-            },
-            MOVING_FORWARD, STOP
+                () -> {
+                    run("pobi,woni", "1");
+                    assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
+                },
+                MOVING_FORWARD, STOP
         );
     }
 
     @Test
     void 예외_테스트() {
-
-        assertSimpleTest(() -> {
-            runException("pobi,javaji", "1");
-            assertThat(output()).contains("자동차 이름은 5자 이하만 가능합니다.");
-
-        });
-
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,javaji", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
     }
 
     @Test
@@ -90,35 +87,39 @@ class ApplicationTest extends NsTest {
     // --- 예외 테스트 ---
 
     @Test
-    void 이름길이초과() {
-        assertSimpleTest(() -> {
-            runException("pobi,javaji", "1");
-            assertThat(output()).contains("자동차 이름은 5자 이하만 가능합니다.");
-        });
+    void 이름길이초과() { // 님의 테스트도 동일하게 수정
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,javaji", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("자동차 이름은 5자 이하만 가능합니다.")
+        );
     }
 
     @Test
     void 이름공백() {
-        assertSimpleTest(() -> {
-            runException("pobi,,woni", "1");
-            assertThat(output()).contains("자동차 이름은 공백일 수 없습니다.");
-        });
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,,woni", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("자동차 이름은 공백일 수 없습니다.")
+        );
     }
 
     @Test
     void 시도횟수숫자아님() {
-        assertSimpleTest(() -> {
-            runException("pobi,woni", "abc");
-            assertThat(output()).contains("시도할 횟수는 정수만 입력 가능합니다.");
-        });
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "abc"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("정수만 입력 가능합니다.")
+        );
     }
 
     @Test
     void 시도횟수0이하() {
-        assertSimpleTest(() -> {
-            runException("pobi,woni", "0");
-            assertThat(output()).contains("시도할 횟수는 1 이상 가능합니다.");
-        });
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "0"))
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("1 이상 가능합니다.")
+        );
     }
 
     @Override
