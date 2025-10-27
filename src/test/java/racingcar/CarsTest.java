@@ -15,7 +15,7 @@ public class CarsTest {
         String userInput = "pobi,woni,jun";
 
         Cars cars = Cars.from(userInput);
-        List<Car> carList = cars.getCars();
+        List<Car> carList = cars.asList();
 
         assertThat(carList).hasSize(3);
         assertThat(carList).extracting(Car::getName)

@@ -6,7 +6,7 @@ import racingcar.domain.Cars;
 
 public class GameManager {
     private final Cars cars;
-    private final int rounds;
+    private int rounds;
 
     public GameManager(Cars cars, int rounds) {
         this.cars = cars;
@@ -14,6 +14,7 @@ public class GameManager {
     }
 
     public void playRound() {
+        rounds--;
         for (Car car : cars.asList()) {
             int rollResult = Randoms.pickNumberInRange(0, 9);
             car.moveByRoll(rollResult);
@@ -34,4 +35,7 @@ public class GameManager {
         return cars.findCarsByScore(bestScore);
     }
 
+    public boolean hasMoreRounds() {
+        return rounds > 0;
+    }
 }
