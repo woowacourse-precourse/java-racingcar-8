@@ -14,7 +14,7 @@ public class RacingGameTest {
         List<RacingCar> values = TestRacingCarsFactory.createRacingCars(4L, 2L);
         RacingCars racingCars = new RacingCars(values);
 
-        RacingGame racingGame = new RacingGame(new RacingRound(3), racingCars,()->new BooleanPredicate(true));
+        RacingGame racingGame = new RacingGame(new RacingRound(3), racingCars, () -> new BooleanPredicate(true));
 
         racingGame.play();
 

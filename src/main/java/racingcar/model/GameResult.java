@@ -15,7 +15,7 @@ public class GameResult {
         return snapShots;
     }
 
-    public List<RacingCar> winer(){
+    public List<RacingCar> winer() {
         SnapShot last = snapShots.getLast();
         return last.getMaxPositionCars();
     }

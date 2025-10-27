@@ -3,7 +3,7 @@ package racingcar.model.generator;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-public class RandomValueGenerator implements ValueGenerator{
+public class RandomValueGenerator implements ValueGenerator {
 
     private final int start;
     private final int end;

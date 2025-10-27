@@ -9,7 +9,7 @@ import racingcar.model.helper.TestRacingCarsFactory;
 class SnapShotTest {
 
     @Test
-    void 가장빠른자동차_추출(){
+    void 가장빠른자동차_추출() {
         List<RacingCar> cars = TestRacingCarsFactory.createRacingCars(3, 7, 8, 8);
         SnapShot snapShot = new SnapShot(cars);
 

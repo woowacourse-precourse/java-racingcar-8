@@ -19,7 +19,7 @@ public class InputView {
         return StringUtils.split(nameInput);
     }
 
-    public static long readRepeat(){
+    public static long readRepeat() {
         System.out.println(REPEAT_INPUT_MESSAGE);
         String nameInput = Console.readLine();
         return NumberUtils.toLong(nameInput);

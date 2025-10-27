@@ -22,7 +22,7 @@ public class OutputView {
 
     private static void renderWinner(List<RacingCar> winer) {
         List<String> names = winer.stream().map(RacingCar::getName).toList();
-        System.out.printf("최종 우승자 : %s",String.join(",",names));
+        System.out.printf("최종 우승자 : %s", String.join(",", names));
 
     }
 
@@ -34,7 +34,7 @@ public class OutputView {
     }
 
     private static void renderSnapShot(SnapShot snapShot) {
-        for (RacingCar racingCar : snapShot.getRacingCars()) {
+        for (RacingCar racingCar : snapShot.racingCars()) {
             System.out.printf("%s : %s\n", racingCar.getName(),
                     StringUtils.repeat(POSITION_MAKER, racingCar.getPosition()));
         }

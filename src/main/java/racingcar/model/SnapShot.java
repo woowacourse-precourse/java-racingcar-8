@@ -2,17 +2,7 @@ package racingcar.model;
 
 import java.util.List;
 
-public class SnapShot {
-
-    private final List<RacingCar> racingCars;
-
-    public SnapShot(List<RacingCar> racingCars) {
-        this.racingCars = racingCars;
-    }
-
-    public List<RacingCar> getRacingCars() {
-        return racingCars;
-    }
+public record SnapShot(List<RacingCar> racingCars) {
 
     public List<RacingCar> getMaxPositionCars() {
         final long maxPosition = getMaxPosition();
