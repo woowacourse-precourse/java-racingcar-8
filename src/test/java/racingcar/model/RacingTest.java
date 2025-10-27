@@ -14,8 +14,6 @@ class RacingTest {
 
         Car car = racing.getCars().getFirst();
         Car cloneCar = clone.getCars().getFirst();
-        System.out.println(car);
-        System.out.println(cloneCar);
 
         boolean isEqual = car == cloneCar;
 
@@ -32,6 +30,14 @@ class RacingTest {
                 .isEqualTo(1);
     }
 
+    @Test
+    void 턴_종료() {
+        Racing racing = new Racing(1, List.of(new Car("유어진")));
+        racing.completeTurn();
+
+        assertThat(racing.isProgress())
+                .isEqualTo(false);
+    }
 
     @Test
     void 객체_복사_필드증감_확인() {
