@@ -18,7 +18,8 @@ public class RacingCarController {
         RacingGame racingGame = new RacingGame(carNames);
 
         racingCarView.printInputAttemptCount();
-        int attemptCount = racingCarView.readInputAttemptCount();
+        int attemptCountInput = racingCarView.readInputAttemptCount();
+        int attemptCount = validateAttemptCount(attemptCountInput);
 
         racingCarView.printRacingStart();
         for (int i = 0; i < attemptCount; i++) {
@@ -28,5 +29,12 @@ public class RacingCarController {
 
         List<String> winners = racingGame.getWinners();
         racingCarView.printRacingResult(winners);
+    }
+
+    private int validateAttemptCount(int input) {
+        if (input < 0) {
+            throw new IllegalArgumentException("시도 횟수는 0 이상이어야 합니다.");
+        }
+        return input;
     }
 }
