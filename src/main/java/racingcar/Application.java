@@ -1,4 +1,5 @@
 package racingcar;
+import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
@@ -13,5 +14,8 @@ public class Application {
         // 게임 실행
         game.run();
 
+        // 결과 출력
+        List<String> winnerNames = game.getWinnerNames();
+        OutputView.printWinners(winnerNames);
     }
 }

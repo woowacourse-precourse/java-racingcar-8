@@ -30,4 +30,10 @@ public class OutputView {
     public static void printNewLine() {
         System.out.println();
     }
+
+    // 최종 우승자 목록  출력
+    public static void printWinners(List<String> winnerNames) {
+        String winners = String.join(", ", winnerNames);
+        System.out.println("최종 우승자 : " + winners);
+    }
 }

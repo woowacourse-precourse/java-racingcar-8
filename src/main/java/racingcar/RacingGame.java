@@ -16,7 +16,7 @@ public class RacingGame {
         this.cars = createCars(carNamesInput);
     }
 
-    // 쉼표로 구분된 문자열을 받아 Car 객체 리스트를 생성
+    // 쉼표로 구분된 문자열을 받아 Car 객체 리스트 생성
     private List<Car> createCars(String carNamesInput) {
         String[] names = carNamesInput.split(",");
         List<Car> carList = new ArrayList<>();
@@ -46,6 +46,30 @@ public class RacingGame {
         for (Car car : cars) {
             car.move();
         }
+    }
+
+    // 최종 우승자 찾기
+    public List<String> getWinnerNames() {
+        int maxPosition = findMaxPosition();
+        List<String> winnerNames = new ArrayList<>();
+
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winnerNames.add(car.getName());
+            }
+        }
+        return winnerNames;
+    }
+
+    //자동차 중 최대 Position 찾기
+    private int findMaxPosition() {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
     }
 
     public List<Car> getCars() {
