@@ -70,5 +70,22 @@ public class Application {
             }
             System.out.println();
         }
+
+        int maxPosition = 0;
+        for (Car car : cars) {
+            int currentPosition = car.getPosition().length();
+            if (currentPosition > maxPosition) {
+                maxPosition = currentPosition;
+            }
+        }
+
+        List<String> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition().length() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 }
