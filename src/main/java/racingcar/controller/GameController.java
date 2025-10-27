@@ -23,6 +23,7 @@ public class GameController {
 
     private void finish(GameManager gameManager) {
         Cars winnerCars = gameManager.getWinnerCars();
+        outputView.printWinner(winnerCars);
     }
 
     private void play(GameManager gameManager) {

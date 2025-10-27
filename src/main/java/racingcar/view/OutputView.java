@@ -28,4 +28,10 @@ public class OutputView {
         }
         System.out.println();
     }
+
+    public void printWinner(Cars winnerCars) {
+        System.out.print("최종 우승자 : ");
+        String winners = MessageFormatter.winnerForm(winnerCars);
+        System.out.println(winners);
+    }
 }

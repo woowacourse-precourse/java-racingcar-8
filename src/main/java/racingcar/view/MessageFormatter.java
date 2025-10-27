@@ -2,6 +2,7 @@ package racingcar.view;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import racingcar.domain.Car;
 import racingcar.domain.Cars;
 
@@ -26,5 +27,12 @@ public class MessageFormatter {
         message.repeat(POSITION_MARKER, car.getLocation());
 
         return message.toString();
+    }
+
+
+    public static String winnerForm(Cars winnerCars) {
+        return winnerCars.asList().stream()
+                .map(Car::getName)
+                .collect(Collectors.joining());
     }
 }
