@@ -5,7 +5,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -37,7 +36,7 @@ class RoundPlayerTest {
     @DisplayName("moveCondition이 true일 때 모든 자동차가 이동해야 한다")
     void play_whenCanMoveIsTrue_allCarsMove() {
         // given
-        List<Car> cars = Arrays.asList(car1, car2);
+        List<Car> cars = List.of(car1, car2);
         when(moveCondition.canMove()).thenReturn(true);
 
         // when
@@ -52,7 +51,7 @@ class RoundPlayerTest {
     @DisplayName("moveCondition이 false일 때 자동차는 이동하지 않는다")
     void play_whenCanMoveIsFalse_carsDoNotMove() {
         // given
-        List<Car> cars = Arrays.asList(car1, car2);
+        List<Car> cars = List.of(car1, car2);
         when(moveCondition.canMove()).thenReturn(false);
 
         // when
@@ -67,7 +66,7 @@ class RoundPlayerTest {
     @DisplayName("일부 차만 이동 조건을 만족하면 해당 차만 이동한다")
     void play_SomeCarsMove_WhenConditionIsPartiallyTrue() {
         // given
-        List<Car> cars = Arrays.asList(car1, car2);
+        List<Car> cars = List.of(car1, car2);
         when(moveCondition.canMove())
                 .thenReturn(true)   // car1 이동
                 .thenReturn(false);  // car2 정지

@@ -1,9 +1,8 @@
 package racingcar.input;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
-import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -39,14 +38,14 @@ class CarNameValidatorTest {
     @Test
     @DisplayName("자동차 이름에 중복이 없으면 검증 성공")
     void validateNoDuplicateCarNames() {
-        List<String> carNames = Arrays.asList("car1", "car2", "car3");
+        List<String> carNames = List.of("car1", "car2", "car3");
         assertDoesNotThrow(() -> CarNameValidator.validateDuplicate(carNames));
     }
 
     @Test
     @DisplayName("자동차 이름에 중복이 있으면 예외 발생")
     void validateDuplicateCarNames() {
-        List<String> carNames = Arrays.asList("car1", "car2", "car1");
+        List<String> carNames = List.of("car1", "car2", "car1");
         assertThatThrownBy(() -> CarNameValidator.validateDuplicate(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorMessage.DUPLICATE_CAR_NAME.getMessage());
@@ -55,7 +54,7 @@ class CarNameValidatorTest {
     @Test
     @DisplayName("자동차 이름이 중복되면 예외 발생")
     void validateTwoDuplicateCarNames() {
-        List<String> carNames = Arrays.asList("car1", "car1");
+        List<String> carNames = List.of("car1", "car1");
         assertThatThrownBy(() -> CarNameValidator.validateDuplicate(carNames))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorMessage.DUPLICATE_CAR_NAME.getMessage());
