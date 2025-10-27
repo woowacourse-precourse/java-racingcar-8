@@ -1,6 +1,7 @@
 package racingcar.view;
 
 import racingcar.domain.Car;
+import racingcar.domain.Cars;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -29,5 +30,13 @@ public final class OutputView {
     public static String formatWinners(final List<String> winners) {
         String joined = winners.stream().collect(Collectors.joining(", "));
         return "최종 우승자 : " + joined;
+    }
+
+    public static void printProgressOf(final Cars cars) {
+        throw new UnsupportedOperationException("아직 미구현");
+    }
+
+    public static void printWinners(final List<String> winners) {
+        throw new UnsupportedOperationException("아직 미구현");
     }
 }
