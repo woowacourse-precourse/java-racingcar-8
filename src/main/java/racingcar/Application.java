@@ -1,25 +1,31 @@
 package racingcar;
 
-import camp.nextstep.edu.missionutils.Console;
+import racingcar.domain.Cars;
+import racingcar.view.InputView;
+import racingcar.view.OutputView;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
-        System.out.println("자동차 이름을 입력하세요(쉼표로 구분):");
-        String rawNames = Console.readLine();
-        String[] names = parseNames(rawNames);
-        validateNames(names);
+        InputView in = new InputView();
+        OutputView out = new OutputView();
 
-        System.out.println("시도할 횟수는 몇 회인가요?");
-        int attempts = parsePositiveInt(Console.readLine());
-        if (attempts < 1) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+        String[] names = parseNames(in.readRawNames());
+        validateNames(names);
+        int attempts = parsePositiveInt(in.readAttempts());
+
+        Cars cars = new Cars(Arrays.stream(names).collect(Collectors.toList()));
+        out.printTitle();
+        for (int i = 0; i < attempts; i++) {
+            cars = cars.moveRound();
+            out.printRound(cars);
         }
     }
 
     private static String[] parseNames(String input) {
         if (input == null) return new String[0];
-        return java.util.Arrays.stream(input.split(","))
+        return Arrays.stream(input.split(","))
             .map(String::trim)
             .toArray(String[]::new);
     }
