@@ -16,7 +16,11 @@ public class OutputView {
     }
 
     public void printWinners(List<CarInfo> winners) {
-        List<String> winnerNames = winners.stream().map(CarInfo::name).toList();
+        List<String> winnerNames = winners
+                .stream()
+                .map(CarInfo::name)
+                .toList();
+
         System.out.print("최종 우승자 : " + String.join(", ", winnerNames));
     }
 }

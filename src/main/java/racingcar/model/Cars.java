@@ -6,8 +6,6 @@ import java.util.List;
 import racingcar.model.strategy.MoveStrategy;
 
 public class Cars {
-    private static final int START_RANGE = 0;
-    private static final int END_RANGE = 9;
     private final List<Car> cars;
 
     public Cars(List<Car> cars) {
@@ -20,7 +18,7 @@ public class Cars {
 
     public static Cars fromCarNames(String[] carNames) {
         List<Car> cars = Arrays.stream(carNames)
-                .map(Car::from)
+                .map(Car::fromName)
                 .toList();
 
         return new Cars(cars);

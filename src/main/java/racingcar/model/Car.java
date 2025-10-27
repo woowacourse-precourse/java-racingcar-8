@@ -16,7 +16,7 @@ public class Car {
         this.location = location;
     }
 
-    public static Car from(String name) {
+    public static Car fromName(String name) {
         return new Car(name, START_LOCATION);
     }
 
