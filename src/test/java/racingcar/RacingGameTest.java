@@ -51,4 +51,22 @@ public class RacingGameTest {
         );
         assertThat(output.toString()).isEqualTo(expected);
     }
+
+    @Test
+    void 가장_멀리_간_자동차를_리스트로_반환() {
+        // given
+        List<Car> cars = List.of(
+                createCar("pobi", 3),
+                createCar("woni", 2),
+                createCar("jun", 3)
+        );
+
+        // when
+        List<Car> winners = RacingGame.findWinners(cars);
+
+        // then
+        assertThat(winners)
+                .extracting(Car::getName)
+                .containsExactlyInAnyOrder("pobi", "jun"); // 순서는 중요하지 않음
+    }
 }
