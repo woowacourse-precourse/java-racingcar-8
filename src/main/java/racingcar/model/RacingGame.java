@@ -1,5 +1,6 @@
 package racingcar.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import racingcar.model.rule.MoveRule;
 
@@ -20,6 +21,7 @@ public class RacingGame {
 
         for (int i = 0; i < trialCount.getValue(); i++) {
             cars.forEach(car -> car.tryMove(moveRule));
+            raceHistory.add(new ArrayList<>(cars));
         }
 
         return raceHistory;
