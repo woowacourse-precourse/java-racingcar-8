@@ -19,7 +19,11 @@ public class Car {
     }
 
     public void moveForward() {
-        this.location++;
+        location++;
+    }
+
+    public CarInfo getCarInfo(){
+        return CarInfo.of(name, location);
     }
 
     private void validateName(String name) {
@@ -28,16 +32,8 @@ public class Car {
         }
     }
 
-    public String getName(){
-        return name;
-    }
-
     public boolean isMove() {
         return Randoms.pickNumberInRange(0, 9) >= 4;
-    }
-
-    public int getCurrentLocation(){
-        return location;
     }
 
     public void printCurrentLocation(){

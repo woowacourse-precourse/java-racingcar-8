@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import java.util.List;
+import racingcar.model.CarInfo;
 import racingcar.model.Cars;
 import racingcar.util.InputParser;
 import racingcar.view.InputView;
@@ -32,7 +33,8 @@ public class RacingGameController {
             cars.printAllLocation();
         }
 
-        List<String> winners = cars.getWinners();
+        List< CarInfo> winners = cars.getWinners();
+
         outputView.printWinners(winners);
     }
 
