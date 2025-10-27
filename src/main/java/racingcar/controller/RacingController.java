@@ -39,6 +39,14 @@ public class RacingController {
             drivers.forEach(Driver::controlCar);
             output.printRacingResult(cars);
         }
+
+        finish(cars);
+    }
+
+    private void finish(List<Car> cars) {
+        WinnerJudge winnerJudge = new WinnerJudge(cars);
+        List<String> winners = winnerJudge.findWinners();
+        output.printFinalWinners(winners);
     }
 
     private static List<Driver> getDrivers(List<Car> cars) {
