@@ -23,13 +23,13 @@ public record Cars(List<Car> cars) {
         }
     }
 
-    public List<Car> findWinner() {
+    public List<String> findWinnerNames() {
         int maxPosition = findMaxPosition();
-        List<Car> winners = new ArrayList<>();
+        List<String> winners = new ArrayList<>();
 
-        for (Car car : cars) {
+        for (Car car : this.cars) {
             if (car.isPosition(maxPosition)) {
-                winners.add(car);
+                winners.add(car.getName());
             }
         }
         return List.copyOf(winners);

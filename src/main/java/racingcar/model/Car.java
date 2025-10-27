@@ -3,6 +3,9 @@ package racingcar.model;
 public class Car {
     private static final int MOVING_FORWARD = 4;
     private static final int START_POSITION = 0;
+    private static final String MSG_COLON = " : ";
+    private static final String MSG_DASH = "-";
+    private static final String MSG_REST = ",";
 
     private final CarName name;
     private CarPosition position;
@@ -28,5 +31,9 @@ public class Car {
 
     public boolean isPosition(int position) {
         return this.position.value() == position;
+    }
+
+    public String getStatusString() {
+        return this.name.value() + MSG_COLON + MSG_DASH.repeat(this.position.value());
     }
 }

@@ -6,6 +6,7 @@ import racingcar.model.Cars;
 import racingcar.view.Input;
 import racingcar.view.Output;
 import racingcar.util.Parser;
+import racingcar.util.NumberGenerator;
 import racingcar.model.Car;
 
 public class RaceController {
@@ -28,9 +29,7 @@ public class RaceController {
         // cars
         Cars cars = Cars.formNames(names);
         for (int i = 0; i < tryNumber; i++) {
-            cars.runRound();
+            cars.runRound(NumberGenerator.getRandomNumber());
         }
-
-
     }
 }
