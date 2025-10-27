@@ -5,7 +5,7 @@ import racingcar.domain.Car;
 /**
  * 자동차의 현재 주행 상태를 추적하기 위한 클래스입니다. 기준 거리(baseline)로부터의 진행 상황을 바탕으로 랩과 랩 내 거리 계산 외부에서는 랩 수, 랩 내 거리, 자동차 이름만 읽을 수 있습니다.
  */
-public class LapRecord {
+public class RacingLapState {
 
     // ===== Fields =====
 
@@ -16,7 +16,7 @@ public class LapRecord {
 
     // ===== Constructor =====
 
-    public LapRecord(Car providedCar) {
+    public RacingLapState(Car providedCar) {
         this.car = providedCar;
         this.baselineDistance = providedCar.getDistance();
         this.lap = 0;

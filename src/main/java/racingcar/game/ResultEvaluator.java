@@ -19,19 +19,19 @@ public class ResultEvaluator {
      * @param trackLength 트랙 길이
      * @return 공동 우승자 포함 우승자 이름 목록
      */
-    public List<String> extractWinners(List<LapRecord> records, int trackLength) {
+    public List<String> extractWinners(List<RacingLapState> records, int trackLength) {
         if (records.isEmpty()) {
             return Collections.emptyList();
         }
 
-        records.sort(Comparator.comparingInt((LapRecord r) ->
+        records.sort(Comparator.comparingInt((RacingLapState r) ->
                 r.getLap() * trackLength + r.getDistanceInLap()
         ).reversed());
 
         int topScore = calculateScore(records.getFirst(), trackLength);
         List<String> winners = new ArrayList<>();
 
-        for (LapRecord record : records) {
+        for (RacingLapState record : records) {
             if (calculateScore(record, trackLength) != topScore) {
                 break;
             }
@@ -42,7 +42,7 @@ public class ResultEvaluator {
 
     // ===== Private Methods =====
 
-    private int calculateScore(LapRecord record, int trackLength) {
+    private int calculateScore(RacingLapState record, int trackLength) {
         return record.getLap() * trackLength + record.getDistanceInLap();
     }
 }

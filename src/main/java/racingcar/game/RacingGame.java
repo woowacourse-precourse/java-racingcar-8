@@ -18,7 +18,7 @@ public class RacingGame {
 
     private final Track track;
     private final int attempts;
-    private final List<LapRecord> records;
+    private final List<RacingLapState> records;
     private final List<LapSnapshotGroup> historyByLap = new ArrayList<>();
 
     // ===== Constructor =====
@@ -33,7 +33,7 @@ public class RacingGame {
     // ===== Public Methods =====
 
     public void ready() {
-        for (LapRecord record : records) {
+        for (RacingLapState record : records) {
             record.initialize();
         }
         historyByLap.clear();
@@ -41,7 +41,7 @@ public class RacingGame {
 
     public void play() {
         for (int i = 0; i <= attempts - 1; i++) {
-            for (LapRecord record : records) {
+            for (RacingLapState record : records) {
                 if (record.moveIfPossible()) {
                     record.syncFromCar(track.length());
                 }
@@ -51,7 +51,7 @@ public class RacingGame {
     }
 
     public int getLapOf(String carName) {
-        for (LapRecord record : records) {
+        for (RacingLapState record : records) {
             if (record.getName().equals(carName)) {
                 return record.getLap();
             }
@@ -60,7 +60,7 @@ public class RacingGame {
     }
 
     public int getDistanceInLapOf(String carName) {
-        for (LapRecord record : records) {
+        for (RacingLapState record : records) {
             if (record.getName().equals(carName)) {
                 return record.getDistanceInLap();
             }
@@ -78,11 +78,11 @@ public class RacingGame {
 
     // ===== Private Methods =====
 
-    private List<LapRecord> wrapAsRecords(List<Car> participants) {
+    private List<RacingLapState> wrapAsRecords(List<Car> participants) {
         validateNoDuplicateNames(participants);
-        List<LapRecord> list = new ArrayList<>();
+        List<RacingLapState> list = new ArrayList<>();
         for (Car car : participants) {
-            list.add(new LapRecord(car));
+            list.add(new RacingLapState(car));
         }
         return list;
     }
