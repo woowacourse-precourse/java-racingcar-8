@@ -13,10 +13,14 @@ public class OutputView {
 
     public void printRoundResult(List<List<String>> roundResults) {
         for (List<String> roundStatus : roundResults) {
-            for (String line : roundStatus) {
-                System.out.println(line);
-            }
+            printSingleRound(roundStatus);
             System.out.println();
+        }
+    }
+
+    private void printSingleRound(List<String> roundStatus) {
+        for (String line : roundStatus) {
+            System.out.println(line);
         }
     }
 
