@@ -1,4 +1,5 @@
 package racingcar;
+
 import java.util.*;
 
 public class Output {

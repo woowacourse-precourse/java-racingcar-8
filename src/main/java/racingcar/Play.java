@@ -1,7 +1,9 @@
 package racingcar;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import camp.nextstep.edu.missionutils.Randoms;
 
 public class Play {
@@ -23,7 +25,7 @@ public class Play {
     }
 
     public void calculatePosition() {
-        for (int i = 0; i< this.carName.size(); i++) {
+        for (int i = 0; i < this.carName.size(); i++) {
             randomNum(this.carName.get(i));
         }
     }
