@@ -27,4 +27,12 @@ public class RacingCars {
         List<RacingCar> cars = racingCars.stream().map(RacingCar::copy).toList();
         return new SnapShot(cars);
     }
+
+    public static RacingCars from(List<String> names) {
+        return new RacingCars(toRacingCars(names));
+    }
+
+    private static List<RacingCar> toRacingCars(List<String> names) {
+        return names.stream().map(RacingCar::new).toList();
+    }
 }
