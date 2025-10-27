@@ -12,9 +12,13 @@ public class OutputView {
 
     public void printRound(final Cars cars) {
         for (Car car : cars.asList()) {
-            System.out.println(car.name() + " : " + toHyphens(car.position()));
+            printCarProgress(car);
         }
         System.out.println();
+    }
+
+    private void printCarProgress(final Car car) {
+        System.out.println(car.name() + " : " + generateHyphens(car.position()));
     }
 
     public void printWinners(final List<Car> winners) {
@@ -24,7 +28,7 @@ public class OutputView {
         System.out.println("최종 우승자 : " + names);
     }
 
-    private String toHyphens(final int count) {
+    private String generateHyphens(final int count) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < count; i++) {
             sb.append("-");
