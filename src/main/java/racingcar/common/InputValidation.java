@@ -10,20 +10,20 @@ public class InputValidation {
         if(cars.isEmpty()) {
             throw new IllegalArgumentException(ErrorCode.EMPTY_CAR_INPUT.getErrorMessage());
         }
-        else if(!cars.matches(RacingCarConstants.CAR_PATTERN)){
+        else if(!cars.matches(RacingCarConstants.CAR_PATTERN)) {
             throw new IllegalArgumentException(ErrorCode.WRONG_CAR_INPUT.getErrorMessage());
         }
 
         List<String> carsList = Parser.splitByComma(cars);
         boolean exists = carsList.stream().anyMatch(car->car.length()>5);
-        if(exists){
+        if(exists) {
             throw new IllegalArgumentException(ErrorCode.INVALID_CAR_NAME_LENGTH.getErrorMessage());
         }
         return carsList;
     }
 
     public static int tryCountValid(String count) {
-        if(count.contains(".")){
+        if(count.contains(".")) {
             throw new IllegalArgumentException(ErrorCode.WRONG_COUNT_INPUT.getErrorMessage());
         }
         if(Integer.parseInt(count) <= 0) {

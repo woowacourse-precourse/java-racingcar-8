@@ -11,7 +11,7 @@ public class RacingCarController {
     private final UserView userView = new UserView();
     private final CarRacingService carRacingService = new CarRacingService();
 
-    public void run(){
+    public void run() {
         List<String> cars = userView.inputCar();
         int tryCount = userView.inputTryCount();
 

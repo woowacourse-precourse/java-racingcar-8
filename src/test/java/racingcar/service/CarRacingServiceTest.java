@@ -28,7 +28,7 @@ class CarRacingServiceTest {
 
     @Test
     @DisplayName("경기 시작 전 자동차, 경기장 데이터를 초기화 한다")
-    void initRacing(){
+    void initRacing() {
         // then
         assertEquals(3, stadium.getCars().size());
         assertEquals(TRYCOUNT, stadium.getTryCount());
@@ -36,7 +36,7 @@ class CarRacingServiceTest {
 
     @Test
     @DisplayName("시도할 횟수 만큼 자동차를 전진 또는 멈춘다")
-    void startRacing(){
+    void startRacing() {
         // given
         List<Car> cars = stadium.getCars();
 
@@ -44,7 +44,7 @@ class CarRacingServiceTest {
         carRacingService.start();
 
         // then
-        for (Car car : cars) {
+        for(Car car : cars) {
             assertEquals(TRYCOUNT, car.getRecordSize());
         }
     }
@@ -54,8 +54,8 @@ class CarRacingServiceTest {
     void extractWinner(){
         // given
         List<Car> cars = stadium.getCars();
-        for (Car car : cars) {
-            if (car.getCarName().equals(WINNER)) {
+        for(Car car : cars) {
+            if(car.getCarName().equals(WINNER)) {
                 car.setStatus(9);
                 car.run();
             }

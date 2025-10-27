@@ -11,7 +11,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class InputValidationTest {
     @Test
     @DisplayName("올바른 자동차 입력 시 리스트로 반환된다")
-    void inputCorrectCar(){
+    void inputCorrectCar() {
         // given
         String input = "pobi,woni,jun,hyung";
 
@@ -24,7 +24,7 @@ class InputValidationTest {
 
     @Test
     @DisplayName("자동차 이름이 비어있으면 예외가 발생한다")
-    void inputEmptyCar(){
+    void inputEmptyCar() {
         // given
         String input = "";
 
@@ -35,7 +35,7 @@ class InputValidationTest {
 
     @Test
     @DisplayName(", 사이에 자동차 이름이 비어있으면 예외가 발생한다")
-    void inputBetweenCommaEmptyCar(){
+    void inputBetweenCommaEmptyCar() {
         // given
         String input = "pobi,,jun";
 
@@ -46,7 +46,7 @@ class InputValidationTest {
 
     @Test
     @DisplayName("자동차 이름이 5자를 초과 예외가 발생한다")
-    void inputOverNameCar(){
+    void inputOverNameCar() {
         // given
         String input = "pobijn,wonij";
 
@@ -57,7 +57,7 @@ class InputValidationTest {
 
     @Test
     @DisplayName("올바른 이동 횟수를 입력 시 정수로 반환된다")
-    void inputCorrectCount(){
+    void inputCorrectCount() {
         //given
         String input = "5";
 
@@ -70,7 +70,7 @@ class InputValidationTest {
 
     @Test
     @DisplayName("이동 횟수를 음수로 입력하면 예외가 발생한다")
-    void inputMinusCount(){
+    void inputMinusCount() {
         // given
         String input = "-1";
 
@@ -81,7 +81,7 @@ class InputValidationTest {
 
     @Test
     @DisplayName("이동 횟수를 0으로 입력하면 예외가 발생한다")
-    void inputZeroCount(){
+    void inputZeroCount() {
         // given
         String input = "0";
 
@@ -92,7 +92,7 @@ class InputValidationTest {
 
     @Test
     @DisplayName("이동 횟수를 소수로 입력하면 예외가 발생한다")
-    void inputDecimalCount(){
+    void inputDecimalCount() {
         // given
         String input = "15.7";
 

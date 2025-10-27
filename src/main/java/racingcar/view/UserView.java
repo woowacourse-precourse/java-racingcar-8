@@ -13,7 +13,7 @@ public class UserView {
         return InputValidation.carValid(input);
     }
 
-    public int inputTryCount(){
+    public int inputTryCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input = Console.readLine();
         return InputValidation.tryCountValid(input);

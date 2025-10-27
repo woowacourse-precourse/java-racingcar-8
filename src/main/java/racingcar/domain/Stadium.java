@@ -9,7 +9,7 @@ public class Stadium {
 
     private static Stadium instance;
 
-    private Stadium(){
+    private Stadium() {
     }
 
     public static Stadium getInstance() {
