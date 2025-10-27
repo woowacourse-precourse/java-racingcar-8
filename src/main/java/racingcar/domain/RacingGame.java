@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import java.util.List;
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.stream.Collectors;
 
 public class RacingGame {
@@ -32,5 +33,12 @@ public class RacingGame {
             }
         }
         return maxPosition;
+    }
+
+    public void playRound() {
+        for (Car car : cars) {
+            int randomNumber = Randoms.pickNumberInRange(0,9);
+            car.move(randomNumber);
+        }
     }
 }
