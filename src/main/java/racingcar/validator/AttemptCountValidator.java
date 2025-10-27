@@ -15,7 +15,7 @@ public class AttemptCountValidator {
 
     private static int parseInt(String rawCount) {
         try {
-            return Integer.parseInt(rawCount);
+            return Integer.parseInt(rawCount.trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
         }
