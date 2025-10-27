@@ -1,7 +1,7 @@
 package racingcar;
 
 import racingcar.controller.RacingGameController;
-import racingcar.util.InputHandler;
+import racingcar.model.InputHandler;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 

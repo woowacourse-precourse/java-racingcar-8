@@ -1,4 +1,6 @@
-package racingcar.util;
+package racingcar.model;
+
+import racingcar.util.ErrorCode;
 
 public class InputHandler {
     private static final int MINIMUM_ATTEMPTS_COUNT = 1;

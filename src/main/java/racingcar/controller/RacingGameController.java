@@ -5,7 +5,7 @@ import racingcar.model.CarInfo;
 import racingcar.model.Cars;
 import racingcar.model.strategy.MoveStrategy;
 import racingcar.model.strategy.RandomMoveStrategy;
-import racingcar.util.InputHandler;
+import racingcar.model.InputHandler;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
