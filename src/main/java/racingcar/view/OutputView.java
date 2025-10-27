@@ -8,8 +8,12 @@ public class OutputView {
         System.out.println("실행 결과");
     }
 
-    public void printCurrentLocation(String name, int location) {
-        System.out.println(name + " : " + location);
+    public void printCurrentLocation(List<CarInfo> carInfos) {
+        carInfos.stream()
+                .forEach(carInfo ->
+                        System.out.println(carInfo.name() + " : " + "-".repeat(carInfo.location()))
+                );
+        System.out.println();
     }
 
     public void printWinners(List<CarInfo> winners) {

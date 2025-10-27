@@ -35,8 +35,4 @@ public class Car {
     public boolean isMove() {
         return Randoms.pickNumberInRange(0, 9) >= 4;
     }
-
-    public void printCurrentLocation(){
-        System.out.println(name + " : " + "-".repeat(location));
-    }
 }

@@ -2,7 +2,6 @@ package racingcar.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
 
 public class Cars {
@@ -26,15 +25,14 @@ public class Cars {
         return new Cars(cars);
     }
 
-    public void printAllLocation() {
-        cars.forEach(Car::printCurrentLocation);
-        System.out.println();
+    public List<CarInfo> getAllCarInfos() {
+        return cars.stream()
+                .map(Car::getCarInfo)
+                .toList();
     }
 
     public List<CarInfo> getWinners() {
-        List<CarInfo> carInfos = cars.stream()
-                .map(Car::getCarInfo)
-                .toList();
+        List<CarInfo> carInfos = getAllCarInfos();
 
         int locationOfWinners = carInfos.stream()
                 .mapToInt(CarInfo::location)

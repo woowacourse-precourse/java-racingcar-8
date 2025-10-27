@@ -30,10 +30,10 @@ public class RacingGameController {
 
         for (int i = 0; i < attempts; i++) {
             cars.moveAllCars();
-            cars.printAllLocation();
+            outputView.printCurrentLocation(cars.getAllCarInfos());
         }
 
-        List< CarInfo> winners = cars.getWinners();
+        List<CarInfo> winners = cars.getWinners();
 
         outputView.printWinners(winners);
     }
