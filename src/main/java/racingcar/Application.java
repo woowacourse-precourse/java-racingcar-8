@@ -11,10 +11,10 @@ public class Application {
 //        String userInput = Console.readLine();
         try {
             Car car = new Car("asdf");
-//            System.out.println();
+            car.moveForward(45);
+            System.out.println(car.getName() + car.getPosition());
         } catch (Exception e) {
             System.out.println("Error -> " + e.getMessage());
         }
     }
 }
-

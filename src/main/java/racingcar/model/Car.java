@@ -12,9 +12,19 @@ public class Car {
         this.position = new CarPosition(START_POSITION);
     }
 
+    public String getName() {
+        return this.name.value();
+    }
+
+    public int getPosition() {
+        return this.position.value();
+    }
+
     public void moveForward(int randomNumber) {
         if (randomNumber <= MOVING_FORWARD) {
             this.position.increment();
         }
     }
+
+
 }
