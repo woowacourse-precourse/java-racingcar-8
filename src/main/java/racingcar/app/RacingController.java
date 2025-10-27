@@ -27,8 +27,9 @@ public final class RacingController {
         List<List<CarSnapshot>> snaps = race.run(rounds, gen);
         for (int i = 0; i < snaps.size(); i++) {
             out.printRound(snaps.get(i));
-            if (i < snaps.size() - 1)
+            if (i < snaps.size() - 1) {
                 System.out.println();
+            }
         }
         out.printWinners(cars.winners());
     }
