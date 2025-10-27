@@ -36,6 +36,17 @@ public class Race {
         }
     }
 
+    public List<Car> getWinners() {
+        int maxPosition = this.cars.stream()
+            .mapToInt(Car::getPosition)
+            .max()
+            .orElse(0);
+
+        return this.cars.stream()
+            .filter(car -> car.getPosition() == maxPosition)
+            .toList();
+    }
+
     private void race() {
         this.cars.forEach(car -> {
             if (Randoms.pickNumberInRange(0, 9) >= 4) {
