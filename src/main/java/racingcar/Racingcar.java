@@ -12,6 +12,29 @@ public class Racingcar {
         String input = Console.readLine();
         String carNames[] = parseAndValidateCarNames(input);
 
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        String val = Console.readLine();
+        int tryCount = ValidateCount(val);
+    }
+
+    private int ValidateCount(String val) {
+        int count = parseCount(val);
+        validateCountIsPositive(count);
+        return count;
+    }
+
+    private void validateCountIsPositive(int count) {
+        if (count < 0) {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private int parseCount(String val) {
+        try{
+            return Integer.parseInt(val);
+        } catch (NumberFormatException e){
+            throw new NumberFormatException();
+        }
     }
 
     private String[] parseAndValidateCarNames(String input) {
