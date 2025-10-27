@@ -7,6 +7,8 @@ import racingcar.domain.RacingGame;
 import java.util.List;
 import java.util.Arrays;
 import java.util.stream.Collectors;
+import java.util.Set;
+import java.util.HashSet;
 
 public class RacingCarController {
     private final InputView inputView;
@@ -38,7 +40,17 @@ public class RacingCarController {
 
     private List<Car> createCarsFromInput() {
         String carNamesInput = inputView.readCarNames();
-        return Arrays.stream(carNamesInput.split(","))
+        String[] names = carNamesInput.split(",");
+
+        // 이름 중복 검사
+        List<String> nameList = Arrays.asList(names);
+        Set<String> nameSet = new HashSet<>(nameList);
+
+        if (nameList.size() != nameSet.size()) {
+            throw new IllegalArgumentException("자동차 이름은 중복될 수 없습니다.");
+        }
+
+        return nameList.stream()
                 .map(String::trim)
                 .map(this::validateCarNameAndCreate)
                 .collect(Collectors.toList());
