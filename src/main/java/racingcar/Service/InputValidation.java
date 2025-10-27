@@ -7,7 +7,7 @@ import java.util.List;
 public class InputValidation {
     public static void racingCarInputValidation(List<RacingCar> racingCarList){
         checkRacingCarNumbers(racingCarList);
-        checkRackingCarNames(racingCarList);
+        checkRacingCarNames(racingCarList);
     }
 
     public static void checkIsEmpty(String racingCarNames) {
@@ -28,7 +28,7 @@ public class InputValidation {
         }
     }
 
-    private static void checkRackingCarNames(List<RacingCar> racingCarList){
+    private static void checkRacingCarNames(List<RacingCar> racingCarList){
         for(RacingCar racingCar: racingCarList){
             if(racingCar.getRacingCarName().length() > 5){
                 throw new IllegalArgumentException("차량의 이름은 5자 이하여야 합니다.");
