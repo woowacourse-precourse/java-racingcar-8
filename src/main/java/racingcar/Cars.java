@@ -13,4 +13,16 @@ public class Cars {
     public int size() {
         return cars.size();
     }
+
+    public void moveAll(MoveCondition moveCondition) {
+        for (Car car : cars) {
+            car.move(moveCondition);
+        }
+    }
+
+    public List<Integer> getPositions() {
+        return cars.stream()
+                .map(Car::getPosition)
+                .toList();
+    }
 }
