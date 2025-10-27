@@ -35,6 +35,10 @@ public class Application {
             playRound(cars);
             printRoundResult(cars);
         }
+
+        // 7. 우승자 결정 및 출력
+        List<String> winners = findWinners(cars);
+        printWinners(winners);
     }
 
     // 시도 횟수 검증 메서드
@@ -72,5 +76,35 @@ public class Application {
             System.out.println(car.getName() + " : " + progress);
         }
         System.out.println(); // 라운드 간 빈 줄
+    }
+
+    // 우승자 찾기 메서드
+    private static List<String> findWinners(List<Car> cars) {
+        int maxPosition = findMaxPosition(cars);
+
+        List<String> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winners.add(car.getName());
+            }
+        }
+        return winners;
+    }
+
+    // 최대 이동 거리 찾기 메서드
+    private static int findMaxPosition(List<Car> cars) {
+        int maxPosition = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
+            }
+        }
+        return maxPosition;
+    }
+
+    // 우승자 출력 메서드
+    private static void printWinners(List<String> winners) {
+        String winnersString = String.join(", ", winners);
+        System.out.println("최종 우승자 : " + winnersString);
     }
 }
