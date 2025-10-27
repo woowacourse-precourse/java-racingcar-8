@@ -27,7 +27,7 @@ public class Car {
     }
 
     public void move(int condition) {
-        if (condition > MOVE_THRESHOLD) {
+        if (condition >= MOVE_THRESHOLD) {
             position++;
         }
     }
