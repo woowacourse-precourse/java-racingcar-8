@@ -20,6 +20,10 @@ public record Race(Turn turn, Cars cars) {
         return turn.isLeft();
     }
 
+    public Cars getWinners() {
+        return cars.getHasMaxDistance();
+    }
+
     private static void assertEnough(Cars cars) {
         int carCount = cars.size();
 

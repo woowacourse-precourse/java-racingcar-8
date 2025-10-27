@@ -6,7 +6,9 @@ import racingcar.adaptor.InputLineConverter;
 import racingcar.adaptor.InputLineReader;
 import racingcar.adaptor.NamesConverter;
 import racingcar.adaptor.RandomDriverSupplier;
+import racingcar.adaptor.ScoreFormatter;
 import racingcar.adaptor.TurnConverter;
+import racingcar.adaptor.WinnerFormatter;
 import racingcar.hexagon.application.CarFactory;
 import racingcar.hexagon.application.DriverSupplier;
 import racingcar.hexagon.application.RacingCarFactory;
@@ -22,7 +24,7 @@ public class ApplicationConfig {
 
     public ApplicationConfig() {
         RaceInitializationProvider initializationProvider = createRaceInitializationProvider();
-        RaceBroadcaster raceBroadcaster = new ApplicationOutputWriter();
+        RaceBroadcaster raceBroadcaster = createRaceBroadCater();
         CarFactory carFactory = createCarFactory();
 
         racingGame = new RacingGameService(initializationProvider, raceBroadcaster, carFactory);
@@ -32,7 +34,7 @@ public class ApplicationConfig {
         return racingGame;
     }
 
-    private static RaceInitializationProvider createRaceInitializationProvider() {
+    private RaceInitializationProvider createRaceInitializationProvider() {
         InputLineReader inputLineReader = new InputLineReader();
         InputLineConverter<Names> namesConverter = new NamesConverter();
         InputLineConverter<Turn> turnConverter = new TurnConverter();
@@ -40,8 +42,16 @@ public class ApplicationConfig {
         return new ApplicationInputProvider(inputLineReader, namesConverter, turnConverter);
     }
 
-    private static CarFactory createCarFactory() {
+    private RaceBroadcaster createRaceBroadCater() {
+        ScoreFormatter scoreFormatter = new ScoreFormatter();
+        WinnerFormatter winnerFormatter = new WinnerFormatter();
+
+        return new ApplicationOutputWriter(scoreFormatter, winnerFormatter);
+    }
+
+    private CarFactory createCarFactory() {
         DriverSupplier driverSupplier = new RandomDriverSupplier();
+
         return new RacingCarFactory(driverSupplier);
     }
 }
