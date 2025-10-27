@@ -23,6 +23,9 @@ public class Application {
         if (carsString.isEmpty()) {
             throw new IllegalArgumentException();
         }
+        if (carsString.length() > 5) {
+            throw new IllegalArgumentException();
+        }
         return carsString.split(",");
     }
 
