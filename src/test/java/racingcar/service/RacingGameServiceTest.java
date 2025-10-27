@@ -26,7 +26,7 @@ class RacingGameServiceTest {
         RacingGameService service = new RacingGameService();
 
         List<Car> cars = service.createCars("pobi,woni");
-        RacingGame game = new RacingGame(cars, 2);
+        RacingGame game = new RacingGame(cars);
 
         assertRandomNumberInRangeTest(
                 () -> {
@@ -49,7 +49,7 @@ class RacingGameServiceTest {
         cars.get(0).move(4); // pobi 전진
         cars.get(1).move(2); // woni 멈춤
 
-        RacingGame game = new RacingGame(cars, 1);
+        RacingGame game = new RacingGame(cars);
         List<String> winners = service.getWinners(game);
 
         assertThat(winners).containsExactly("pobi");

@@ -25,7 +25,7 @@ public class RacingGameController {
         int count = getValidateCount();
         if(count == -1) return;
 
-        RacingGame racingGame = racingGameService.createGame(nameInput, count);
+        RacingGame racingGame = racingGameService.createGame(nameInput);
         playGame(racingGame, count);
         printWinners(racingGame);
     }

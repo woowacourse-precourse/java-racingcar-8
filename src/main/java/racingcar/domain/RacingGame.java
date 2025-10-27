@@ -6,11 +6,9 @@ import java.util.stream.Collectors;
 
 public class RacingGame {
     private final List<Car> cars;
-    private int roundCount;
 
-    public RacingGame(List<Car> cars, int roundCount) {
+    public RacingGame(List<Car> cars) {
         this.cars = cars;
-        this.roundCount = roundCount;
     }
     public void playRound(){
         cars.forEach(car -> {

@@ -13,9 +13,9 @@ public class RacingGameService {
         return names.stream()
                 .map(Car::new).toList();
     }
-    public RacingGame createGame(String namesInput, int count) {
+    public RacingGame createGame(String namesInput) {
         List<Car> cars = createCars(namesInput);
-        return new RacingGame(cars, count);
+        return new RacingGame(cars);
     }
 
     public List<String> getWinners(RacingGame racingGame) {
