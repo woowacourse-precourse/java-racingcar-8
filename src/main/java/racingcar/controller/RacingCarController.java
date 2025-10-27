@@ -3,6 +3,9 @@ package racingcar.controller;
 import racingcar.view.InputView;
 import racingcar.domain.Car;
 import racingcar.domain.RacingGame;
+import java.util.List;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 public class RacingCarController {
     private final InputView inputView;
@@ -12,10 +15,25 @@ public class RacingCarController {
     }
 
     public void run() {
-        // 자동차 이름 입력 받기
+        List<Car> cars = createCarsFromInput();
+        int attemptCount = getvalidateAttemptCountFromInput();
+        RacingGame racingGame = new RacingGame(cars);
+
+        for(int i = 0; i < attemptCount; i++) {
+            racingGame.playRound();
+            printCurrentRoundStatus(racingGame.getCars());
+        }
+
+        List<String> winners = racingGame.getWinners();
+        String winnerList = String.join(", ", winners);
+    }
+
+    private List<Car> createCarsFromInput() {
         String carNamesInput = inputView.readCarNames();
-        // 시도할 횟수 입력 받기
-        String attemptCountInput = inputView.readAttemptCount();
+        return Arrays.stream(carNamesInput.split(","))
+                .map(String::trim)
+                .map(this::validateCarNameAndCreate)
+                .collect(Collectors.toList());
     }
 
     private Car validateCarNameAndCreate(String name) {
@@ -27,7 +45,7 @@ public class RacingCarController {
         return new Car(name);
     }
 
-    private int validateAttemptCount() {
+    private int getvalidateAttemptCountFromInput() {
         String attemptCountInput = inputView.readAttemptCount();
         try {
             int count = Integer.parseInt(attemptCountInput);
@@ -37,6 +55,17 @@ public class RacingCarController {
             return count;
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+    }
+
+    private String formatCarStatus(Car car) {
+        String progress = "-".repeat(car.getPosition());
+        return car.getName() + " : " + progress;
+    }
+
+    private void printCurrentRoundStatus(List<Car> cars) {
+        for (Car car : cars) {
+            String carStatus = formatCarStatus(car);
         }
     }
 }
