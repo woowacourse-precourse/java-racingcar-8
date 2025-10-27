@@ -29,5 +29,27 @@ public class Cars {
         }
     }
 
+    public void move(MoveWay moveWay){
+        carList.forEach(car -> car.move(moveWay));
+    }
+
+    // 우승자 찾기
+    // 2명 이상일 경우 ,로 구분
+    public List<Car> getWinners(){
+        int max = findMaxPosition(carList);
+
+        return carList.stream()
+                .filter(car -> car.getPosition() == max)
+                .toList();
+    }
+
+    // 가장 멀리간 포지션 찾기
+    public int findMaxPosition(List<Car> carList){
+        return carList.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+    }
+
 
 }
