@@ -24,4 +24,16 @@ class CarTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test
+    void 랜덤숫자가_4이상일때_전진(){
+
+        Car car = Car.getInstance("momo");
+
+        MoveWay moveWay = new MoveWay();
+
+        car.move(moveWay);
+
+        assertThat(car.getPosition()).isEqualTo(1);
+    }
+
 }
