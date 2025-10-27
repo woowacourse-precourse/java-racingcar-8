@@ -14,7 +14,7 @@ class CarNameTest {
     void 정상적으로_자동차_이름을_생성한다(String name) {
         CarName carName = new CarName(name);
 
-        assertThat(carName.getName()).isEqualTo(name);
+        assertThat(carName.name()).isEqualTo(name);
     }
 
     @Test
