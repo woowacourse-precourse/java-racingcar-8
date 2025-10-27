@@ -20,7 +20,7 @@ public class CarTest {
 
     @Test
     void 정상적인_이름의_경우_정상적으로_통과한다(){
-        String name = "pobi";
+        String name = "james";
 
         Assertions.assertDoesNotThrow(() -> Car.fromName(name));
     }

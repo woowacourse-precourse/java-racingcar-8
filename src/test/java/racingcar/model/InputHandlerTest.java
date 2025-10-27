@@ -30,7 +30,7 @@ public class InputHandlerTest {
 
     @Test
     void 시도_횟수가_1이상일_경우_정상적으로_통과한다() {
-        int attemptsCount = 3;
+        int attemptsCount = 1;
 
         Assertions.assertDoesNotThrow(() -> inputHandler.validateAttemptsCount(attemptsCount));
     }
