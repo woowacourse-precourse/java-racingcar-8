@@ -1,5 +1,6 @@
 package racingcar.entity;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -7,8 +8,9 @@ import java.util.Map;
 public class RaceHistory {
     private final List<Map<String, Integer>> history;
 
-    public RaceHistory(List<Map<String, Integer>> history) {
-        this.history = history;
+
+    public RaceHistory() {
+        this.history = new ArrayList<>();
     }
 
     public void addRound(List<Car> cars) {
