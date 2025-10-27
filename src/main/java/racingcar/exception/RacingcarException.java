@@ -1,5 +1,8 @@
 package racingcar.exception;
 
+/**
+ * 레이싱카 애플리케이션 전반에서 사용하는 에러 메시지를 정의한다.
+ */
 public enum RacingcarException {
     BLANK_INPUT("입력값이 공백입니다."),
     NOT_INTEGER_INPUT("입력값이 정수여야 합니다."),
@@ -22,6 +25,11 @@ public enum RacingcarException {
         this.message = message;
     }
 
+    /**
+     * 예외 메시지를 반환한다.
+     *
+     * @return 사용자에게 노출할 예외 메시지
+     */
     public String getMessage() {
         return this.message;
     }

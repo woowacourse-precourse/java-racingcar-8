@@ -6,6 +6,9 @@ import racingcar.validator.StringValidator;
 
 import static racingcar.exception.RacingcarException.NOT_POSITIVE_NUMBER;
 
+/**
+ * 사용자 입력을 처리하는 뷰이다.
+ */
 public class InputView {
 
     public static final String CAR_NAME_INPUT =
@@ -15,6 +18,11 @@ public class InputView {
 
     private static final int MIN_ROUND_VALUE = 0;
 
+    /**
+     * 경주할 자동차 이름을 입력받는다.
+     *
+     * @return 사용자가 입력한 문자열
+     */
     public String readCarNames() {
         System.out.println(CAR_NAME_INPUT);
 
@@ -24,6 +32,11 @@ public class InputView {
         return input;
     }
 
+    /**
+     * 진행할 라운드 수를 입력받는다.
+     *
+     * @return 사용자가 입력한 라운드 수
+     */
     public int readRounds() {
         System.out.println(ROUND_INPUT);
 

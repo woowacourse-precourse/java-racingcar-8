@@ -10,6 +10,9 @@ import java.util.UUID;
 import static racingcar.exception.RacingcarException.BLANK_CAR_NAME;
 import static racingcar.exception.RacingcarException.TOO_LONG_CAR_NAME;
 
+/**
+ * 경주에 참여하는 자동차 객체다.
+ */
 public class Car {
     private static final int MAX_NAME_LENGTH = 5;
 
@@ -22,6 +25,12 @@ public class Car {
         this.id = UUID.randomUUID().toString();
     }
 
+    /**
+     * 이름을 기반으로 자동차 인스턴스를 생성한다.
+     *
+     * @param name 자동차 이름
+     * @return 생성된 자동차
+     */
     public static Car of(String name) {
         return new Car(name);
     }
@@ -43,10 +52,20 @@ public class Car {
         return Objects.hashCode(id);
     }
 
+    /**
+     * 자동차 이름을 반환한다.
+     *
+     * @return 자동차 이름
+     */
     public String getName() {
         return this.name;
     }
 
+    /**
+     * 자동차가 이동한 거리를 나타내기 위한 무작위 수를 생성한다.
+     *
+     * @return 자동차가 이동한 거리
+     */
     public int move() {
         return Randoms.pickNumberInRange(0, 9);
     }
