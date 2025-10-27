@@ -1,8 +1,5 @@
 package racingcar.validator;
 
-import java.util.Arrays;
-import java.util.List;
-
 public class CarNameValidator {
     private final static int CAR_NAME_LENGTH_LIMIT = 5;
     private final static String CAR_NAME_NOT_BLANK_ERROR = "자동차 이름은 비어있을 수 없습니다.";
