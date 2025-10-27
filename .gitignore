@@ -33,3 +33,20 @@ out/
 
 ### Mac OS ###
 .DS_Store
+
+### Java ###
+# Compiled class file
+*.class
+
+### Eclipse ###
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
