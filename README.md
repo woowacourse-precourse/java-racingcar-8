@@ -23,7 +23,7 @@
 `promptCarNames()` – 프롬프트 출력 후 `Console.readLine()` 반환  
 문구: 경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)
 
-p`romptMoveCount()` – 프롬프트 출력 후 `Console.readLine()` 반환  
+`promptMoveCount()` – 프롬프트 출력 후 `Console.readLine()` 반환  
 문구: 시도할 횟수는 몇 회인가요?
 
 `printRaceStatus()` – `이름 + " : " + "-".repeat(progress)` 라인별 출력
@@ -35,12 +35,15 @@ p`romptMoveCount()` – 프롬프트 출력 후 `Console.readLine()` 반환
 `buildCars()` – 파싱된 이름 목록을 `Car`로 생성하여 리스트로 반환
 
 ### InputParser
+
 `parseNames()`
+
 - `,`로 분리 → 각 토큰 `trim()`
 - 원본 순서 유지하여 `List<String>` 반환
 - 빈 문자열 : `IllegalArgumentException` - 최소 1개의 차 필요
 
 `validateName()`
+
 - `null`/`공백-only` 금지
 - 길이 `1..5` 이내(trim 이후 기준)
 - 위반 시 `IllegalArgumentException`
