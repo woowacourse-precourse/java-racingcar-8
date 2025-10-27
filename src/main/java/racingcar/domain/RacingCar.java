@@ -23,10 +23,6 @@ public class RacingCar implements Comparable<RacingCar> {
         return new CarStatusDto(this.carName.carName(), this.position.position());
     }
 
-    private boolean isMoveable(int value) {
-        return value >= 4;
-    }
-
     String getName() {
         return this.carName.carName();
     }
@@ -42,5 +38,9 @@ public class RacingCar implements Comparable<RacingCar> {
     @Override
     public int compareTo(RacingCar other) {
         return this.position.compareTo(other.position);
+    }
+
+    private boolean isMoveable(int value) {
+        return value >= 4;
     }
 }
