@@ -16,4 +16,12 @@ public class Car {
             throw new IllegalArgumentException("자동차 이름은 5자를 넘기만 안됩니다.");
         }
     }
+
+    public String getCarName() {
+        return carName;
+    }
+
+    public int getMoving() {
+        return moving;
+    }
 }
