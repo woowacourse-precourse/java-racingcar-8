@@ -1,22 +1,49 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class RaceController {
-    public String race(String carNames, String tryCountInput) {
+    public String race(String carNamesInput, String tryCountInput) {
+        int tryCount;
         String requiredFormat = "^([a-z]{1,5}(,[a-z]{1,5})+)$";
 
-        boolean isValidFormat = carNames.matches(requiredFormat);
+        boolean isValidFormat = carNamesInput.matches(requiredFormat);
         if(!isValidFormat) {
             throw new IllegalArgumentException();
         }
 
         try {
-            int tryCount = Integer.parseInt(tryCountInput);
-        } catch (Exception e) {
+            tryCount = Integer.parseInt(tryCountInput);
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException();
         }
 
+        List<String> carNames = List.of(carNamesInput.split(","));
+        Map<String, List<String>> carProgresses = new HashMap<>();
+
+        for(String carName : carNames) {
+            carProgresses.put(carName, new ArrayList<>());
+        }
+
+        for(int i=0; i<tryCount; i++) {
+            for(String carName : carNames) {
+                moveCar(carProgresses.get(carName));
+            }
+        }
+
+
         return "";
+    }
+
+    public void moveCar(List<String> eachCarProgress) {
+        int randomNumber = Randoms.pickNumberInRange(0, 9);
+
+        if(randomNumber >= 4) {
+            eachCarProgress.add("-");
+        }
     }
 }
