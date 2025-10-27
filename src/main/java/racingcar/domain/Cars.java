@@ -1,22 +1,29 @@
 package racingcar.domain;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Cars {
+public final class Cars {
 
-    private Cars(List<Car> cars) {
+    private final List<Car> values;
+
+    private Cars(final List<Car> cars) {
+        this.values = new ArrayList<>(cars);
     }
 
-    public static Cars of(List<Car> cars) {
-        throw new UnsupportedOperationException("아직 미구현");
+    public static Cars of(final List<Car> cars) {
+        if (cars == null) {
+            throw new IllegalArgumentException("cars must not be null");
+        }
+        return new Cars(cars);
     }
 
     public static Cars empty() {
-        throw new UnsupportedOperationException("아직 미구현");
+        return new Cars(Collections.emptyList());
     }
 
     public List<Car> values() {
-        return Collections.emptyList();
+        return Collections.unmodifiableList(values);
     }
 }
