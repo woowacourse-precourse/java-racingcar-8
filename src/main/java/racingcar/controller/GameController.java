@@ -3,9 +3,7 @@ package racingcar.controller;
 import camp.nextstep.edu.missionutils.Console;
 import racingcar.domain.Car;
 import racingcar.domain.Cars;
-import racingcar.service.RoundService;
 import racingcar.util.CarNameSplitValidator;
-import racingcar.util.RandomNumberImpl;
 import racingcar.util.RoundNumberValidator;
 import racingcar.view.Output;
 
@@ -33,16 +31,25 @@ public class GameController {
     }
 
     private void createCars(){
+        String validatedReadLine = getSplitValidatedString();
+        List<Car> carsList = splitReadLinIntoList(validatedReadLine);
+        cars = new Cars(carsList);
+    }
+
+    private String getSplitValidatedString() {
         output.printCarNamesInputMessage();
         String readLine = Console.readLine();
         CarNameSplitValidator.validate(readLine);
+        return readLine;
+    }
 
-        String[] carNames = readLine.split(NAME_SEPARATOR_STRING);
+    private List<Car> splitReadLinIntoList(String validatedReadLine) {
+        String[] carNames = validatedReadLine.split(NAME_SEPARATOR_STRING);
         List<Car> carList = new ArrayList<>();
         for (String name : carNames) {
             carList.add(new Car(name));
         }
-        cars = new Cars(carList);
+        return carList;
     }
 
     private void play(){
@@ -61,14 +68,19 @@ public class GameController {
     }
 
     private void createRoundNumber() {
-        output.printRoundNumberInputMessage();
-        String readLine = Console.readLine();
-        RoundNumberValidator.validate(readLine);
+        String validatedRoundNumber = getValidatedRoundNumber();
         try {
-            roundNumber = Integer.parseInt(readLine);
+            roundNumber = Integer.parseInt(validatedRoundNumber);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(EXCEPTION_INT_RANGE);
         }
+    }
+
+    private String getValidatedRoundNumber() {
+        output.printRoundNumberInputMessage();
+        String readLine = Console.readLine();
+        RoundNumberValidator.validate(readLine);
+        return readLine;
     }
 
     public List<Car> compareWinner(List<Car> cars) {
