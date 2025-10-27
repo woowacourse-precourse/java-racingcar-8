@@ -25,6 +25,11 @@ public class Application {
     if (hasEmpty) {
       throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
     }
+    
+    boolean checkLength = carNames.stream().anyMatch(name -> name.length() > 5);
+    if (checkLength) {
+      throw new IllegalArgumentException("자동차 이름은 1~5자 여야 합니다.");
+    }
 
   }
 }
