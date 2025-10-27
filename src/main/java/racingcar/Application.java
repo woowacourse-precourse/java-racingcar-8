@@ -21,5 +21,10 @@ public class Application {
         .map(String::trim)
         .toList();
 
+    boolean hasEmpty = carNames.stream().anyMatch(String::isBlank);
+    if (hasEmpty) {
+      throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
+    }
+
   }
 }
