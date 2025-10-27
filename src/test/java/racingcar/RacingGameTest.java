@@ -26,9 +26,11 @@ class RacingGameTest {
     }
 
     @Test
-    void 전체_게임_실행() {
+    void 여러_라운드_실행() {
         RacingGame game = new RacingGame("pobi,woni");
-        game.play(5);
+        for (int i = 0; i < 5; i++) {
+            game.playRound();
+        }
         List<Car> cars = game.getCars();
         assertThat(cars.get(0).getPosition()).isGreaterThanOrEqualTo(0);
         assertThat(cars.get(1).getPosition()).isGreaterThanOrEqualTo(0);

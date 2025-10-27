@@ -51,17 +51,6 @@ public class RacingGame {
     }
 
     /**
-     * 전체 게임을 실행한다.
-     *
-     * @param roundCount 실행할 라운드 수
-     */
-    public void play(int roundCount) {
-        for (int i = 0; i < roundCount; i++) {
-            playRound();
-        }
-    }
-
-    /**
      * 자동차 목록을 반환한다.
      *
      * @return 자동차 목록
