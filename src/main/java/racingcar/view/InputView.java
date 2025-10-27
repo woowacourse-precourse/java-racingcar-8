@@ -17,13 +17,33 @@ public class InputView {
 
     public int inputAttemptCount() {
         System.out.println(INPUT_ATTEMPT_COUNT_MESSAGE);
-        String attemptCount = Console.readLine();
-        return Integer.parseInt(attemptCount);
+        String input = Console.readLine();
+
+        validateNotBlank(input);
+        validateNumeric(input);
+        int attemptCount = Integer.parseInt(input);
+        validatePositiveNumber(attemptCount);
+
+        return attemptCount;
     }
 
     private void validateNotBlank(String input) {
         if (input == null || input.trim().isEmpty()) {
             throw new IllegalArgumentException("입력값은 공백일 수가 없습니다.");
+        }
+    }
+
+    private void validateNumeric(String input) {
+        try {
+            Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+    }
+
+    private void validatePositiveNumber(int value) {
+        if (value <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 숫자여야 합니다.");
         }
     }
 
