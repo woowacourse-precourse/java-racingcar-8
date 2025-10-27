@@ -25,10 +25,100 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트() {
-        assertSimpleTest(() ->
-            assertThatThrownBy(() -> runException("pobi,javaji", "1"))
-                .isInstanceOf(IllegalArgumentException.class)
+
+        assertSimpleTest(() -> {
+            runException("pobi,javaji", "1");
+            assertThat(output()).contains("자동차 이름은 5자 이하만 가능합니다.");
+
+        });
+
+    }
+
+    @Test
+    void 단독우승테스트() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni", "1");
+                    assertThat(output()).contains(
+                            "실행 결과",
+                            "pobi : -",
+                            "woni :",
+                            "최종 우승자 : pobi"
+                    );
+                },
+                MOVING_FORWARD, STOP
         );
+    }
+
+    @Test
+    void 공동우승테스트() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,woni,jun", "1");
+                    assertThat(output()).contains(
+                            "실행 결과",
+                            "pobi : -",
+                            "woni :",
+                            "jun : -",
+                            "최종 우승자 : pobi, jun"
+                    );
+                },
+                MOVING_FORWARD, STOP, MOVING_FORWARD
+        );
+    }
+
+    @Test
+    void 여러라운드진행테스트() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("crong,pobi", "2");
+                    assertThat(output()).contains(
+                            "실행 결과",
+                            "crong : -",
+                            "pobi :",
+                            "",
+                            "crong : --",
+                            "pobi : -",
+                            "최종 우승자 : crong"
+                    );
+                },
+                MOVING_FORWARD, STOP,
+                MOVING_FORWARD, MOVING_FORWARD
+        );
+    }
+
+    // --- 예외 테스트 ---
+
+    @Test
+    void 이름길이초과() {
+        assertSimpleTest(() -> {
+            runException("pobi,javaji", "1");
+            assertThat(output()).contains("자동차 이름은 5자 이하만 가능합니다.");
+        });
+    }
+
+    @Test
+    void 이름공백() {
+        assertSimpleTest(() -> {
+            runException("pobi,,woni", "1");
+            assertThat(output()).contains("자동차 이름은 공백일 수 없습니다.");
+        });
+    }
+
+    @Test
+    void 시도횟수숫자아님() {
+        assertSimpleTest(() -> {
+            runException("pobi,woni", "abc");
+            assertThat(output()).contains("시도할 횟수는 정수만 입력 가능합니다.");
+        });
+    }
+
+    @Test
+    void 시도횟수0이하() {
+        assertSimpleTest(() -> {
+            runException("pobi,woni", "0");
+            assertThat(output()).contains("시도할 횟수는 1 이상 가능합니다.");
+        });
     }
 
     @Override
