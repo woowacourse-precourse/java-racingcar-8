@@ -23,9 +23,15 @@ public class Application {
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         String strNum = Console.readLine().trim();
-        int num = toInt(strNum); // 에러체크 함수
+        int num = toInt(strNum); // 정수 에러체크 함수
 
+        // 입력받은 차 개수만큼, 각 자동차의 이동 거리 저장할 배열 선언
+        int[] positions = new int[carNames.length];
 
+        // 자동차 입력 횟수만큼 이동
+        for (int i = 0; i < num; i++) {
+            moveCars(carNames, positions);
+        }
 
     }
 
@@ -47,5 +53,14 @@ public class Application {
         }
         if (num <= 0) throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         return num;
+    }
+
+    // 전진, 멈춤 결정 함수
+    private static void moveCars(String[] carNames, int[] positions) {
+        for (int i = 0; i < carNames.length; i++) {
+            int rand = Randoms.pickNumberInRange(0, 9);
+            if (rand >= 4)
+                positions[i]++; // 4 이상이면 전진
+        }
     }
 }
