@@ -31,4 +31,9 @@ public class RacingGame {
                 .stream()
                 .toList();
     }
+
+    public List<Car> getWinners() {
+        final Position maxPosition = cars.getMaxPosition();
+        return cars.findAllByPosition(maxPosition);
+    }
 }

@@ -64,6 +64,25 @@ class RacingGameTest {
                 .allMatch(car -> car.getPosition().value() == 1);
     }
 
+    @Test
+    void 우승자_조회() {
+        // given
+        Cars cars = createCars();
+        Round round = Round.of(1);
+        MovingRule alwaysMove = () -> true;
+        RacingGame game = RacingGame.of(cars, round, alwaysMove);
+        game.play();
+
+        // when
+        List<Car> actual = game.getWinners();
+
+        // then
+        assertThat(actual).hasSize(3);
+        assertThat(actual)
+                .extracting(winner -> winner.getName().value())
+                .containsExactlyInAnyOrder("pobi", "woni", "jun");
+    }
+
     private Cars createCars() {
         List<Car> carList = List.of(
                 Car.of(new Name("pobi")),
