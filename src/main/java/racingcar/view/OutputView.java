@@ -1,8 +1,10 @@
 package racingcar.view;
 
 import racingcar.domain.Car;
+import racingcar.domain.TurnSnapshot;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class OutputView {
@@ -16,5 +18,26 @@ public class OutputView {
                 .collect(Collectors.joining(", "));
 
         System.out.println("최종 우승자 : " + winnerNames);
+    }
+
+    public static void displayGameHistory(List<TurnSnapshot> history) {
+        System.out.println("\n실행 결과");
+
+        Map<Integer, List<TurnSnapshot>> turnGroups = history.stream()
+                .collect(Collectors.groupingBy(TurnSnapshot::turn));
+
+        turnGroups.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .forEach(entry -> printTurn(entry.getValue()));
+    }
+
+    private static void printTurn(List<TurnSnapshot> snapshots) {
+        snapshots.forEach(snapshot ->
+                System.out.println(
+                        snapshot.car().getName() + " : " +
+                        "-".repeat(snapshot.currentDistance())
+                )
+        );
+        System.out.println();
     }
 }
