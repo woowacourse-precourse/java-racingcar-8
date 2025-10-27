@@ -50,21 +50,22 @@ public class Game {
     }
 
     public List<String> findWinners(List<Car> cars){
+        int maxPosition = findMaxPosition(cars);
+
         List<String> winnerNames = new ArrayList<>();
-        int maxPosition =0;
-        for(Car car: cars){
-            updateWinner(winnerNames, maxPosition, car);
+        for (Car car : cars) {
+            if (car.getPosition() == maxPosition) {
+                winnerNames.add(car.getName());
+            }
         }
+
         return winnerNames;
     }
 
-    private void updateWinner(List<String> winnerNames, int maxPosition, Car car){
-        if(car.getPosition()==maxPosition){
-            winnerNames.add(car.getName());
-        }
-        else if(car.getPosition()>maxPosition){
-            winnerNames.clear();
-            winnerNames.add(car.getName());
-        }
+    private int findMaxPosition(List<Car> cars){
+        return cars.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
     }
 }
