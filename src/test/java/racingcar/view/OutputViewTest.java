@@ -62,7 +62,8 @@ class OutputViewTest {
         Car beta = Car.createCarForTest("beta", 1);
         List<Car> cars = List.of(pobi, alpha, beta);
 
-        String expectedOutput = String.join(System.lineSeparator(), "pobi : ---",
+        String expectedOutput = String.join(System.lineSeparator(),
+            "pobi : ---",
             "alpha : -----",
             "beta : -");
 
