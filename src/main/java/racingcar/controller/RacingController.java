@@ -2,6 +2,7 @@ package racingcar.controller;
 
 
 import java.util.List;
+import racingcar.model.NameList;
 import racingcar.model.Racing;
 import racingcar.model.RacingRequest;
 import racingcar.model.RacingResponse;
@@ -31,7 +32,7 @@ public class RacingController {
         racingService.processRacing();
 
         List<Racing> racingContainer = racingService.getRacingContainer();
-        List<String> winnerNames = racingService.getWinnerNames();
+        NameList winnerNames = racingService.getWinnerNames();
 
         RacingResponse response = new RacingResponse(racingContainer, winnerNames);
 

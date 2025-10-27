@@ -2,6 +2,7 @@ package racingcar.view;
 
 import java.util.List;
 import racingcar.model.Car;
+import racingcar.model.NameList;
 import racingcar.model.Racing;
 import racingcar.model.RacingResponse;
 
@@ -13,7 +14,7 @@ public class OutputView {
         resultHeader();
 
         List<Racing> racings = response.racingContainer();
-        List<String> winner = response.winnerNames();
+        NameList winner = response.winnerNames();
 
         racings.forEach((this::resultProcess));
         winner(winner);
@@ -36,9 +37,7 @@ public class OutputView {
         System.out.println(carToString);
     }
 
-    private void winner(List<String> winnerList) {
-        String winner = String.join(", ", winnerList);
-
-        System.out.println("최종 우승자 : " + winner);
+    private void winner(NameList winnerList) {
+        System.out.println("최종 우승자 : " + winnerList.toString());
     }
 }
