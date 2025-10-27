@@ -36,6 +36,10 @@ public class RaceNumber {
         }
     }
 
+    public int getRaceNumber() {
+        return raceNumber;
+    }
+
     private void checkNumericRange(int input){
         if(input < Config.MINIMUM_RACE_NUMBER.get()){
             throw new IllegalArgumentException(ExceptionMessages.RACE_NUMBER_UNDER_MINIMUM.get());

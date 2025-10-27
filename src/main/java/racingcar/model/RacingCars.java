@@ -13,6 +13,13 @@ public class RacingCars {
         checkCarListSize();
     }
 
+    public void playRound(RandomNumberMaker randomNumberMaker){
+        for(Car car: this.carList){
+            int randomNumber = randomNumberMaker.getRandomNumber();
+            car.moveForward(randomNumber);
+        }
+    }
+
     private void listToCars(List<String> carNameList){
         List<Car> carList = new ArrayList<>();
         for(String carName:carNameList){
