@@ -5,6 +5,7 @@ import racingcar.domain.model.Race;
 import racingcar.io.Input;
 import racingcar.io.Output;
 import racingcar.util.RaceConstant;
+import racingcar.util.RaceErrorConstant;
 
 import java.util.List;
 
@@ -38,12 +39,12 @@ public class RaceService {
 
     private void validateCarNames(List<String> carNames) {
         if (carNames.isEmpty()) {
-            throw new IllegalArgumentException("차량 이름은 최소 한 개 이상 입력되어야 합니다.");
+            throw new IllegalArgumentException(RaceErrorConstant.INVALID_CAR_INPUT);
         }
 
         for (String name : carNames) {
             if (name.isEmpty() || name.length() > 5) {
-                throw new IllegalArgumentException("각 차량 이름은 1자 이상 5자 이하이어야 합니다.");
+                throw new IllegalArgumentException(RaceErrorConstant.INVALID_CAR_NAME_LENGTH);
             }
         }
     }
@@ -53,12 +54,12 @@ public class RaceService {
             int count = Integer.parseInt(Input.getInput());
 
             if (count <= 0) {
-                throw new IllegalArgumentException("시도 횟수는 1회 이상이어야 합니다.");
+                throw new IllegalArgumentException(RaceErrorConstant.INVALID_RACE_COUNT);
             }
 
             return count;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+            throw new IllegalArgumentException(RaceErrorConstant.INVALID_RACE_COUNT_FORMAT);
         }
     }
 
