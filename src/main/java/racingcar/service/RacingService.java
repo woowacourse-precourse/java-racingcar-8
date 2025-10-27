@@ -11,7 +11,6 @@ import java.util.List;
 import static java.lang.Math.max;
 
 public class RacingService {
-    private final RacingController racingController = new RacingController();
 
     public void runGame(List<String> carNames, int trialCount) {
         List<Car> cars = createCars(carNames);
