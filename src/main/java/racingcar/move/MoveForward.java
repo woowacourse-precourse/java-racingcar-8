@@ -9,7 +9,7 @@ public class MoveForward implements Move {
     public int move() {
         int randomNum = randomNumToGo();
 
-        if(randomNum>=CAN_MOVE_STANDARD) {
+        if (randomNum >= CAN_MOVE_STANDARD) {
             return CAN_MOVE_NUM;
         }
         return CANNOT_MOVE_NUM;

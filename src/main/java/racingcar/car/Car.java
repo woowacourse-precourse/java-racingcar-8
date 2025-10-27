@@ -1,27 +1,31 @@
 package racingcar.car;
 
-import racingcar.move.Move;
+import static racingcar.car.CarConstants.CAR_MAX_LENGTH;
+import static racingcar.car.CarConstants.CAR_NAME_DELIMITER;
+import static racingcar.car.CarConstants.CAR_NAME_FORMAT_REGEXP;
+import static racingcar.errorMessage.CarErrorMessage.CAR_NAME_IS_NULL;
+import static racingcar.errorMessage.CarErrorMessage.INVALID_CAR_NAME_FORMAT;
+import static racingcar.errorMessage.CarErrorMessage.OVER_CAR_LENGTH;
 
-import static racingcar.errorMessage.CarErrorMessage.*;
-import static racingcar.car.CarConstants.*;
+import racingcar.move.Move;
 
 public class Car {
     private final String name;
-    private int score;
     private final Move move;
+    private int score;
 
     public Car(String name, Move move) {
         validateCarName(name);
         this.name = name;
         this.move = move;
-        score=0;
+        score = 0;
     }
 
     public void move() {
         score += move.move();
     }
 
-    private void validateCarName(String inputCarNames){
+    private void validateCarName(String inputCarNames) {
         validateCarLength(inputCarNames);
         validateNameFormat(inputCarNames);
     }
@@ -31,8 +35,8 @@ public class Car {
             throw new IllegalArgumentException(CAR_NAME_IS_NULL);
         }
 
-        if(name.length()>CAR_MAX_LENGTH) {
-            throw new IllegalArgumentException(String.format(OVER_CAR_LENGTH,CAR_MAX_LENGTH));
+        if (name.length() > CAR_MAX_LENGTH) {
+            throw new IllegalArgumentException(String.format(OVER_CAR_LENGTH, CAR_MAX_LENGTH));
         }
     }
 

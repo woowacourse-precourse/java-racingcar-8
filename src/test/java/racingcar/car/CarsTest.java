@@ -1,15 +1,14 @@
 package racingcar.car;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static racingcar.errorMessage.CarErrorMessage.DUPLICATE_CAR_NAME;
+
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.move.MoveForward;
-
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static racingcar.errorMessage.CarErrorMessage.DUPLICATE_CAR_NAME;
 
 class CarsTest {
     private Cars cars;
@@ -25,7 +24,7 @@ class CarsTest {
         cars.createCars("pobi,woni,jun");
 
         cars.racingOneChapter();
-        List<CarScoreInfo>result = cars.toScoreInfos();
+        List<CarScoreInfo> result = cars.toScoreInfos();
 
         assertThat(result).hasSize(3);
         assertThat(result.getFirst().name()).isEqualTo("pobi");

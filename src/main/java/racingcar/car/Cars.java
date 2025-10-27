@@ -1,14 +1,13 @@
 package racingcar.car;
 
-import racingcar.move.Move;
+import static racingcar.car.CarConstants.CAR_NAME_DELIMITER;
+import static racingcar.errorMessage.CarErrorMessage.DUPLICATE_CAR_NAME;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-import static racingcar.errorMessage.CarErrorMessage.DUPLICATE_CAR_NAME;
-import static racingcar.car.CarConstants.CAR_NAME_DELIMITER;
+import racingcar.move.Move;
 
 public class Cars {
     private final List<Car> cars;
@@ -22,22 +21,22 @@ public class Cars {
     }
 
     public void createCars(String carNamesInput) {
-        String [] carNames = carNamesInput.split(CAR_NAME_DELIMITER);
+        String[] carNames = carNamesInput.split(CAR_NAME_DELIMITER);
 
-        for(String carName : carNames) {
+        for (String carName : carNames) {
             validateDuplicateCarName(carName);
             cars.add(new Car(carName, move));
         }
     }
 
     public void racingOneChapter() {
-        for(Car car : cars) {
+        for (Car car : cars) {
             car.move();
         }
     }
 
-    private void validateDuplicateCarName (String carName){
-        if(carNames.contains(carName)) {
+    private void validateDuplicateCarName(String carName) {
+        if (carNames.contains(carName)) {
             throw new IllegalArgumentException(DUPLICATE_CAR_NAME);
         }
         carNames.add(carName);
