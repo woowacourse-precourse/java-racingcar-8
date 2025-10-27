@@ -12,6 +12,10 @@ public class Application {
 
         RacingController racingController = new RacingController(consoleInputView, consoleOutputView);
 
-        racingController.run();
+        try {
+            racingController.run();
+        } finally {
+            consoleInputView.closeConsole();
+        }
     }
 }

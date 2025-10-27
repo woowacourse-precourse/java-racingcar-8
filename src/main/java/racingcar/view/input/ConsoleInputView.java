@@ -13,4 +13,8 @@ public class ConsoleInputView {
         String maxRound = Console.readLine();
         return IntParser.parse(maxRound);
     }
+
+    public void closeConsole() {
+        Console.close();
+    }
 }
