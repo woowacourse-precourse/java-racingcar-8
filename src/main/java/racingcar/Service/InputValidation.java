@@ -5,7 +5,7 @@ import racingcar.Domain.RacingCar;
 import java.util.List;
 
 public class InputValidation {
-    public static void racingCarInputValidation(List<RacingCar> racingCarList) throws IllegalArgumentException{
+    public static void racingCarInputValidation(List<RacingCar> racingCarList){
         checkRacingCarNumbers(racingCarList);
         checkRackingCarNames(racingCarList);
     }
