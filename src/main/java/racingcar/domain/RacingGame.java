@@ -13,11 +13,11 @@ public class RacingGame {
         this.roundCount = roundCount;
     }
 
-    public void play() {
-        for (int i = 0; i < roundCount; i++) {
-            playRound();
-        }
-    }
+//    public void play() {
+//        for (int i = 0; i < roundCount; i++) {
+//            playRound();
+//        }
+//    }
     public void playRound(){
         cars.forEach(car -> {
             car.move(Randoms.pickNumberInRange(0, 9));
@@ -33,6 +33,10 @@ public class RacingGame {
                 .filter(car -> car.getPosition() == maxPosition)
                 .map(Car::getName)
                 .collect(Collectors.toList());
+    }
+
+    public List<Car> getCars(){
+        return cars;
     }
 
 }
