@@ -31,11 +31,11 @@
     │  └─ util
     │     └─ RandomUtil.java        # Randoms.pickNumberInRange() 캡슐화
     └─ test
-    ├─ domain
-    │  ├─ CarTest.java           # 자동차 이동 로직 테스트
-    │  ├─ CarsTest.java          # 우승자 판별 테스트
-    └─ controller
-    └─ RacingGameTest.java    # 전체 게임 흐름 테스트
+        ├─ domain
+        │  ├─ CarTest.java           # 자동차 이동 로직 테스트
+        │  ├─ CarsTest.java          # 우승자 판별 테스트
+        └─ controller
+            └─ RacingGameTest.java    # 전체 게임 흐름 테스트
 
 ## 예외 처리 조건
     1. 자동차 이름 : 5자 초과
