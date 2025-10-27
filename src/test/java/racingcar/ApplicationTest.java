@@ -17,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class ApplicationTest extends NsTest {
     private static final int MOVING_FORWARD = 4;
     private static final int STOP = 3;
+    private final MoveRule moveRule = new MoveRule();
 
     @Test
     void 기능_테스트() {
@@ -37,7 +38,6 @@ class ApplicationTest extends NsTest {
         );
     }
 
-    private final MoveRule moveRule = new MoveRule();
     @Test
     void 자동차_전진_테스트() {
         Car car = new Car("pobi");
@@ -78,6 +78,30 @@ class ApplicationTest extends NsTest {
 
         List<String> winners = service.decideWinner(race);
         assertThat(winners).containsExactly("pobi","woni");
+    }
+
+    @Test
+    void 예외_자동차_입력_없음() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException(" ", "5")).isInstanceOf(IllegalArgumentException.class));
+    }
+
+    @Test
+    void 예외_시도횟수_입력_없음() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", " ")).isInstanceOf(IllegalArgumentException.class));
+    }
+
+    @Test
+    void 예외_시도횟수_초과() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "10000")).isInstanceOf(IllegalArgumentException.class));
+    }
+
+    @Test
+    void 예외_시도횟수_실수형_입력() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "5.2")).isInstanceOf(IllegalArgumentException.class));
     }
 
     @Override
