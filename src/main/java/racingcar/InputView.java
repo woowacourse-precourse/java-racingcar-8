@@ -9,7 +9,7 @@ public class InputView {
     }
 
     public String readAttemptCount() {
-        System.out.println(Message.CARNAMES_HEADER.getMessage());
+        System.out.println(Message.ATTEMPT_COUNT_HEADER.getMessage());
         return readLine();
     }
 }
