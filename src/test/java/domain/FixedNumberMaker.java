@@ -1,12 +1,14 @@
 package domain;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
 public class FixedNumberMaker implements NumberMaker {
-    private final int TEST_NUMBER = 5;
+    private final int TEST_NUMBER;
+
+    public FixedNumberMaker(int number) {
+        TEST_NUMBER = number;
+    }
 
     @Override
     public int getNumber() {
-        return Randoms.pickNumberInRange(TEST_NUMBER, TEST_NUMBER);
+        return TEST_NUMBER;
     }
 }

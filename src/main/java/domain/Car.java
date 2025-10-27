@@ -2,7 +2,7 @@ package domain;
 
 public class Car {
 
-    private static final int THRESHOLD_VALUE = 4;
+    public static final int THRESHOLD_VALUE = 4;
 
     private final NumberMaker numberMaker;
     private final String name;
