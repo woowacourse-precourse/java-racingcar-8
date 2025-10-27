@@ -36,16 +36,16 @@ public class RacingCarGame {
 
     public List<String> getWinners() {
         List<String> winners = new ArrayList<>();
-        int maxPostiion = 0;
+        int maxPosition = 0;
 
         for (Car car : cars) {
-            if (car.getPosition() > maxPostiion) {
-                maxPostiion = car.getPosition();
+            if (car.getPosition() > maxPosition) {
+                maxPosition = car.getPosition();
             }
         }
 
         for (Car car : cars) {
-            if (car.getPosition() == maxPostiion) {
+            if (car.getPosition() == maxPosition) {
                 winners.add(car.getName());
             }
         }
