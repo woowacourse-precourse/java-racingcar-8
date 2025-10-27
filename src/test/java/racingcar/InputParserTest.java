@@ -76,9 +76,9 @@ public class InputParserTest {
                 .isEqualTo(3);
     }
 
-    @Test
-    public void checkRoundCountParseRejectsNonInteger() {
-        String roundCountInput = "1.0";
+    @ParameterizedTest
+    @ValueSource(strings = {"1.0","testtest"})
+    public void checkRoundCountParseRejectsNonInteger(String roundCountInput) {
         Throwable thrown = catchThrowable(() -> toTest.parseRoundCount(roundCountInput));
 
         assertThat(thrown)
