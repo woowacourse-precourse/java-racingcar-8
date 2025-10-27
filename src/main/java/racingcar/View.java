@@ -55,7 +55,7 @@ public class View {
     private void printGame(Car car){
         car.move();
         car.getPosition();
-        System.out.print(car.name + " : ");
+        System.out.print(car.getName() + " : ");
         for(int i = 0; i< car.getPosition(); i++){
             System.out.print("-");
         }
@@ -76,9 +76,10 @@ public class View {
 
     public List<String> inputCarNames(String input) {
         String[] names = input.split(",");
-        for (int i =0 ; i<names.length; i++) {
+
+        for (int i = 0; i < names.length; i++) {
             names[i] = names[i].trim();
-            isVaildNameMax(names[i]);
+            isVaildName(names[i]);
         }
         return Arrays.asList(names);
     }
@@ -94,18 +95,33 @@ public class View {
             throw new IllegalArgumentException("이름은 1글자 이상 5글자 이하로 입력해주세요.");
         }
     }
-    private int isVaildNum(String input){
-        try{
+
+    private void isVaildInputEmpty(String input) {
+        if (input.isEmpty()) {
+            throw new IllegalArgumentException("입력이 비었습니다.");
+        }
+    }
+    public void isVaildName(String name) {
+        if (name.length() > MAX_NAME || name.isEmpty()) {
+            throw new IllegalArgumentException("이름은 1글자 이상 5글자 이하로 입력해주세요.");
+        }
+        if (!name.matches("[0-9|a-z|A-Z|ㄱ-ㅎ|ㅏ-ㅣ|가-힝]*")) {
+            throw new IllegalArgumentException("이름에 특수문자가 있습니다.");
+        }
+    }
+    public int isVaildNum(String input) {
+        try {
+            isVaildInputEmpty(input);
             int count = Integer.parseInt(input);
             isVaildPositive(count);
             return count;
-        }
-        catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException("숫자가 아닙니다.");
         }
     }
-    private void isVaildPositive(int count){
-        if(count<0){
+
+    private void isVaildPositive(int count) {
+        if (count < 0) {
             throw new IllegalArgumentException("0보다 큰 수를 입력해야합니다.");
         }
     }

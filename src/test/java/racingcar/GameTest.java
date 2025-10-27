@@ -51,7 +51,6 @@ public class GameTest {
     void printWinners() {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         PrintStream printStream = new PrintStream(outputStream);
-        PrintStream originalOut = System.out;
         System.setOut(printStream);
 
         Game game = new Game();
@@ -59,6 +58,7 @@ public class GameTest {
         List<String> winners = new ArrayList<>();
 
         winners = List.of("win1", "win2");
+
         game.printWinners(winners);
 
         assertEquals("최종 우승자 : win1, win2\n", outputStream.toString());

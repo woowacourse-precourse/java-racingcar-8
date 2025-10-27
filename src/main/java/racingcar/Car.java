@@ -3,7 +3,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 //
 
 public class Car {
-    final String name;
+    private final String name;
     private int position;
     Car(String name){
         this.name = name;
