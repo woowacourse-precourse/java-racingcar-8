@@ -1,5 +1,6 @@
 package racingcar;
 
+import racingcar.domain.Car;
 import racingcar.util.*;
 import racingcar.view.InputView;
 
@@ -16,6 +17,8 @@ public class RacingGame {
         validateCarNames(carNameList);
         validateAttempts(attemptsInt);
         validateNumberOfCars(carNameList.size());
+
+        List<Car> cars = setCars(carNameList);
     }
 
     private void validateCarNames(List<String> carNameList) {
@@ -28,5 +31,11 @@ public class RacingGame {
 
     private void validateNumberOfCars(int size) {
         NumberOfCarValidator.validate(size);
+    }
+
+    private List<Car> setCars(List<String> carNameList) {
+        return carNameList.stream()
+                .map(Car::new)
+                .toList();
     }
 }
