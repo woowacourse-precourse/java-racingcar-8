@@ -61,8 +61,6 @@ class ApplicationTest extends NsTest {
         );
     }
 
-    // --- 엣지 케이스 기능 테스트 ---
-
     @Test
     void 기능_테스트_차가_한대일때() {
         assertRandomNumberInRangeTest(
@@ -91,7 +89,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 기능_테스트_이름이_숫자_포함_정상작동() {
-        // Validator가 validateLetterOrDigit를 사용하므로 숫자는 통과해야 함
         assertRandomNumberInRangeTest(
                 () -> {
                     run("car1,car2", "1");
@@ -114,7 +111,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 기능_테스트_시도횟수_앞에_0이_있을때() {
-        // Integer.parseInt("05")는 5로 파싱되어야 함
         assertRandomNumberInRangeTest(
                 () -> {
                     run("pobi,woni", "02");
@@ -143,7 +139,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트_이름이_공백() {
-        // Parser가 trim() 처리를 하므로, " "만 있는 이름은 "빈값" 예외로 잡힙니다.
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi, ,woni", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -152,7 +147,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트_이름에_특수문자() {
-        // Validator의 validateLetterOrDigit 검증
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,woni!", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -185,7 +179,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트_이름_맨_앞이_쉼표() {
-        // split(..., -1)에 의해 첫 번째 요소가 ""(빈 문자열)이 됨
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException(",pobi,woni", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -194,7 +187,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트_이름_맨_뒤가_쉼표() {
-        // split(..., -1)에 의해 마지막 요소가 ""(빈 문자열)이 됨
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,woni,", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -211,7 +203,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트_이름에_내부공백() {
-        // "my car"는 validateLetterOrDigit에서 공백(' ') 때문에 실패
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,my car", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -220,7 +211,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트_시도횟수에_공백포함() {
-        // Integer.parseInt(" 3 ")은 NumberFormatException 발생
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi,woni", " 3 "))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -237,7 +227,6 @@ class ApplicationTest extends NsTest {
 
     @Test
     void 예외_테스트_이름입력_없음() {
-        // readLine()이 빈 문자열을 반환
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("", "1"))
                         .isInstanceOf(IllegalArgumentException.class)
@@ -251,7 +240,6 @@ class ApplicationTest extends NsTest {
                         .isInstanceOf(IllegalArgumentException.class)
         );
     }
-
 
     @Override
     public void runMain() {

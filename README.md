@@ -22,7 +22,7 @@
     - [x] 입력값을 기반으로 Race 모델을 생성하고, 게임을 실행시킨다.
     - [x] 실행 결과 및 최종 우승자를 출력하도록 위임한다.
   - [x] feat: Application
-    - [x] controller를 생성하고 게임을 시작(run)한다.
+    - [x] controller를 생성하고 게임을 시작한다.
 - **예외처리**
   - [x] feat: [Validation] 자동차 이름 예외 처리
   - [x] 이름이 5자를 초과하는 경우 IllegalArgumentException 발생
