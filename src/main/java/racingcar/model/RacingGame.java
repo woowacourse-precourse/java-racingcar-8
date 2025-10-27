@@ -18,6 +18,10 @@ public class RacingGame {
     public RaceHistory start() {
         RaceHistory raceHistory = new RaceHistory();
 
+        for (int i = 0; i < trialCount.getValue(); i++) {
+            cars.forEach(car -> car.tryMove(moveRule));
+        }
+
         return raceHistory;
     }
 }
