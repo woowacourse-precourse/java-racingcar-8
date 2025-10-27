@@ -10,9 +10,9 @@ public class InputView {
 
     public int inputTryCount() {
         System.out.println("시도할 횟수는 몇 회인가요?");
-        try{
+        try {
             return Integer.parseInt(Console.readLine());
-        }catch(NumberFormatException e){
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 시도횟수는 숫자여야 합니다.");
         }
     }
