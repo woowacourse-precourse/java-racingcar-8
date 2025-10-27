@@ -12,13 +12,8 @@ public class Application {
     
     public static void main(String[] args) {
         try {
-            String carNamesInput = getCarNamesInput();
-            List<String> carNames = parseCarNames(carNamesInput);
-            validateCarNames(carNames);
-            
-            String attemptCountInput = getAttemptCountInput();
-            int attemptCount = parseAttemptCount(attemptCountInput);
-            validateAttemptCount(attemptCount);
+            List<String> carNames = getAndValidateCarNames();
+            int attemptCount = getAndValidateAttemptCount();
             
             List<Car> cars = createCars(carNames);
             RacingGame racingGame = new RacingGame(cars, attemptCount);
@@ -93,5 +88,19 @@ public class Application {
             cars.add(new Car(carName.trim()));
         }
         return cars;
+    }
+    
+    private static List<String> getAndValidateCarNames() {
+        String carNamesInput = getCarNamesInput();
+        List<String> carNames = parseCarNames(carNamesInput);
+        validateCarNames(carNames);
+        return carNames;
+    }
+    
+    private static int getAndValidateAttemptCount() {
+        String attemptCountInput = getAttemptCountInput();
+        int attemptCount = parseAttemptCount(attemptCountInput);
+        validateAttemptCount(attemptCount);
+        return attemptCount;
     }
 }
