@@ -10,7 +10,7 @@ import racingcar.view.OutputView;
 import java.util.ArrayList;
 import java.util.List;
 
-import static racingcar.view.ViewMessage.RACING_RESULT_INFO;
+import static racingcar.view.OutputView.NEW_LINE;
 
 public class GameController {
 
@@ -24,19 +24,15 @@ public class GameController {
 
     public void startGame() {
         RacingGame racingGame = loadRacingGame();
-        String roundResult = racingGame.play();
+        String roundResult = play(racingGame);
         List<Car> winners = racingGame.determineWinners();
-        printGameResult(roundResult, winners);
+        showGameResult(roundResult, winners);
     }
 
     private RacingGame loadRacingGame() {
         String carNameInput = inputView.getCarNameInput();
         RacingCars racingCars = createRacingCars(carNameInput);
-
-        String tryCountInput = inputView.getTryCountInput();
-        int tryCount = InputParser.parseTryCount(tryCountInput);
-
-        return new RacingGame(racingCars, tryCount);
+        return new RacingGame(racingCars);
     }
 
     private RacingCars createRacingCars(String carNameInput) {
@@ -46,8 +42,21 @@ public class GameController {
         return new RacingCars(cars);
     }
 
-    private void printGameResult(String roundResult, List<Car> winners) {
-        outputView.printGameResult(RACING_RESULT_INFO.getMessage() + roundResult);
+    private String play(RacingGame racingGame) {
+        StringBuilder roundResult = new StringBuilder();
+        int tryCount = InputParser.parseTryCount(inputView.getTryCountInput());
+
+        // 시도 횟수만큼 레이싱 게임 반복
+        for (int i = 0; i < tryCount; i++) {
+            racingGame.decideRacingCarsMoveOrNot();
+            roundResult.append(racingGame.getCurrentGameStatus()).append(NEW_LINE);
+        }
+
+        return roundResult.toString();
+    }
+
+    private void showGameResult(String roundResult, List<Car> winners) {
+        outputView.printRoundResult(roundResult);
         outputView.printWinnerNames(winners);
     }
 

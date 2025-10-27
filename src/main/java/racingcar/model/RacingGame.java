@@ -11,14 +11,11 @@ public class RacingGame {
     private static final int RANDOM_RANGE_START = 0;
     private static final int RANDOM_RANGE_END = 9;
     private static final int MOVE_FORWARD_CONDITION = 4;
-    private static final String NEW_LINE = "\n";
 
     private final RacingCars racingCars;
-    private final int tryCount;
 
-    public RacingGame(RacingCars racingCars, int tryCount) {
+    public RacingGame(RacingCars racingCars) {
         this.racingCars = racingCars;
-        this.tryCount = tryCount;
     }
 
     public void decideRacingCarsMoveOrNot() {
@@ -44,14 +41,8 @@ public class RacingGame {
         return racingCars.findSameMileageCar(maxMileageCar);
     }
 
-    public String play() {
-        StringBuilder roundResult = new StringBuilder();
-        for (int i = 0; i < tryCount; i++) {
-            decideRacingCarsMoveOrNot();
-            racingCars.getRacingCars().forEach(car -> roundResult.append(car).append(NEW_LINE));
-            roundResult.append(NEW_LINE);
-        }
-        return roundResult.toString();
+    public String getCurrentGameStatus() {
+        return racingCars.getRacingCarsInfo();
     }
 
 }

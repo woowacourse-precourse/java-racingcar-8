@@ -13,6 +13,7 @@ public class RacingCars {
 
     private final List<Car> racingCars;
     private static final int RACING_CAR_MIN_COUNT = 2;
+    private static final String NEW_LINE = "\n";
 
     public RacingCars(List<Car> racingCars) {
         validateCarCount(racingCars);
@@ -49,4 +50,10 @@ public class RacingCars {
         return Collections.unmodifiableList(racingCars);
     }
 
+    public String getRacingCarsInfo() {
+        StringBuilder racingCarsInfo = new StringBuilder();
+        racingCars.forEach(car -> racingCarsInfo.append(car).append(NEW_LINE));
+        return racingCarsInfo.toString();
+
+    }
 }
