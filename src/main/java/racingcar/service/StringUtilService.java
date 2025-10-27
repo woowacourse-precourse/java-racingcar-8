@@ -7,20 +7,8 @@ import java.util.List;
 import racingcar.domain.enums.NumberTypeGameRule;
 
 public class StringUtilService {
-	private StringUtilService stringUtilService = StringUtilService.getInstance();
-
 	// start: Singleton Holder
 	private StringUtilService() {
-	}
-
-	public List<String> splitByComma(String strInput) {
-		if (strInput.indexOf(",") == -1) return new ArrayList<>(Arrays.asList(strInput.trim()));
-		List<String> stringList = new ArrayList<>();
-		for (String strEach : strInput.split(",")) {
-			stringList.add(strEach.trim());
-		}
-
-		return stringList;
 	}
 
 	private static class InnerValidatorService {
@@ -33,9 +21,19 @@ public class StringUtilService {
 	// end: Singleton Holder
 
 	private boolean isPassCarNameLength(String carName) {
-		for (String eachCar : stringUtilService.splitByComma(carName)) {
+		for (String eachCar : splitByComma(carName)) {
 			if (eachCar.length() > NumberTypeGameRule.MAX_CAR_NAME_LENGTH.getValue()) return false;
 		}
 		return true;
+	}
+
+	public List<String> splitByComma(String strInput) {
+		if (strInput.indexOf(",") == -1) return new ArrayList<>(Arrays.asList(strInput.trim()));
+		List<String> stringList = new ArrayList<>();
+		for (String strEach : strInput.split(",")) {
+			stringList.add(strEach.trim());
+		}
+
+		return stringList;
 	}
 }
