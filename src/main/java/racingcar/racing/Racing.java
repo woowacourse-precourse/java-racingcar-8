@@ -17,16 +17,15 @@ public record Racing(List<Car> cars, int totalRound) {
      * 모든 라운드가 끝나면 우승자를 출력합니다.
      */
     public void start() {
-        Output output = new Output();
-        output.printExecutionResultHeader();
+        Output.printExecutionResultHeader();
 
         for (int currentRound = 1; currentRound <= totalRound; currentRound++) {
             List<String> results = playRound();
-            output.printRoundResult(results);
+            Output.printRoundResult(results);
         }
 
         List<String> winners = findWinners();
-        output.printWinners(winners);
+        Output.printWinners(winners);
     }
 
     /**
