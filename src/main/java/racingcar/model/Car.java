@@ -35,7 +35,7 @@ public class Car implements Comparable<Car> {
 
     @Override
     public int compareTo(Car car) {
-        return Integer.compare(this.getDashStatus(), car.getDashStatus());
+        return Integer.compare(this.dashStatus, car.dashStatus);
     }
 
     @Override
