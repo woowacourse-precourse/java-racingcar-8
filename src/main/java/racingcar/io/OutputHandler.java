@@ -9,23 +9,10 @@ import java.util.List;
 public class OutputHandler {
 
     private static final String POSITION_SYMBOL = "-";
-    private static final String CAR_POSITION_FORMAT = "%s : %s";
     private static final String WINNER_FORMAT = "최종 우승자 : %s";
     private static final String GAME_START_MESSAGE = "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)";
     private static final String ATTEMPT_COUNT_MESSAGE = "시도할 횟수는 몇 회인가요?";
     private static final String EXECUTION_RESULT_MESSAGE = "\n실행 결과";
-
-    /**
-     * 자동차 이름과 위치를 출력 형식으로 포맷팅합니다.
-     *
-     * @param carName  자동차 이름
-     * @param position 자동차 위치 (전진한 횟수)
-     * @return 포맷팅된 자동차 위치 문자열 (예: "pobi : ---")
-     */
-    public static String carPosition(String carName, int position) {
-        String positionString = POSITION_SYMBOL.repeat(position);
-        return String.format(CAR_POSITION_FORMAT, carName, positionString);
-    }
 
     /**
      * 우승자 목록을 출력 형식으로 포맷팅합니다.

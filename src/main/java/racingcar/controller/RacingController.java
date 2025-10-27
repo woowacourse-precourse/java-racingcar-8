@@ -14,20 +14,35 @@ import java.util.List;
 public class RacingController {
 
     /**
+     * 자동차 이름을 입력받고 검증한다.
+     *
+     * @return 검증된 자동차 이름 목록
+     */
+    private List<String> inputCarNames() {
+        System.out.println(OutputHandler.message("GAME_START"));
+        String carNamesInput = Console.readLine();
+        return InputHandler.inputCarNames(carNamesInput);
+    }
+
+    /**
+     * 시도 횟수를 입력받고 검증한다.
+     *
+     * @return 검증된 시도 횟수
+     */
+    private int inputAttemptCount() {
+        System.out.println(OutputHandler.message("ATTEMPT_COUNT"));
+        String attemptCountInput = Console.readLine();
+        return InputHandler.inputAttemptCount(attemptCountInput);
+    }
+
+    /**
      * 자동차 경주 게임을 시작한다.
      * 사용자 입력을 받아 게임을 초기화하고 실행한다.
      */
     public void startGame() {
-        System.out.println(OutputHandler.message("GAME_START"));
-        String carNamesInput = Console.readLine();
-        List<String> carNames = InputHandler.inputCarNames(carNamesInput);
+        List<String> carNames = inputCarNames();
+        int attemptCount = inputAttemptCount();
 
-        // 시도 횟수 입력 받기
-        System.out.println(OutputHandler.message("ATTEMPT_COUNT"));
-        String attemptCountInput = Console.readLine();
-        int attemptCount = InputHandler.inputAttemptCount(attemptCountInput);
-
-        // 게임 실행
         RacingService racingService = new RacingService(carNames, attemptCount);
         racingService.runGame();
         racingService.announceWinners();

@@ -15,6 +15,19 @@ public class InputHandler {
     private static final int MIN_ATTEMPT_COUNT = 1;
 
     /**
+     * 입력값이 null이거나 빈 문자열인지 검증합니다.
+     *
+     * @param input 검증할 입력값
+     * @param errorMessage 에러 메시지
+     * @throws IllegalArgumentException 입력값이 null이거나 빈 문자열인 경우
+     */
+    private static void validateNotEmpty(String input, String errorMessage) {
+        if (input == null || input.trim().isEmpty()) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+
+    /**
      * 자동차 이름들을 검증하고 정리된 리스트를 반환합니다.
      *
      * @param carNamesInput 쉼표로 구분된 자동차 이름들 (예: "pobi,woni,jun")
@@ -23,9 +36,7 @@ public class InputHandler {
      * @throws IllegalArgumentException 자동차 이름이 5자를 초과하는 경우
      */
     public static List<String> inputCarNames(String carNamesInput) {
-        if (carNamesInput == null || carNamesInput.trim().isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름을 입력해주세요.");
-        }
+        validateNotEmpty(carNamesInput, "자동차 이름을 입력해주세요.");
 
         return Arrays.stream(carNamesInput.split(","))
                 .map(String::trim)
@@ -48,9 +59,7 @@ public class InputHandler {
      * @throws IllegalArgumentException 1 미만의 값인 경우
      */
     public static int inputAttemptCount(String attemptCountInput) {
-        if (attemptCountInput == null || attemptCountInput.trim().isEmpty()) {
-            throw new IllegalArgumentException("시도 횟수를 입력해주세요.");
-        }
+        validateNotEmpty(attemptCountInput, "시도 횟수를 입력해주세요.");
 
         try {
             int attemptCount = Integer.parseInt(attemptCountInput.trim());

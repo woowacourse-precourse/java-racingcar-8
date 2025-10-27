@@ -17,63 +17,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class OutputHandlerTest {
 
     @Test
-    @DisplayName("자동차 이름과 위치를 올바른 형식으로 포맷팅해야 한다")
-    void carPosition_정상_케이스() {
-        // given
-        String carName = "pobi";
-        int position = 3;
-
-        // when
-        String result = OutputHandler.carPosition(carName, position);
-
-        // then
-        assertThat(result).isEqualTo("pobi : ---");
-    }
-
-    @Test
-    @DisplayName("자동차 위치가 0일 때 빈 문자열을 반환해야 한다")
-    void carPosition_위치_0() {
-        // given
-        String carName = "woni";
-        int position = 0;
-
-        // when
-        String result = OutputHandler.carPosition(carName, position);
-
-        // then
-        assertThat(result).isEqualTo("woni : ");
-    }
-
-    @Test
-    @DisplayName("자동차 위치가 5일 때 5개의 대시를 반환해야 한다")
-    void carPosition_위치_5() {
-        // given
-        String carName = "jun";
-        int position = 5;
-
-        // when
-        String result = OutputHandler.carPosition(carName, position);
-
-        // then
-        assertThat(result).isEqualTo("jun : -----");
-    }
-
-    @ParameterizedTest
-    @ValueSource(ints = {0, 1, 2, 3, 4, 5, 10})
-    @DisplayName("다양한 위치에 대해 올바른 형식으로 포맷팅해야 한다")
-    void carPosition_다양한_위치(int position) {
-        // given
-        String carName = "test";
-        String expected = "test : " + "-".repeat(position);
-
-        // when
-        String result = OutputHandler.carPosition(carName, position);
-
-        // then
-        assertThat(result).isEqualTo(expected);
-    }
-
-    @Test
     @DisplayName("우승자 목록을 올바른 형식으로 포맷팅해야 한다")
     void winners_단독_우승() {
         // given

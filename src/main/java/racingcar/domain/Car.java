@@ -29,7 +29,7 @@ public class Car {
             position++;
         }
     }
-    
+
     /**
      * 자동차의 현재 위치를 대시로 표현한 문자열을 반환한다.
      * @return 위치에 따른 대시 문자열 (예: "---")
@@ -37,7 +37,7 @@ public class Car {
     public String getPositionString() {
         return "-".repeat(position);
     }
-    
+
     /**
      * 자동차의 이름을 반환한다.
      * @return 자동차 이름
@@ -45,7 +45,7 @@ public class Car {
     public String getName() {
         return name;
     }
-    
+
     /**
      * 자동차의 현재 위치를 반환한다.
      * @return 현재 위치
