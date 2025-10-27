@@ -31,6 +31,24 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void longNameTest() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("phobiii"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+
+    }
+
+    @Test
+    void notNumberTest() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pho", "phobi"))
+                        .isInstanceOf(NumberFormatException.class)
+        );
+
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
