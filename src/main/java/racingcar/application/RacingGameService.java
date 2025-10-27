@@ -7,16 +7,14 @@ import racingcar.application.dto.CarStatusDto;
 import racingcar.application.dto.RaceResultDto;
 import racingcar.domain.entity.Cars;
 import racingcar.domain.policy.MoveStrategy;
+import racingcar.util.Validator;
 
 public class RacingGameService {
 
     public RaceResultDto run(List<String> names, int rounds, MoveStrategy strategy) {
-        if (rounds < 1) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
-        }
-        if (strategy == null) {
-            throw new IllegalArgumentException("이동 전략이 필요합니다.");
-        }
+        Validator.validateNames(names);
+        Validator.validateRounds(rounds);
+        Validator.validateStrategy(strategy);
 
         Cars cars = new Cars(names);
         List<List<CarStatusDto>> roundsStatus = new ArrayList<>();
