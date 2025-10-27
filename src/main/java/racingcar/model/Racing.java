@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Racing {
-    public final static int TOTAL_TURN_MINIMUM = 0;
+    public final static int TOTAL_TURN_MINIMUM = 1;
     private int nowTurn = 0;
     private final int totalTurn;
     private final List<Car> cars;
