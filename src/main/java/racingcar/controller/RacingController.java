@@ -34,9 +34,14 @@ public class RacingController {
 
     private void Round (List<Car> cars){
         for (Car car : cars) {
-            if(Randoms.pickNumberInRange(0,9) >= 4){
+            int randomNumber = Randoms.pickNumberInRange(0,9);
+            if(randomNumber >= 4){
                 car.move();
             }
+            // 👇 디버깅용 출력
+//            System.out.println(
+//                    car.getName() + "의 랜덤값: " + randomNumber + " → 위치: " + car.getPosition()
+//            );
         }
     }
 
