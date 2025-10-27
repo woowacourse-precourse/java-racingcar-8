@@ -12,6 +12,10 @@ public class InputCarNameValidator {
         if(input == null || input.isBlank()){
             throw new IllegalArgumentException("자동차 이름 입력이 비어있습니다.");
         }
+
+        if (input.endsWith(",")) {
+            throw new IllegalArgumentException("입력은 쉼표(,)로 끝날 수 없습니다.");
+        }
     }
 
     public static void validateCarNameToken(String token){
