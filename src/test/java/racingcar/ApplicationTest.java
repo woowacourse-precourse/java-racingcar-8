@@ -40,6 +40,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 이름이_중복되면_예외2_대소문자() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,Pobi", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 구분자가_쉼표가_아니면_예외() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("pobi:woni", "1"))
