@@ -6,8 +6,8 @@ import java.util.List;
 
 public final class ConsoleOutput {
     public void printRound(List<CarSnapshot> round) {
-        for (CarSnapshot s : round) {
-            System.out.println(s.name() + " : " + "-".repeat(s.position()));
+        for (var s : round) {
+            System.out.println(Renderer.line(s));
         }
     }
     public void printWinners(List<String> winners) {
