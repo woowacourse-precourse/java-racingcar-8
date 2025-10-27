@@ -23,6 +23,11 @@ public class Application {
     // --- 검증 로직 ---
 
     private static void validateCarNames(String carNamesInput) {
+        // 이름이 아예 비어있는 경우 ("")
+        if (carNamesInput.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름이 입력되지 않았습니다.");
+        }
+
         String[] names = carNamesInput.split(",");
         for (String name : names) {
             validateNameLength(name);
@@ -30,6 +35,10 @@ public class Application {
     }
 
     private static void validateNameLength(String name) {
+        // 쉼표(,) 사이가 비어있는 경우 (e.g., ",,pobi")
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름은 공백일 수 없습니다.");
+        }
         if (name.length() > 5) {
             throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
         }
