@@ -6,7 +6,7 @@ package racingcar.model;
 public class Car {
 
     private String name;
-    private int position = 0 ;
+    private int position = 0;
 
     public Car(String name) {
         if (name == null || name.trim().isEmpty() || name.length() > 5) {
@@ -15,7 +15,15 @@ public class Car {
         this.name = name;
     }
 
-    public void move() { position++; }
-    public String getName() { return name; }
-    public int getPosition() { return position; }
+    public void move() {
+        position++;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPosition() {
+        return position;
+    }
 }
