@@ -9,6 +9,4 @@ public interface Output {
     void showRound(List<Car> entries);
 
     void showWinners(List<Car> winners);
-
-    void showError(String message);
 }
