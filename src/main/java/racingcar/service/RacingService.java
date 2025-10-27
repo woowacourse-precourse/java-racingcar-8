@@ -23,4 +23,20 @@ public class RacingService {
             car.move(strategy);
         }
     }
+
+    public List<String> getWinners(List<Car> cars) {
+        int max = 0;
+        for (Car car : cars) {
+            if (car.getPosition() > max) {
+                max = car.getPosition();
+            }
+        }
+        List<String> result = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getPosition() == max) {
+                result.add(car.getName());
+            }
+        }
+        return result;
+    }
 }
