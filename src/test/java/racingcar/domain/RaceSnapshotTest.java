@@ -14,7 +14,7 @@ class RaceSnapshotTest {
     }
 
     @Test
-    void 라운드마다_불변_스냅샷을_반환한다_T004() {
+    void 라운드마다_불변_스냅샷을_반환한다() {
         Cars cars = new Cars(List.of(new Car(new CarName("pobi")), new Car(new CarName("woni"))));
         Race race = new Race(cars);
         var snaps = race.run(2, new FakeGen(3,4, 9,0));

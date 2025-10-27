@@ -13,7 +13,7 @@ class WinnersTest {
     }
 
     @Test
-    void 최종_위치_동점이면_모두_우승자_T005() {
+    void 최종_위치_동점이면_모두_우승자() {
         Cars cars = new Cars(List.of(new Car(new CarName("pobi")), new Car(new CarName("woni"))));
         Race race = new Race(cars);
         race.run(2, new FakeGen(4,0, 3,9));

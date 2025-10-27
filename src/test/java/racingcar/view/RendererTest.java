@@ -6,7 +6,7 @@ import racingcar.domain.CarSnapshot;
 
 class RendererTest {
     @Test
-    void 하이픈_렌더링_T010() {
+    void 하이픈_렌더링() {
         String line = Renderer.line(new CarSnapshot("pobi", 4));
         assertThat(line).isEqualTo("pobi : ----");
     }

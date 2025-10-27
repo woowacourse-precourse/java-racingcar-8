@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 class CarNameTest {
     @ParameterizedTest
-    @ValueSource(strings = {"", " ", "foobar"}) // 빈/공백-only/6자
+    @ValueSource(strings = {"", " ", "foobar"})
     void invalid_name_throws(String input) {
         assertThatThrownBy(() -> new CarName(input))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -16,7 +16,6 @@ class CarNameTest {
     @Test
     void valid_name_ok() {
         CarName name = new CarName("pobi");
-        // equals/hashCode는 나중에 필요 시 추가
         assertThat(name.value()).isEqualTo("pobi");
     }
 }
