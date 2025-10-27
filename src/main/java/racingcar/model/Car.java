@@ -47,4 +47,7 @@ public class Car {
         return moveNumber;
     }
 
+    public String getName() {
+        return name;
+    }
 }
