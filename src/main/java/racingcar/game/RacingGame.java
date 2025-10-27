@@ -18,7 +18,7 @@ public class RacingGame {
 
     private final Track track;
     private final int attempts;
-    private final List<RacingLapState> records;
+    private final List<RacingLapState> lapStates;
     private final List<LapSnapshotGroup> historyByLap = new ArrayList<>();
 
     // ===== Constructor =====
@@ -26,24 +26,24 @@ public class RacingGame {
     public RacingGame(List<Car> providedParticipants, Track providedTrack, int providedAttempts) {
         validateAttemptsIsPositive(providedAttempts);
         this.track = Objects.requireNonNull(providedTrack, "Track은 null일 수 없습니다.");
-        this.records = wrapAsRecords(providedParticipants);
+        this.lapStates = createLapStates(providedParticipants);
         this.attempts = providedAttempts;
     }
 
     // ===== Public Methods =====
 
     public void ready() {
-        for (RacingLapState record : records) {
-            record.initialize();
+        for (RacingLapState lapState : lapStates) {
+            lapState.initialize();
         }
         historyByLap.clear();
     }
 
     public void play() {
         for (int i = 0; i <= attempts - 1; i++) {
-            for (RacingLapState record : records) {
-                if (record.moveIfPossible()) {
-                    record.syncFromCar(track.length());
+            for (RacingLapState lapState : lapStates) {
+                if (lapState.moveIfPossible()) {
+                    lapState.syncFromCar(track.length());
                 }
             }
             captureLapSnapshot();
@@ -51,18 +51,18 @@ public class RacingGame {
     }
 
     public int getLapOf(String carName) {
-        for (RacingLapState record : records) {
-            if (record.getName().equals(carName)) {
-                return record.getLap();
+        for (RacingLapState lapState : lapStates) {
+            if (lapState.getName().equals(carName)) {
+                return lapState.getLap();
             }
         }
         throw new IllegalArgumentException("해당 이름의 자동차가 없습니다: " + carName);
     }
 
     public int getDistanceInLapOf(String carName) {
-        for (RacingLapState record : records) {
-            if (record.getName().equals(carName)) {
-                return record.getDistanceInLap();
+        for (RacingLapState lapState : lapStates) {
+            if (lapState.getName().equals(carName)) {
+                return lapState.getDistanceInLap();
             }
         }
         throw new IllegalArgumentException("해당 이름의 자동차가 없습니다: " + carName);
@@ -73,12 +73,12 @@ public class RacingGame {
     }
 
     public List<String> getWinners() {
-        return new ResultEvaluator().extractWinners(records, track.length());
+        return new ResultEvaluator().extractWinners(lapStates, track.length());
     }
 
     // ===== Private Methods =====
 
-    private List<RacingLapState> wrapAsRecords(List<Car> participants) {
+    private List<RacingLapState> createLapStates(List<Car> participants) {
         validateNoDuplicateNames(participants);
         List<RacingLapState> list = new ArrayList<>();
         for (Car car : participants) {
@@ -88,7 +88,7 @@ public class RacingGame {
     }
 
     private void captureLapSnapshot() {
-        historyByLap.add(LapSnapshotAssembler.assemble(records));
+        historyByLap.add(LapSnapshotAssembler.assemble(lapStates));
     }
 
     private void validateNoDuplicateNames(List<Car> participants) {
