@@ -12,7 +12,7 @@ public class RacingGame {
      */
     public void play(Cars cars, int attempts, MoveStrategy strategy) {
         for (int i = 0; i < attempts; i++) {
-            cars.moveAll(strategy);
+            cars.moveAll(strategy, () -> camp.nextstep.edu.missionutils.Randoms.pickNumberInRange(0, 9));
             OutputView.printRound(cars);
         }
     }

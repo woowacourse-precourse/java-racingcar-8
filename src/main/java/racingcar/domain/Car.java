@@ -25,10 +25,8 @@ public class Car {
         }
     }
 
-    public void move(MoveStrategy strategy) {
-        if (strategy.movable()) {
-            this.position += 1;
-        }
+    public void move(MoveStrategy strategy, int number) {
+        if (strategy.movable(number)) this.position += 1;
     }
 
     public String name() {

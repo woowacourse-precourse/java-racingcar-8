@@ -25,9 +25,9 @@ public class Cars {
         return new Cars(cars);
     }
 
-    public void moveAll(MoveStrategy strategy) {
+    public void moveAll(MoveStrategy strategy, java.util.function.IntSupplier numberSupplier) {
         for (Car car : values) {
-            car.move(strategy);
+            car.move(strategy, numberSupplier.getAsInt());
         }
     }
 
