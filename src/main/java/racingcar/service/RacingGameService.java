@@ -8,27 +8,26 @@ import racingcar.utility.Ranker;
 
 public class RacingGameService {
 
-    private RacingGame racingGame;
 
     public RacingGameService() {
     }
 
-    public RacingGame getRacingGame(int roundNumber, List<String> participantsNames) {
-        this.racingGame = new RacingGame(roundNumber);
+    public RacingGame setUpGame(int roundNumber, List<String> participantsNames) {
+        RacingGame racingGame = new RacingGame(roundNumber);
 
         for (String name : participantsNames) {
-            this.racingGame.addParticipants(new Car(name));
+            racingGame.addParticipants(new Car(name));
         }
 
-        return this.racingGame;
+        return racingGame;
     }
 
-    public boolean hasNextRound() {
-        return this.racingGame.isRoundRemain();
+    public boolean hasNextRound(RacingGame racingGame) {
+        return racingGame.isRoundRemain();
     }
 
 
-    public void play() {
+    public void playRound(RacingGame racingGame) {
         racingGame.play();
     }
 
@@ -36,7 +35,7 @@ public class RacingGameService {
         return Ranker.getWinners(participants);
     }
 
-    public List<CarRacingRecord> updateRankings() {
+    public List<CarRacingRecord> updateRankings(RacingGame racingGame) {
         return Ranker.updatedCarRecord(racingGame.getRacingsCars());
     }
 }
