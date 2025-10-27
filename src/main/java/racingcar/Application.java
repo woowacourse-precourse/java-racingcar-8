@@ -60,6 +60,9 @@ public class Application {
             cars.add(new Car(name));
         }
 
+        System.out.println();
+        System.out.println("실행 결과");
+        
         for (int i = 0; i < n; i++) {
             for (Car car : cars) {
                 car.move(); 
@@ -67,6 +70,7 @@ public class Application {
             for (Car car : cars) {
                 System.out.printf("%s : %s\n", car.getName(), car.getPosition());
             }
+            System.out.println();
         }
         sc.close();
     }
