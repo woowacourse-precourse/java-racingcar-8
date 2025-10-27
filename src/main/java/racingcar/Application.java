@@ -3,12 +3,35 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class Application {
+    // 우승자 기준값(최대 전진 횟수)
+    private static int maxPosition() {
+        return positionByCar.values().stream()
+                .mapToInt(Integer::intValue)
+                .max()
+                .orElse(0);
+    }
 
+    // 우승자 목록 추출
+    private static List<String> findWinners() {
+        int max = maxPosition();
+        return positionByCar.entrySet().stream()
+                .filter(e -> e.getValue() == max)
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toList());
+    }
+
+    // 우승자 출력
+    private static void printWinners() {
+        List<String> winners = findWinners();
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
+    }
     private static void printRoundResult() {
         for (Map.Entry<String, Integer> e : positionByCar.entrySet()) {
             String name = e.getKey();
@@ -59,6 +82,7 @@ public class Application {
             moveCarsOneRound();
             printRoundResult();
         }
+        printWinners();
     }
 
 
