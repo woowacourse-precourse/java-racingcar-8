@@ -138,6 +138,39 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    @DisplayName("자동차 이름에 특수문자가 포함되면 예외 발생")
+    void 특수문자_포함_예외_테스트() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("po!bi,w-oni", "1"))
+                .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    @DisplayName("한글 자동차 이름은 정상 동작")
+    void 한글_이름_정상_테스트() {
+        assertRandomNumberInRangeTest(
+            () -> {
+                run("포비,우니", "1");
+                assertThat(output()).contains("포비", "우니");
+            },
+            MOVING_FORWARD, STOP
+        );
+    }
+
+    @Test
+    @DisplayName("숫자가 포함된 자동차 이름은 정상 동작")
+    void 숫자_포함_이름_정상_테스트() {
+        assertRandomNumberInRangeTest(
+            () -> {
+                run("car1,car2", "1");
+                assertThat(output()).contains("car1", "car2");
+            },
+            MOVING_FORWARD, STOP
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
