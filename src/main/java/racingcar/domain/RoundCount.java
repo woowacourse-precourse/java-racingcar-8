@@ -19,8 +19,8 @@ public class RoundCount {
     }
 
     public void forEachRound(IntConsumer action) {
-        for (int i = 0; i < value.intValue(); i++) {
-            action.accept(i);
+        for (BigInteger i = BigInteger.ZERO; i.compareTo(value) < 0; i = i.add(BigInteger.ONE)) {
+            action.accept(i.intValue());
         }
     }
 
