@@ -2,7 +2,7 @@ package racingcar;
 
 public class OutputView {
 
-    public static void currentStatusMessage(Cars cars) {
+    public void currentStatusMessage(Cars cars) {
         for (Car car : cars.getCars()) {
             System.out.println(car.currentStatus());
         }
