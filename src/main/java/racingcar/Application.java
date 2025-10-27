@@ -11,8 +11,24 @@ public class Application {
         List<String> carNames = parseNames(carNamesInput);
         int tryCount = parseTryNumber(Console.readLine());
         List<Car> cars = createCar(carNames);
+        play(cars, tryCount);
     }
 
+    static void play(List<Car> cars, int tryCount) {
+        MovableChecker checker = new RandomMovableChecker();
+
+        for (int i = 0; i < tryCount; i++) {
+            cars.forEach(car -> car.moveCar(checker));
+            printRoundResult(cars);
+            System.out.println();
+        }
+    }
+
+    static void printRoundResult(List<Car> cars) {
+        cars.forEach(car ->
+                System.out.println(car.getName() + " : " + car.getTrack())
+        );
+    }
 
     static List<Car> createCar(List<String> carNames) {
         return carNames.stream()
