@@ -32,11 +32,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
-    void 자동차_이름_입력_정상_테스트() {
-        assertSimpleTest(() -> {
-            run("pobi,woni,jun");
-            assertThat(output()).contains("입력된 자동차 이름들: [pobi, woni, jun]");
-        });
+    void 세_자동차_게임_진행_테스트() {
+        assertRandomNumberInRangeTest(
+            () -> {
+                run("pobi,woni,jun", "1");
+                assertThat(output()).contains("실행 결과", "pobi :", "woni :", "jun :", "최종 우승자");
+            },
+            MOVING_FORWARD, STOP, STOP
+        );
     }
 
     @Test
@@ -63,6 +66,54 @@ class ApplicationTest extends NsTest {
             assertThatThrownBy(() -> runException(""))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("자동차 이름을 입력해주세요")
+        );
+    }
+
+    @Test
+    void 시도_횟수_숫자_아님_예외_테스트() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("pobi,woni", "abc"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도 횟수는 숫자여야 합니다")
+        );
+    }
+
+    @Test
+    void 시도_횟수_음수_예외_테스트() {
+        assertSimpleTest(() ->
+            assertThatThrownBy(() -> runException("pobi,woni", "0"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("시도 횟수는 1 이상이어야 합니다")
+        );
+    }
+
+    @Test
+    void 공동_우승자_테스트() {
+        assertRandomNumberInRangeTest(
+            () -> {
+                run("pobi,woni", "1");
+                assertThat(output()).contains("최종 우승자");
+            },
+            MOVING_FORWARD, MOVING_FORWARD
+        );
+    }
+
+    @Test
+    void 다중_라운드_게임_테스트() {
+        assertRandomNumberInRangeTest(
+            () -> {
+                run("pobi,woni", "3");
+                assertThat(output()).contains("실행 결과");
+                String[] lines = output().split("\n");
+                int resultLines = 0;
+                for (String line : lines) {
+                    if (line.contains(" : ")) {
+                        resultLines++;
+                    }
+                }
+                assertThat(resultLines).isEqualTo(6); // 3라운드 * 2자동차
+            },
+            MOVING_FORWARD, STOP, MOVING_FORWARD, STOP, STOP, MOVING_FORWARD
         );
     }
 
