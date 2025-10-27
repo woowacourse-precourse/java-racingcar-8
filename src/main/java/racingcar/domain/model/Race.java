@@ -57,9 +57,6 @@ public class Race {
             }
         });
 
-        this.cars.forEach(
-            car -> System.out.println(car.getName() + " : " + "-".repeat(Math.max(0, car.getPosition())))
-        );
-        System.out.println();
+        Output.printResult(this);
     }
 }
