@@ -6,7 +6,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class CarNameParserTest{
+public class CarNameParserTest {
 
     private CarNameParser carNameParser;
 
@@ -19,7 +19,7 @@ public class CarNameParserTest{
      * 정상 테스트 케이스
      */
     @Test
-    void 단일_이름(){
+    void 단일_이름() {
         //given
         String input = "pobi";
         List<String> expected = List.of("pobi");
@@ -74,7 +74,7 @@ public class CarNameParserTest{
     }
 
     @Test
-    void 빈_이름(){
+    void 빈_이름() {
         //given
         String input = "pobi,,woni";
         List<String> expected = List.of("pobi", "", "woni");
@@ -87,7 +87,7 @@ public class CarNameParserTest{
     }
 
     @Test
-    void 이름_공백(){
+    void 이름_공백() {
         //given
         String input = "pobi,   ,woni";
         List<String> expected = List.of("pobi", "", "woni");

@@ -53,7 +53,7 @@ public class CarTest {
         String expected = "pobi : --";
 
         // given & when
-        for(int i=0; i<2; i++) {
+        for (int i = 0; i < 2; i++) {
             assertRandomNumberInListTest(() -> car.tryMove(), MOVE_FORWARD);
         }
 

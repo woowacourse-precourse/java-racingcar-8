@@ -26,7 +26,7 @@ public class TryCountValidatorTest {
         String input = "5";
 
         //when & then
-        assertThatCode(()->tryCountValidator.validate(input))
+        assertThatCode(() -> tryCountValidator.validate(input))
                 .doesNotThrowAnyException();
 
     }
@@ -40,7 +40,7 @@ public class TryCountValidatorTest {
         String input = "";
 
         //when & then
-        assertThatCode(()->tryCountValidator.validate(input))
+        assertThatCode(() -> tryCountValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(TRY_COUNT_NOT_NATURAL_NUMBER);
     }
@@ -51,7 +51,7 @@ public class TryCountValidatorTest {
         String input = "5a";
 
         //when & then
-        assertThatCode(()->tryCountValidator.validate(input))
+        assertThatCode(() -> tryCountValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(TRY_COUNT_NOT_NATURAL_NUMBER);
     }
@@ -62,7 +62,7 @@ public class TryCountValidatorTest {
         String input = "3.5";
 
         //when & then
-        assertThatCode(()->tryCountValidator.validate(input))
+        assertThatCode(() -> tryCountValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(TRY_COUNT_NOT_NATURAL_NUMBER);
     }
@@ -73,18 +73,18 @@ public class TryCountValidatorTest {
         String input = "0";
 
         //when & then
-        assertThatCode(()->tryCountValidator.validate(input))
+        assertThatCode(() -> tryCountValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(TRY_COUNT_NOT_NATURAL_NUMBER);
     }
 
     @Test
-    void 시도_횟수_오버플로우(){
+    void 시도_횟수_오버플로우() {
         //given
         String input = "99999999999999999999999999";
 
         //when & then
-        assertThatCode(()->tryCountValidator.validate(input))
+        assertThatCode(() -> tryCountValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(TRY_COUNT_TOO_LARGE);
     }

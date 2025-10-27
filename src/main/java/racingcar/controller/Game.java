@@ -10,7 +10,7 @@ import racingcar.view.OutputView;
 
 /**
  * Game 클래스는 자동차 경주 게임의 전체 흐름을 관리합니다.
- * 이 클래스는 게임 시작, 진행, 우승자 선정 등의 기능을 포함합니다.
+ * 게임 시작, 진행, 우승자 선정 등의 기능을 포함합니다.
  */
 public class Game {
     private final InputView inputView = new InputView();
@@ -23,7 +23,12 @@ public class Game {
     private int tryCount;
 
     public void initGame() throws IllegalArgumentException {
-        // 게임 초기화 로직 구현
+        /**
+         * 게임 초기화 로직 구현
+         * - 사용자로부터 자동차 이름과 시도 횟수를 입력받고 검증
+         * - 자동차 객체 생성
+         * - 시도 횟수 설정
+         */
         List<String> carNames = carNameParser.parse(inputView.readCarNames());
         carNameValidator.validate(carNames);
         cars = carNames.stream().map(Car::new).toList();
@@ -42,7 +47,7 @@ public class Game {
         }
     }
 
-    public void getWinners(){
+    public void getWinners() {
         int maxPosition = cars.stream()
                 .mapToInt(Car::getPosition)
                 .max()
@@ -50,7 +55,7 @@ public class Game {
 
         outputView.printWinners(
                 cars.stream().filter(car -> car.getPosition() == maxPosition)
-                .map(Car::getName)
-                .toList());
+                        .map(Car::getName)
+                        .toList());
     }
 }

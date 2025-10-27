@@ -1,13 +1,13 @@
 package racingcar.view;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import camp.nextstep.edu.missionutils.test.NsTest;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import racingcar.model.Car;
 
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class OutputViewTest extends NsTest {
 
@@ -19,8 +19,7 @@ class OutputViewTest extends NsTest {
     }
 
     /**
-     * 테스트를 위해 Car 클래스를 상속받아
-     * getPositionDisplay() 메서드를 오버라이드한 가짜 Car 클래스입니다.
+     * 테스트를 위해 Car 클래스를 상속받아 getPositionDisplay() 메서드를 오버라이드한 가짜 Car 클래스입니다.
      */
     private static class FakeCar extends Car {
         private final String fixedDisplayString;

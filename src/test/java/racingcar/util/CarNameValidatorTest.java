@@ -1,4 +1,5 @@
 package racingcar.util;
+
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -22,7 +23,7 @@ public class CarNameValidatorTest {
      * 정상 테스트 케이스
      */
     @Test
-    void 단일_이름(){
+    void 단일_이름() {
         //given
         List<String> input = List.of("pobi");
 
@@ -56,7 +57,7 @@ public class CarNameValidatorTest {
     }
 
     @Test
-    void 빈_이름(){
+    void 빈_이름() {
         //given
         List<String> input = List.of("pobi", "");
 

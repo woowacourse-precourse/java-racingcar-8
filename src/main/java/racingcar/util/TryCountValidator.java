@@ -14,7 +14,7 @@ public class TryCountValidator {
     }
 
     private void validateFormat(String input) {
-        if(!input.matches(NUMERIC_PATTERN) || input.isEmpty()) {
+        if (!input.matches(NUMERIC_PATTERN) || input.isEmpty()) {
             throw new IllegalArgumentException(TRY_COUNT_NOT_NATURAL_NUMBER);
         }
     }
@@ -22,7 +22,7 @@ public class TryCountValidator {
     private void validateRange(String input) {
         int tryCount;
 
-        try{
+        try {
             tryCount = Integer.parseInt(input);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(TRY_COUNT_TOO_LARGE);

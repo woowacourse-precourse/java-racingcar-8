@@ -7,7 +7,7 @@ import racingcar.enums.ExceptionMessages;
 
 /**
  * CarNameValidator 클래스는 자동차 이름의 유효성을 검사하는 기능을 제공합니다.
- * 이 클래스는 자동차 이름의 길이와 중복 여부에 대한 검증 로직을 포함합니다.
+ * 자동차 이름의 길이와 중복 여부에 대한 검증 로직을 포함합니다.
  */
 public class CarNameValidator {
     private final String INVALID_CAR_NAME_LENGTH = ExceptionMessages.INVALID_CAR_NAME_LENGTH.getMessage();
