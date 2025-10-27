@@ -8,8 +8,9 @@ public class CarName {
     private final String name;
 
     public CarName(String rawName) {
+        validateNull(rawName);
         String name = rawName.trim();
-        validate(name);
+        validateLength(name);
         this.name = name;
     }
 
@@ -17,10 +18,13 @@ public class CarName {
         return name;
     }
 
-    private void validate(String name) {
+    private void validateNull(String name) {
         if (name == null) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NAME_NOT_NULL);
         }
+    }
+
+    private void validateLength(String name) {
         if (isLessThanMinLength(name)) {
             throw new IllegalArgumentException(ErrorMessage.CAR_NANE_LENGTH_INVALID);
         }
