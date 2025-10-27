@@ -7,6 +7,13 @@ public class Application {
         String input = IoHandler.getCarNames();
         int tryCount = IoHandler.getTryCount();
 
+        if(tryCount<=0){
+            throw new IllegalArgumentException("시도 횟수가 0회 이하입니다.");
+        }
+        if(tryCount>100){
+            throw new IllegalArgumentException("시도 횟수가 100회 초과입니다.");
+        }
+
         IoHandler.startRace();
 
         List<String> names = CarNameManager.parse(input);
