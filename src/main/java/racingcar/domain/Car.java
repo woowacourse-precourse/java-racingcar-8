@@ -10,6 +10,10 @@ public class Car {
         this.position = 0;
     }
 
+    public void move(){
+        position++;
+    }
+
     public String getName() {
         return name;
     }
