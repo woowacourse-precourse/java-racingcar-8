@@ -32,4 +32,8 @@ public class GameManager {
 
     printScoreboard();
   }
+
+  private boolean isGameOver() {
+    return tryCount == 0;
+  }
 }
