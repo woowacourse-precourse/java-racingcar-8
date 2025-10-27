@@ -10,7 +10,7 @@
 - [x] 자동차 상태(이름, 이동거리) 저장
 - [x] 자동차 이동거리 1 증가 기능
 - [x] 자동차 목록(자동차 상태) 저장
-- [] 문자열이 숫자로 구성되지 않으면 IllegalArgumentException 발생하는 기능
+- [x] 문자열이 숫자로 구성되지 않으면 IllegalArgumentException 발생하는 기능
 - [] 숫자가 양의 정수가 아니면 IllegalArgumentException 발생하는 기능
 - [] 시도할 횟수 저장
 - [] 0에서 9 사이에서 무작위 값 생성
