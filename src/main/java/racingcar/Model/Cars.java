@@ -4,8 +4,10 @@ import java.util.List;
 
 public class Cars {
     private final List<Car> cars;
-    public Cars(List<Car> cars) {
-        this.cars = cars;
+    public Cars(List<String> carNames) {
+        this.cars = carNames.stream()
+            .map(Car::new)
+            .toList();
     }
 
     public void tryMoveAll(List<Integer> randomNumbers) {
