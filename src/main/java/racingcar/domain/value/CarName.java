@@ -2,12 +2,19 @@ package racingcar.domain.value;
 
 public class CarName {
     private static final int MAX_LENGTH = 5;
-
     private final String value;
 
-    public CarName(String value) {
-        validate(value);
-        this.value = value.trim();
+    public CarName(String raw) {
+        String normalized = normalize(raw);
+        validate(normalized);
+        this.value = normalized;
+    }
+
+    private String normalize(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        return raw.trim();
     }
 
     private void validate(String value) {
