@@ -14,13 +14,17 @@ public class Race {
 
             cars.stream()
                     .filter(car -> Randoms.pickNumberInRange(0, 9) >= 4)
-                    .forEach(car -> {
-                        car.increasePoint();
-                        System.out.println(car.getName() + " : " + "-".repeat(car.getPoint()));
-                    });
+                    .forEach(Car::increasePoint);
+
+            cars.stream()
+                    .forEach(
+                            car -> System.out.println(car.getName() + " : " + "-".repeat(car.getPoint()))
+                    );
+
+            System.out.println();
 
         }
 
-        System.out.println();
+
     }
 }
