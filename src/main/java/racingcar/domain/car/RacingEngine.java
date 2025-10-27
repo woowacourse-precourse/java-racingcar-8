@@ -15,10 +15,12 @@ public class RacingEngine implements Engine {
         return new RacingEngine(fuelGenerator);
     }
 
+    @Override
     public void refuel() {
         fuel = fuelGenerator.generateFuel();
     }
 
+    @Override
     public boolean canRun() {
         return fuel >= FORWARD_MINIMUM_FUEL;
     }
