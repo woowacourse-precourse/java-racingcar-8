@@ -1,13 +1,13 @@
 package racingcar.view;
 
-import racingcar.domain.Car;
+import racingcar.domain.CarSnapshot;
 
 import java.util.List;
 
 public final class ConsoleOutput {
-    public void printRound(List<Car> cars) {
-        for (Car c : cars) {
-            System.out.println(c.name() + " : " + "-".repeat(c.position()));
+    public void printRound(List<CarSnapshot> round) {
+        for (CarSnapshot s : round) {
+            System.out.println(s.name() + " : " + "-".repeat(s.position()));
         }
     }
     public void printWinners(List<String> winners) {
