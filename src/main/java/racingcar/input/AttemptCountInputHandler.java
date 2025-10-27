@@ -14,4 +14,5 @@ public class AttemptCountInputHandler {
         // trim()으로 앞뒤 공백을 제거하고 정수로 변환
         return Integer.parseInt(input.trim());
     }
+
 }
