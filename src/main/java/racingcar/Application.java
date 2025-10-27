@@ -13,6 +13,7 @@ public class Application {
 
     public static final int MAX_NAME_LENGTH = 5;
     public static final int MIN_ROUND_COUNT = 1;
+    private static final String ROUND_RESULT_FORMAT= " : ";
 
     // 자동차의 이름과 위치 그리고 전진 행위
     static class Car {
@@ -116,6 +117,7 @@ public class Application {
         System.out.println("\n실행 결과");
         for (int i = 0; i < roundCount; i++) {
             runSingleRound(cars);
+            printRoundResult(cars);
         }
     }
 
@@ -124,6 +126,14 @@ public class Application {
         for (Car car : cars) {
             car.move();
         }
+    }
+
+    // 라운드 결과 출력
+    private static void printRoundResult(List<Car> cars) {
+        for (Car car : cars) {
+            System.out.println(car.getName() + ROUND_RESULT_FORMAT + car.getPositionString());
+        }
+        System.out.println();
     }
 
 }
