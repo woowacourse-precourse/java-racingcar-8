@@ -4,7 +4,7 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.model.Car;
-import racingcar.model.Cars;
+import racingcar.model.CarGroup;
 
 class ConsoleOutputTest {
 
@@ -13,13 +13,13 @@ class ConsoleOutputTest {
     void printResultToList() throws Exception {
         //given
         Car car1 = Car.of("zmz");
-        Cars cars = Cars.of(List.of(car1));
+        CarGroup carGroup = CarGroup.of(List.of(car1));
         ConsoleOutput consoleOutput = new ConsoleOutput();
 
         //when & then
         for (int i = 0; i < 5; i++) {
             car1.move(() -> true);
-            consoleOutput.printResult(cars);
+            consoleOutput.printResult(carGroup);
         }
     }
 }

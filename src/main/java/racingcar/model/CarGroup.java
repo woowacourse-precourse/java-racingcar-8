@@ -4,34 +4,34 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class Cars {
+public class CarGroup {
 
     private static final String INVALID_SIZE = "자동차가 한 대 이상 필요합니다";
     private static final String INVALID_NOT_NULL = "자동차는 null일 수 없습니다.";
     private static final String DUPLICATE_CAR_NAME = "자동차 이름은 중복될 수 없습니다.";
     private static final String INVALID_NAME_BLANK = "자동차 이름은 공백일 수 없습니다.";
 
-    private final List<Car> cars;
+    private final List<Car> carGroup;
 
-    private Cars(List<Car> cars) {
-        validateCarList(cars);
-        this.cars = List.copyOf(cars);
+    private CarGroup(List<Car> carGroup) {
+        validateCarList(carGroup);
+        this.carGroup = List.copyOf(carGroup);
     }
 
-    public static Cars of(List<Car> cars) {
-        return new Cars(cars);
+    public static CarGroup of(List<Car> cars) {
+        return new CarGroup(cars);
     }
 
-    public static Cars from(List<String> carNames) {
+    public static CarGroup from(List<String> carNames) {
         validateNameList(carNames);
 
-        return new Cars(carNames.stream()
+        return new CarGroup(carNames.stream()
                 .map(Car::of)
                 .toList());
     }
 
     public void moveAll(RandomNumber randomNumber) {
-        for (Car car : cars) {
+        for (Car car : carGroup) {
             car.move(randomNumber);
         }
     }
@@ -39,14 +39,14 @@ public class Cars {
     public List<String> findWinner() {
         int max = getMaxPosition();
 
-        return cars.stream()
+        return carGroup.stream()
                 .filter(car -> car.getPosition() == max)
                 .map(Car::getName)
                 .toList();
     }
 
     public List<Car> asList() {
-        return List.copyOf(cars);
+        return List.copyOf(carGroup);
     }
 
     private static void validateCarList(List<Car> cars) {
@@ -88,7 +88,7 @@ public class Cars {
     }
 
     private int getMaxPosition() {
-        return cars.stream()
+        return carGroup.stream()
                 .mapToInt(Car::getPosition)
                 .max()
                 .orElse(0);

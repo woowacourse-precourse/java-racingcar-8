@@ -13,7 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import racingcar.model.Car;
-import racingcar.model.Cars;
+import racingcar.model.CarGroup;
 
 class ConsoleInputTest {
 
@@ -48,11 +48,11 @@ class ConsoleInputTest {
         ConsoleInput consoleInput = new ConsoleInput();
 
         // when
-        Cars cars = consoleInput.inputCarName();
+        CarGroup carGroup = consoleInput.inputCarName();
 
         // then
-        assertThat(cars).isNotNull();
-        assertThat(cars.asList()).extracting(Car::getName)
+        assertThat(carGroup).isNotNull();
+        assertThat(carGroup.asList()).extracting(Car::getName)
                 .containsExactly("pobi", "woni", "jun");
     }
 

@@ -6,7 +6,7 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-class CarsTest {
+class CarGroupTest {
 
     @Test
     void createCars() throws Exception {
@@ -14,10 +14,10 @@ class CarsTest {
         Car car1 = Car.of("zmz");
         Car car2 = Car.of("hi");
         Car car3 = Car.of("sisi");
-        Cars cars = Cars.of(List.of(car1, car2, car3));
+        CarGroup carGroup = CarGroup.of(List.of(car1, car2, car3));
 
         //when
-        List<Car> carList = cars.asList();
+        List<Car> carList = carGroup.asList();
 
         //then
         assertThat(carList).containsExactly(car1, car2, car3);
@@ -30,10 +30,10 @@ class CarsTest {
         Car car1 = Car.of("zmz");
         Car car2 = Car.of("hi");
         Car car3 = Car.of("sisi");
-        Cars cars = Cars.of(List.of(car1, car2, car3));
+        CarGroup carGroup = CarGroup.of(List.of(car1, car2, car3));
 
         //when
-        cars.moveAll(() -> true);
+        carGroup.moveAll(() -> true);
 
         //then
         assertThat(car1.getPosition()).isEqualTo(1);
@@ -48,12 +48,12 @@ class CarsTest {
         Car car1 = Car.of("zmz");
         Car car2 = Car.of("hi");
         Car car3 = Car.of("sisi");
-        Cars cars = Cars.of(List.of(car1, car2, car3));
+        CarGroup carGroup = CarGroup.of(List.of(car1, car2, car3));
 
         car2.move(() -> true);
 
         //when
-        List<String> winner = cars.findWinner();
+        List<String> winner = carGroup.findWinner();
 
         //then
         assertThat(winner.getFirst()).isEqualTo("hi");

@@ -1,6 +1,6 @@
 package racingcar.controller;
 
-import racingcar.model.Cars;
+import racingcar.model.CarGroup;
 import racingcar.service.RacingService;
 import racingcar.view.ConsoleInput;
 import racingcar.view.ConsoleOutput;
@@ -20,15 +20,15 @@ public class RacingController {
     public void run() {
         consoleOutput.printStartMessage();
 
-        Cars cars = getCarNamesFromUser();
+        CarGroup carGroup = getCarNamesFromUser();
         int count = getMoveCountFromUser();
 
-        startRacing(cars, count);
+        startRacing(carGroup, count);
 
-        consoleOutput.printWinner(cars);
+        consoleOutput.printWinner(carGroup);
     }
 
-    private Cars getCarNamesFromUser() {
+    private CarGroup getCarNamesFromUser() {
         return consoleInput.inputCarName();
     }
 
@@ -37,8 +37,8 @@ public class RacingController {
         return consoleInput.inputCount();
     }
 
-    private void startRacing(Cars cars, int count) {
+    private void startRacing(CarGroup carGroup, int count) {
         consoleOutput.printResultMessage();
-        racingService.range(cars, count);
+        racingService.range(carGroup, count);
     }
 }

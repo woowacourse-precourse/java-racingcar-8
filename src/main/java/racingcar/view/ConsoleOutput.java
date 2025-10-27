@@ -1,7 +1,7 @@
 package racingcar.view;
 
 import racingcar.model.Car;
-import racingcar.model.Cars;
+import racingcar.model.CarGroup;
 
 public class ConsoleOutput {
 
@@ -17,13 +17,13 @@ public class ConsoleOutput {
         System.out.println("실행 결과");
     }
 
-    public void printResult(Cars cars) {
-        for (Car car : cars.asList()) {
+    public void printResult(CarGroup carGroup) {
+        for (Car car : carGroup.asList()) {
             System.out.println(car.getName() + " : " + "-".repeat(car.getPosition()));
         }
     }
 
-    public void printWinner(Cars cars) {
-        System.out.println("최종 우승자 : " + String.join(", ", cars.findWinner()));
+    public void printWinner(CarGroup carGroup) {
+        System.out.println("최종 우승자 : " + String.join(", ", carGroup.findWinner()));
     }
 }
