@@ -1,8 +1,6 @@
-package racingcar;
+package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
-
-import java.util.Arrays;
 
 public class InputView {
     private static final int MAX_NAME_LENGTH = 5;

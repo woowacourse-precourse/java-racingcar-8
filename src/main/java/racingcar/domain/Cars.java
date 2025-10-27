@@ -1,6 +1,6 @@
-package racingcar;
+package racingcar.domain;
 
-import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.strategy.PowerGenerator;
 
 import java.util.List;
 import java.util.stream.Collectors;

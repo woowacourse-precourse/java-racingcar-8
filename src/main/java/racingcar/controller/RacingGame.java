@@ -1,4 +1,9 @@
-package racingcar;
+package racingcar.controller;
+
+import racingcar.domain.Cars;
+import racingcar.view.OutputView;
+import racingcar.strategy.PowerGenerator;
+import racingcar.strategy.RandomPowerGenerator;
 
 import java.util.Arrays;
 import java.util.List;
