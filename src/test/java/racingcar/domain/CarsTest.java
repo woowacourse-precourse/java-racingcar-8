@@ -16,7 +16,7 @@ class CarsTest extends NsTest {
     @Test
     @DisplayName("공동 우승자를 정확히 찾는다")
     void findWinners_공동_우승() {
-        Cars cars = new Cars("pobi,woni,jun");
+        Cars cars = new Cars(new String[]{"pobi", "woni", "jun"});
 
         assertRandomNumberInRangeTest(
                 () -> cars.playRound(),
@@ -31,7 +31,7 @@ class CarsTest extends NsTest {
     @Test
     @DisplayName("여러 라운드 후 단독 우승자를 찾는다")
     void findWinners_단독_우승() {
-        Cars cars = new Cars("pobi,woni");
+        Cars cars = new Cars(new String[]{"pobi", "woni"});
 
         assertRandomNumberInRangeTest(
                 () -> {

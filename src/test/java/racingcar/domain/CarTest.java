@@ -1,7 +1,6 @@
 package racingcar.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,13 +32,4 @@ class CarTest {
         assertThat(car.getPosition()).isEqualTo(0);
     }
 
-    @Test
-    @DisplayName("자동차 이름이 5자를 초과하면 예외가 발생한다")
-    void validateNameLength_이름_5자_초과_예외() {
-        String longName = "racingcar";
-
-        assertThatThrownBy(() -> new Car(longName))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("자동차 이름은 5자 이하만 가능합니다.");
-    }
 }

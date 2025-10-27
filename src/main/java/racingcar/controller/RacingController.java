@@ -19,8 +19,8 @@ public class RacingController {
 
     private void setupGame() {
         String carNamesInput = InputView.readCarNames();
-        InputValidator.validateCarNamesInput(carNamesInput);
-        this.cars = new Cars(carNamesInput);
+        String[] validatedNames = InputValidator.validateCarNamesInput(carNamesInput);
+        this.cars = new Cars(validatedNames);
 
         String tryCountInput = InputView.readTryCount();
         this.tryCount = InputValidator.validateTryCount(tryCountInput);

@@ -9,11 +9,10 @@ import java.util.stream.Collectors;
 public class Cars {
     private final List<Car> cars;
 
-    public Cars(String carNamesInput) {
+    public Cars(String[] carNames) {
         this.cars = new ArrayList<>();
-        String[] names = carNamesInput.split(",");
-        for (String name : names) {
-            this.cars.add(new Car(name.trim()));
+        for (String name : carNames) {
+            this.cars.add(new Car(name));
         }
     }
 
