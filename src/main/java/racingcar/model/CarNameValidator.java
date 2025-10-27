@@ -1,9 +1,11 @@
 package racingcar.model;
 
 import java.util.List;
-import racingcar.constants.GameConstants;
 
 public final class CarNameValidator {
+
+    private static final int MIN_NAME_LENGTH = 1;
+    private static final int MAX_NAME_LENGTH = 5;
 
     private CarNameValidator() {
     }
@@ -15,10 +17,11 @@ public final class CarNameValidator {
 
     private static void validateLength(List<String> names) {
         for (String name : names) {
-            if (name == null || name.trim().isEmpty() || name.trim().length() > GameConstants.MAX_NAME_LENGTH) {
+            int length = name == null ? 0 : name.trim().length();
+            if (length < MIN_NAME_LENGTH || length > MAX_NAME_LENGTH) {
                 throw new IllegalArgumentException(
-                        "이름은 공백인 아닌 " + GameConstants.MIN_NAME_LENGTH + "~" + GameConstants.MAX_NAME_LENGTH
-                                + "자의 문자열입니다.");
+                        "이름은 공백이 아닌 " + MIN_NAME_LENGTH + "~" + MAX_NAME_LENGTH + "자여야 합니다."
+                );
             }
         }
     }
