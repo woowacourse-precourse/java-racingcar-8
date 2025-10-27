@@ -16,6 +16,10 @@ public class Car {
         return totalDistance;
     }
 
+    public void move() {
+        totalDistance++;
+    }
+
     public void stop() {
 
     }
