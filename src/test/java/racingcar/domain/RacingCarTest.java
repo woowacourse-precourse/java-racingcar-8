@@ -5,6 +5,7 @@ import racingcar.domain.dto.CarStatusDto;
 import racingcar.domain.number.MoveNumberGenerator;
 import racingcar.domain.number.StopNumberGenerator;
 
+import static org.assertj.core.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,13 +16,21 @@ class RacingCarTest {
     private final MoveNumberGenerator moveNumberGenerator = new MoveNumberGenerator();
 
     @Test
-    void move() {
+    void move_MoveSuccess() {
+        RacingCar pobi = new RacingCar("Pobi");
+
+        pobi.move(moveNumberGenerator.generateNumber());
+
+        assertThat(pobi.getPosition().position()).isEqualTo(1);
+    }
+
+    @Test
+    void move_MoveFail() {
         RacingCar pobi = new RacingCar("Pobi");
 
         pobi.move(stopNumberGenerator.generateNumber());
-        pobi.move(moveNumberGenerator.generateNumber());
 
-        // 어떻게 검증하지??
+        assertThat(pobi.getPosition().position()).isEqualTo(0);
     }
 
     @Test
@@ -41,6 +50,7 @@ class RacingCarTest {
         RacingCar jun = new RacingCar("jun");
         RacingCar crong = new RacingCar("crong");
 
+        // Pobi: 3칸, jun: 1칸, woni: 0칸, crong: 0칸
         pobi.move(moveNumberGenerator.generateNumber());
         pobi.move(moveNumberGenerator.generateNumber());
         pobi.move(moveNumberGenerator.generateNumber());
