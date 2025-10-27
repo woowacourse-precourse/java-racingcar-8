@@ -28,6 +28,13 @@ class RacingCarGameTest {
         System.setOut(new PrintStream(this.captor));
     }
 
+    @AfterEach
+    void afterEach() {
+        Console.close(); // Console 내부 Scanner 닫기
+        System.setOut(this.standardOut);
+    }
+
+
     @Test
     void 읽기_테스트() {
         setInput("pobi,woni");
@@ -40,6 +47,13 @@ class RacingCarGameTest {
         System.setOut(this.standardOut);
     }
 
+    @Test
+    void 자동차이름_읽기_예외테스트() {
+        setInput("pobi,sonnii");
+        Assertions.assertThatThrownBy(() -> racingCarGame.readCarNames())
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("자동차 이름은 5자 이하만 가능합니다.");
+    }
 
     private static void setInput(String ... args) {
         byte[] buf = String.join("\n", args).getBytes();
