@@ -1,11 +1,11 @@
 package racingcar;
 
 import java.util.ArrayList;
-import java.util.Random;
 
 public class Application {
 
     public static String[] list;
+    public static int[] car_step;
     public static int cnt;
     public static ArrayList<String> result = new ArrayList<String>();
 
@@ -18,7 +18,11 @@ public class Application {
 
         System.out.println("시도할 횟수는 몇 회인가요?");
         String input_2 = camp.nextstep.edu.missionutils.Console.readLine();
+        if(input_2 == null || input_2.equals("")){
+            throw new IllegalArgumentException();
+        }
         cnt  = Integer.parseInt(input_2);
+        
 
     }
 
@@ -35,8 +39,12 @@ public class Application {
     }
 
     public static void ending(){
+        System.out.print("최종 우승자 :");
         for(int i = 0; i< result.size();i++){
-            System.out.println(result.get(i));
+            System.out.println(" " + result.get(i));
+            if(i != result.size()-1){
+                System.out.print(",");
+            }
         }
     }
 
@@ -46,17 +54,45 @@ public class Application {
         play_setting(); 
         for(int i =0; i<cnt;i++){
             play_step();
+            play_result();
         }     
-        play_result();
+        result_list();
+
     }
     public static void play_setting(){
-        // TODO : set car
+        car_step = new int[list.length];
     }
     public static void play_step(){
-        // TODO : play step for all car
+        for(int i = 0; i<list.length;i++){
+            if(picked_random()){
+                car_step[i]++;
+            }
+        }
     }
     public static void play_result(){
-        // TODO : check all car & make result
+        for(int i = 0; i<list.length;i++){
+            System.out.print(list[i] + " : ");
+            for(int j = 0; j<car_step[i];j++){
+                System.out.print("-");
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+    public static void result_list(){
+        int max = 0;
+        for(int i = 0; i<list.length;i++){
+            if(max<car_step[i]){
+                max = car_step[i];
+            }
+        }
+        for(int i = 0; i<list.length;i++){
+            if(max == car_step[i]){
+                result.add(list[i]);
+            }
+        }  
+        // System.out.println(list.length);
+        // System.out.println(list);
     }
     
 
