@@ -6,7 +6,7 @@ public enum Message {
     REQUEST_TRY_COUNT_MESSAGE("시도할 횟수는 몇 회인가요?"),
 
     RENDER_ROUND_HISTORY_MESSAGE("\n실행 결과"),
-    RENDER_WINNER_MESSAGE("최종 우승자: ")
+    RENDER_WINNER_MESSAGE("최종 우승자 : ")
     ;
 
     private final String displayText;
