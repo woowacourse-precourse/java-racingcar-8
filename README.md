@@ -5,8 +5,8 @@
 - [x] 문자열을 출력하는 기능
 - [x] 사용자에게 입력 받는 기능
 - [x] 문자열을 쉼표로 구분하는 기능
-- [] 자동차 이름이 5자 초과면 IllegalArgumentException 발생하는 기능
-- [] 자동차 상태(이름, 이동거리) 저장
+- [x] 자동차 이름이 5자 초과면 IllegalArgumentException 발생하는 기능
+- [x] 자동차 상태(이름, 이동거리) 저장
 - [] 자동차 목록(자동차 상태) 저장
 - [] 문자열이 숫자로 구성되지 않으면 IllegalArgumentException 발생하는 기능
 - [] 숫자가 양의 정수가 아니면 IllegalArgumentException 발생하는 기능
