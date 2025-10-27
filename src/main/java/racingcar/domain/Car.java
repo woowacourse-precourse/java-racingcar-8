@@ -1,18 +1,15 @@
-package racingcar;
-
+package racingcar.domain;
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.Random;
-
 public class Car {
-    private String name;
+    private final String name;
     private int position = 0;
 
     public Car(String name) {
         this.name = name;
     }
 
-    public void LetsGoForward() {
+    public void move() {
         int number = Randoms.pickNumberInRange(0,9);
         if (number >= 4) {
             increasePosition();
