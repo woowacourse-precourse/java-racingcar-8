@@ -1,20 +1,19 @@
 package racingcar.domain;
-import racingcar.view.InputView;
-public class Car {
 
+public class Car {
     private final String name;
+    private int position = 0;
 
     public Car(String name) {
-        checkName(name);
-        this.name = name;
+        if (name.length() > 5) {
+            throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+        }
+        this.name = name.trim();
     }
 
-    private void checkName(String name) {
-        if (name.isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름은 비어 있을 수 없습니다.");
-        }
-        if (name.length() > 5) {
-            throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다.");
+    public void move(int randomNumber) {
+        if (randomNumber >= 4) {
+            position++;
         }
     }
 
@@ -22,4 +21,7 @@ public class Car {
         return name;
     }
 
+    public int getPosition() {
+        return position;
+    }
 }
