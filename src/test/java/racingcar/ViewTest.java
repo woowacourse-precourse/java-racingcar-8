@@ -3,12 +3,12 @@ package racingcar;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import camp.nextstep.edu.missionutils.Console;
-import com.sun.security.jgss.GSSUtil;
 import org.junit.jupiter.api.Test;
+import racingcar.view.InputView;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
-import java.util.List;
 
 public class ViewTest {
 

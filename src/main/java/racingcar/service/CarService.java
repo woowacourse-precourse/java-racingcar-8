@@ -1,4 +1,9 @@
-package racingcar;
+package racingcar.service;
+
+import racingcar.view.OutputView;
+import racingcar.domain.RandomNumbers;
+import racingcar.domain.Car;
+import racingcar.domain.Cars;
 
 import java.util.List;
 
