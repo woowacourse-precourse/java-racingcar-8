@@ -15,6 +15,10 @@ public class Car {
         }
     }
 
+    public String getName(){
+        return name;
+    }
+
     public String getPosition(){
         return "-".repeat(position);
     }
