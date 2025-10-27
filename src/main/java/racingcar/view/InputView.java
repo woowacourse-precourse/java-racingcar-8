@@ -9,13 +9,22 @@ public class InputView {
 
     public String inputCarNames() {
         System.out.println(INPUT_CAR_NAMES_MESSAGE);
-        return Console.readLine();
+        String input = Console.readLine();
+
+        validateNotBlank(input);
+        return input;
     }
 
     public int inputAttemptCount() {
         System.out.println(INPUT_ATTEMPT_COUNT_MESSAGE);
         String attemptCount = Console.readLine();
         return Integer.parseInt(attemptCount);
+    }
+
+    private void validateNotBlank(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            throw new IllegalArgumentException("입력값은 공백일 수가 없습니다.");
+        }
     }
 
 }
