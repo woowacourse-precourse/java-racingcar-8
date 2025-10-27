@@ -11,9 +11,9 @@ import camp.nextstep.edu.missionutils.Console;
  */
 public class Application {
     /**
-     애플리케이션을 실행하여 사용자 입력을 받고 계산 결과를 출력합니다.
-
-     @param args 프로그램 실행 시 전달되는 인자 (현재 사용되지 않음)
+     * 애플리케이션을 실행하여 사용자 입력을 받고 계산 결과를 출력합니다.
+     *
+     * @param args 프로그램 실행 시 전달되는 인자 (현재 사용되지 않음)
      */
     public static void main(String[] args) {
 
