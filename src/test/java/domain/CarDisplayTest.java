@@ -12,21 +12,13 @@ class CarDisplayTest extends NsTest {
 
     @Test
     void 자동차_상태_출력_테스트() {
-        assertRandomNumberInRangeTest(
-                () -> assertSimpleTest(() -> {
-                    int tryCount = 3;
+        assertSimpleTest(() -> {
+            Car car = new Car("ruler", 3);
 
-                    Car car = new Car("ruler", 0);
-                    for (int i = 0; i < tryCount; i++) {
-                        car.move();
-                    }
+            CarDisplay.display(car);
 
-                    CarDisplay.display(car);
-
-                    assertThat(output()).contains("ruler : --");
-                }),
-                MOVING_FORWARD, STOP, MOVING_FORWARD
-        );
+            assertThat(output()).contains("ruler : ---");
+        });
     }
 
     @Override
