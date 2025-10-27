@@ -8,6 +8,7 @@ public class Application {
         validateCarNames(carNamesInput);
 
         String attemptCountInput = getAttemptCountInput();
+        validateAttemptCount(attemptCountInput); // 시도 횟수 검증 로직 추가
     }
 
     private static String getCarNamesInput() {
@@ -41,6 +42,18 @@ public class Application {
         }
         if (name.length() > 5) {
             throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+        }
+    }
+
+    private static void validateAttemptCount(String attemptCountInput) {
+        for (char c : attemptCountInput.toCharArray()) {
+            validateIsDigit(c);
+        }
+    }
+
+    private static void validateIsDigit(char c) {
+        if (!Character.isDigit(c)) {
+            throw new IllegalArgumentException("시도 횟수는 숫자만 가능합니다.");
         }
     }
 }
