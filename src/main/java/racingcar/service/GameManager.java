@@ -23,4 +23,8 @@ public class GameManager {
     public int getRounds() {
         return rounds;
     }
+
+    public Cars getCurrentCars() {
+        return cars;
+    }
 }

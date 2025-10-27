@@ -31,7 +31,7 @@ public class CarTest {
 
     @Test
     void 무작위_값이_4미만이면_정지() {
-        int roll = 4;
+        int roll = 3;
 
         Car car = new Car("pobi");
         car.moveByRoll(roll);

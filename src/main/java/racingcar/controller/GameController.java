@@ -18,8 +18,11 @@ public class GameController {
     private void play(GameManager gameManager) {
         int rounds = gameManager.getRounds();
 
+        outputView.printResultMessage();
         while (rounds > 0) {
             gameManager.playRound();
+            Cars currentCars = gameManager.getCurrentCars();
+            outputView.printCarsState(currentCars);
             rounds--;
         }
     }

@@ -5,7 +5,7 @@ public class Car {
     private static final int MOVE_VALUE = 1;
     private static final int MAX_NAME_LENGTH = 5;
     private final String name;
-    private long location;
+    private int location;
 
     public Car(String name) {
         validate(name);
@@ -37,7 +37,7 @@ public class Car {
         return name;
     }
 
-    public long getLocation() {
+    public int getLocation() {
         return location;
     }
 
