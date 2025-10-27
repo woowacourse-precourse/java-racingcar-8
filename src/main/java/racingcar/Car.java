@@ -25,7 +25,7 @@ public class Car {
     }
 
     public void move(MovingRule movingRule) {
-        if (movingRule.moveable()) {
+        if (movingRule.movable()) {
             this.position = this.position.increase();
         }
     }
