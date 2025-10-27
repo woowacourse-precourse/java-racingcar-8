@@ -41,11 +41,26 @@
 - 우승자가 여러 명이면 쉼표(,)로 구분하여 출력한다
 - 출력 형식: `최종 우승자 : pobi, jun`
 
-### 7. 예외 처리
+### 7. Controller 구현 (GameController)
+- 사용자 입력을 받아 도메인 객체로 변환
+- 게임 실행 흐름 제어 (입력 → 생성 → 실행 → 출력)
+- UI와 Domain 계층을 연결
+- tryCount만큼 라운드 반복하며 매 라운드 결과 출력
+
+### 8. 의존성 조립 (AppConfig)
+- 애플리케이션에 필요한 모든 객체 생성 및 조립
+- Controller, View, Policy, Generator 인스턴스 관리
+- 의존성 주입 역할 수행
+
+### 9. 애플리케이션 실행 (Application)
+- AppConfig를 통해 GameController 생성
+- 게임 실행
+
+### 10. 예외 처리
 - 잘못된 입력(빈 문자열, 잘못된 숫자, 이름 길이 초과 등)이 들어오면 IllegalArgumentException을 발생시키고 애플리케이션을 종료한다
 - 모든 예외 메시지는 [ERROR]로 시작한다
 
-### 8. 테스트 (JUnit5 + AssertJ)
+### 11. 테스트 (JUnit5 + AssertJ)
 - 이름 파싱 및 검증 테스트
 - 시도 횟수 검증 테스트
 - 이동 조건(랜덤 값 4 이상 이동) 테스트
