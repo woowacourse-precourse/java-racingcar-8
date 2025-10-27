@@ -43,7 +43,7 @@ public class OutputView {
      * @param winners 우승자 이름 리스트
      */
     public void printWinners(List<String> winners) {
-        String joinedNames = String.join(", " + winners);
+        String joinedNames = String.join(", ", winners);
 
         System.out.println("최종 우승자 : " + joinedNames);
     }
