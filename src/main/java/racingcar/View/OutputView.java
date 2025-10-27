@@ -25,6 +25,6 @@ public class OutputView {
         String winners = winnerList.stream()
                         .map(RacingCar::getRacingCarName)
                                 .collect(Collectors.joining(", "));
-        System.out.print("최종우승자 : " + winners);
+        System.out.print("최종 우승자 : " + winners);
     }
 }
