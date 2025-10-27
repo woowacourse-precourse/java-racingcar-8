@@ -7,6 +7,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -43,6 +44,22 @@ public class ConsoleViewTest {
     void 콘솔_입력_값을_그대로_반환() {
         String result = runPromptCarNames("pobi,woni,jun");
         assertThat(result).isEqualTo("pobi,woni,jun");
+    }
+
+    @Test
+    void 레이스_상태_출력() {
+        List<String> statusLines = java.util.List.of(
+                "pobi : ---",
+                "woni : --",
+                "jun : ----"
+        );
+
+        ConsoleView.printRaceStatus(statusLines);
+
+        assertThat(output())
+                .contains("pobi : ---")
+                .contains("woni : --")
+                .contains("jun : ----");
     }
 
     protected final String runPromptCarNames(final String... args) {

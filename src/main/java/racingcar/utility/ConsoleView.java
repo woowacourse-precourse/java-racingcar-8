@@ -1,11 +1,19 @@
 package racingcar.utility;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
 
 public final class ConsoleView {
 
     public static String promptCarNames() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         return Console.readLine();
+    }
+
+    public static void printRaceStatus(List<String> statusLines) {
+        for (String line : statusLines) {
+            System.out.println(line);
+        }
+        System.out.println();
     }
 }
