@@ -3,22 +3,22 @@ package racingcar.domain;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.Arrays;
 import java.util.List;
-import racingcar.presentaion.OutputView;
 
 public class RacingCarService {
 
-    private final OutputView outputView;
+    public RacingResult startRace(Car[] cars, int tryCount) {
+        RacingResult racingResult = new RacingResult();
 
-    public RacingCarService(OutputView outputView) {
-        this.outputView = outputView;
-    }
-
-    public void startRace(Car[] cars, int tryCount) {
         for (int i = 0; i < tryCount; i++) {
             runSingleRound(cars);
-            outputView.printRoundResult(cars);
+            racingResult.addRoundResult(RacingRoundResult.from(cars));
         }
-        outputView.printWinners(findWinners(cars));
+
+        for (String winner : findWinners(cars)) {
+            racingResult.addWinner(winner);
+        }
+
+        return racingResult;
     }
 
     private void runSingleRound(Car[] cars) {
