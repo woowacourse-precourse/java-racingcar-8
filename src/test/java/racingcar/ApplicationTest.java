@@ -31,6 +31,30 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 자동차이름에_공백이_오면_예외반환() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,,javaj", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 시도횟수가_0이하이면_예외반환() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,javaj", "-1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 시도횟수에_정수가_아닌_타입이_주어지면_예외반환() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,java", "s"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
