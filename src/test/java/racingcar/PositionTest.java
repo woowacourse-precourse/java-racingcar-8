@@ -16,4 +16,16 @@ class PositionTest {
         // expected
         assertThat(position.value()).isEqualTo(1);
     }
+
+    @Test
+    void 위차_값_1씩_증가() {
+        // given
+        Position position = new Position(1);
+
+        // when
+        Position actual = position.increase();
+
+        // then
+        assertThat(actual.value()).isEqualTo(2);
+    }
 }
