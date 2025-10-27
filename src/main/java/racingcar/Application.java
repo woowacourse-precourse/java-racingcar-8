@@ -11,8 +11,8 @@ public class Application {
     static final int MAX_CAR_NAME = 5;
 
     public static void main(String[] args) {
-        String carNames = readCarNames();
-        parseAndValidateCarName(carNames);
+        String carNamesInput = readCarNames();
+        List<String> carNames = parseAndValidateCarName(carNamesInput);
         String attemptCountInput = readAttemptCount();
         int attemptCount = parseAndValidateAttemptCount(attemptCountInput);
     }
@@ -27,36 +27,29 @@ public class Application {
         return readLine();
     }
 
-    private static void parseAndValidateCarName(String carName) {
-        //4. 빈 문자 금지
-        if (carName == null || carName.isBlank()) {
-            throw new IllegalArgumentException("[ERROR] 경주할 자동차 이름을 입력해주세요.");
-        }
-
-        //3. 공백제거
+    private static List<String> parseAndValidateCarName(String carName) {
         List<String> carNameList = Arrays.stream(carName.split(","))
                 .map(String::trim)
+                .filter(s -> !s.isBlank())
                 .toList();
 
-        //4. 빈 문자 금지
-        if (carNameList.stream().anyMatch(String::isBlank)) {
+        if (carNameList.isEmpty()) {
             throw new IllegalArgumentException("[ERROR] 경주할 자동차 이름을 입력해주세요.");
         }
 
-        //1. 중복이름 비허용
         if (carNameList.size() > carNameList.stream().distinct().count()) {
             throw new IllegalArgumentException("[ERROR] 중복 이름은 허용되지 않습니다.");
         }
 
-        //5. 자동차 수 제한 10대
         if (carNameList.size() > MAX_CAR_COUNT) {
             throw new IllegalArgumentException("[ERROR] 자동차 수는 " + MAX_CAR_COUNT + "대까지 가능합니다.");
         }
 
-        //2. 길이 1~5글자
         if (carNameList.stream().anyMatch(s -> s.length() > MAX_CAR_NAME)) {
             throw new IllegalArgumentException("[ERROR] 자동차 이름은 " + MAX_CAR_NAME + "글자를 넘을 수 없습니다.");
         }
+
+        return carNameList;
     }
 
     private static int parseAndValidateAttemptCount(String input) {
