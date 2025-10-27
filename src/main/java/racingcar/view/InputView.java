@@ -14,15 +14,23 @@ public class InputView {
     public static int readTryCount() {
         System.out.println(ASK_TRY_COUNT);
         String line = Console.readLine();
-        String s = line == null ? "" : line.trim();
-
-        // 숫자만 허용
-        if (s.isEmpty() || !s.chars().allMatch(Character::isDigit)) {
-            throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다.");
+        if (line == null) {
+            throw new IllegalArgumentException("시도 횟수 입력이 비어 있습니다");
         }
-        int value = Integer.parseInt(s);
+        String trimmed = line.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수는 공백이 될 수 없습니다.");
+        }
+        // 숫자만 허용
+        for (int i = 0; i < trimmed.length(); i++) {
+            char ch = trimmed.charAt(i);
+            if (ch < '0' || ch > '9') {
+                throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다.");
+            }
+        }
+        int value = Integer.parseInt(trimmed);
         if (value <= 0) {
-            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 정수여야 합니다.");
         }
         return value;
     }

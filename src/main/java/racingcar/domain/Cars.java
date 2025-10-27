@@ -7,40 +7,29 @@ public class Cars {
     private final List<Car> values;
 
     private Cars(List<Car> cars) {
+        if (cars == null || cars.isEmpty()) {
+            throw new IllegalArgumentException("자동차 목록이 비어 있습니다.");
+        }
+        // 중복 이름 금지
+        Set<String> names = new HashSet<>();
+        for (Car c : cars) {
+            if (!names.add(c.getName())) {
+                throw new IllegalArgumentException("자동차 이름이 중복됩니다: " + c.getName());
+            }
+        }
         this.values = cars;
     }
 
     public static Cars fromCommaSeparated(String input) {
         if (input == null) {
-            throw new IllegalArgumentException("자동차 이름 입력이 비어 있습니다.");
+            throw new IllegalArgumentException("자동차 이름 입력이 null 입니다.");
         }
-
-        // 토큰 파싱 & 공백 제거
-        List<String> names = Arrays.stream(input.split(","))
+        String[] tokens = input.split(",");
+        List<Car> cars = Arrays.stream(tokens)
                 .map(String::trim)
+                .map(Car::new)   // Car 내부에서 이름 검증
                 .collect(Collectors.toList());
-
-        if (names.isEmpty()) {
-            throw new IllegalArgumentException("자동차 이름이 필요합니다.");
-        }
-
-        // 빈 토큰(공백-only) 금지
-        if (names.stream().anyMatch(String::isEmpty)) {
-            throw new IllegalArgumentException("자동차 이름에 빈 값이 포함되어 있습니다.");
-        }
-        //중복 금지
-        ensureNoDuplicate(names);
-
-        //Car에서 길이(<=5) 검증 수행
-        List<Car> cars = names.stream().map(Car::new).collect(Collectors.toList());
         return new Cars(cars);
-    }
-
-    private static void ensureNoDuplicate(List<String> names) {
-        Set<String> set = new HashSet<>(names);
-        if (set.size() != names.size()) {
-            throw new IllegalArgumentException("자동차 이름에 중복이 있습니다.");
-        }
     }
 
     public void moveAll(MoveStrategy strategy) {
@@ -50,7 +39,9 @@ public class Cars {
     }
 
     public int maxPosition() {
-        return values.stream().mapToInt(Car::getPosition).max().orElse(0);
+        return values.stream()
+                .mapToInt(Car::getPosition)
+                .max().orElse(0);
     }
 
     public List<String> findWinnerNames() {

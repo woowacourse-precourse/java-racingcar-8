@@ -13,7 +13,8 @@ public class ResultView {
 
     public static void printRound(Cars cars) {
         for (Car c : cars.getValues()) {
-            System.out.println(c.getName() + " : " + "-".repeat(c.getPosition()));
+            String bar = "-".repeat(c.getPosition());
+            System.out.println(c.getName() + " : " + bar);
         }
         System.out.println();
     }
