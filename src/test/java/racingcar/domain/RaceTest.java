@@ -47,4 +47,49 @@ class RaceTest extends NsTest {
     protected void runMain() {
         // NsTest를 상속받으면 runMain을 구현해야 함 (여기서는 사용하지 않음)
     }
+
+    @Test
+    @DisplayName("가장 많이 전진한 자동차가 한 명일 경우, 우승자는 한 명이다.")
+    void findWinners_Should_Return_Single_Winner() {
+        // given
+        Car pobi = new Car("pobi");
+        pobi.move(); pobi.move(); pobi.move(); // position: 3
+
+        Car woni = new Car("woni");
+        woni.move(); // position: 1
+
+        Race race = new Race(List.of(pobi, woni), 1, 4);
+
+        // when
+        List<Car> winners = race.findWinners();
+
+        // then
+        assertThat(winners).hasSize(1);
+        assertThat(winners.get(0).getName()).isEqualTo("pobi");
+    }
+
+    @Test
+    @DisplayName("가장 많이 전진한 자동차가 여러 명일 경우, 모든 우승자를 반환한다.")
+    void findWinners_Should_Return_Multiple_Winners() {
+        // given
+        Car pobi = new Car("pobi");
+        pobi.move(); pobi.move(); // position: 2
+
+        Car woni = new Car("woni");
+        woni.move(); // position: 1
+
+        Car jun = new Car("jun");
+        jun.move(); jun.move(); // position: 2
+
+        Race race = new Race(List.of(pobi, woni, jun), 1, 4);
+
+        // when
+        List<Car> winners = race.findWinners();
+
+        // then
+        assertThat(winners).hasSize(2);
+        assertThat(winners)
+                .extracting(Car::getName)
+                .containsExactlyInAnyOrder("pobi", "jun");
+    }
 }
