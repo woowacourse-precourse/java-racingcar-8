@@ -38,4 +38,12 @@ public class Car {
     private void move() {
         this.position++;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPositions() {
+        return position;
+    }
 }
