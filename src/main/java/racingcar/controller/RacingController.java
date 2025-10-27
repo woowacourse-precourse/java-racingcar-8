@@ -17,6 +17,11 @@ public class RacingController {
             String carNames = inputView.readCarName();
             inputValidator.validateCarNames(carNames);
 
+            // 쉼표 이외의 다른 구분자 사용 여부 검사 (; : | / \ 등)
+            if (carNames.matches(".*[;:\\|/\\\\!\\?\\.\\-].*")) {
+                throw new IllegalArgumentException("자동차 이름은 쉼표(,)로 구분되어야 합니다. 다른 구분자를 사용하지 마세요.");
+            }
+
             // 구분자 쉼표(,)를 기준으로 자동차 이름을 분리
             List<String> carNamesList = Arrays.asList(carNames.split(",", -1));
 
