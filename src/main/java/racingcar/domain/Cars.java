@@ -6,8 +6,12 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import racingcar.util.RandomUtils;
 
 public class Cars {
+
+    private static final int START = 0;
+    private static final int END = 9;
 
     private final List<Car> cars;
 
@@ -18,6 +22,20 @@ public class Cars {
 
     private Cars(List<Car> cars) {
         this.cars = new ArrayList<>(cars);
+    }
+
+    public void moveAll() {
+        for (Car car : cars) {
+            int randomNumber = RandomUtils.generateRandomNumber(START, END);
+            car.move(randomNumber);
+        }
+    }
+
+    public void printStatus() {
+        for (Car car : cars) {
+            System.out.println(car);
+        }
+        System.out.println();
     }
 
     private static void validateDuplicate(List<Car> cars) {
