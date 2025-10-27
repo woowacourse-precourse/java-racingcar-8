@@ -5,6 +5,8 @@ import camp.nextstep.edu.missionutils.Console;
 public class Application {
     public static void main(String[] args) {
         String carNamesInput = getCarNamesInput();
+        validateCarNames(carNamesInput);
+
         String attemptCountInput = getAttemptCountInput();
     }
 
@@ -16,5 +18,20 @@ public class Application {
     private static String getAttemptCountInput() {
         System.out.println("시도할 횟수는 몇 회인가요?");
         return Console.readLine();
+    }
+
+    // --- 검증 로직 ---
+
+    private static void validateCarNames(String carNamesInput) {
+        String[] names = carNamesInput.split(",");
+        for (String name : names) {
+            validateNameLength(name);
+        }
+    }
+
+    private static void validateNameLength(String name) {
+        if (name.length() > 5) {
+            throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+        }
     }
 }
