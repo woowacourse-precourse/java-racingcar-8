@@ -27,18 +27,24 @@ public class Cars {
         }
     }
 
-    public List<Integer> getPositions() {
-        return cars.stream()
-                .map(Car::getPosition)
-                .toList();
-    }
-
     public List<String> getWinners() {
         int maxPosition = getMaxPosition();
 
         return cars.stream()
                 .filter(car -> car.isMaxPosition(maxPosition))
                 .map(Car::getName)
+                .toList();
+    }
+
+    public List<String> getCarNames() {
+        return cars.stream()
+                .map(Car::getName)
+                .toList();
+    }
+
+    public List<Integer> getPositions() {
+        return cars.stream()
+                .map(Car::getPosition)
                 .toList();
     }
 

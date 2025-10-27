@@ -13,8 +13,12 @@ public class RacingGame {
 
     public void play(MoveCondition moveCondition) {
         for (int i = 0; i < attempts.getValue(); i++) {
-            cars.moveAll(moveCondition);
+            playRound(moveCondition);
         }
+    }
+
+    public void playRound(MoveCondition moveCondition) {
+        cars.moveAll(moveCondition);
     }
 
     public List<String> getWinners() {
