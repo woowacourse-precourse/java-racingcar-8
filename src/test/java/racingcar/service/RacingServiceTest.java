@@ -8,6 +8,7 @@ import racingcar.domain.MoveStrategy;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 
 class RacingServiceTest {
 
@@ -54,5 +55,24 @@ class RacingServiceTest {
 
         //then (원본 순서 유지: pobi, woni)
         assertThat(winners).containsExactly("pobi", "woni");
+    }
+
+    @Test
+    @DisplayName("라운드 반복 시 각 자동차의 이동 결과가 올바르게 계산된다")
+    void roundMovementIsCalculatedCorrectly() {
+        RacingService service = new RacingService();
+        List<Car> cars = service.createCars(List.of("pobi", "woni"));
+
+        assertRandomNumberInRangeTest(
+                () -> {
+                    service.raceRound(cars);
+                    service.raceRound(cars);
+
+                    assertThat(cars.get(0).getPosition()).isEqualTo(2);
+                    assertThat(cars.get(1).getPosition()).isEqualTo(1);
+                },
+                9, 0,
+                9, 9
+        );
     }
 }
