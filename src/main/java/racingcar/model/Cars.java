@@ -11,8 +11,8 @@ public class Cars {
         makeCars(carNames);
     }
 
-    private void makeCars(List<String> carNames){
-        for(String name : carNames){
+    private void makeCars(List<String> carNames) {
+        for (String name : carNames) {
             carRepository.add(new Car(name));
         }
     }

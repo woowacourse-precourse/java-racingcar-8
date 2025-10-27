@@ -11,7 +11,7 @@ public class Game {
     private static final int RANDOM_MIN = 0;
     private static final int RANDOM_MAX = 9;
 
-    public List<Car> makeCars(List<String> carNames){
+    public List<Car> makeCars(List<String> carNames) {
         validateNamesLength(carNames);
         Cars cars = new Cars(carNames);
         return cars.getCarRepository();
@@ -29,10 +29,10 @@ public class Game {
         }
     }
 
-    public void runOneRound(List<Car> cars){
-        for(Car car : cars){
+    public void runOneRound(List<Car> cars) {
+        for (Car car : cars) {
             boolean isMovable = isMovable(makeRandomNumber());
-            if(isMovable){
+            if (isMovable) {
                 car.moveForward();
             }
         }
@@ -49,7 +49,7 @@ public class Game {
         return Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
     }
 
-    public List<String> findWinners(List<Car> cars){
+    public List<String> findWinners(List<Car> cars) {
         int maxPosition = findMaxPosition(cars);
 
         List<String> winnerNames = new ArrayList<>();
@@ -62,7 +62,7 @@ public class Game {
         return winnerNames;
     }
 
-    private int findMaxPosition(List<Car> cars){
+    private int findMaxPosition(List<Car> cars) {
         return cars.stream()
                 .mapToInt(Car::getPosition)
                 .max()

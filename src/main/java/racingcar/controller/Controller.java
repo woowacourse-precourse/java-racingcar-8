@@ -14,7 +14,7 @@ public class Controller {
     private static Game game = new Game();
     private static OutputView outputView = new OutputView();
 
-    public void run(){
+    public void run() {
         List<String> carNames = splitter.carNames(inputView.inputCarNames());
         List<Car> cars = game.makeCars(carNames);
 

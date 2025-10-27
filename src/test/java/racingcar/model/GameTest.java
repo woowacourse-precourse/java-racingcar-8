@@ -74,6 +74,6 @@ public class GameTest {
         List<String> winnerNames = game.findWinners(cars);
 
         // then
-        assertThat(winnerNames).containsExactly("b","c");
+        assertThat(winnerNames).containsExactly("b", "c");
     }
 }
