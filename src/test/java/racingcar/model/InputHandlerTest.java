@@ -35,5 +35,4 @@ public class InputHandlerTest {
         Assertions.assertDoesNotThrow(() -> inputHandler.validateAttemptsCount(attemptsCount));
     }
 
-
 }
