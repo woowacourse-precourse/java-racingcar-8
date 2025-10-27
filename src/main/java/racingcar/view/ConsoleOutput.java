@@ -2,9 +2,15 @@ package racingcar.view;
 
 import java.util.List;
 import java.util.stream.IntStream;
-import racingcar.Car;
+import racingcar.model.Car;
 
 public class ConsoleOutput {
+
+    public void printResultOutputNotice() {
+        System.out.println();
+        System.out.println("실행 결과");
+    }
+
     /*
     (출력 예시)
     pobi : -
@@ -16,6 +22,7 @@ public class ConsoleOutput {
             printSingleCarMovedDist(car.getName(), car.getDist());
             System.out.println();
         });
+        System.out.println();
     }
 
     private void printSingleCarMovedDist(String name, int dist) {
