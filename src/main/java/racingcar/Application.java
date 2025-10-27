@@ -35,8 +35,7 @@ public class Application {
         }
 
         // 최종 위치 출력
-        System.out.println("최종 위치 결과:");
-        printRoundResult(carNames, positions);
+        printWinners(carNames, positions);
     }
 
     // 차량들 이름 유효성 검증 함수
@@ -68,6 +67,7 @@ public class Application {
         }
     }
 
+    // 점수 표시 "-" 여러 개 출력 함수
     private static String printScore(int count) {
         String result = "";
         for (int i = 0; i < count; i++) {
@@ -76,11 +76,35 @@ public class Application {
         return result;
     }
 
+    // 결과보드판 출력 함수
     private static void printRoundResult(String[] carNames, int[] positions) {
         for (int i = 0; i < carNames.length; i++) {
             System.out.println(carNames[i] + " : " + printScore(positions[i]));
         }
         System.out.println();
+    }
+
+    // 최종 승자 찾기 함수
+    private static void printWinners(String[] carNames, int[] positions) {
+        int max = findMax(positions);
+        String result = "";
+
+        for (int i = 0; i < carNames.length; i++) {
+            if (positions[i] == max) {
+                if (!result.isEmpty()) result += ", ";
+                result += carNames[i];
+            }
+        }
+
+        System.out.println("최종 우승자 : " + result);  // 여기만 출력
+    }
+
+    private static int findMax(int[] arr) {
+        int max = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) max = arr[i];
+        }
+        return max;
     }
 
 }
