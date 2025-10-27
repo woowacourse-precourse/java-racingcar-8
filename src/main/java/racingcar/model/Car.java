@@ -15,13 +15,15 @@ public class Car {
         position = position + 1;
     }
 
-    public String getCarName() {
+    public String getName() {
         return carName.getCarName();
     }
 
     public int getPosition() {
         return position;
     }
+
+
 
 
 }
