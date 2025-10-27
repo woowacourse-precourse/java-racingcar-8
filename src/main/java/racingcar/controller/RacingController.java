@@ -3,6 +3,7 @@ package racingcar.controller;
 import racingcar.exception.InputValidator;
 import racingcar.model.Cars;
 import racingcar.view.Input;
+import racingcar.view.Output;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -11,6 +12,7 @@ import java.util.Set;
 
 public class RacingController {
     Input inputView = new Input();
+    Output outputView = new Output();
     InputValidator inputValidator = new InputValidator();
 
     public void run() {
@@ -52,8 +54,10 @@ public class RacingController {
 
             Cars cars = new Cars(carNamesList);
 
+            System.out.println("실행 결과");
             for (int i = 0; i < Integer.parseInt(tryCount); i++) {
                 cars.moveAll();
+                outputView.printMoveStatus(cars.getCars());
             }
         } catch(Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
