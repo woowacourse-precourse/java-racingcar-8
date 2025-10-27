@@ -2,6 +2,7 @@ package racingcar.controller;
 
 import java.util.List;
 import racingcar.model.Car;
+import racingcar.model.Cars;
 import racingcar.model.RaceHistory;
 import racingcar.model.RacingGame;
 import racingcar.model.TrialCount;
@@ -22,22 +23,19 @@ public class RacingGameController {
     }
 
     public void run() {
-        List<Car> cars = readNamesAndCreateCars();
+        Cars cars = readNamesAndCreateCars();
         TrialCount trialCount = readTrialCount();
 
         RacingGame racingGame = new RacingGame(cars, trialCount, moveRule);
         RaceHistory raceHistory = racingGame.start();
 
-        List<Car> winners = racingGame.getWinners();
+        Cars winners = racingGame.getWinners();
         outputView.printRacingGameResult(raceHistory, winners);
     }
 
-    private List<Car> readNamesAndCreateCars() {
+    private Cars readNamesAndCreateCars() {
         List<String> carNames = inputView.readCarNames();
-
-        return carNames.stream()
-                .map(Car::new)
-                .toList();
+        return Cars.fromNames(carNames);
     }
 
     private TrialCount readTrialCount() {
