@@ -47,6 +47,10 @@ public class Application {
         int n = sc.nextInt();
 
         List<String> carnames = CarNames.splitCarNames(line);
+        List<Car> cars = new ArrayList<>();
+        for (String name : carnames) {
+            cars.add(new Car(name));
+        }
         sc.close();
     }
 }
