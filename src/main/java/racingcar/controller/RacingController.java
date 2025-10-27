@@ -1,5 +1,6 @@
 package racingcar.controller;
 
+import racingcar.domain.AttemptCount;
 import racingcar.domain.Car;
 import racingcar.domain.Cars;
 import racingcar.view.InputView;
@@ -13,7 +14,9 @@ public class RacingController {
 
     public void start(){
         List<String> carNames = inputView.readCarNames();
-        int attemptCount = inputView.readAttemptCount();
+        int attemptCountInput = inputView.readAttemptCount();
+
+        AttemptCount attemptCount = new AttemptCount(attemptCountInput);
 
         List<Car> carList = carNames.stream()
                 .map(Car::new)
@@ -22,7 +25,7 @@ public class RacingController {
         Cars cars = new Cars(carList);
 
         outputView.printStartMessage();
-        for (int i = 0; i < attemptCount; i++) {
+        for (int i = 0; i < attemptCount.getValue(); i++) {
             cars.moveAll();
             outputView.printRoundResult(cars);
         }
