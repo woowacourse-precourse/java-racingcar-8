@@ -8,7 +8,7 @@ public class Application {
     public static void main(String[] args) {
         String carNames = readCarNames();
         String attemptCount = readAttemptCount();
-        validateAttemptCount(attemptCount);
+        parseAndValidateAttemptCount(attemptCount);
     }
 
     private static String readCarNames() {
@@ -21,7 +21,7 @@ public class Application {
         return readLine();
     }
 
-    private static void validateAttemptCount(String attemptCount) {
+    private static void parseAndValidateAttemptCount(String attemptCount) {
         if (attemptCount == null || attemptCount.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 시도 횟수는 비어 있을 수 없습니다.");
         }
