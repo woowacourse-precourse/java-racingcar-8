@@ -9,6 +9,9 @@ public class Application {
 
   public static void main(String[] args) {
     String carNamesInput = Console.readLine();
+    List<String> carNames = parseNames(carNamesInput);
+    String tryCount = Console.readLine();
+
   }
 
   static List<String> parseNames(String input) {
@@ -35,5 +38,7 @@ public class Application {
     if (!isValidName) {
       throw new IllegalArgumentException("자동차 이름은 영어와 숫자만 사용할 수 있습니다.");
     }
+
+    return carNames;
   }
 }
