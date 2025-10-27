@@ -9,15 +9,16 @@ import java.util.List;
 
 public class RacingGame {
 
-    private final NumberGenerator numberGenerator;
     private final RacingCars racingCars;
     private final int roundNumber;
+    private final NumberGenerator numberGenerator;
+
     private final List<OneRoundFinishListener> listeners = new ArrayList<>();
 
     public RacingGame(List<String> carNames, int roundNumber, NumberGenerator numberGenerator) {
-        this.numberGenerator = numberGenerator;
         this.racingCars = new RacingCars(carNames);
         this.roundNumber = roundNumber;
+        this.numberGenerator = numberGenerator;
     }
 
     public void playGame() {

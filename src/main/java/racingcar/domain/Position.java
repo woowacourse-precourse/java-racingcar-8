@@ -16,6 +16,6 @@ public record Position(int position) implements Comparable<Position> {
 
     @Override
     public int compareTo(Position other) {
-        return Integer.compare(this.position, other.position); // 오름차순
+        return Integer.compare(this.position, other.position);
     }
 }
