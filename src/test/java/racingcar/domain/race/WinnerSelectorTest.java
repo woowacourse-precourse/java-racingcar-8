@@ -16,12 +16,14 @@ class WinnerSelectorTest {
         Car bCar = Car.of("b");
         List<Car> cars = List.of(aCar, bCar);
 
-        // a만 전진(두 라운드)
+        RaceResult result = new RaceResult();
         aCar.move(5);
+        result.recordRound(cars);
         aCar.move(5);
+        result.recordRound(cars);
 
-        var winners = new WinnerSelector().selectWinners(cars);
-        assertThat(winners).containsExactlyInAnyOrder("a", "b"); // 첫 라운드에서 둘 다 1, 두번째 정지 → 공동
+        var winners = new WinnerSelector().selectWinners(result);
+        assertThat(winners).containsExactly("a"); // a만 2칸 전진
     }
 
     @Test
@@ -31,11 +33,12 @@ class WinnerSelectorTest {
         Car bCar = Car.of("b");
         List<Car> cars = List.of(aCar, bCar);
 
-        // a와 b 모두 한 번씩 전진
+        RaceResult result = new RaceResult();
         aCar.move(5);
         bCar.move(5);
+        result.recordRound(cars);
 
-        var winners = new WinnerSelector().selectWinners(cars);
+        var winners = new WinnerSelector().selectWinners(result);
         assertThat(winners).containsExactlyInAnyOrder("a", "b");
     }
 }
