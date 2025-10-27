@@ -32,4 +32,18 @@ class CarTest {
                 STOP
         );
     }
+
+    @Test
+    void 이름_부여_테스트() {
+        Car car = new Car("ruler", 0);
+        assertThat(car.getName()).isEqualTo("ruler");
+    }
+
+    @Test
+    void 이름_길이_예외_테스트() {
+        assertThatThrownBy(() -> {
+            Car car = new Car("canyon", 0);
+        }).isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("이름의 최대 길이는 5글자 입니다.");
+    }
 }
