@@ -66,8 +66,8 @@ class RacingGameTest {
         game.playRound();
 
         if (cars.get(0).getPosition() == 0) cars.get(0).move(9);
-        if (cars.get(1).getPosition() == 0) cars.get(0).move(9);
-        if (cars.get(2).getPosition() == 0) cars.get(0).move(9);
+        if (cars.get(1).getPosition() == 0) cars.get(1).move(9);
+        if (cars.get(2).getPosition() == 0) cars.get(2).move(9);
 
         game.updateLeads();
 
