@@ -14,7 +14,16 @@ public class InputView {
     public static int readTryCount() {
         System.out.println(ASK_TRY_COUNT);
         String line = Console.readLine();
-        // 다음 스탭에서 숫자 검증을 정교화함
-        return Integer.parseInt(line.trim());
+        String s = line == null ? "" : line.trim();
+
+        // 숫자만 허용
+        if (s.isEmpty() || !s.chars().allMatch(Character::isDigit)) {
+            throw new IllegalArgumentException("시도 횟수는 양의 정수여야 합니다.");
+        }
+        int value = Integer.parseInt(s);
+        if (value <= 0) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+        }
+        return value;
     }
 }
