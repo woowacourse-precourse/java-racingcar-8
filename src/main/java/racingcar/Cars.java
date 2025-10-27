@@ -14,12 +14,8 @@ public class Cars {
                 .collect(Collectors.toList());
     }
 
-    public void moveAll() {
-        carList.forEach(car -> car.move(generateRandomPower()));
-    }
-
-    private int generateRandomPower() {
-        return Randoms.pickNumberInRange(0, 9);
+    public void moveAll(PowerGenerator generator) {
+        carList.forEach(car -> car.move(generator.generate()));
     }
 
     public List<String> findWinners() {
