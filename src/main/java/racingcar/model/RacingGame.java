@@ -1,5 +1,6 @@
 package racingcar.model;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import racingcar.model.dto.CarSnapshot;
@@ -42,6 +43,24 @@ public class RacingGame {
         if (generatedNumber >= MOVE_STANDARD) {
             car.move();
         }
+    }
+
+    public List<String> getFirstPlaceCars() {
+        BigInteger maxPosition = findMaxPosition();
+
+        return cars.stream()
+                .map(Car::getSnapshot)
+                .filter(snapshot -> snapshot.position().equals(maxPosition))
+                .map(CarSnapshot::name)
+                .toList();
+    }
+
+    private BigInteger findMaxPosition() {
+        return cars.stream()
+                .map(Car::getSnapshot)
+                .map(CarSnapshot::position)
+                .max(BigInteger::compareTo)
+                .orElse(BigInteger.ZERO);
     }
 
     private RoundSnapshot getRoundSnapshot() {

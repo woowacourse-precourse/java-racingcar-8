@@ -99,4 +99,37 @@ class RacingGameTest {
         assertThat(getCar(snapshot, 1, 0).position()).isEqualTo(new BigInteger("2"));
         assertThat(getCar(snapshot, 2, 0).position()).isEqualTo(new BigInteger("3"));
     }
+
+    @Test
+    void 일등이_1명인_경우() {
+        List<String> carNames = List.of("pobi", "woni", "jun");
+        RacingGame game = new RacingGame(sequentialNumberGenerator(5, 3, 0), carNames);
+
+        game.playRounds(new PlayCount(1));
+        List<String> firstPlaceCars = game.getFirstPlaceCars();
+
+        assertThat(firstPlaceCars).containsExactly("pobi");
+    }
+
+    @Test
+    void 일등이_여러_명인_경우() {
+        List<String> carNames = List.of("pobi", "woni", "jun");
+        RacingGame game = new RacingGame(sequentialNumberGenerator(5, 5, 0), carNames);
+
+        game.playRounds(new PlayCount(1));
+        List<String> firstPlaceCars = game.getFirstPlaceCars();
+
+        assertThat(firstPlaceCars).containsExactly("pobi", "woni");
+    }
+
+    @Test
+    void 모든_차가_같은_위치에_있으면_모두_일등() {
+        List<String> carNames = List.of("pobi", "woni", "jun");
+        RacingGame game = new RacingGame(fixedNumberGenerator(0), carNames);
+
+        game.playRounds(new PlayCount(1));
+        List<String> firstPlaceCars = game.getFirstPlaceCars();
+
+        assertThat(firstPlaceCars).containsExactly("pobi", "woni", "jun");
+    }
 }
