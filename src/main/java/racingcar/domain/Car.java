@@ -37,6 +37,12 @@ public class Car implements Comparable<Car> {
         return name + " : " + "-".repeat(position);
     }
 
+    /**
+     * equals()는 name 기준이고,
+     * compareTo()는 position 기준으로 비교합니다.
+     * 즉, 두 Car가 같은 위치에 있어도 이름이 다르면 equals()는 false를 반환합니다.
+     * (정렬용 비교와 동등성 비교의 기준이 다름)
+     */
     @Override
     public int compareTo(Car o) {
         return Integer.compare(this.position, o.position);
