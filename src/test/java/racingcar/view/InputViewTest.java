@@ -52,16 +52,14 @@ class InputViewTest extends NsTest {
     @Test
     @DisplayName("빈 자동차 이름은 예외를 발생시킨다")
     void throwExceptionForEmptyCarNames() {
-        assertSimpleTest(() -> {
-            // given
+        // when & then
+        InputView inputView = new InputView();
+        assertThatThrownBy(() -> {
             run("");
-            
-            // when & then
-            InputView inputView = new InputView();
-            assertThatThrownBy(() -> inputView.readCarNames())
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessage("자동차 이름을 입력해주세요.");
-        });
+            inputView.readCarNames();
+        })
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessage("자동차 이름을 입력해주세요.");
     }
     
     @Test
@@ -114,16 +112,14 @@ class InputViewTest extends NsTest {
     @Test
     @DisplayName("빈 시도 횟수는 예외를 발생시킨다")
     void throwExceptionForEmptyRounds() {
-        assertSimpleTest(() -> {
-            // given
+        // when & then
+        InputView inputView = new InputView();
+        assertThatThrownBy(() -> {
             run("");
-            
-            // when & then
-            InputView inputView = new InputView();
-            assertThatThrownBy(() -> inputView.readRounds())
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessage("시도 횟수를 입력해주세요.");
-        });
+            inputView.readRounds();
+        })
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessage("시도 횟수를 입력해주세요.");
     }
     
     @Test

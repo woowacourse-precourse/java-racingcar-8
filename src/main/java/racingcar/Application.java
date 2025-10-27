@@ -6,16 +6,11 @@ import racingcar.view.OutputView;
 
 public class Application {
     public static void main(String[] args) {
-        try {
-            InputView inputView = new InputView();
-            OutputView outputView = new OutputView();
-            
-            RacingGame game = createRacingGame(inputView);
-            playRacingGame(game, outputView);
-            
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
+        InputView inputView = new InputView();
+        OutputView outputView = new OutputView();
+        
+        RacingGame game = createRacingGame(inputView);
+        playRacingGame(game, outputView);
     }
     
     private static RacingGame createRacingGame(InputView inputView) {
