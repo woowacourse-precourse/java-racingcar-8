@@ -35,4 +35,8 @@ public class RacingService {
         }
     }
 
+    public List<Car> findCars(){
+        return carRepository.findAll();
+    }
+
 }

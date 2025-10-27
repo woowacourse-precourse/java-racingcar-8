@@ -29,7 +29,7 @@ public class RacingController {
     private void raceStart(int tryNumber) {
         for(int i = 0; i < tryNumber; i++) {
             racingService.raceRound();
-            //라운드 결과 출력
+            outputView.printRound(racingService.findCars());
         }
     }
 
