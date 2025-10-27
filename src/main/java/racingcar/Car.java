@@ -24,6 +24,12 @@ public class Car {
             dist += 1;
     }
 
+    public Car copyCar(){
+        var newCar = new Car(name);
+        newCar.dist = dist;
+        return newCar;
+    }
+
     public String statusString() {
         return name + " : " + "-".repeat(dist);
     }
