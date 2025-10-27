@@ -27,6 +27,10 @@ public class Car {
         return name;
     }
 
+    public int getPosition() {
+        return position;
+    }
+
     public void printMyPosition() {
         System.out.print(this.name + " : ");
         for (int i = 0; i < this.position; i++) {

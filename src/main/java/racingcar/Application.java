@@ -50,5 +50,18 @@ public class Application {
             }
             System.out.println();
         }
+
+        int maxPosition = carList.stream()
+                .mapToInt(Car::getPosition)
+                .max()
+                .orElse(0);
+
+        String[] winnerList =
+                carList.stream()
+                        .filter(car -> car.getPosition() == maxPosition)
+                        .map(Car::getName)
+                        .toArray(String[]::new);
+
+        System.out.println("최종 우승자 : " + String.join(", ", winnerList));
     }
 }
