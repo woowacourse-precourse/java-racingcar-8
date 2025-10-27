@@ -26,5 +26,8 @@ public class RacingController {
             racingService.raceRound(cars);
             output.printRoundResult(cars);
         }
+
+        List<String> winners = racingService.getWinners(cars);
+        output.printWinners(winners);
     }
 }
