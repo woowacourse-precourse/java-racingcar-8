@@ -42,4 +42,9 @@ public class RacingGameServiceImpl implements RacingGameService {
         }
     }
 
+    @Override
+    public int parseAttempts(final String rawAttempts) {
+        throw new UnsupportedOperationException("아직 미구현");
+    }
+
 }
