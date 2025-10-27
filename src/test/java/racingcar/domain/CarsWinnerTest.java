@@ -28,7 +28,7 @@ class CarsWinnerTest {
         cars.moveAll(new AlwaysStop(), () -> 0);  // a:1, b:1 (정지 라운드)
 
         // a 한 번 더 전진(개별 이동 테스트): 숫자 9 전달로 확실히 전진
-        cars.asList().get(0).move(new AlwaysMove(), 9); // a:2
+        cars.asList().getFirst().move(new AlwaysMove(), 9); // a:2
 
         assertThat(cars.winnerNames()).containsExactly("a");
     }
