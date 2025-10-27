@@ -31,6 +31,7 @@ public class CarController {
 
     public int inputGameNumbers(){
         String gameNumbersInput = Console.readLine();
+        InputValidation.checkIsEmpty(gameNumbersInput);
         int gameNumbers = Integer.parseInt(gameNumbersInput);
         InputValidation.checkGameNumbers(gameNumbers);
 
