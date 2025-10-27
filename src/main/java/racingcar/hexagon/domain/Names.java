@@ -42,8 +42,8 @@ public class Names implements Iterable<Name> {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        Names names1 = (Names) o;
-        return Objects.equals(names, names1.names);
+        Names otherNames = (Names) o;
+        return Objects.equals(names, otherNames.names);
     }
 
     @Override

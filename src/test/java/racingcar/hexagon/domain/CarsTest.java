@@ -1,5 +1,6 @@
 package racingcar.hexagon.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -23,6 +24,13 @@ public class CarsTest {
 
         assertThatThrownBy(() -> cars.add(duplicatedCar))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 문자변환() {
+
+        assertThat(cars.toString()).contains("John");
+        assertThat(cars.toString()).contains("Arya");
     }
 
 }

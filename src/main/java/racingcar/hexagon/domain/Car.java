@@ -22,6 +22,10 @@ public record Car(Name name, Driver driver, Distance distance) implements Vehicl
         return this;
     }
 
+    public boolean hasEqual(Distance target) {
+        return distance.equals(target);
+    }
+
     @Override
     public int compareTo(Car other) {
         return distance.compareTo(other.distance);

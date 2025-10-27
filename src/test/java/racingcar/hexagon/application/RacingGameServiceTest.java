@@ -32,7 +32,7 @@ public class RacingGameServiceTest {
         RaceInitialization raceInit = new RaceInitialization(names, new Turn(3));
 
         racingGameService = new RacingGameService(
-                getMockInitReader(raceInit),
+                getMockInitProvider(raceInit),
                 getMockBroadcaster(),
                 getMockCarFactory()
         );
@@ -49,7 +49,7 @@ public class RacingGameServiceTest {
         assertThat(announceWinnerCount.get()).isEqualTo(1);
     }
 
-    private RaceInitializationProvider getMockInitReader(RaceInitialization raceInitialization) {
+    private RaceInitializationProvider getMockInitProvider(RaceInitialization raceInitialization) {
         return () -> {
             initReadCount.incrementAndGet();
             return raceInitialization;

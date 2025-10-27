@@ -17,6 +17,7 @@ class DistanceTest {
     void 증가시킨다() {
         Distance distance = Distance.ZERO;
         Distance increased = distance.increase();
+
         assertThat(increased.value()).isGreaterThan(distance.value());
     }
 

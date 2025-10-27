@@ -63,9 +63,7 @@ public class Cars implements Iterable<Car> {
         Cars founds = new Cars();
 
         for (Car car : cars) {
-            Distance distance = car.distance();
-
-            if (distance.equals(target)) {
+            if (car.hasEqual(target)) {
                 founds = founds.add(car);
             }
         }

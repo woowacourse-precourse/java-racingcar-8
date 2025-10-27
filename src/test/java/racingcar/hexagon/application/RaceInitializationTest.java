@@ -24,6 +24,7 @@ class RaceInitializationTest {
     void 잘못된차수_오류() {
         Names names = new Names().add(new Name("John")).add(new Name("Arya"));
         Turn turn = new Turn(0);
+
         assertThatThrownBy(() -> new RaceInitialization(names, turn))
                 .isInstanceOf(IllegalArgumentException.class);
     }

@@ -25,7 +25,7 @@ public class ApplicationInputProvider implements RaceInitializationProvider {
     }
 
     @Override
-    public RaceInitialization getInit() {
+    public RaceInitialization get() {
         out.println(INPUT_CAR_NAMES_MESSAGE);
         InputLine namesInput = inputReader.read();
         Names names = namesConverter.convert(namesInput);

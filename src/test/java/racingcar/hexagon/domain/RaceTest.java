@@ -77,9 +77,10 @@ public class RaceTest {
             race = race.advance();
         }
 
-        Cars winners = race.cars().getHasMaxDistance();
+        Cars winners = race.getWinners();
 
         assertThat(winners.size()).isEqualTo(2);
+        assertThat(winners.toString()).contains("John", "Sansa");
     }
 
 }
