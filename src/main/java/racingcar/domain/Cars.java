@@ -39,4 +39,9 @@ public class Cars {
                 .map(Car::getName)
                 .collect(Collectors.joining(", "));
     }
+
+    // 테스트 코드에서 사용하기 위해 생성
+    public List<Car> getCars() {
+        return cars;
+    }
 }
