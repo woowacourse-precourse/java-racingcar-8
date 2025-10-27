@@ -34,7 +34,7 @@ public class RacingCarView {
     }
 
     public void printRacingResult(List<String> winners) {
-        String finalWinners = String.join(", ", winners);
-        System.out.println("최종 우승자 : " + finalResult);
+        String winnerString = String.join(", ", winners);
+        System.out.println("최종 우승자 : " + winnerString);
     }
 }
