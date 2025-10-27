@@ -4,6 +4,7 @@ import racingcar.domain.Cars;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Collectors;
 
 public class Application {
@@ -21,6 +22,9 @@ public class Application {
             cars = cars.moveRound();
             out.printRound(cars);
         }
+
+        List<String> winners = cars.winners();
+        out.printWinners(winners);
     }
 
     private static String[] parseNames(String input) {
