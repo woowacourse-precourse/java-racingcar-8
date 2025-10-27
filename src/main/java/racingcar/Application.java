@@ -10,6 +10,25 @@ import java.util.Map;
 import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class Application {
+    public static void findAndPrintWinner(String[] car, Map<String, Integer> map) {
+        StringBuilder sb = new StringBuilder();
+
+        // 전진 최댓 값 추출
+        int max = Collections.max(map.entrySet(), Map.Entry.comparingByValue()).getValue();
+
+        // 공동 우승자 찾기
+        for (String c : car) {
+            if (max != map.get(c)) {
+                map.remove(c);
+            }
+        }
+
+        sb.append("최종 우승자 : ");
+        sb.append(String.join(", ", map.keySet()));
+
+        System.out.println(sb);
+    }
+
     public static void Forward(String[] car, Map<String, Integer> map) {
         for (String c : car) {
             if (Randoms.pickNumberInRange(0, 9) >= 4) {
@@ -53,6 +72,7 @@ public class Application {
             System.out.println();
         }
 
+        findAndPrintWinner(car, map);
 
 
     }
