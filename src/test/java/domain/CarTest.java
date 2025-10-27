@@ -40,7 +40,7 @@ class CarTest {
     @Test
     void 이름_부여_테스트() {
         Car car = new Car("ruler", 0);
-        
+
         assertThat(car.getName()).isEqualTo("ruler");
     }
 
