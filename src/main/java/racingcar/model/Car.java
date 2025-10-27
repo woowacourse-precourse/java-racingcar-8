@@ -36,4 +36,13 @@ public class Car {
     public Integer getCurrentDistance() {
         return this.currentDistance;
     }
+
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("Car{");
+        sb.append("driverName='").append(driverName).append('\'');
+        sb.append(", currentDistance=").append(currentDistance);
+        sb.append('}');
+        return sb.toString();
+    }
 }
