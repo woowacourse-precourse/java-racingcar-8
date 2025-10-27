@@ -2,6 +2,7 @@ package racingcar.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Cars {
 
@@ -27,5 +28,13 @@ public class Cars {
             }
         }
         return max;
+    }
+
+    public List<String> getWinners() {
+        int maxScore = getMaxScore();
+        return cars.stream()
+                .filter(car -> car.getScore() == maxScore)
+                .map(Car::getName)
+                .collect(Collectors.toList());
     }
 }
