@@ -5,6 +5,7 @@ import static racingcar.view.Message.REQUEST_ROUND_COUNT;
 import static racingcar.view.Message.RESPONSE_ROUND_RESULT;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
 
 public class InputView {
     private static void printMessage(Message message) {
@@ -29,5 +30,10 @@ public class InputView {
 
     public static void printWhiteLine(){
         System.out.println();
+    }
+
+    public static <T> void printList(List<T> list){
+        list.forEach(System.out::println);
+        printWhiteLine();
     }
 }

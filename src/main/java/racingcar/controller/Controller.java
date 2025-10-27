@@ -10,7 +10,7 @@ import racingcar.parser.Parser;
 import racingcar.view.InputView;
 
 public class Controller {
-    public void run(){
+    public static void run(){
         String input = InputView.requestCarNames();
         Cars cars = Cars.create(input);
 
@@ -23,7 +23,7 @@ public class Controller {
     }
 
 
-    private void startRounds(Cars cars, int roundCount) {
+    private static void startRounds(Cars cars, int roundCount) {
         InputView.responseMessage();
 
         range(0, roundCount)
@@ -36,7 +36,7 @@ public class Controller {
         cars.playOneRound();
 
         RoundResponses roundResponses = cars.buildRoundResponses();
-
+        InputView.printList(roundResponses.getResponses());
 
     }
 }
