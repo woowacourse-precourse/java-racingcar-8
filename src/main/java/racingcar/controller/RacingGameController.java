@@ -1,5 +1,6 @@
-package racingcar.domain;
+package racingcar.controller;
 
+import racingcar.domain.Car;
 import racingcar.util.MoveChecker;
 import racingcar.util.RandomNumberGenerator;
 import racingcar.view.OutputView;

@@ -1,7 +1,7 @@
 package racingcar;
 
+import racingcar.controller.RacingGameController;
 import racingcar.domain.Car;
-import racingcar.domain.RacingGameController;
 import racingcar.util.*;
 import racingcar.view.InputView;
 
