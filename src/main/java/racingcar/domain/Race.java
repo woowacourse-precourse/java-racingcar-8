@@ -2,17 +2,20 @@ package racingcar.domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntSupplier;
 
 public class Race {
 
     private final List<Car> participants = new ArrayList<>();
     private final int totalRound;
+    private final IntSupplier movingStrategy;
     private int currentRound;
 
-    public Race(List<Car> participants, int totalRound) {
+    public Race(List<Car> participants, int totalRound, IntSupplier movingStrategy) {
         validateTotalRound(totalRound);
         this.participants.addAll(participants);
         this.totalRound = totalRound;
+        this.movingStrategy = movingStrategy;
         this.currentRound = 0;
     }
 
@@ -20,7 +23,7 @@ public class Race {
         if (this.currentRound >= this.totalRound) {
             throw new IllegalStateException("자동차 경주가 종료되었습니다.");
         }
-        participants.forEach(Car::moveForward);
+        participants.forEach(car -> car.moveForward(movingStrategy.getAsInt()));
         currentRound++;
     }
 

@@ -1,8 +1,8 @@
 package racingcar.domain;
 
-import camp.nextstep.edu.missionutils.Randoms;
-
 public class Car {
+
+    private static final int MOVE_THRESHOLD = 4;
 
     private final String name;
     private int position;
@@ -21,9 +21,8 @@ public class Car {
         return position;
     }
 
-    public void moveForward() {
-        int randomValue = Randoms.pickNumberInRange(0, 9);
-        if (randomValue >= 4) {
+    public void moveForward(int randomValue) {
+        if (randomValue >= MOVE_THRESHOLD) {
             position++;
         }
     }
