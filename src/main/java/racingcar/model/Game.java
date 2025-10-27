@@ -64,7 +64,7 @@ public class Game {
         return winnerNames;
     }
 
-    private List<String> updateWinner(List<String> winnerNames, int maxPosition, Car car){
+    private void updateWinner(List<String> winnerNames, int maxPosition, Car car){
         if(car.getPosition()==maxPosition){
             winnerNames.add(car.getName());
         }
