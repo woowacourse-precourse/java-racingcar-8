@@ -12,7 +12,7 @@ import racingcar.util.ExceptionMessages;
 public class RacingCarsTest {
     @DisplayName("[예외] 하나의 자동차만 들어온 경우")
     @Test
-    void handleOnlyOneCar(){
+    void handleOnlyOneCar() {
         String[] testCarNameArray = {"pobi"};
         List<String> testCarNameList = Arrays.asList();
         assertThatThrownBy(() -> new RacingCars(testCarNameList))

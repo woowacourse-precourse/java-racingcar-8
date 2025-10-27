@@ -24,7 +24,7 @@ public class CarNameParserTest {
 
     @DisplayName("[예외 입력] 빈 문자열 입력 예외 처리")
     @Test
-    void handleEmptyStringInput(){
+    void handleEmptyStringInput() {
         CarNameParser carNameParser = new CarNameParser();
         String input = "";
 
@@ -36,7 +36,7 @@ public class CarNameParserTest {
 
     @DisplayName("[예외 입력] null 입력 예외 처리")
     @Test
-    void handleNullInput(){
+    void handleNullInput() {
         CarNameParser carNameParser = new CarNameParser();
 
         assertThatThrownBy(() -> carNameParser.parse(null))
@@ -47,7 +47,7 @@ public class CarNameParserTest {
 
     @DisplayName("[예외 입력] 구분자가 없는 입력 예외 처리")
     @Test
-    void handleInputWithoutDelimiter(){
+    void handleInputWithoutDelimiter() {
         CarNameParser carNameParser = new CarNameParser();
         String input = "pobiwonijun";
 

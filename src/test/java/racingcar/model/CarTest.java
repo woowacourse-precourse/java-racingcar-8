@@ -12,7 +12,7 @@ public class CarTest {
 
     @DisplayName("[예외] 빈 문자열 이름 예외 처리")
     @Test
-    void handleEmptyName(){
+    void handleEmptyName() {
         assertThatThrownBy(() -> new Car(" "))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ExceptionMessages.CAR_NAME_EMPTY.get());
@@ -21,7 +21,7 @@ public class CarTest {
 
     @DisplayName("[예외] null 이름 예외 처리")
     @Test
-    void handleNullName(){
+    void handleNullName() {
         assertThatThrownBy(() -> new Car(null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ExceptionMessages.CAR_NAME_NULL.get());
@@ -30,7 +30,7 @@ public class CarTest {
 
     @DisplayName("[예외] 최대 길이 이상의 이름 예외 처리")
     @Test
-    void handleLongName(){
+    void handleLongName() {
         assertThatThrownBy(() -> new Car("longname"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ExceptionMessages.CAR_NAME_LONGER_THAN_MAXIMUM.get());

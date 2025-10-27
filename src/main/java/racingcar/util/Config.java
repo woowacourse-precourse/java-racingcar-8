@@ -9,11 +9,11 @@ public enum Config {
 
     private final int value;
 
-    Config(int value){
+    Config(int value) {
         this.value = value;
     }
 
-    public int get(){
+    public int get() {
         return value;
     }
 }

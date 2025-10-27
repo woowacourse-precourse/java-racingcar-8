@@ -16,7 +16,7 @@ public class RacingCarController {
     private CarNameParser carNameParser = new CarNameParser();
     private RandomNumberMaker randomNumberMaker = new RandomNumberMaker();
 
-    public void run(){
+    public void run() {
         String inputName = inputView.readNameInput();
         List<String> parsedNameList = carNameParser.parse(inputName);
         RacingCars racingCars = new RacingCars(parsedNameList);
@@ -25,7 +25,7 @@ public class RacingCarController {
         RaceNumber raceNumber = new RaceNumber(inputNumber);
 
         outputView.printResultText();
-        for(int i = 0 ; i < raceNumber.getRaceNumber() ; i++){
+        for (int i = 0; i < raceNumber.getRaceNumber(); i++) {
             racingCars.playRound(randomNumberMaker);
             outputView.printRoundStatus(racingCars.getCarList());
         }

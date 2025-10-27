@@ -3,13 +3,14 @@ package racingcar.model;
 import java.util.Arrays;
 import java.util.List;
 import racingcar.util.ExceptionMessages;
+import racingcar.util.InputValidator;
 
 public class CarNameParser {
 
-    public List<String> parse(String input){
+    public List<String> parse(String input) {
 
-        checkNullInput(input);
-        checkEmptyInput(input);
+        InputValidator.checkNull(input, ExceptionMessages.INPUT_NULL);
+        InputValidator.checkEmpty(input, ExceptionMessages.INPUT_EMPTY);
         checkSaparatorIncluded(input);
 
         List<String> parsedNameList;
@@ -18,22 +19,10 @@ public class CarNameParser {
         return parsedNameList;
     }
 
-    private void checkSaparatorIncluded(String input){
-        if(!input.contains(",")){
+    private void checkSaparatorIncluded(String input) {
+        if (!input.contains(",")) {
             throw new IllegalArgumentException(ExceptionMessages.ERROR.get()
                     + ExceptionMessages.INPUT_WITHOUT_DELIMITER.get());
-        }
-    }
-
-    private void checkEmptyInput(String input){
-        if(input.trim().isEmpty()){
-            throw new IllegalArgumentException(ExceptionMessages.ERROR.get() + ExceptionMessages.INPUT_EMPTY.get());
-        }
-    }
-
-    private void checkNullInput(String input){
-        if(input==null){
-            throw new IllegalArgumentException(ExceptionMessages.ERROR.get() + ExceptionMessages.INPUT_NULL.get());
         }
     }
 
