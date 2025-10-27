@@ -34,7 +34,7 @@ class AttemptCountTest {
         void zero() {
             assertThatThrownBy(() -> new AttemptCount(0))
                     .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("경주 횟수는 양의 정수여야 합니다.");
+                    .hasMessage("경주 횟수는 양의 정수여야 합니다.");
         }
 
         @Test
@@ -42,7 +42,7 @@ class AttemptCountTest {
         void 음의_정수() {
             assertThatThrownBy(() -> new AttemptCount(-3))
                     .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("경주 횟수는 양의 정수여야 합니다.");
+                    .hasMessage("경주 횟수는 양의 정수여야 합니다.");
         }
     }
 }

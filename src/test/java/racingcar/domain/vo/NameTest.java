@@ -1,10 +1,11 @@
 package racingcar.domain.vo;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.*;
 
 @DisplayName("단일 이름 값의 규칙을 검증한다.")
 class NameTest {
@@ -53,7 +54,7 @@ class NameTest {
         void 길이_초과() {
             assertThatThrownBy(() -> new Name("abcdef"))
                     .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("이름은 5자 이하여야 합니다.");
+                    .hasMessage("이름은 5자 이하여야 합니다.");
         }
 
         @Test
@@ -68,7 +69,7 @@ class NameTest {
         void 허용되지_않은_문자_한글() {
             assertThatThrownBy(() -> new Name("한글"))
                     .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("이름은 영문과 공백만 사용할 수 있습니다.");
+                    .hasMessage("이름은 영문과 공백만 사용할 수 있습니다.");
         }
 
         @Test
@@ -76,7 +77,7 @@ class NameTest {
         void 빈_문자열() {
             assertThatThrownBy(() -> new Name(""))
                     .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("입력이 비었습니다.");
+                    .hasMessage("입력이 비었습니다.");
         }
 
         @Test
@@ -84,7 +85,7 @@ class NameTest {
         void 공백만문자열() {
             assertThatThrownBy(() -> new Name("  "))
                     .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("입력이 비었습니다.");
+                    .hasMessage("입력이 비었습니다.");
         }
     }
 }
