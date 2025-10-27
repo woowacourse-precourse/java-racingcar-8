@@ -9,7 +9,7 @@ import java.util.List;
 
 public class RacingGameController {
 
-    public void run(){
+    public void run() {
         List<String> carNames = InputView.readCarNames();
         int tryCount = InputView.readTryCount();
 
@@ -17,7 +17,7 @@ public class RacingGameController {
 
         System.out.println("\n실행 결과");
 
-        for(int i = 0; i< tryCount; i++){
+        for (int i = 0; i < tryCount; i++) {
             racingGame.playRound();
             OutputView.printRoundResult(racingGame.getCars());
         }

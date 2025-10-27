@@ -12,8 +12,8 @@ public class RacingGame {
                 .toList();
     }
 
-    public void playRound(){
-        for(Car car : cars){
+    public void playRound() {
+        for (Car car : cars) {
             car.move();
         }
     }
@@ -22,7 +22,7 @@ public class RacingGame {
         return cars;
     }
 
-    public Winner getWinner(){
+    public Winner getWinner() {
         return new Winner(cars);
     }
 }

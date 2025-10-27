@@ -7,25 +7,25 @@ public class Winner {
 
     private final List<Car> winners;
 
-    public Winner(List<Car> cars){
+    public Winner(List<Car> cars) {
         int maxDistance = calculateMaxDistance(cars);
         this.winners = cars.stream()
                 .filter(car -> car.getDistance() == maxDistance)
                 .toList();
     }
 
-    private int calculateMaxDistance(List<Car> cars){
+    private int calculateMaxDistance(List<Car> cars) {
         return cars.stream()
                 .mapToInt(Car::getDistance)
                 .max()
                 .orElse(0);
     }
 
-    public List<Car> getWinnerCars(){
+    public List<Car> getWinnerCars() {
         return winners;
     }
 
-    public String getWinnersNames(){
+    public String getWinnersNames() {
         return winners.stream()
                 .map(Car::getName)
                 .collect(Collectors.joining(", "));

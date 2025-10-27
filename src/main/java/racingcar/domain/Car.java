@@ -10,23 +10,23 @@ public class Car {
     private final String name;
     private int distance = 0;
 
-    public Car(String name){
+    public Car(String name) {
         validateCarNameToken(name);
         this.name = name;
     }
 
     public void move() {
         int number = RandomGenerator.generate();
-        if(number >= MOVE_CONDITION){
+        if (number >= MOVE_CONDITION) {
             distance++;
         }
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 
-    public int getDistance(){
+    public int getDistance() {
         return distance;
     }
 }

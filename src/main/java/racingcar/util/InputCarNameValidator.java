@@ -8,8 +8,8 @@ public class InputCarNameValidator {
 
     private static final String NAME_PATTERN = "^[a-zA-Z0-9가-힣]+$";
 
-    public static void validateCarNameInput(String input){
-        if(input == null || input.isBlank()){
+    public static void validateCarNameInput(String input) {
+        if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("자동차 이름 입력이 비어있습니다.");
         }
 
@@ -18,11 +18,11 @@ public class InputCarNameValidator {
         }
     }
 
-    public static void validateCarNameToken(String token){
-        if(token == null || token.isBlank()){
+    public static void validateCarNameToken(String token) {
+        if (token == null || token.isBlank()) {
             throw new IllegalArgumentException("비어있는 자동차 이름이 존재합니다.");
         }
-        if(token.length() > 5){
+        if (token.length() > 5) {
             throw new IllegalArgumentException("자동차 이름은 1~5자이어야 합니다.");
         }
         if (!token.matches(NAME_PATTERN)) {
@@ -30,10 +30,10 @@ public class InputCarNameValidator {
         }
     }
 
-    public static void validateDuplicateNames(List<String> names){
+    public static void validateDuplicateNames(List<String> names) {
         Set<String> uniqueNames = new HashSet<>();
-        for(String name : names){
-            if(!uniqueNames.add(name)){
+        for (String name : names) {
+            if (!uniqueNames.add(name)) {
                 throw new IllegalArgumentException("중복된 자동차 이름이 존재합니다." + name);
             }
         }
