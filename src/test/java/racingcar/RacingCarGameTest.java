@@ -1,8 +1,5 @@
 package racingcar;
 
-
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import camp.nextstep.edu.missionutils.Console;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -36,7 +33,7 @@ class RacingCarGameTest {
 
 
     @Test
-    void 읽기_테스트() {
+    void 자동차이름_읽기_테스트() {
         setInput("pobi,woni");
         racingCarGame.readCarNames();
         Assertions.assertThat(output()).contains("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
@@ -55,7 +52,13 @@ class RacingCarGameTest {
             .hasMessageContaining("자동차 이름은 5자 이하만 가능합니다.");
     }
 
-    private static void setInput(String ... args) {
+    @Test
+    void 게임횟수_읽기_테스트() {
+        setInput("5");
+        Assertions.assertThat(racingCarGame.receiceNumOfGames()).isEqualTo(5);
+    }
+
+    private static void setInput(String... args) {
         byte[] buf = String.join("\n", args).getBytes();
         System.setIn(new ByteArrayInputStream(buf));
     }
