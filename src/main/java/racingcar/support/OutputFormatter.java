@@ -9,6 +9,7 @@ public class OutputFormatter {
         for (Car c : cars) {
             System.out.println(c.getName() + " : " + "-".repeat(c.getDistance()));
         }
+        System.out.println();
     }
 
     public void printWinner(List<String> winners) {
