@@ -20,6 +20,12 @@ public class Car {
         }
     }
 
+    public void moveCar(MovableChecker check) {
+        if (check.isMovable()) {
+            position++;
+        }
+    }
+
     public String getName() {
         return name;
     }
