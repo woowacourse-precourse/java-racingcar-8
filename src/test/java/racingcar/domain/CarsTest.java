@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 import racingcar.dto.CarStatusDto;
 
 public class CarsTest {
+    private static final int MOVING_FORWARD = 4;
+    private static final int STOP = 3;
 
     @Test
     void 최대_포지션_값을_가진_자동차들_우승자로_선정하기() {
@@ -17,7 +19,7 @@ public class CarsTest {
 
         Assertions.assertRandomNumberInRangeTest(
                 cars::tryMoveAll,
-                4, 3, 1
+                MOVING_FORWARD, STOP, STOP
         );
 
         assertThat(cars.findWinners())
@@ -33,7 +35,7 @@ public class CarsTest {
 
         Assertions.assertRandomNumberInRangeTest(
                 cars::tryMoveAll,
-                4, 5, 2
+                MOVING_FORWARD, MOVING_FORWARD, STOP
         );
 
         assertThat(cars.getCarStatuses())

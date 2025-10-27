@@ -9,6 +9,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 public class CarTest {
+    private static final int MOVING_FORWARD = 4;
+    private static final int STOP = 3;
 
     @Test
     void 무작위_값이_4_이상일_경우_이동() {
@@ -19,7 +21,7 @@ public class CarTest {
                     car.tryMove();
                     car.tryMove();
                 },
-                4, 9
+                MOVING_FORWARD, MOVING_FORWARD
         );
 
         assertThat(car.getCarStatus().position()).isEqualTo(2);
@@ -34,19 +36,7 @@ public class CarTest {
                     car.tryMove();
                     car.tryMove();
                 },
-                3, 2
-        );
-
-        assertThat(car.getCarStatus().position()).isEqualTo(0);
-    }
-
-    @Test
-    void 무작위_값이_3_이하일_경우_이동() {
-        Car car = new Car("막스");
-
-        Assertions.assertRandomNumberInRangeTest(
-                car::tryMove,
-                3
+                STOP, STOP
         );
 
         assertThat(car.getCarStatus().position()).isEqualTo(0);
