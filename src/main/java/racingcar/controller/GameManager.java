@@ -40,15 +40,15 @@ public class GameManager {
         return view.requestTryCount();
     }
 
+    private void showProcessMessage() {
+        view.showProcessMessage();
+    }
+
     private void startGame(int count, Round round) {
         for (int i = 0; i < count; i++) {
             round.start();
             showRoundResult(round);
         }
-    }
-
-    private void showProcessMessage() {
-        view.showProcessMessage();
     }
 
     private void showRoundResult(Round round) {
