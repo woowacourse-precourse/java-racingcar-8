@@ -18,9 +18,11 @@ public class Car {
         return position;
     }
 
-    public void move() {
-        int randomNumber = Randoms.pickNumberInRange(0, 9);
-        if (randomNumber >= 4) {
+    public void move(MoveStrategy strategy) {
+        if (strategy == null) {
+            throw new IllegalArgumentException("이동 전략이 필요합니다.");
+        }
+        if (strategy.canMove()) {
             position++;
         }
     }
