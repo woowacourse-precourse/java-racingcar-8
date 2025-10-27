@@ -40,7 +40,7 @@ public class RacingController {
                 }
             }
 
-
+            Integer tryCount = inputView.readCarNumber();
         } catch(Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }
