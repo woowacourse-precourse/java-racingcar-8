@@ -4,11 +4,17 @@ import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.view.OutputView;
 
 import java.util.List;
+import java.util.function.IntSupplier;
 import java.util.stream.Collectors;
 
 public class Racing {
     private List<Car> cars;
     private int tryCount;
+    private IntSupplier randomSupplier = () -> Randoms.pickNumberInRange(0, 9);
+
+    void setRandomSupplier(IntSupplier supplier) {
+        this.randomSupplier = supplier;
+    }
 
     public void start(List<String> carNames, int tryCount) {
         this.tryCount = tryCount;
@@ -68,6 +74,12 @@ public class Racing {
 
     // 랜덤 숫자 출력
     private int generateRandomNumber() {
-        return Randoms.pickNumberInRange(0,9);
+        return randomSupplier.getAsInt();
+    }
+
+    String getWinnersAsString() {
+        int maxDistance = findMaxDistance();
+        List<Car> winners = findWinners(maxDistance);
+        return formatWinnerNames(winners);
     }
 }
