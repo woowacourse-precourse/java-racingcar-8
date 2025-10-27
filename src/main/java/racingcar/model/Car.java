@@ -22,4 +22,23 @@ public class Car {
             throw new IllegalArgumentException("Car name cannot be longer than 5 characters.");
         }
     }
+
+    public void move() {
+        this.randomNumber = RandomNumberGenerator.generate();
+        if (randomNumber >= 4) {
+            score += 1;
+        }
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getRandomNumber() {
+        return randomNumber;
+    }
 }
