@@ -3,13 +3,14 @@ package racingcar;
 import racingcar.domain.model.Car;
 import racingcar.domain.model.Race;
 import racingcar.io.Input;
+import racingcar.util.RaceConstant;
 
 
 import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
+        System.out.println(RaceConstant.ONBOARD_MESSAGE);
 
         List<String> cars = List.of(
             Input.getInput()
@@ -17,7 +18,7 @@ public class Application {
                 .split(",") // 콤마로 차량 이름 분리
         );
 
-        System.out.println("시도할 횟수는 몇 회인가요?");
+        System.out.println(RaceConstant.COUNT_INPUT_MESSAGE);
 
         int count;
         try {
@@ -35,7 +36,7 @@ public class Application {
 
         List<Car> winners = race.getWinners();
 
-        System.out.println("최종 우승자 : " + String.join(
+        System.out.println(RaceConstant.WINNER_MESSAGE + String.join(
             ", ",
             winners.stream()
                 .map(Car::getName)
