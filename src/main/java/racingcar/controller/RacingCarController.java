@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import racingcar.view.InputView;
+import racingcar.view.OutputView;
 import racingcar.domain.Car;
 import racingcar.domain.RacingGame;
 import java.util.List;
@@ -9,16 +10,21 @@ import java.util.stream.Collectors;
 
 public class RacingCarController {
     private final InputView inputView;
+    private final OutputView outputView;
 
     public RacingCarController() {
         this.inputView = new InputView();
+        this.outputView = new OutputView();
     }
 
     public void run() {
+        // 입력 및 객체 생성
         List<Car> cars = createCarsFromInput();
         int attemptCount = getvalidateAttemptCountFromInput();
         RacingGame racingGame = new RacingGame(cars);
 
+        // 게임 실행
+        outputView.printResultMessage();
         for(int i = 0; i < attemptCount; i++) {
             racingGame.playRound();
             printCurrentRoundStatus(racingGame.getCars());
