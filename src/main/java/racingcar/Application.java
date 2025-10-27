@@ -14,6 +14,8 @@ public class Application {
     static final int MAX_ATTEMPT_COUNT = 100;
     static final int MAX_CAR_COUNT = 10;
     static final int MAX_CAR_NAME = 5;
+    static final int POSITION_INITIAL_VALUE = 0;
+    static final int FORWARD_CONDITION_VALUE = 4;
 
     public static void main(String[] args) {
         String carNamesInput = readCarNames();
@@ -81,7 +83,7 @@ public class Application {
     private static Map<String, Integer> initializeGame(List<String> carNames) {
         Map<String, Integer> carPositions = new LinkedHashMap<>();
         for (String carName : carNames) {
-            carPositions.put(carName, 0);
+            carPositions.put(carName, POSITION_INITIAL_VALUE);
         }
         System.out.println("실행 결과");
         return carPositions;
@@ -92,7 +94,7 @@ public class Application {
             for (String carName : carNames) {
                 int position = carPositions.get(carName);
                 int num = Randoms.pickNumberInRange(0, 9);
-                if (num >= 4) {
+                if (num >= FORWARD_CONDITION_VALUE) {
                     carPositions.put(carName, position + 1);
                 }
                 // 해쉬맵에 따른 실행결과 출력
