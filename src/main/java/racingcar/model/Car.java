@@ -16,15 +16,19 @@ public class Car implements Comparable<Car> {
         return this.name;
     }
 
-    public int getDist() {
-        return this.dist;
-    }
-
     public void move() {
         // 전진시키기
         if (4 <= generateRandomNumber()) {
             this.dist++;
         }
+    }
+
+    public boolean hasSameDistComparedTo(Car c) {
+        return this.dist == c.dist;
+    }
+
+    public void printMovedDist() {
+        System.out.print(name + " : " + "-".repeat(dist));
     }
 
     private int generateRandomNumber() {
@@ -33,6 +37,6 @@ public class Car implements Comparable<Car> {
 
     @Override
     public int compareTo(Car c) {
-        return c.dist - this.dist;
+        return this.dist - c.dist;
     }
 }

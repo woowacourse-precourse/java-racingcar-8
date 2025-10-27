@@ -19,7 +19,7 @@ public class ConsoleOutput {
      */
     public void printAllCarMovedDist(List<Car> cars) {
         cars.forEach(car -> {
-            printSingleCarMovedDist(car.getName(), car.getDist());
+            car.printMovedDist();
             System.out.println();
         });
         System.out.println();

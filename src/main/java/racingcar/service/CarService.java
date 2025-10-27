@@ -28,18 +28,11 @@ public class CarService {
     }
 
     public List<String> findWinner(List<Car> cars) {
-        List<String> winners = new ArrayList<>();
-
-        Collections.sort(cars);
-        int maxDist = cars.getFirst().getDist();
-
-        cars.forEach(car -> {
-            if (car.getDist() == maxDist) {
-                winners.add(car.getName());
-            }
-        });
-
-        return winners;
+        Car maxCar = Collections.max(cars); // dist가 최댓값인 객체 추출
+        return cars.stream()
+                .filter(car -> car.hasSameDistComparedTo(maxCar))
+                .map(Car::getName)
+                .toList();
     }
 
     private String[] split(String str) {
