@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class OutputView {
-    public static void outPutExecuteResultInfo(){
+    public static void outputExecuteResultInfo(){
         System.out.println("\n실행 결과");
     }
 
