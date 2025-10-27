@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 
 public class ConsolePrinter {
+    private ConsolePrinter() {
+    }
 
     public static void initPrint() {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
@@ -14,7 +16,7 @@ public class ConsolePrinter {
     }
 
     public static void printRacingResult(HashMap<CarKey, Integer> records, List<String> names, int times) {
-        for (int round = 1; round<=times; round++) {
+        for (int round = 1; round <= times; round++) {
             StringBuilder stringBuilder = new StringBuilder();
             for (String name : names) {
                 int score = records.get(new CarKey(name, round));
@@ -40,7 +42,7 @@ public class ConsolePrinter {
     private static StringBuilder removeEndCharacters(StringBuilder stringBuilder) {
         int length = stringBuilder.length();
         if (String.valueOf(stringBuilder.charAt(length - 1)).equals(",")) {
-            return  stringBuilder.delete(length - 2, length);
+            return stringBuilder.delete(length - 2, length);
         }
         return stringBuilder;
     }

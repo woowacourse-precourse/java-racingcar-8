@@ -25,8 +25,7 @@ public class CarNameValidator {
             // limit 값 -1 설정: 마지막 빈값("")도 함께 출력
             // 부분 문자열과 delimiter 를 함께 반환
             return input.splitWithDelimiters(",", -1);
-        }
-        catch (PatternSyntaxException e) {
+        } catch (PatternSyntaxException e) {
             throw new IllegalArgumentException("Invalid Input");
         }
     }

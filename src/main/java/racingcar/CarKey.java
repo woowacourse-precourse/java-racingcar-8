@@ -4,7 +4,6 @@ import java.util.Objects;
 
 // 이름과 회차를 unique (키값) 필드로 가짐
 public class CarKey {
-
     private final String name;
     private final Integer round;
 

@@ -6,7 +6,6 @@ import java.util.*;
 import java.util.stream.IntStream;
 
 public class RacingPlayer {
-
     private final HashMap<CarKey, Integer> records = new HashMap<>();
     private final List<String> names;
     private final int times;

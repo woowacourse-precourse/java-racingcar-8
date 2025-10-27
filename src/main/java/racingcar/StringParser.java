@@ -4,6 +4,9 @@ import java.util.Arrays;
 import java.util.List;
 
 public class StringParser {
+    private StringParser() {
+    }
+
     public static List<String> parseCarNames(String[] inputs) {
         List<String> names = Arrays.stream(inputs)
                 .map(n -> {
@@ -37,6 +40,7 @@ public class StringParser {
             throw new IllegalArgumentException("Invalid Number");
         }
     }
+
     // 횟수가 음수일 경우 예외 처리
     private static void checkNegativeNumber(int times) {
         if (times <= 0) {
