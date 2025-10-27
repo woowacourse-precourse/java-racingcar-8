@@ -24,9 +24,16 @@ public class InputHandlerTest {
     void 시도_횟수가_1보다_작을_경우_예외를_던진다() {
         int attemptsCount = 0;
 
-        Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            inputHandler.validateAttemptsCount(attemptsCount);
-        });
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> inputHandler.validateAttemptsCount(attemptsCount));
     }
+
+    @Test
+    void 시도_횟수가_1이상일_경우_정상적으로_통과한다() {
+        int attemptsCount = 3;
+
+        Assertions.assertDoesNotThrow(() -> inputHandler.validateAttemptsCount(attemptsCount));
+    }
+
 
 }
