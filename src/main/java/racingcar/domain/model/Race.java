@@ -31,6 +31,7 @@ public class Race {
     }
 
     public void start() {
+        System.out.println("\n실행 결과");
         for (int i = 0; i < this.count; i++) {
             race();
         }
@@ -53,5 +54,10 @@ public class Race {
                 car.move();
             }
         });
+
+        this.cars.forEach(
+            car -> System.out.println(car.getName() + " : " + "-".repeat(Math.max(0, car.getPosition())))
+        );
+        System.out.println();
     }
 }
