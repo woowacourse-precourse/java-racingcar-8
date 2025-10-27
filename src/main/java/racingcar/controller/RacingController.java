@@ -20,6 +20,8 @@ public class RacingController {
                 .toList();
 
         Cars cars = new Cars(carList);
+        cars.moveAll();
 
+        outputView.printRoundResult(cars);
     }
 }
