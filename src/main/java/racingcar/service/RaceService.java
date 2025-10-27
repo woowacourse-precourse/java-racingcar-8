@@ -1,13 +1,13 @@
-package racingcar;
+package racingcar.service;
 
 import java.util.ArrayList;
 import java.util.List;
-import racingcar.Car;
-import racingcar.Race;
-import racingcar.RaceCommand;
-import racingcar.RaceResult;
-import racingcar.RaceResult.PlayerResult;
-import racingcar.RaceResult.RoundResult;
+import racingcar.dto.RaceCommand;
+import racingcar.dto.RaceResult;
+import racingcar.domain.Car;
+import racingcar.domain.Race;
+import racingcar.dto.RaceResult.PlayerResult;
+import racingcar.dto.RaceResult.RoundResult;
 
 public class RaceService {
 

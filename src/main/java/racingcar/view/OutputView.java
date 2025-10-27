@@ -1,4 +1,6 @@
-package racingcar;
+package racingcar.view;
+
+import racingcar.dto.RaceResult;
 
 public class OutputView {
 
