@@ -1,6 +1,10 @@
 package racingcar.model;
 
+// 자동차의 상태를 기록하고 움직임을 담당하는 클래스
+// 속성 : 이름, 위치
+// 기능 : 전진, 이름/위치 반환
 public class Car {
+
     private String name;
     private int position = 0 ;
 

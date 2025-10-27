@@ -8,12 +8,17 @@ import racingcar.view.RacingcarOutput;
 import java.util.ArrayList;
 import java.util.List;
 
+// 입력부터 결과 출력까지 레이스 흐름을 다루는 클래스
 public class RacingController {
+
+    // 입력을 받고 라운드를 돌린 뒤 우승자를 출력
     public void run(){
 
+        // 1) 사용자 입력
         List<String> carNames = RacingcarInput.inputRacingcarName();
         int round = RacingcarInput.inputRacingRound();
 
+        // 2) 자동차 객체 생성
         List<Car> carList = new ArrayList<>();
         for (String carName : carNames) {
             Car car = new Car(carName);
@@ -22,16 +27,19 @@ public class RacingController {
 
         System.out.println();
 
+        // 3) 라운드 진행 및 중간 결과 출력
         System.out.println("실행 결과");
         for (int i = 0; i < round; i++) {
             Round(carList);
             RacingcarOutput.printCarsPosition(carList);
         }
 
+        // 4) 우승자 계산 및 최종 결과 출력
         List<Car> winnerList = findWinners(carList);
         RacingcarOutput.printWinners(winnerList);
     }
 
+    // 한 번의 라운드에서 전진 여부를 판별
     private void Round (List<Car> cars){
         for (Car car : cars) {
             int randomNumber = Randoms.pickNumberInRange(0,9);
@@ -45,6 +53,7 @@ public class RacingController {
         }
     }
 
+    // 가장 멀리 이동한 자동차들을 반환
     private List<Car> findWinners(List<Car> cars){
         List<Car> winnerList = new ArrayList<>();
         int maxPosition = 0;
