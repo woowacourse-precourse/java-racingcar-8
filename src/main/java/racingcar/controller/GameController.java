@@ -2,6 +2,7 @@ package racingcar.controller;
 
 import racingcar.domain.Cars;
 import racingcar.domain.InputValidator;
+import racingcar.service.GameManager;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -14,16 +15,26 @@ public class GameController {
         this.outputView = outputView;
     }
 
-    public void run() {
-        gameReady();
+    private void play(GameManager gameManager) {
+        int rounds = gameManager.getRounds();
 
+        while (rounds > 0) {
+            gameManager.playRound();
+            rounds--;
+        }
     }
 
-    private void gameReady() {
+    public void run() {
+        GameManager gameManager = gameReady();
+        play(gameManager);
+    }
+
+    private GameManager gameReady() {
         String userInput = readCarName();
         Cars cars = Cars.from(userInput);
         String userInput2 = readRounds();
         int rounds = parseStringToRounds(userInput2);
+        return new GameManager(cars, rounds);
     }
 
     private int parseStringToRounds(String userInput) {

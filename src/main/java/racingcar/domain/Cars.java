@@ -54,4 +54,8 @@ public class Cars {
     public List<Car> getCars() {
         return cars;
     }
+
+    public List<Car> asList() {
+        return cars;
+    }
 }

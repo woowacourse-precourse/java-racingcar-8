@@ -1,6 +1,25 @@
 package racingcar.service;
 
+import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.domain.Car;
+import racingcar.domain.Cars;
+
 public class GameManager {
-//    private final Cars cars;
-//    private final int rounds;
+    private final Cars cars;
+    private final int rounds;
+
+    public GameManager(Cars cars, int rounds) {
+        this.cars = cars;
+        this.rounds = rounds;
+    }
+
+    public void playRound() {
+        for (Car car : cars.asList()) {
+            int rollResult = Randoms.pickNumberInRange(0, 9);
+        }
+    }
+
+    public int getRounds() {
+        return rounds;
+    }
 }
