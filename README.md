@@ -71,7 +71,7 @@
 - [x] indent depth를 2 이하로 유지
 - [x] 3항 연산자 사용하지 않기
 - [x] 함수(메서드)가 한 가지 일만 하도록 최대한 작게 구현
-- [ ] 자바 코드 컨벤션 준수 (Java Style Guide 기준)
+- [x] 자바 코드 컨벤션 준수 (Java Style Guide 기준)
 - [x] `System.exit()` 호출하지 않기
 
 ### 라이브러리 사용

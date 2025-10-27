@@ -9,8 +9,13 @@ import racingcar.util.RaceErrorConstant;
 
 import java.util.List;
 
+/**
+ * 자동차 경주 게임의 전체 흐름을 관리하는 서비스 클래스.
+ */
 public class RaceService {
-
+    /**
+     * 경주를 시작한다.
+     */
     public void startRace() {
         Output.printMessage(RaceConstant.ONBOARD_MESSAGE);
 
