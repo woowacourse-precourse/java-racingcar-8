@@ -1,6 +1,6 @@
 package racingcar.util;
 
-public class RandomMoveCondition implements MoveCondition{
+public class RandomMoveCondition implements MoveCondition {
     private static final int MOVE_THRESHOLD = 4;
     private final RandomNumberGenerator randomNumberGenerator;
 
