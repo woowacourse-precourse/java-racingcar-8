@@ -43,7 +43,9 @@
   
   각 객체들이 자신의 데이터를 직접 관리하며 캡슐화가 지켜지도 있는지 주의할 것!
  
-
+- 객체를 무조건 잘게 쪼개는 것만이 좋은 선택일까?
+  
+  Winner를 판별하고 저장하는 객체를 만들까 고민했지만, 
 
 ### 출력 예시
 ```text
@@ -75,3 +77,9 @@ jun : -----
 
 최종 우승자 : pobi, jun
 ```
+
+### Class Diagram
+![class-diagram](images/class-diagram.png)
+
+### MVC 아키텍처 기반 시스템 흐름도
+![mvc-class-diagram](images/mvc-system-flow.png)
