@@ -16,6 +16,6 @@ public class RandomMoveDecider implements MoveDecider {
     @Override
     public boolean canMove() {
         int value = Randoms.pickNumberInRange(min, max);
-        return value > threshold;
+        return value >= threshold;
     }
 }
