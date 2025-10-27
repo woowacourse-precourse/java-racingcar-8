@@ -1,6 +1,7 @@
 package racingcar;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
@@ -27,5 +28,16 @@ class NameTest {
 
         // then
         assertThat(name.value()).isEqualTo("pobi");
+    }
+
+    @Test
+    void 이름_생성_시_값이_null이면_예외처리() {
+        // given
+        String input = null;
+
+        // expect
+        assertThatThrownBy(() -> new Name(input))
+            .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("이름은 1자 이상이어야 해요.");
     }
 }
