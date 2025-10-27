@@ -6,10 +6,40 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Game {
+
+    private List<Car> cars;
+
     public void run() {
         List<String> carNames = getCarNames();
 
         int tryCount = getTryCount();
+
+        this.cars = createCars(carNames);
+
+        runRace(tryCount);
+    }
+
+    private List<Car> createCars(List<String> carNames) {
+        return carNames.stream()
+                .map(Car::new) // 각 이름을 Car 객체로 변환
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * 시도 횟수만큼 레이스를 진행합니다.
+     */
+    private void runRace(int tryCount) {
+        // (다음 단계에서 "실행 결과" 타이틀 출력 추가)
+        for (int i = 0; i < tryCount; i++) {
+            moveCars();
+            // (다음 단계에서 현재 상태 출력 로직 추가)
+        }
+    }
+
+    private void moveCars() {
+        for (Car car : cars) {
+            car.move();
+        }
     }
 
     private List<String> getCarNames() {
