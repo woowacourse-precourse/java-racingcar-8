@@ -19,5 +19,23 @@ public class CarTest {
         }).hasMessage("자동차 이름은 최대 5자까지 가능합니다.");
     }
 
+    @Test
+    void 무작위_값이_4이상이면_1칸_전진() {
+        int roll = 4;
 
+        Car car = new Car("pobi");
+        car.moveByRoll(roll);
+        Assertions.assertThat(car.getLocation())
+                .isEqualTo(1);
+    }
+
+    @Test
+    void 무작위_값이_4미만이면_정지() {
+        int roll = 4;
+
+        Car car = new Car("pobi");
+        car.moveByRoll(roll);
+        Assertions.assertThat(car.getLocation())
+                .isEqualTo(0);
+    }
 }

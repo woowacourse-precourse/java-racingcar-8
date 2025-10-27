@@ -16,6 +16,7 @@ public class GameManager {
     public void playRound() {
         for (Car car : cars.asList()) {
             int rollResult = Randoms.pickNumberInRange(0, 9);
+            car.moveByRoll(rollResult);
         }
     }
 

@@ -1,6 +1,8 @@
 package racingcar.domain;
 
 public class Car {
+    private static final int MIN_ROLL_TO_MOVE = 4;
+    private static final int MOVE_VALUE = 1;
     private static final int MAX_NAME_LENGTH = 5;
     private final String name;
     private long location;
@@ -37,5 +39,11 @@ public class Car {
 
     public long getLocation() {
         return location;
+    }
+
+    public void moveByRoll(int rollResult) {
+        if (MIN_ROLL_TO_MOVE <= rollResult) {
+            this.location += MOVE_VALUE;
+        }
     }
 }
