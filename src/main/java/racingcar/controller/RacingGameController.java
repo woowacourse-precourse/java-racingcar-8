@@ -1,6 +1,7 @@
 package racingcar.controller;
 
 import java.util.List;
+import racingcar.domain.NameParser;
 import racingcar.domain.RacingGame;
 import racingcar.service.RacingGameService;
 import racingcar.view.InputView;
@@ -19,7 +20,21 @@ public class RacingGameController {
 
     public void run() {
         String nameInput = inputView.getNames();
-        int count = Integer.parseInt(inputView.getCount());
+        try {
+            NameParser.parseNames(nameInput);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
+        racingGameService.createCars(nameInput);
+        int count;
+        try {
+            count = Integer.parseInt(inputView.getCount());
+        } catch (NumberFormatException e) {
+            System.out.println("시도 횟수는 숫자만 입력해야 합니다.");
+            return;
+        }
+
         outputView.printMessage();
         RacingGame racingGame = racingGameService.createGame(nameInput, count);
 
