@@ -18,12 +18,24 @@ public class RacingGameService {
         return new Cars(cars);
     }
 
-    public void runRounds(final Cars cars, final int attemptCount, final OutputView outputView) {
+    public void play(final int attemptCount, final Cars cars, final OutputView outputView) {
         outputView.printExecutionHeader();
+        runAllRounds(attemptCount, cars, outputView);
+        printFinalWinners(cars, outputView);
+    }
+
+    private void runAllRounds(final int attemptCount, final Cars cars, final OutputView outputView) {
         for (int i = 0; i < attemptCount; i++) {
-            cars.advanceAll(rng);
-            outputView.printRound(cars);
+            executeSingleRound(cars, outputView);
         }
+    }
+
+    private void executeSingleRound(final Cars cars, final OutputView outputView) {
+        cars.advanceAll(rng);
+        outputView.printRound(cars);
+    }
+
+    private void printFinalWinners(final Cars cars, final OutputView outputView) {
         outputView.printWinners(cars.findWinners());
     }
 }
