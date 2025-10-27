@@ -3,7 +3,8 @@ package racingcar.service;
 import racingcar.domain.Car;
 import racingcar.utils.RandomNumberGenerator;
 import racingcar.view.InputView;
-import racingcar.domain.WinnerCalculator
+import racingcar.domain.WinnerCalculator;
+import racingcar.view.OutputView;
 
 import java.util.ArrayList;
 import java.util.List;
