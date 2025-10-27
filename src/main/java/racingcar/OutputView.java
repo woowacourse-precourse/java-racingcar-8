@@ -2,6 +2,7 @@ package racingcar;
 
 import java.util.List;
 import java.util.StringJoiner;
+import racingcar.model.Car;
 
 public class OutputView {
     private static final String CAR_NAMES_FORMAT = "%s : %s\n";
