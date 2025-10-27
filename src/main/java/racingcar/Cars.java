@@ -25,10 +25,9 @@ public class Cars {
     }
 
     public void playSingleRound() {
-        for (Car car : cars) {
-            int randomNumber = pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
-            car.moveIf(randomNumber);
-        }
+        cars.forEach(car ->
+                car.moveIf(pickNumberInRange(RANDOM_MIN, RANDOM_MAX))
+        );
     }
 
     public List<String> getCarStatuses() {
@@ -40,20 +39,16 @@ public class Cars {
     public List<String> getWinnerNames() {
         int maxLocation = findMaxLocation();
 
-        ArrayList<String> winnerList = new ArrayList<>();
-        for (Car car : cars) {
-            if(car.getLocation()==maxLocation){
-                winnerList.add(car.getName());
-            }
-        }
-        return winnerList;
+        return cars.stream()
+                .filter(car -> car.getLocation() == maxLocation)
+                .map(Car::getName)
+                .collect(Collectors.toList());
     }
 
     private int findMaxLocation(){
-        int max=0;
-        for (Car car : cars) {
-            max = Math.max(car.getLocation(),max);
-        }
-        return max;
+        return cars.stream()
+                .mapToInt(Car::getLocation)
+                .max()
+                .orElse(0);
     }
 }
