@@ -8,6 +8,7 @@ public enum Constants {
     RACE_RESULT_MESSAGE("실행 결과"),
     NAME_RESULT_SEPARATOR(" : "),
     MOVEMENT_SIGN("-"),
+    WINNERS_MESSAGE("최종 우승자"),
     ;
 
     private final String value;
