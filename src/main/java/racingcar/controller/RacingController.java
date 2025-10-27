@@ -26,5 +26,6 @@ public class RacingController {
             cars.moveAll();
             outputView.printRoundResult(cars);
         }
+        outputView.printWinners(cars.getWinners());
     }
 }
