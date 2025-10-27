@@ -24,4 +24,8 @@ public class Car {
     public int getMoving() {
         return moving;
     }
+
+    public void addMoving() {
+        this.moving++;
+    }
 }
