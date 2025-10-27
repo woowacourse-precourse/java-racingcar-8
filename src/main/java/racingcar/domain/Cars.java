@@ -14,7 +14,7 @@ public class Cars {
         this.values = values;
     }
 
-    // 이름 리스트^^로부터^^ Car객체 리스트 생성하는 메소드
+    // 이름 리스트로부터 Car 객체 리스트 생성하는 메소드
     public static Cars from(List<String> names) {
         List<Car> cars = new ArrayList<>();
         for (String n : names) {
@@ -31,7 +31,6 @@ public class Cars {
         }
     }
 
-    // car.snapshot() 리스트로 반환하는 메소드
     public List<String> snapshots() {
         List<String> lines = new ArrayList<>();
         for (Car car : values) {
@@ -40,7 +39,6 @@ public class Cars {
         return lines;
     }
 
-    // 가장 많이 전진한 자동차 이름(들) 쉼표로 이어 반환하는 메소드
     public String winnersJoined() {
         int max = values.stream()
                 .map(Car::getPosition)
@@ -51,5 +49,4 @@ public class Cars {
                 .map(Car::getName)
                 .collect(Collectors.joining(", "));
     }
-
 }

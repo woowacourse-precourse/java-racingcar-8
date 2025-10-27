@@ -8,20 +8,17 @@ public final class Validators {
 
     private Validators() { }
 
-    // 자동차 이름 길이 검사하는 메서드
     static void validateNameLength(String name) {
         if (name == null) {
             throw new IllegalArgumentException(NAME_NULL);
         }
 
-        // 앞 뒤 공백 허용 → trim 함수 사용
         String n = name.trim();
         if ( n.length() < NAME_MIN || n.length() > NAME_MAX){
             throw new IllegalArgumentException(NAME_LENGTH);
         }
     }
 
-    // 빈 이름 유무 검사하는 메서드 ex) pobi,,jun / pobi, ,jun
     static void validateNoEmptyToken(String token) {
         if (token == null || token.trim().isEmpty()){
             throw new IllegalArgumentException(NAME_EMPTY);
@@ -33,7 +30,7 @@ public final class Validators {
         if (raw == null) {
             throw new IllegalArgumentException(INPUT_REQUIRED);
         }
-        String s = raw.trim();
+        final String s = raw.trim();
         if (s.indexOf(',') >= 0) {
             return; // 쉼표가 있으면 통과
         }
@@ -41,8 +38,4 @@ public final class Validators {
             throw new IllegalArgumentException(NAME_SEPARATOR);
         }
     }
-
-
-
-
 }

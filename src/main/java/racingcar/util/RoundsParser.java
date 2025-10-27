@@ -10,13 +10,11 @@ public final class RoundsParser {
         if (raw == null) {
             throw new IllegalArgumentException(ROUNDS_NULL);
         }
-        // 앞/뒤 공백 허용: (trim 처리)
         String trimmed = raw.trim();
         if (trimmed.isEmpty()) {
             throw new IllegalArgumentException(ROUNDS_EMPTY);
         }
 
-        // 정수 형식만 허용
         if (!trimmed.matches("\\d+")) {
             throw new IllegalArgumentException(ROUNDS_FORMAT);
         }
@@ -27,11 +25,10 @@ public final class RoundsParser {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ROUNDS_PARSE_FAIL);
         }
-        // 값 1 이상이어야 함
+
         if (rounds < 1) {
             throw new IllegalArgumentException(ROUNDS_RANGE);
         }
-
         return rounds;
 
     }
