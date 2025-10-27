@@ -11,4 +11,5 @@ public interface RacingGameService {
     int parseAttempts(String rawAttempts);
     Cars prepareCars(List<String> names);
     void runRounds(Cars cars, int attempts, RandomNumberSupplier supplier, MovePolicy policy);
+    List<String> determineWinners(Cars cars);
 }

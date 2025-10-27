@@ -92,4 +92,9 @@ public class RacingGameServiceImpl implements RacingGameService {
         }
     }
 
+    @Override
+    public List<String> determineWinners(final Cars cars) {
+        throw new UnsupportedOperationException("아직 미구현");
+    }
+
 }
