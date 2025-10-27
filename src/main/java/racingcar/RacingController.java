@@ -26,6 +26,13 @@ public class RacingController {
         // Service 생성
         RacingService racingService = new RacingService(cars);
 
+        // 시도 횟수만큼 라운드 실행
+        for (int i = 0; i < tryCount; i++) {
+            racingService.runRound();
+        }
+
+        // 우승자 출력
+        List<Car> championCars = racingService.getChampionCars();
     }
 
     private List<Car> createCarsFromInput(String carNamesInput) {
