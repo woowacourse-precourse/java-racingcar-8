@@ -1,8 +1,11 @@
 package racingcar.strategy;
 
-public class RandomMoveStrategy implements MoveStrategy {
+import camp.nextstep.edu.missionutils.Randoms;
+
+public final class RandomMoveStrategy implements MoveStrategy {
     @Override
     public boolean moveable() {
-        throw new UnsupportedOperationException("TBD");
+        int n = Randoms.pickNumberInRange(0, 9);
+        return n >= 4;
     }
 }
