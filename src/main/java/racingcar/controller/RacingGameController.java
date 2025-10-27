@@ -19,30 +19,48 @@ public class RacingGameController {
     }
 
     public void run() {
+        String nameInput = getValidateNames();
+        if(nameInput == null) return;
+
+        racingGameService.createCars(nameInput);
+
+        int count = getValidateCount();
+        if(count == -1) return;
+
+        RacingGame racingGame = racingGameService.createGame(nameInput, count);
+        playGame(racingGame, count);
+        printWinners(racingGame);
+    }
+
+    private String getValidateNames() {
         String nameInput = inputView.getNames();
         try {
             NameParser.parseNames(nameInput);
+            return nameInput;
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return;
+            outputView.printErrorMessage(e.getMessage());
+            return null;
         }
-        racingGameService.createCars(nameInput);
-        int count;
+    }
+
+    private int getValidateCount() {
         try {
-            count = Integer.parseInt(inputView.getCount());
+            return Integer.parseInt(inputView.getCount());
         } catch (NumberFormatException e) {
             System.out.println("시도 횟수는 숫자만 입력해야 합니다.");
-            return;
+            return -1;
         }
+    }
 
+    private void playGame(RacingGame racingGame, int count) {
         outputView.printMessage();
-        RacingGame racingGame = racingGameService.createGame(nameInput, count);
-
         for (int i = 0; i < count; i++) {
             racingGame.playRound();
             outputView.printRoundResult(racingGame.getCars());
         }
+    }
 
+    private void printWinners(RacingGame racingGame) {
         List<String> winners = racingGameService.getWinners(racingGame);
         outputView.printWinners(winners);
     }

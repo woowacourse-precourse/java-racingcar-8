@@ -12,12 +12,6 @@ public class RacingGame {
         this.cars = cars;
         this.roundCount = roundCount;
     }
-
-//    public void play() {
-//        for (int i = 0; i < roundCount; i++) {
-//            playRound();
-//        }
-//    }
     public void playRound(){
         cars.forEach(car -> {
             car.move(Randoms.pickNumberInRange(0, 9));

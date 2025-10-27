@@ -20,4 +20,8 @@ public class OutputView {
         String result = String.join(",", winners);
         System.out.println("최종 우승자 : " + result);
     }
+
+    public void printErrorMessage(String message) {
+        System.out.println(message);
+    }
 }
