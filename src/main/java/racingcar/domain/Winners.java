@@ -1,7 +1,6 @@
 package racingcar.domain;
 
 import java.util.List;
-import java.util.StringJoiner;
 
 public final class Winners {
     public final List<String> names;
