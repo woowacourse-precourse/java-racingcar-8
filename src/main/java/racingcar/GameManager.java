@@ -16,13 +16,18 @@ public class GameManager {
   }
 
   public void startGame() {
-    System.out.println("");
-    System.out.println("실행 결과");
+    printStartMessage();
+
     while (!isGameOver()) {
       proceedRound();
     }
 
     printWinners();
+  }
+
+  private void printStartMessage() {
+    System.out.println("");
+    System.out.println("실행 결과");
   }
 
   private void printWinners() {
