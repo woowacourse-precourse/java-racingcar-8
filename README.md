@@ -16,7 +16,7 @@
 - 과제 진행 요구사항
     - 이슈 없음
 - 기능 요구 사항
-    - 이슈 없음
+    - 입력에 대한 오류 케이스를 추가
 - 프로그래밍 요구 사항
     - 이슈 없음
 
@@ -24,16 +24,16 @@
 
 ### 기능 목록
 
-| ID | 카테고리 | 기능 이름 한글      | 기능 이름 영어               | 설명 |
-|----|------|---------------|------------------------|----|
-| 1  | 입력   | 경주할 자동차 이름 입력 | input names            |    |
-| 2  | 처리   | 구분자로 이름 구별    | distinct each name     |    |
-| 3  | 입력   | 시도할 차수 입력     | input turn             |    |
-| 4  | 처리   | 경주 시작         | start race             |    |
-| 5  | 처리   | 차수마다 진행       | advance each turn      |    |
-| 6  | 처리   | 랜덤하게 자동차 이동   | randomly move car      |    |
-| 7  | 출력   | 차수별 스코어 출력    | output score each turn |    |
-| 8  | 출력   | 우승자 출력        | output winner          |    |
+| ID | 카테고리 | 기능 이름 한글      | 기능 이름 영어               |
+|----|------|---------------|------------------------|
+| 1  | 입력   | 경주할 자동차 이름 입력 | input names            |
+| 2  | 처리   | 구분자로 이름 구별    | distinct each name     |
+| 3  | 입력   | 시도할 차수 입력     | input turn             |
+| 4  | 처리   | 경주 시작         | start race             |
+| 5  | 처리   | 차수마다 진행       | advance each turn      |
+| 6  | 처리   | 랜덤하게 자동차 이동   | randomly move car      |
+| 7  | 출력   | 차수별 스코어 출력    | output score each turn |
+| 8  | 출력   | 우승자 출력        | output winner          |
 
 ### 오류
 
@@ -72,15 +72,24 @@
 
 ### 인수테스트 케이스
 
-| ID | 제목            | 재현될 상황                            | 예상되는 결과                          | 설명 |
-|----|---------------|-----------------------------------|----------------------------------|----|
-| 1  | 정상진행 1        | 3 대의 자동차가 5회의 차수 끝에 1대가 우승하는 시나리오 |                                  |    |
-| 2  | 정상진행 2        | 5 대의 자동차가 3회의 차수 끝에 2대가 우승하는 시나리오 |                                  |    |
-| 3  | 자동차가 2대 미만인경우 | 1대의 차량을 입력                        | IllegalArgumentException 발생 후 종료 |    |
-| 4  | 중복된 이름        | 5개의 이름 중 2개를 중복으로 입력              | IllegalArgumentException 발생 후 종료 |    |
-| 5  | 5자 초과의 이름     | 5개의 이름 중 1개를 6자로 입력               | IllegalArgumentException 발생 후 종료 |    |
-| 6  | 부적절한 차수입력     | "0" , "A" , "1.1" 입력              | IllegalArgumentException 발생 후 종료 |    |
-| 7  | 빈문자열 이름       | "이름에 빈문자열을 입력"                    | IllegalArgumentException 발생 후 종료 |    |
+| ID | 제목            | 재현될 상황                            | 예상되는 결과                          |
+|----|---------------|-----------------------------------|----------------------------------|
+| 1  | 정상진행 1        | 3 대의 자동차가 5회의 차수 끝에 1대가 우승하는 시나리오 |                                  |
+| 2  | 정상진행 2        | 5 대의 자동차가 3회의 차수 끝에 2대가 우승하는 시나리오 |                                  |
+| 3  | 자동차가 2대 미만인경우 | 1대의 차량을 입력                        | IllegalArgumentException 발생 후 종료 |
+| 4  | 중복된 이름        | 5개의 이름 중 2개를 중복으로 입력              | IllegalArgumentException 발생 후 종료 |
+| 5  | 5자 초과의 이름     | 5개의 이름 중 1개를 6자로 입력               | IllegalArgumentException 발생 후 종료 |
+| 6  | 부적절한 차수입력     | "0" , "A" , "1.1" 입력              | IllegalArgumentException 발생 후 종료 |
+| 7  | 빈문자열 이름       | "이름에 빈문자열을 입력"                    | IllegalArgumentException 발생 후 종료 |
+
+---
+
+### 주안점
+
+- 관심사 분리 : 입출력 기술을 담당하는 어댑터와 비지니스 로직을 관리하는 헥사곤을 분리
+- 의존성 역전, 주입
+- 불변성 : 값 클래스, 일급 콜렉션 등에 적용
+- SOLID
 
 ---
 
@@ -89,78 +98,113 @@
 ```mermaid
 classDiagram
     direction TB
-    class Car {
+    class RaceBroadcaster {
+        publishStart()
+        relayScores(Race race)
+        announceWinner(Race race)
     }
 
-    class Cars {
-    }
-
-    class Distance {
+    class Vehicle~T~ {
+        T move()
+        T strop()
     }
 
     class Driver {
-        <<interface>>
+        Vehicle drive(Vehicle)
     }
 
     class Name {
-    }
-
-    class Names {
-    }
-
-    class Race {
-    }
-
-    class turn {
-    }
-
-    class RacingGame {
-        <<interface>>
-    }
-
-    class Vehicle {
-        <<interface>>
-    }
-
-    class CarFactory {
-        <<interface>>
+        String value
     }
 
     class RaceInitialization {
+        Turn turn
+        Names names
     }
+
+    class RacingGame {
+        start()
+    }
+
+    class Race {
+        - Cars cars
+        - Names names
+        Race advance()
+        boolean isAdvanceable()
+        Cars getWinners()
+    }
+
     class RaceInitializationProvider {
-        <<interface>>
+        RaceInitialization get()
+    }
+
+    class CarFactory {
+        Car product(Name name)
     }
 
     class RacingCarFactory {
+        - DriverSupplier supplier
     }
 
-    class RacingGameService {
+    class Distance {
+        long value
+        Distance increase()
+    }
+
+    class Cars {
+        - List~Car~ cars
+        Cars add(Car)
+        Cars getMaxDisatnce()
+    }
+
+    class Names {
+        - List~Name~ names
+        Names add(Name)
+    }
+
+    class turn {
+        long left
+        Turn deduct()
+    }
+
+    class Car {
+        - Name name
+        - Distance distance
+        - Driver driver
+        Car driver()
+        Car move()
+        car Stop()
     }
 
     class DriverSupplier {
-        <<interface>>
-        +getDriver(): Driver
+        Driver get()
     }
 
-    class RaceBroadcaster {
-        <<interface>>
-        +publishStart(Race race)
-        +relayScores(Race race)
-        +announceWinner(Race race)
+    class RacingGameService {
+        - CarFactory
+        - RaceInitializationProvider
+        - RaceBroadcaster
     }
+
+    <<interface>> RaceBroadcaster
+    <<interface>> Vehicle
+    <<interface>> Driver
+    <<interface>> RacingGame
+    <<interface>> RaceInitializationProvider
+    <<interface>> CarFactory
+    <<interface>> DriverSupplier
 
     Vehicle <|.. Car
-    Driver --* Car
-    Name --* Car
-    Distance --* Car
-    Car "0..*" --o Cars
-    Cars --* Race
-    turn --* Race
-    Name --o Names
-    Driver ..> Vehicle
-    Names --* RaceInitialization
-    turn --* RaceInitialization
+    Driver --o Car
+    Name --o Car
+    Distance --o Car
+    Car "n" --o Cars
+    Cars --o Race
+    turn --o Race
+    Name "n" --o Names
+    Vehicle <.. Driver
+    Names --o RaceInitialization
+    turn --o RaceInitialization
     RacingGameService ..> RaceInitializationProvider
     Race <.. RacingGameService
     RacingGameService ..> RaceBroadcaster
@@ -169,4 +213,6 @@ classDiagram
     RacingGameService ..> CarFactory
     RacingCarFactory ..> DriverSupplier
     RacingGameService ..|> RacingGame
+
+
 ```
