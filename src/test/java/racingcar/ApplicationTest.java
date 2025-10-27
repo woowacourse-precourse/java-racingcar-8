@@ -31,6 +31,65 @@ class ApplicationTest extends NsTest {
         );
     }
 
+    @Test
+    void 예외_이름_공백() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("   ", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_이름_빈항목() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,  ", "1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_시도횟수_공백() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "   "))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_시도횟수_음수() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "-1"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
+    void 예외_시도횟수_비숫자() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "1a"))
+                        .isInstanceOf(NumberFormatException.class)
+        );
+    }
+
+    @Test
+    void 기능_공동우승자() {
+        assertRandomNumberInRangeTest(
+                () -> {
+                    run("pobi,crong,honux", "2");
+                    String out = output();
+                    assertThat(out).contains("실행 결과");
+                    assertThat(out).contains("pobi : --");
+                    assertThat(out).contains("crong : -");
+                    assertThat(out).contains("honux : --");
+
+                    assertThat(out).contains("최종 우승자 :");
+                    assertThat(out).contains("pobi");
+                    assertThat(out).contains("honux");
+                },
+                4, 4, 4, 9, 0, 9
+        );
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
