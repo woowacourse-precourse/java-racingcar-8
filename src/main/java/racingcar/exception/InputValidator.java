@@ -22,7 +22,6 @@ public class InputValidator {
 
     public void validateTryCount(String tryCount) {
         isNumericTryCount(tryCount);
-        isOverZeroTryCount(tryCount);
     }
 
     // 자동차 이름에 공백이 포함되어 있는지 검사
@@ -64,13 +63,6 @@ public class InputValidator {
     private void isNumericTryCount(String tryCount) {
         if (!tryCount.matches("\\d+")) {
             throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
-        }
-    }
-
-    // 시도 횟수가 0 이상인지 검사
-    private void isOverZeroTryCount(String tryCount) {
-        if (Integer.parseInt(tryCount) < 0) {
-            throw new IllegalArgumentException("시도 횟수는 0회 이상이어야 합니다.");
         }
     }
 }
