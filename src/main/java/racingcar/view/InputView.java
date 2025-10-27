@@ -3,6 +3,7 @@ package racingcar.view;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.ArrayList;
 import java.util.List;
+import racingcar.util.StringUtils;
 
 public class InputView {
     private static final String INPUT_CAR_MESSAGE = "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)";
@@ -12,8 +13,7 @@ public class InputView {
         System.out.println(INPUT_CAR_MESSAGE);
         String input = Console.readLine();
             //검증 로직
-        List<String> carNames = new ArrayList<>();
-        return carNames;
+        return StringUtils.splitbyComma(input);
     }
 
 
