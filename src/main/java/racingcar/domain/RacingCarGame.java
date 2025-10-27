@@ -8,52 +8,32 @@ import racingcar.util.RandomMoveCondition;
 import racingcar.view.RaceTrackPrinter;
 
 public class RacingCarGame {
-    private List<Car> cars;
-    private int attemptCount;
-    private final MoveCondition moveCondition;
+    private final List<Car> cars = new ArrayList<>();
+    private final int attemptCount;
+    private final RoundPlayer roundPlayer;
+    private final WinnerDecider winnerDecider;
 
     public RacingCarGame(List<String> carNames, int attemptCount) {
         prepareCars(carNames);
         this.attemptCount = attemptCount;
-        this.moveCondition = new RandomMoveCondition(new DefaultRandomNumberGenerator());
+        MoveCondition moveCondition = new RandomMoveCondition(new DefaultRandomNumberGenerator());
+        this.roundPlayer = new RoundPlayer(moveCondition);
+        this.winnerDecider = new WinnerDecider();
     }
 
-    public void play() {
-        System.out.println("실행 결과");
+    public void start() {
+        RaceTrackPrinter.printResultHeader();
+
         for (int i = 0; i < attemptCount; i++) {
-            moveCars();
-            RaceTrackPrinter.printExecutionResult(cars);
-        }
-    }
-
-    private void moveCars() {
-        for (Car car : cars) {
-            if (moveCondition.canMove()) {
-                car.move();
-            }
-        }
-    }
-
-    public List<String> getWinners() {
-        List<String> winners = new ArrayList<>();
-        int maxPosition = 0;
-
-        for (Car car : cars) {
-            if (car.getPosition() > maxPosition) {
-                maxPosition = car.getPosition();
-            }
+            roundPlayer.play(cars);
+            RaceTrackPrinter.printRoundProgress(cars);
         }
 
-        for (Car car : cars) {
-            if (car.getPosition() == maxPosition) {
-                winners.add(car.getName());
-            }
-        }
-        return winners;
+        List<String> winners = winnerDecider.getWinners(cars);
+        RaceTrackPrinter.printWinners(winners);
     }
 
     private void prepareCars(List<String> carNames) {
-        cars = new ArrayList<>();
         for (String name : carNames) {
             cars.add(new Car(name));
         }

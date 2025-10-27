@@ -5,7 +5,6 @@ import racingcar.domain.RacingCarGame;
 import racingcar.input.AttemptCountValidator;
 import racingcar.input.CarNameValidator;
 import racingcar.input.Input;
-import racingcar.view.RacingCarGameWinnerPrinter;
 
 public class Application {
     public static void main(String[] args) {
@@ -18,10 +17,6 @@ public class Application {
         System.out.println();
 
         RacingCarGame game = new RacingCarGame(carNames, attemptCount);
-        game.play();
-        RacingCarGameWinnerPrinter.printWinners(game.getWinners());
-
-        System.out.println(carNames);
-        System.out.println(attemptCount);
+        game.start();
     }
 }
