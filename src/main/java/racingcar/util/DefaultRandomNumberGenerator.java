@@ -1,13 +1,13 @@
 package racingcar.util;
 
-import java.util.Random;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class DefaultRandomNumberGenerator implements RandomNumberGenerator {
-    private static final Random random = new Random();
-    private static final int RANDOM_BOUND = 10;
+    private static final int MIN_RANDOM_NUMBER = 0;
+    private static final int MAX_RANDOM_NUMBER = 9;
 
     @Override
     public int generate() {
-        return random.nextInt(RANDOM_BOUND);
+        return Randoms.pickNumberInRange(MIN_RANDOM_NUMBER, MAX_RANDOM_NUMBER);
     }
 }
