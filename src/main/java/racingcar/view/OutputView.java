@@ -17,6 +17,7 @@ public class OutputView {
   }
 
   public void printWinners(List<String> names) {
+    // 요구 포맷: "최종 우승자 : 이름1, 이름2"
     System.out.println("최종 우승자 : " + String.join(", ", names));
   }
 }
