@@ -26,4 +26,8 @@ public class InputParser {
 
         return result;
     }
+
+    public int parseRoundCount(String roundCountInput) {
+        return 0;
+    }
 }

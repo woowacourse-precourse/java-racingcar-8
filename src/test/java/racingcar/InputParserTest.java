@@ -2,6 +2,9 @@ package racingcar;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
@@ -63,5 +66,33 @@ public class InputParserTest {
         assertThat(thrown)
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ErrorMessage.COMMA_IN_WRONG_PLACE);
+    }
+
+    @Test
+    public void checkRoundCountParser() {
+        String roundCountInput = "3";
+
+        assertThat(toTest.parseRoundCount((roundCountInput)))
+                .isEqualTo(3);
+    }
+
+    @Test
+    public void checkRoundCountParseRejectsNonInteger() {
+        String roundCountInput = "1.0";
+        Throwable thrown = catchThrowable(() -> toTest.parseRoundCount(roundCountInput));
+
+        assertThat(thrown)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ErrorMessage.ROUND_COUNT_INPUT_NOT_INTEGER);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0","-1"})
+    public void checkRoundCountParseRejectsNonPositive(String roundCountInput) {
+        Throwable thrown = catchThrowable(() -> toTest.parseRoundCount(roundCountInput));
+
+        assertThat(thrown)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage(ErrorMessage.ROUND_COUNT_NOT_POSITIVE);
     }
 }
