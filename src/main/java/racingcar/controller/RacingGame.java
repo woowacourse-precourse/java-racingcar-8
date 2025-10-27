@@ -1,7 +1,9 @@
 package racingcar.controller;
 
 import camp.nextstep.edu.missionutils.Console;
+
 import racingcar.domain.Cars;
+import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
 import java.util.Arrays;
@@ -12,7 +14,11 @@ public class RacingGame {
     private int attemptCount;
 
     public void run() {
-        initializeGame();
+        List<String> carNames = InputView.readCarNames();
+        attemptCount = InputView.readAttemptCount();
+        cars = new Cars(carNames);
+
+        OutputView.printGameStart();
         playGame();
         printWinners();
     }
@@ -59,6 +65,6 @@ public class RacingGame {
 
     private void printWinners() {
         List<String> winners = cars.findWinners();
-        System.out.println("\n최종 우승자 : " + String.join(", ", winners));
+        OutputView.printWinners(winners);
     }
 }
