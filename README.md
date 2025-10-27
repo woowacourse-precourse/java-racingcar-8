@@ -35,6 +35,7 @@ jun : -----
 - RandomNumberGenerator : 랜덤 숫자 값 생성 및 전진 여부 결정
 - OutputView : 결과 출력 처리
 - WinnerCalculator : 우승자 판별
+- CarNameValidator : 자동차 이름 검증
 
 ## 디렉토리 구조
 racingcar
