@@ -1,6 +1,9 @@
 package racingcar.validator;
 
 public class RoundCountValidator {
+    private RoundCountValidator() {
+    }
+
     public static int validate(String input) {
         int count = parseToInteger(input);
         validatePositive(count);

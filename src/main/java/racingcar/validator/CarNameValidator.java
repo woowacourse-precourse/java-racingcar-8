@@ -7,6 +7,9 @@ import java.util.Set;
 public class CarNameValidator {
     private static final int MAX_NAME_LENGTH = 5;
 
+    private CarNameValidator() {
+    }
+
     public static void validate(String name) {
         validateNotEmpty(name);
         validateMaxLength(name);
