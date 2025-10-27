@@ -46,4 +46,13 @@ public class Car {
     public int getPositions() {
         return position;
     }
+
+    /*
+    * 현재 자동차가 주어진 위치(position)에 있는지 확인하는 함수
+    * position : 비교할 위치
+    * return : 일치여부
+    */
+    public boolean isAtPosition(int position) {
+        return this.position == position;
+    }
 }
