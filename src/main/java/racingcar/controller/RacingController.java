@@ -40,7 +40,14 @@ public class RacingController {
                 }
             }
 
-            Integer tryCount = inputView.readCarNumber();
+            String tryCount = inputView.readCarNumber();
+
+            if (!tryCount.matches("\\d+")) {
+                throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+            }
+            if (Integer.parseInt(tryCount) < 0) {
+                throw new IllegalArgumentException("시도 횟수는 0회 이상이어야 합니다.");
+            }
         } catch(Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }
