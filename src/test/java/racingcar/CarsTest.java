@@ -82,6 +82,22 @@ class CarsTest {
                 .hasMessageContaining("자동차 이름은 중복될 수 없어요.");
     }
 
+    @Test
+    void 모든_자동차_이동() {
+        // given
+        List<Car> carList = createCars(3);
+        Cars cars = Cars.of(carList);
+
+        // when
+        cars.moveAll(() -> true);
+
+        // then
+        for (Car car : cars.getCars()) {
+            assertThat(car.getPosition().value())
+                    .isOne();
+        }
+    }
+
     private List<Car> createCars(int count) {
         return java.util.stream.IntStream.range(0, count)
                 .mapToObj(i -> Car.of(new Name("car" + i)))
