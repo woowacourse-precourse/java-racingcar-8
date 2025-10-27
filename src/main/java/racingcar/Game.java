@@ -17,6 +17,7 @@ public class Game {
         String tryCount = userInput.inputTryCount();
         validator.tryCountvalidate(tryCount);
         int intTryCount = Integer.parseInt(tryCount);
+
         System.out.println("실행 결과");
         for (int i = 0; i < intTryCount; i++) {
             for (Car car : cars.getCars()) {
