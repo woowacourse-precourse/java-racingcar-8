@@ -1,7 +1,22 @@
 package racingcar;
 
+import java.util.List;
+import racingcar.domain.RacingCarGame;
+import racingcar.input.AttemptCountValidator;
+import racingcar.input.CarNameValidator;
+import racingcar.input.Input;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        List<String> carNames = Input.readCarNames();
+        carNames.forEach(CarNameValidator::validateLength);
+        CarNameValidator.validateDuplicate(carNames);
+
+        int attemptCount = Input.readAttemptCount();
+        AttemptCountValidator.validate(attemptCount);
+        System.out.println();
+
+        RacingCarGame game = new RacingCarGame(carNames, attemptCount);
+        game.start();
     }
 }
