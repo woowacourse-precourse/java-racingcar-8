@@ -17,7 +17,7 @@ public class NameParserTest {
     class ValidCases {
 
         @Test
-        @DisplayName("쉼표 구분 + 앞뒤 공백은 trim")
+        @DisplayName("쉼표 구분 + 앞/뒤 공백은 trim")
         void splitAndTrim() {
             List<String> names = NameParser.parseAndValidate("pobi, woni , jun");
             assertThat(names).containsExactly("pobi", "woni", "jun");

@@ -1,6 +1,6 @@
 package racingcar.util;
 
-public class Validators {
+public final class Validators {
     private static final int NAME_MIN = 1;
     private static final int NAME_MAX = 5;
 
