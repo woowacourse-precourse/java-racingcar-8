@@ -16,6 +16,12 @@ public class Car {
         }
     }
 
+    public void move(int randomNumber) {
+        if (randomNumber >= MIN_FORWARD_NUMBER) {
+            position++;
+        }
+    }
+
 
     public String getName() {
         return name;
