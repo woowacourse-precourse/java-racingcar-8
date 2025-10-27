@@ -1,6 +1,7 @@
 package racingcar.domain.car;
 
 import racingcar.domain.name.Name;
+import racingcar.domain.move.MovePolicy;
 
 public class Car {
     private final Name name;
@@ -13,6 +14,12 @@ public class Car {
     
     public static Car createWithInitialPosition(Name name) {
         return new Car(name, Position.initial());
+    }
+    
+    public void move(MovePolicy movePolicy) {
+        if (movePolicy.shouldMove()) {
+            position = position.increase();
+        }
     }
     
     public Name getName() {
