@@ -33,7 +33,29 @@ public class RacingGameTest {
     }
 
     @Test
-    @DisplayName("우승자 계산")
+    @DisplayName("단독 우승자 계산")
+    void calculateWinner() {
+        Car car1 = new Car("young", 5);
+        Car car2 = new Car("pobi", 3);
+        Car car3 = new Car("jay", 3);
+        List<Car> cars = List.of(car1, car2, car3);
+        Cars currentState = Cars.fromCars(cars);
+
+        TrialCount trialCount = new TrialCount("1");
+        MoveRule moveRule = new RandomMoveRule(new FixedNumberGenerator(5));
+
+        RacingGame game = new RacingGame(currentState, trialCount, moveRule);
+
+        game.start();
+        List<Car> winners = game.getWinners().getCars();
+
+        assertThat(winners).hasSize(1);
+        assertThat(winners).extracting(Car::getName)
+                .containsExactlyInAnyOrder("young");
+    }
+
+    @Test
+    @DisplayName("공동 우승자 계산")
     void calculateWinners() {
         Car car1 = new Car("young", 3);
         Car car2 = new Car("pobi", 5);
@@ -53,5 +75,4 @@ public class RacingGameTest {
         assertThat(winners).extracting(Car::getName)
                 .containsExactlyInAnyOrder("pobi", "jay");
     }
-
 }
