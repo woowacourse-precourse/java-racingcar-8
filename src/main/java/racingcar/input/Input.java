@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.input;
 
 import java.util.*;
 import java.util.regex.Pattern;

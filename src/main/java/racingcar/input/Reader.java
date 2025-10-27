@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.input;
 
 /**
  * 입력 객체 추상화
