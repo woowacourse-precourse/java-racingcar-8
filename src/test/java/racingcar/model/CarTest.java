@@ -31,4 +31,12 @@ public class CarTest {
         assertThat(car.getCarName()).isEqualTo("abe12");
         assertThat(car.getMoving()).isEqualTo(0);
     }
+
+    @Test
+    void 차의_이동거리_증가_성공_테스트(){
+        Car car = new Car("efw5");
+        car.addMoving();
+
+        assertThat(car.getMoving()).isEqualTo(1);
+    }
 }
