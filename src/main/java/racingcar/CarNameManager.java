@@ -28,6 +28,9 @@ public class CarNameManager {
         }
 
         checkDuplicates(names);
+        for(String name : names){
+            CarNameValidator.validate(name);
+        }
 
         return names;
     }
