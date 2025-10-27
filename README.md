@@ -3,8 +3,8 @@
 1. [x] docs(readme): 기능 목록/진행 순서 작성
 2. [x] feat(domain): Car 생성 및 이름 검증(1~5자)
 3. [x] test: Car 이름 검증 테스트(빈값/공백/5자 초과)
-4. [ ] feat(policy): MovePolicy(기본 n≥4) 추가
-5. [ ] test: MovePolicy 경계 테스트(3 정지, 4 전진)
+4. [x] feat(policy): MovePolicy(기본 n≥4) 추가
+5. [x] test: MovePolicy 경계 테스트(3 정지, 4 전진)
 6. [ ] feat(io): InputView—자동차 이름 입력/파싱/검증
 7. [ ] feat(io): InputView—시도 횟수 입력/검증(정수, ≥1)
 8. [ ] feat(domain): RacingGame—시도 횟수만큼 진행(랜덤 주입)
