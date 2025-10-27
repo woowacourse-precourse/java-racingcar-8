@@ -17,6 +17,7 @@ public class Cars {
 
     public static Cars from(String userInput) {
         List<String> nameTokens = Arrays.stream(userInput.split(CAR_NAMES_DELIMITER))
+                .map(String::strip)
                 .toList();
 
         validateNameTokens(nameTokens);
