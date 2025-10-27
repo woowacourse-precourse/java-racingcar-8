@@ -69,7 +69,8 @@ public class ApplicationAcceptanceTest extends NsTest {
                 new String[]{"John,Sansa,Bran,Tyrion,Rob", "3", "5자 초과이름존재: Tyrion"},
                 new String[]{"John,Sansa,Bran", "0", "차수를 0으로 지정"},
                 new String[]{"John,Sansa,Bran", "A", "차수를 문자로 지정"},
-                new String[]{"John,Sansa,Bran", "1.5", "차수를 소수로 지정"}
+                new String[]{"John,Sansa,Bran", "1.5", "차수를 소수로 지정"},
+                new String[]{"John,Sansa,", "1", "마지막 구분자 빈문자열 추가"}
         );
         for (String[] input : inputs) {
             String names = input[0];

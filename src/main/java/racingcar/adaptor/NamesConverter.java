@@ -10,7 +10,7 @@ public class NamesConverter implements InputLineConverter<Names> {
     public Names convert(InputLine line) {
         String value = line.value();
 
-        String[] parts = value.split(DELIMITER);
+        String[] parts = value.split(DELIMITER, -1);
 
         return map(parts);
     }

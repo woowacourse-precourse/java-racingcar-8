@@ -80,6 +80,7 @@
 | 4  | 중복된 이름        | 5개의 이름 중 2개를 중복으로 입력              | IllegalArgumentException 발생 후 종료 |    |
 | 5  | 5자 초과의 이름     | 5개의 이름 중 1개를 6자로 입력               | IllegalArgumentException 발생 후 종료 |    |
 | 6  | 부적절한 차수입력     | "0" , "A" , "1.1" 입력              | IllegalArgumentException 발생 후 종료 |    |
+| 7  | 빈문자열 이름       | "이름에 빈문자열을 입력"                    | IllegalArgumentException 발생 후 종료 |    |
 
 ---
 
