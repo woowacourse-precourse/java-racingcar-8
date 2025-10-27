@@ -1,0 +1,19 @@
+package racingcar;
+
+import java.util.List;
+
+import camp.nextstep.edu.missionutils.Randoms;
+
+public class GameManager {
+  private List<Player> players;
+  private int tryCount;
+
+  public GameManager(List<Player> players, int tryCount) {
+    this.players = players;
+    this.tryCount = tryCount;
+  }
+
+  private int getRandomNumber() {
+    return Randoms.pickNumberInRange(0, 9);
+  }
+}
