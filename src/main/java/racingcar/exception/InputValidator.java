@@ -1,4 +1,4 @@
-package racingcar.model;
+package racingcar.exception;
 
 public class InputValidator {
     public void validateCarNames(String carNames) {

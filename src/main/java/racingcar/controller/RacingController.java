@@ -1,16 +1,32 @@
 package racingcar.controller;
 
-import racingcar.model.InputValidator;
-import racingcar.view.InputView;
+import racingcar.exception.InputValidator;
+import racingcar.view.Input;
+
+import java.util.Arrays;
+import java.util.List;
 
 public class RacingController {
-    InputView inputView = new InputView();
+    Input inputView = new Input();
     InputValidator inputValidator = new InputValidator();
 
     public void run() {
         try {
             String carNames = inputView.readCarName();
             inputValidator.validateCarNames(carNames);
+
+            // 구분자 쉼표(,)를 기준으로 자동차 이름을 분리
+            List<String> carNamesList = Arrays.asList(carNames.split(",", -1));
+
+            for (String name : carNamesList) {
+                if (name.isEmpty()) {
+                    throw new IllegalArgumentException("자동차 이름은 빈 문자열일 수 없습니다.");
+                }
+
+                if (name.length() > 5) {
+                    throw new IllegalArgumentException("자동차 이름은 5자를 초과할 수 없습니다.");
+                }
+            }
         } catch(Exception e) {
             throw new IllegalArgumentException(e.getMessage(), e);
         }
