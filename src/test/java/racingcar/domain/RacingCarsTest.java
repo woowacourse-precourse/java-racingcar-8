@@ -1,0 +1,78 @@
+package racingcar.domain;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import racingcar.domain.dto.CarStatusDto;
+import racingcar.domain.number.MoveNumberGenerator;
+import racingcar.domain.number.StopNumberGenerator;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
+
+class RacingCarsTest {
+
+    private RacingCars racingCars;
+
+    @BeforeEach
+    void setUp() {
+        racingCars = new RacingCars(List.of("Pobi", "woni", "jun"));
+    }
+
+    @Test
+    void racingCars_FailLongName() {
+        List<String> longCarNames = List.of("PobiPobi", "woni", "jun");
+
+        assertThatThrownBy(() -> new RacingCars(longCarNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("이름은 1자 이상 5자 이하여야 합니다");
+    }
+
+    @Test
+    void racingCars_Duplicate() {
+        List<String> duplicateCarNames = List.of("Pobi", "Pobi");
+
+        assertThatThrownBy(() -> new RacingCars(duplicateCarNames))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("자동차 이름은 중복을 허용하지 않습니다");
+    }
+
+    @Test
+    void moveAll_Move() {
+        racingCars.moveAll(new MoveNumberGenerator());
+
+        List<CarStatusDto> allCarStatusDto = racingCars.getAllCarStatusDto();
+
+        assertThat(allCarStatusDto)
+                .extracting(CarStatusDto::position)
+                .containsExactly(1, 1, 1);
+    }
+
+    @Test
+    void moveAll_Stop() {
+        racingCars.moveAll(new StopNumberGenerator());
+
+        List<CarStatusDto> allCarStatusDto = racingCars.getAllCarStatusDto();
+
+        assertThat(allCarStatusDto)
+                .hasSize(3)
+                .extracting(CarStatusDto::position)
+                .containsExactly(0, 0, 0);
+    }
+
+    @Test
+    void getAllCarStatusDto() {
+        List<CarStatusDto> allCarStatusDto = racingCars.getAllCarStatusDto();
+
+        assertThat(allCarStatusDto)
+                .hasSize(3)
+                .extracting(CarStatusDto::carName, CarStatusDto::position)
+                .containsExactly(
+                        tuple("Pobi", 0),
+                        tuple("woni", 0),
+                        tuple("jun", 0)
+                );
+    }
+}
