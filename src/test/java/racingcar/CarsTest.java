@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
-import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 class CarsTest {
@@ -26,9 +25,7 @@ class CarsTest {
     @Test
     void 자동차가_2대_미만이면_예외_발생() {
         // given
-        List<Car> carList = List.of(
-                Car.of(new Name("pobi"))
-        );
+        List<Car> carList = createCars(1);
 
         // expected
         assertThatThrownBy(() -> Cars.of(carList))
@@ -39,13 +36,41 @@ class CarsTest {
     @Test
     void 자동차가_10대를_초과하면_예외_발생() {
         // given
-        List<Car> carList = IntStream.rangeClosed(1, 11)
-                .mapToObj(i -> Car.of(new Name("car" + i)))
-                .toList();
+        List<Car> carList = createCars(11);
 
         // expected
         assertThatThrownBy(() -> Cars.of(carList))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("자동차는 최대 10대까지 생성할 수 있어요.");
+    }
+
+    @Test
+    void 자동차_경계_값인_2대_생성_성공() {
+        // given
+        List<Car> carList = createCars(2);
+
+        // when
+        Cars cars = Cars.of(carList);
+
+        // then
+        assertThat(cars.getCars()).hasSize(2);
+    }
+
+    @Test
+    void 자동차_경계_값인_10대_생성_성공() {
+        // given
+        List<Car> carList = createCars(10);
+
+        // when
+        Cars cars = Cars.of(carList);
+
+        // then
+        assertThat(cars.getCars()).hasSize(10);
+    }
+
+    private List<Car> createCars(int count) {
+        return java.util.stream.IntStream.range(0, count)
+                .mapToObj(i -> Car.of(new Name("car" + i)))
+                .toList();
     }
 }
