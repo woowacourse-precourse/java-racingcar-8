@@ -10,6 +10,11 @@ public class Application {
         String[] names = parseNames(rawNames);
         validateNames(names);
 
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        int attempts = parsePositiveInt(Console.readLine());
+        if (attempts < 1) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
+        }
     }
 
     private static String[] parseNames(String input) {
@@ -30,6 +35,16 @@ public class Application {
             if (n.length() > 5) {
                 throw new IllegalArgumentException("자동차 이름은 5자 이하여야 합니다: " + n);
             }
+        }
+    }
+
+    private static int parsePositiveInt(String text) {
+        try {
+            int v = Integer.parseInt(text.trim());
+            if (v < 1) throw new NumberFormatException();
+            return v;
+        } catch (Exception e) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상의 숫자여야 합니다.");
         }
     }
 }
