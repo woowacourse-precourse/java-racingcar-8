@@ -11,6 +11,9 @@ public class OutputView {
     private static final String RESULT_TITLE = "실행 결과";
     private static final String POSITION_MAKER = "-";
 
+    private static final String WINDER_MESSAGE_PREFIX = "최종 우승자 :";
+    private static final String WINNER_DELIMITER = ",";
+
     private OutputView() {
     }
 
@@ -22,7 +25,7 @@ public class OutputView {
 
     private static void renderWinner(List<RacingCar> winer) {
         List<String> names = winer.stream().map(RacingCar::getName).toList();
-        System.out.printf("최종 우승자 : %s", String.join(",", names));
+        System.out.printf(WINDER_MESSAGE_PREFIX + " %s", String.join(WINNER_DELIMITER, names));
 
     }
 
