@@ -4,7 +4,7 @@ import java.util.List;
 
 public class InputValidator {
 
-    private final static String NUMERIC_PATTERN = "\\d+";
+    private final static String NUMERIC_PATTERN = "-?\\d+";
 
     public static void notEmpty(String input, String message) {
         if (input == null || input.isBlank()) {
