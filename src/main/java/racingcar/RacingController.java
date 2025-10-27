@@ -36,6 +36,7 @@ public class RacingController {
 
         // 우승자 출력
         List<Car> championCars = racingService.getChampionCars();
+        outputView.printChampion(championCars);
     }
 
     private List<Car> createCarsFromInput(String carNamesInput) {
