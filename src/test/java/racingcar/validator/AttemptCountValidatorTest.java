@@ -2,6 +2,8 @@ package racingcar.validator;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -23,12 +25,10 @@ class AttemptCountValidatorTest {
     }
 
     @DisplayName("0 이하 숫자면 예외 발생")
-    @Test
-    void 정수지만_0이하면_예외() {
-        assertThatThrownBy(() -> AttemptCountValidator.validate("0"))
-                .isInstanceOf(IllegalArgumentException.class);
-
-        assertThatThrownBy(() -> AttemptCountValidator.validate("-3"))
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "0.1", "-3", "-10"})
+    void 정수지만_0이하면_예외(String input) {
+        assertThatThrownBy(() -> AttemptCountValidator.validate(input))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
