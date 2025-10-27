@@ -33,7 +33,6 @@ public class Car {
         }
     }
 
-
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -48,6 +47,13 @@ public class Car {
     @Override
     public int hashCode() {
         return Objects.hash(name);
+    }
+
+    public String getName() {
+        return name;
+    }
+    public int getPosition() {
+        return position;
     }
 
     public CarStatusDto getCarStatus() {

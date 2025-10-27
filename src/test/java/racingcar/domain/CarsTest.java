@@ -10,8 +10,26 @@ import racingcar.dto.CarStatusDto;
 public class CarsTest {
 
     @Test
+    void 최대_포지션_값을_가진_자동차들_우승자로_선정하기() {
+        String inputText = "막스,리구,인규";
+
+        Cars cars = Cars.from(inputText);
+
+        Assertions.assertRandomNumberInRangeTest(
+                cars::tryMoveAll,
+                4, 3, 1
+        );
+
+        assertThat(cars.findWinners())
+                .extracting(winner -> winner)
+                .containsExactly("막스");
+    }
+
+    @Test
     void 자동차들_이동_시도() {
-        Cars cars = Cars.from("막스,리구,인규");
+        String inputText = "막스,리구,인규";
+
+        Cars cars = Cars.from(inputText);
 
         Assertions.assertRandomNumberInRangeTest(
                 cars::tryMoveAll,
