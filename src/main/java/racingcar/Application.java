@@ -11,6 +11,8 @@ public class Application {
         StringParser stringParser = new StringParser();
         ArrayList<String> carName;
         CarFactory carFactory = new CarFactory();
+        Race race = new Race();
+        RaceResult raceResult = new RaceResult();
         ArrayList<Car> cars;
 
 
@@ -20,6 +22,14 @@ public class Application {
         carName = stringParser.parseCars(str);
 
         cars = carFactory.make(carName);
+
+        System.out.println("시도할 횟수는 몇 회인가요?");
+        int trys = Integer.parseInt(Console.readLine());
+        System.out.println();
+
+        race.start(trys,cars);
+
+        raceResult.print(cars);
 
 
 
