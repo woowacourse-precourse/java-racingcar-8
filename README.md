@@ -16,6 +16,8 @@
     - RacingGame은 NumberGenerator 인터페이스에만 의존한다.
     - 어떤 generator를 쓸지는 외부에서 결정한다.
     - 이로써 테스트가 쉬워진다.
+- "쉼표로 구분하기", "숫자로 변환하기"는 누구의 책임인가
+    - 입력값 포맷에 따른 입력값 파싱은 컨트롤러의 역할이다.
 
 ## 기능적 판단 사항
 
@@ -37,3 +39,31 @@
 - [X] 자동차 경주 게임을 완료한 후, 누가 우승했는지 출력한다.
 - [X] 우승자는 한명 이상 일 수 있다.
 - [X] 사용자가 잘못 입력한 경우 `IllegalArgumentExcpetion`을 발생시키고 종료한다.
+
+## 패키지 구조
+
+```
+racingcar
+├── Application.java
+├── controller
+│   ├── dto
+│   │   └── GameResultDto.java
+│   ├── InputParser.java
+│   └── RacingCarController.java
+├── model
+│   ├── Car.java
+│   ├── CarName.java
+│   ├── CarPosition.java
+│   ├── dto
+│   │   ├── CarSnapshot.java
+│   │   ├── GameSnapshot.java
+│   │   └── RoundSnapshot.java
+│   ├── NumberGenerator.java
+│   ├── PlayCount.java
+│   ├── RacingGame.java
+│   └── RandomNumberGenerator.java
+├── util
+└── view
+    ├── InputView.java
+    └── OutputView.java
+```
