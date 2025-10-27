@@ -1,7 +1,27 @@
 package racingcar;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        ConsoleInput input = new ConsoleInput();
+        List<String> carNames = input.readCarNames();
+        int rounds = input.readTryCount();
+
+        List<Car> cars = new ArrayList<>();
+        for (String name : carNames) {
+            cars.add(new Car(name));
+        }
+
+        ConsoleOutput output = new ConsoleOutput();
+        RaceGame game = new RaceGame(cars, output);
+
+        output.printRaceStart();
+        game.run(rounds);
+
+        WinnerDecider decider = new WinnerDecider();
+        List<String> winners = decider.findWinners(cars);
+        output.printWinners(winners);
     }
 }
