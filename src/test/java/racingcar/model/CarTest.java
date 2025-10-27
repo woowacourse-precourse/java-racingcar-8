@@ -1,0 +1,45 @@
+package racingcar.model;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import org.junit.jupiter.api.Test;
+
+class CarTest {
+
+    @Test
+    void move() throws Exception {
+        //given
+        Car car = Car.of("zzzzz");
+
+        //when
+        car.move(() -> true);
+
+        //then
+        assertThat(car.getPosition()).isEqualTo(1);
+    }
+
+    @Test
+    void notMove() throws Exception {
+        //given
+        Car car = Car.of("zzzzz");
+
+        //when
+        car.move(() -> false);
+
+        //then
+        assertThat(car.getPosition()).isZero();
+    }
+
+    @Test
+    void validateName() throws Exception {
+        //given
+
+        //expect
+        assertThatThrownBy(() -> Car.of("zzzzzzzzzz"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("자동차 이름은 1~5자여야 합니다.");
+
+    }
+
+}
