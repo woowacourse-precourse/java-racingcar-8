@@ -36,7 +36,7 @@ public class RacingController {
 
             // 자동차 경주 게임 시작
             Cars cars = new Cars(carNamesList);
-            racingService.runRace(cars, tryCount);
+            racingService.runRace(cars, tryCount, outputView);
 
             // 우승자 출력
             Stream<Car> winnerCars = racingService.getWinners(cars);
