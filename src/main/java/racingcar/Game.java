@@ -42,7 +42,19 @@ public class Game {
 
     public String getWinnerString() {
         String base = "최종 우승자 : ";
-        return base;
+
+        List<String> winnerNames = new ArrayList<String>();
+
+        for (Car currentCar: carList) {
+            if (currentCar.getDist() == maxDist)
+                winnerNames.add(currentCar.getName());
+        }
+
+        if (winnerNames.size() == 1)
+            return base + winnerNames.getFirst();
+        else
+            return base + String.join(", ", winnerNames);
+
     }
 
     public List<Car> getCarList(){

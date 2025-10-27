@@ -20,6 +20,7 @@ public class Application {
             System.out.println();
         }
 
+        System.out.println(game.getWinnerString());
         Console.close();
     }
 }

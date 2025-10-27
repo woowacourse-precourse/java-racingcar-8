@@ -20,11 +20,15 @@ public class GameTest {
 
     @BeforeAll
     public static void setUpTest() {
-        testSimulation = new RandomNumberGeneratorForTests(1,5,3, 4,4,2, 1,4,3);
         testNames = new ArrayList<String>();
         testNames.add("pobi");
         testNames.add("loopy");
         testNames.add("eddie");
+    }
+
+    @BeforeEach
+    public void resetRandomNumberGenerator() {
+        testSimulation = new RandomNumberGeneratorForTests(1,5,3, 4,4,2, 1,4,3);
     }
 
     @Test
@@ -37,10 +41,10 @@ public class GameTest {
 
         assertThat(testGame)
                 .extracting("maxDist")
-                .isEqualTo(2);
+                .isEqualTo(3);
         assertThat(testGame.getCarList())
                 .extracting(Car::getDist)
-                .containsExactly(1,2,0);
+                .containsExactly(1,3,0);
     }
 
     @Test
