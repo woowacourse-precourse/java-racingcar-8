@@ -12,20 +12,33 @@ public class Cars {
     private final List<Car> cars;
 
     public Cars(List<Car> cars) {
-        validateCars(cars);
         this.cars = List.copyOf(cars);
     }
 
     public static Cars from(String userInput) {
         List<String> nameTokens = Arrays.stream(userInput.split(CAR_NAMES_DELIMITER))
                 .toList();
-        validateDuplicateNames(nameTokens);
+
+        validateNameTokens(nameTokens);
+
         List<Car> cars = new ArrayList<>();
         for (String nameToken : nameTokens) {
             cars.add(new Car(nameToken));
         }
 
         return new Cars(cars);
+    }
+
+    private static void validateNameTokens(List<String> nameTokens) {
+        validateNameCount(nameTokens);
+        validateDuplicateNames(nameTokens);
+    }
+
+    private static void validateNameCount(List<String> nameTokens) {
+        if (nameTokens.size() < MIN_CAR_COUNT) {
+            String message = "자동차 이름을 2대 이상 입력해주세요.";
+            throw new IllegalArgumentException(message);
+        }
     }
 
     private static void validateDuplicateNames(List<String> nameTokens) {
@@ -38,17 +51,6 @@ public class Cars {
     private static boolean hasDuplicate(List<String> nameTokens) {
         Set<String> uniqueNames = new HashSet<>(nameTokens);
         return nameTokens.size() != uniqueNames.size();
-    }
-
-    private void validateCars(List<Car> cars) {
-        validateCarCount(cars);
-    }
-
-    private void validateCarCount(List<Car> cars) {
-        if (cars.size() < MIN_CAR_COUNT) {
-            String message = "자동차 이름을 2대 이상 입력해주세요.";
-            throw new IllegalArgumentException(message);
-        }
     }
 
     public List<Car> getCars() {
