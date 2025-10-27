@@ -24,7 +24,7 @@ public class GameController {
 
         // 3) 도메인 준비
         Cars cars = Cars.from(names);
-        MoveStrategy strategy = new RandomMoveStrategy();
+        final MoveStrategy strategy = RandomMoveStrategy.INSTANCE;
 
         // 4) 실행 결과 헤더
         OutputView.printRunHeader();
