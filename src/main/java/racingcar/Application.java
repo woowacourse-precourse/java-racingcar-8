@@ -4,8 +4,10 @@ import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
-        String input = "pobi, woni, jun"; // TODO io handler 필요
-        int tryCount = 5; // TODO io handler 필요
+        String input = IoHandler.getCarNames();
+        int tryCount = IoHandler.getTryCount();
+
+        IoHandler.startRace();
 
         List<String> names = CarNameManager.parse(input);
         List<Car> cars = names.stream()
@@ -17,6 +19,6 @@ public class Application {
         }
 
         List<Car> winnerCars = RacingGame.findWinners(cars);
-        // TODO io handler 필요
+        IoHandler.printWinners(winnerCars);
     }
 }
