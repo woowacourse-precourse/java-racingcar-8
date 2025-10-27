@@ -1,6 +1,7 @@
 package racingcar.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Cars {
@@ -16,8 +17,12 @@ public class Cars {
                 .forEach(Car::moveForward);
     }
 
-    public void addCar(Car car){
-        cars.add(car);
+    public static Cars fromCarNames(String[] carNames){
+        List<Car> cars = Arrays.stream(carNames)
+                .map(Car::from)
+                .toList();
+
+        return new Cars(cars);
     }
 
     public void printAllLocation() {
