@@ -35,7 +35,6 @@ class RaceControllerTest {
 
         String tryCountInput = "5";
 
-        // "이 코드가 실행되었을 때 (when)"
         assertThatThrownBy(() -> raceController.race(invalidInput, tryCountInput))
                 .isInstanceOf(IllegalArgumentException.class);
     }
