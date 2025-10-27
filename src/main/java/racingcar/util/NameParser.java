@@ -3,13 +3,15 @@ package racingcar.util;
 import java.util.ArrayList;
 import java.util.List;
 
+import static racingcar.util.ErrorMessage.*;
+
 public final class NameParser {
     private NameParser() {}
 
     // 사용자 입력 문자열 검증하고, 자동차 이름 리스트로 반환
     public static List<String> parseAndValidate(String raw) {
         if (raw == null) {
-            throw new IllegalArgumentException("입력이 null 입니다.");
+            throw new IllegalArgumentException(INPUT_REQUIRED);
         }
         // 쉼표 외 다른 구분자 썼는지 검사
         Validators.validateNoForeignSeparatorsWhenNoComma(raw);
@@ -17,7 +19,7 @@ public final class NameParser {
         // 공백 허용: 앞/뒤 공백 제거
         String trimmed = raw.trim();
         if (trimmed.isEmpty()) {
-            throw new IllegalArgumentException("이름을 입력하세요.");
+            throw new IllegalArgumentException(INPUT_REQUIRED);
         }
 
         // 쉼표 기준으로 문자열 쪼갬 (-1: 빈 문자열 포함)
