@@ -2,6 +2,7 @@ package racingcar.domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Cars {
 
@@ -29,7 +30,7 @@ public class Cars {
         cars.forEach(Car::printNow);
     }
 
-    public List<Car> judgeWinner() {
+    public String judgeWinner() {
         List<Car> winners = new ArrayList<>();
         Integer maxMove = 0;
         cars.forEach(car -> {
@@ -42,6 +43,8 @@ public class Cars {
                 winners.add(car);
             }
         });
-        return winners;
+        return winners.stream()
+                .map(Car::getName)
+                .collect(Collectors.joining(", "));
     }
 }

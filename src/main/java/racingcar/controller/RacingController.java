@@ -26,7 +26,7 @@ public class RacingController {
             cars.roundProcess();
             outputView.showCurrent(cars);
         }
-        List<Car> winners = cars.judgeWinner();
+        String winners = cars.judgeWinner();
         outputView.showWinners(winners);
     }
 }

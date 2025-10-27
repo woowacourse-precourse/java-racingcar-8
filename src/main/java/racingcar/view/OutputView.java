@@ -1,10 +1,6 @@
 package racingcar.view;
 
-import racingcar.domain.Car;
 import racingcar.domain.Cars;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 import static racingcar.enums.InfoMessage.EXECUTION_RESULT;
 import static racingcar.enums.InfoMessage.FINAL_WINNER;
@@ -19,9 +15,7 @@ public class OutputView {
         System.out.println();
     }
 
-    public void showWinners(List<Car> winners) {
-        System.out.println(FINAL_WINNER.getMessage() + winners.stream()
-                .map(Car::getName)
-                .collect(Collectors.joining(", ")));
+    public void showWinners(String winners) {
+        System.out.println(FINAL_WINNER.getMessage() + winners);
     }
 }

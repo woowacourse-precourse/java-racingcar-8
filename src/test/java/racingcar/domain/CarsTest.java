@@ -33,7 +33,7 @@ class CarsTest {
         cars.roundProcess();
 
         // then
-        Assertions.assertThat(cars.judgeWinner().size()).isGreaterThan(0);
+        Assertions.assertThat(cars.judgeWinner().split(",").length).isGreaterThan(0);
     }
 
 }
