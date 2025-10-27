@@ -1,6 +1,7 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.*;
 
@@ -13,6 +14,9 @@ public class Application {
         int rounds = parseRounds(Console.readLine());
 
         System.out.println("\n실행 결과");
+        for (int i = 0; i < rounds; i++) {
+            runRound(cars);
+        }
     }
 
     private static Map<String, Integer> createCars(String input) {
@@ -31,4 +35,22 @@ public class Application {
         }
         return rounds;
     }
+
+    private static void runRound(Map<String, Integer> cars) {
+        // 각 자동차 전진 처리
+        for (String carName : cars.keySet()) {
+            if (Randoms.pickNumberInRange(0, 9) >= 4) {
+                cars.put(carName, cars.get(carName) + 1);
+            }
+        }
+
+        // 각 라운드 결과 출력
+        for (String carName : cars.keySet()) {
+            int position = cars.get(carName);
+            System.out.println(carName + " : " + "-".repeat(position));
+        }
+        System.out.println();
+    }
+
+
 }
