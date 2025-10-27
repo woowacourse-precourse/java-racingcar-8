@@ -56,6 +56,9 @@ public class Application {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("[ERROR] 시도 횟수는 비어 있을 수 없습니다.");
         }
+        if (!input.matches("[0-9]+")) {
+            throw new IllegalArgumentException("[ERROR] 시도 횟수는 숫자만 입력 가능합니다.");
+        }
         int attemptCount = toInt(input);
         if (attemptCount <= 0 || attemptCount > MAX_ATTEMPT_COUNT) {
             throw new IllegalArgumentException("[ERROR] 시도 횟수가 올바르지 않습니다.");
