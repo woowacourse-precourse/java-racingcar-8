@@ -29,6 +29,7 @@ public class Racingcar {
             racing(carNames, map);
         }
 
+
     }
 
     private void racing(String[] carNames, Map<String, String> map) {
@@ -36,7 +37,19 @@ public class Racingcar {
         for(String name : carNames){
             int rand = Randoms.pickNumberInRange(0, 9);
             boolean b = validateMoveForward(rand);
+            moveCar(name, b, map);
+
         }
+    }
+
+    private void moveCar(String name, boolean b, Map<String, String> map) {
+        if(b){
+            moveForward(name, map);
+        }
+    }
+
+    private void moveForward(String name, Map<String, String> map) {
+        map.put(name, map.getOrDefault(name, "")+"-");
     }
 
     private boolean validateMoveForward(int rand) {
