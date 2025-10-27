@@ -1,19 +1,21 @@
 package racingcar.domain;
 
 import racingcar.strategy.MoveStrategy;
+import racingcar.validator.NameValidator;
 
-public class Car {
+public final class Car {
     private final String name;
     private int position = 0;
 
     public Car(String name) {
-        // 이름 검증은 추후 연결
+        NameValidator.validate(name);
         this.name = name;
     }
 
     public void move(MoveStrategy strategy) {
-        throw new UnsupportedOperationException("TBD");
-    }
+        if (strategy.moveable()) {
+            position++;
+        }    }
 
     public String name() {
         return name;
