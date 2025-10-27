@@ -31,7 +31,10 @@ public class CarController {
 
     public int inputGameNumbers(){
         String gameNumbersInput = Console.readLine();
-        return Integer.parseInt(gameNumbersInput);
+        int gameNumbers = Integer.parseInt(gameNumbersInput);
+        InputValidation.checkGameNumbers(gameNumbers);
+
+        return gameNumbers;
     }
 
     public void doCarRace(RacingCarListDTO racingCarListDTO, GameNumberDTO gameNumberDTO){
