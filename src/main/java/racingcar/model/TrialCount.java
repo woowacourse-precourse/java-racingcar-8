@@ -47,12 +47,12 @@ public class TrialCount {
     }
 
     private void validateNonNegative(String value) {
-        if (isNegative(value)) {
+        if (!isPositive(value)) {
             throw new IllegalArgumentException(MessageFormat.format(TRIAL_COUNT_FORMAT_ERROR_MESSAGE, value));
         }
     }
 
-    private boolean isNegative(String value) {
-        return Integer.parseInt(value) < 0;
+    private boolean isPositive(String value) {
+        return Integer.parseInt(value) > 0;
     }
 }
