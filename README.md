@@ -32,5 +32,8 @@
   - [x] 무작위 값이 3 이하일 경우 전진하지 않고 가만히 있기 
  
  
-- [ ] 추가적인 예외 처리 기능 구현
-  - [ ] 사용자의 잘못된 입력 값에 대해 `IllegalArgumentException`
+- [x] 추가적인 예외 처리 기능 구현
+  - [x] 사용자의 잘못된 입력 값에 대해 `IllegalArgumentException`
+
+- [x] 테스트 코드 작성하기
+  - [x] 구성한 도메인 별 테스트 코드 작성하기 (`Car`, `Cars`, `TryCount`)
