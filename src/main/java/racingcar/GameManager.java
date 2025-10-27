@@ -69,6 +69,7 @@ public class GameManager {
     for (Player player : players) {
       System.out.println(player.getName() + " : " + "-".repeat(player.getPosition()));
     }
+
     System.out.println("");
   }
 
