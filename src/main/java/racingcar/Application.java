@@ -1,7 +1,11 @@
 package racingcar;
 
+import racingcar.controller.RaceController;
+import racingcar.model.service.RaceService;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        RaceController raceController = new RaceController(new RaceService());
+        raceController.run();
     }
 }
