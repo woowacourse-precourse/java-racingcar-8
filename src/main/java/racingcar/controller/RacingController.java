@@ -20,9 +20,11 @@ public class RacingController {
         int tryCount = input.readTryCount();
 
         List<Car> cars = racingService.createCars(names);
+        output.printResultTitle();
 
         for (int i = 0; i < tryCount; i++) {
             racingService.raceRound(cars);
+            output.printRoundResult(cars);
         }
     }
 }
