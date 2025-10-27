@@ -14,7 +14,9 @@ class CarTest {
         assertRandomNumberInRangeTest(
                 () -> {
                     Car car = new Car("hello", 0);
+
                     car.move();
+
                     assertThat(car.getMoveCount()).isEqualTo(1);
                 },
                 MOVING_FORWARD
@@ -26,7 +28,9 @@ class CarTest {
         assertRandomNumberInRangeTest(
                 () -> {
                     Car car = new Car("hello", 0);
+
                     car.move();
+
                     assertThat(car.getMoveCount()).isEqualTo(0);
                 },
                 STOP
@@ -36,6 +40,7 @@ class CarTest {
     @Test
     void 이름_부여_테스트() {
         Car car = new Car("ruler", 0);
+        
         assertThat(car.getName()).isEqualTo("ruler");
     }
 

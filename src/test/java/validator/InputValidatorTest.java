@@ -7,7 +7,6 @@ import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
 
 class InputValidatorTest extends NsTest {
-
     @Test
     void 사용자_입력_구분자_예외_테스트() {
         assertSimpleTest(() ->
@@ -32,6 +31,5 @@ class InputValidatorTest extends NsTest {
 
     @Override
     protected void runMain() {
-
     }
 }

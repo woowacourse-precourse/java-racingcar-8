@@ -20,7 +20,7 @@ class CarDisplayTest extends NsTest {
                     for (int i = 0; i < tryCount; i++) {
                         car.move();
                     }
-                    
+
                     CarDisplay.display(car);
 
                     assertThat(output()).contains("ruler : --");
@@ -31,6 +31,5 @@ class CarDisplayTest extends NsTest {
 
     @Override
     protected void runMain() {
-
     }
 }

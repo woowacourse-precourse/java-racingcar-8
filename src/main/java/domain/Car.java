@@ -10,6 +10,7 @@ public class Car {
 
     public Car(String name, int moveCount) {
         CarValidator.checkNameLength(name);
+        
         this.name = name;
         this.moveCount = moveCount;
     }

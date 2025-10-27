@@ -23,6 +23,5 @@ class WinnerDisplayTest extends NsTest {
 
     @Override
     protected void runMain() {
-
     }
 }
