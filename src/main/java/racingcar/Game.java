@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Game {
 
@@ -32,8 +33,24 @@ public class Game {
         // (다음 단계에서 "실행 결과" 타이틀 출력 추가)
         for (int i = 0; i < tryCount; i++) {
             moveCars();
-            // (다음 단계에서 현재 상태 출력 로직 추가)
+            printRoundResult();
         }
+    }
+
+    private void printRoundResult() {
+        for (Car car : cars) {
+            String positionStr = convertPositionToHyphens(car.getPosition());
+            System.out.println(car.getName() + " : " + positionStr);
+        }
+        System.out.println(); // 라운드 구분을 위한 빈 줄
+    }
+
+    private String convertPositionToHyphens(int position) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < position; i++) {
+            sb.append("-");
+        }
+        return sb.toString();
     }
 
     private void moveCars() {
