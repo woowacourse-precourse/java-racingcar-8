@@ -1,6 +1,5 @@
 package racingcar;
 
-import java.util.Comparator;
 import java.util.List;
 
 public class Cars {
@@ -29,8 +28,8 @@ public class Cars {
         }
     }
 
-    public void move(MoveWay moveWay){
-        carList.forEach(car -> car.move(moveWay));
+    public void move(RandomStrategy randomStrategy){
+        carList.forEach(car -> car.move(randomStrategy));
     }
 
     // 우승자 찾기

@@ -20,7 +20,7 @@ public class Racing {
         System.out.println("\n실행 결과");
 
         for (int i = 0; i < tryCount; i++) {
-            cars.move(new MoveWay());
+            cars.move(new RandomStrategy());
             Output.printMoveResult(cars);
         }
     }

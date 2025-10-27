@@ -25,8 +25,8 @@ public class Car {
 
     // 자동차 전진 메소드
     // 랜덤으로 생성된 숫자가 4 이상인지 검증 -> 전진 또는 멈춤
-    public void move(MoveWay moveWay){
-        if(moveWay.validation()){
+    public void move(RandomStrategy randomStrategy){
+        if(randomStrategy.validationMove()){
             position++;
         }
     }

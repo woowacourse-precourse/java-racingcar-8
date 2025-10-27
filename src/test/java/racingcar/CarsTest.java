@@ -2,7 +2,6 @@ package racingcar;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
 import java.util.List;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
@@ -34,12 +33,12 @@ class CarsTest {
         Car harry = Car.getInstance("harry");
         Cars cars = Cars.getInstance(List.of(pobi, woni, harry));
 
-        MoveWay moveWay = new MoveWay();
+        RandomStrategy randomStrategy = new RandomStrategy();
 
         // 랜덤 값을 3(pobi), 5(woni), 1(harry)로 고정
         assertRandomNumberInRangeTest(
                 () -> {
-                    cars.move(moveWay);
+                    cars.move(randomStrategy);
 
                     List<String> winners = cars.getWinners().stream()
                             .map(Car::getName)
@@ -57,12 +56,12 @@ class CarsTest {
         Car harry = Car.getInstance("harry"); // 공동 우승자 2
         Cars cars = Cars.getInstance(List.of(pobi, woni, harry));
 
-        MoveWay moveWay = new MoveWay();
+        RandomStrategy randomStrategy = new RandomStrategy();
 
         // 랜덤 값을 1(pobi), 8(woni), 4(harry)로 고정
         assertRandomNumberInRangeTest(
                 () -> {
-                    cars.move(moveWay);
+                    cars.move(randomStrategy);
 
                     List<String> winners = cars.getWinners().stream()
                             .map(Car::getName)
