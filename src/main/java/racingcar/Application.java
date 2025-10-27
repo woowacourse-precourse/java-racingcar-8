@@ -9,7 +9,7 @@ import java.util.List;
 public class Application {
     static String[] cars;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IllegalArgumentException {
         cars = getCars();
         int roundCount = getRoundCount();
 
@@ -19,7 +19,11 @@ public class Application {
 
     static String[] getCars () {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        return Console.readLine().split(",");
+        String carsString = Console.readLine();
+        if (carsString.isEmpty()) {
+            throw new IllegalArgumentException();
+        }
+        return carsString.split(",");
     }
 
     static int getRoundCount () {
