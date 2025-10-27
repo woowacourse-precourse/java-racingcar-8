@@ -1,4 +1,4 @@
-package main.java.racingcar;
+package racingcar;
 
 public class Car {
     private static final int MAX_NAME_LENGTH = 5;

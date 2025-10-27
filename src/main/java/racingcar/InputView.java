@@ -1,4 +1,4 @@
-package main.java.racingcar;
+package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
 
