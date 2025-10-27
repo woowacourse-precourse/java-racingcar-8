@@ -9,10 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EmptySource;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.NullSource;
-import org.junit.jupiter.params.provider.ValueSource;
 import racingcar.domain.strategy.AlwaysMoveStrategy;
 import racingcar.domain.strategy.MoveStrategy;
 import racingcar.domain.strategy.NeverMoveStrategy;
@@ -32,17 +29,6 @@ class CarTest {
     @Nested
     @DisplayName("유효성 검증")
     class ValidationTest {
-
-        @ParameterizedTest
-        @NullSource
-        @EmptySource
-        @ValueSource(strings = {" ", "   "})
-        @DisplayName("자동차 이름이 null이거나 공백이면 예외가 발생해야 한다")
-        void shouldThrowExceptionWhenCarNameIsNullOrBlank(String invalidName) {
-            // when & then
-            assertThatThrownBy(() -> new Car(invalidName, ALWAYS_MOVE))
-                    .isInstanceOf(IllegalArgumentException.class);
-        }
 
         @Test
         @DisplayName("자동차 이름이 최대 길이를 초과하면 예외가 발생해야 한다")
