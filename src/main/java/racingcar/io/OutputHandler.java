@@ -45,7 +45,7 @@ public class OutputHandler {
      * @return 포맷팅된 라운드 결과 문자열
      */
     public static String roundResult(List<String> carPositions) {
-        return String.join("\n", carPositions) + "\n";
+        return String.join("\n", carPositions) + "\n\n";
     }
 
     /**
