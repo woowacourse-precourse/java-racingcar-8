@@ -10,7 +10,7 @@
 8. [x] feat(domain): RacingGame—시도 횟수만큼 진행(랜덤 주입)
 9. [x] feat(io): OutputView—라운드별 `이름 : ---` 출력
 10. [x] feat(domain): Winners—최대 위치 기반 우승자 목록 계산
-11. [ ] feat(io): 최종 우승자 출력(단독/복수)
+11. [x] feat(io): 최종 우승자 출력(단독/복수)
 12. [ ] fix: 잘못된 입력 시 IllegalArgumentException 던지고 main에서 메시지 출력 후 종료
 13. [ ] test: 통합—기본 시나리오(테스트 제공값 통과: `pobi,woni`/`1`)
 14. [ ] refactor: 들여쓰기 ≤2 유지하도록 메서드/클래스 분리
