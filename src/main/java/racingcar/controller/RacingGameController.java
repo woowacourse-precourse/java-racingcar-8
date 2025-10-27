@@ -22,8 +22,6 @@ public class RacingGameController {
         String nameInput = getValidateNames();
         if(nameInput == null) return;
 
-        racingGameService.createCars(nameInput);
-
         int count = getValidateCount();
         if(count == -1) return;
 
@@ -39,7 +37,7 @@ public class RacingGameController {
             return nameInput;
         } catch (IllegalArgumentException e) {
             outputView.printErrorMessage(e.getMessage());
-            return null;
+            throw e;
         }
     }
 
@@ -48,7 +46,7 @@ public class RacingGameController {
             return Integer.parseInt(inputView.getCount());
         } catch (NumberFormatException e) {
             System.out.println("시도 횟수는 숫자만 입력해야 합니다.");
-            return -1;
+            throw e;
         }
     }
 
