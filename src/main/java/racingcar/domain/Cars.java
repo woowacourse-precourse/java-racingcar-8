@@ -28,13 +28,20 @@ public class Cars {
     }
 
     public List<Car> getWinners() {
-        int maxPosition = cars.stream()
+        int maxPosition = findMaxPosition();
+        return findCarsWithPosition(maxPosition);
+    }
+
+    private int findMaxPosition() {
+        return cars.stream()
                 .mapToInt(Car::getPosition)
                 .max()
                 .orElse(0);
+    }
 
+    private List<Car> findCarsWithPosition(int position) {
         return cars.stream()
-                .filter(car -> car.getPosition() == maxPosition)
-                .collect(Collectors.toList());
+                .filter(car -> car.getPosition() == position)
+                .toList();
     }
 }
