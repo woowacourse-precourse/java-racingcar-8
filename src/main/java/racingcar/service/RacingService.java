@@ -24,7 +24,7 @@ public class RacingService {
         Validator.validateRacingRequest(request);
 
         int totalTurn = Integer.parseInt(request.totalTurn());
-        List<Car> cars = CarFactory.create(request);
+        List<Car> cars = CarFactory.createCars(request);
 
         Racing racing = new Racing(totalTurn, cars);
 

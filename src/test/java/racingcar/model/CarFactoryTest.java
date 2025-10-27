@@ -10,7 +10,7 @@ class CarFactoryTest {
     @Test
     public void 차공장에서_차가_정상_생성() {
         RacingRequest request = new RacingRequest("유어진,오찬욱", "12");
-        List<Car> carList = CarFactory.create(request);
+        List<Car> carList = CarFactory.createCars(request);
 
         assertThat(carList)
                 .hasSize(2)
