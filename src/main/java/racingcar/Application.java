@@ -1,10 +1,10 @@
 package racingcar;
 
-import java.util.Scanner;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Random;
+import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Application {
 
@@ -13,8 +13,6 @@ public class Application {
         private int position;
 
         private static final int FORWARD_THRESHOLD = 4;
-        private static final int MAX_RANDOM_VALUE = 10;
-        private static final Random RANDOM_GENERATOR = new Random();
 
         public Car(String name) {
             this.name = name;
@@ -30,7 +28,7 @@ public class Application {
         }
 
         public void move() {
-            int randomNumber = RANDOM_GENERATOR.nextInt(MAX_RANDOM_VALUE);
+            int randomNumber = Randoms.pickNumberInRange(0, 9);
 
             if (randomNumber >= FORWARD_THRESHOLD) {
                 this.position++;
@@ -48,11 +46,11 @@ public class Application {
 
     public static void main(String[] args) {
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        Scanner sc = new Scanner(System.in);
-        String line = sc.nextLine();
+        String line = Console.readLine();
 
         System.out.println("시도할 횟수는 몇 회인가요?");
-        int n = sc.nextInt();
+        String nLine = Console.readLine(); 
+        int n = Integer.parseInt(nLine);
 
         List<String> carnames = CarNames.splitCarNames(line);
         List<Car> cars = new ArrayList<>();
@@ -72,6 +70,5 @@ public class Application {
             }
             System.out.println();
         }
-        sc.close();
     }
 }
