@@ -1,5 +1,7 @@
 package racingcar.domain;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
     private String name;
     private int totalDistance = 0;
@@ -22,5 +24,14 @@ public class Car {
 
     public void stop() {
 
+    }
+
+    public void chooseAction() {
+        int randomNum = Randoms.pickNumberInRange(0, 9);
+        if (randomNum >= 4) {
+            move();
+        } else {
+            stop();
+        }
     }
 }
