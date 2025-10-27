@@ -17,13 +17,6 @@ public class RacingGameController {
         this.racingGameService = racingGameService;
     }
 
-    public String startGame(String nameInput, int roundCount) {
-        RacingGame racingGame = racingGameService.createGame(nameInput, roundCount);
-        racingGameService.playGame(racingGame);
-        List<String> winners = racingGameService.getWinners(racingGame);
-        return String.join(",", winners);
-    }
-
     public void run() {
         String nameInput = inputView.getNames();
         int count = Integer.parseInt(inputView.getCount());
