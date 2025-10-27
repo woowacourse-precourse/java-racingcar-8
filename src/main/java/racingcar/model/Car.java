@@ -1,5 +1,7 @@
 package racingcar.model;
 
+import camp.nextstep.edu.missionutils.Randoms;
+
 public class Car {
 
     private String name;
@@ -20,5 +22,12 @@ public class Car {
 
     public void move() {
         // 전진시키기
+        if (4 <= generateRandomNumber()) {
+            this.dist++;
+        }
+    }
+
+    private int generateRandomNumber() {
+        return Randoms.pickNumberInRange(0, 9);
     }
 }
