@@ -10,7 +10,7 @@ public class RandomNumberGeneratorTest {
         int min = 0;
         int max = 9;
         for (int i = 0; i < 1000; i++) {
-            int randomNumber = generator.generate(min, max);
+            int randomNumber = generator.generate();
             assert (randomNumber >= min && randomNumber <= max);
         }
     }
