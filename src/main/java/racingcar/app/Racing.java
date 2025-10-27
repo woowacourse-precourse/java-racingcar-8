@@ -2,6 +2,7 @@ package racingcar.app;
 
 import racingcar.cars.Car;
 import racingcar.cars.Cars;
+import racingcar.error.ErrorMessage;
 
 public class Racing {
     private final InputCars inputCars = new InputCars();
@@ -27,7 +28,7 @@ public class Racing {
     private int getRaceCount() {
         int raceCount = inputCars.inputRaceCount();
         if (raceCount <= 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ErrorMessage.INVAILD_RACECOUNT.getMessage());
         }
         return raceCount;
     }

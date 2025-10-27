@@ -1,14 +1,18 @@
 package racingcar.cars;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.error.ErrorMessage;
 
 public class Car {
     private final String name;
     private int position;
 
     private Car(String name) {
+        if (name == null || name.isEmpty() || name.length() > 5) {
+            throw new IllegalArgumentException(ErrorMessage.INVAILD_CARNAME.getMessage());
+        }
         this.name = name;
-        position = 0;
+        this.position = 0;
     }
 
     public static Car nameOf(String name) {
