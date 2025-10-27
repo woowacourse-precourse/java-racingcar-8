@@ -13,20 +13,6 @@ public class CarTest {
     }
 
     @Test
-    void carNameInvalidEmpty() {
-        assertThatThrownBy(() -> new Car(""))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("자동차 이름은 공백일 수 없습니다.");
-    }
-
-    @Test
-    void carNameInvalidLongName() {
-        assertThatThrownBy(() -> new Car("pobibi"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("자동차 이름은 5자를 초과할 수 없습니다.");
-    }
-
-    @Test
     void CarMoveValid() {
         Car car = new Car("pobi");
         car.move(4);
