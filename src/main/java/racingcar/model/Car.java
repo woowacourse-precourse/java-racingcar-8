@@ -9,11 +9,12 @@ public class Car {
     private int moveNumber = 0;
 
     public Car(String name) {
-        InputValidator.checkNull(name, ExceptionMessages.CAR_NAME_NULL);
-        InputValidator.checkEmpty(name, ExceptionMessages.CAR_NAME_EMPTY);
-        checkControlCharacter(name);
-        checkMaximumNameLength(name);
-        this.name = name;
+        String trimmedName = name.trim();
+        InputValidator.checkNull(trimmedName, ExceptionMessages.CAR_NAME_NULL);
+        InputValidator.checkEmpty(trimmedName, ExceptionMessages.CAR_NAME_EMPTY);
+        checkControlCharacter(trimmedName);
+        checkMaximumNameLength(trimmedName);
+        this.name = trimmedName;
     }
 
     public void moveForward(int number) {
