@@ -1,7 +1,17 @@
 package racingcar;
 
+import racingcar.controller.RacingGameController;
+import racingcar.service.CarRacingService;
+import racingcar.view.ConsoleRacingGameInputView;
+import racingcar.view.ConsoleRacingGameOutputView;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        ConsoleRacingGameInputView carRacingInputView = new ConsoleRacingGameInputView();
+        ConsoleRacingGameOutputView carRacingOutputView = new ConsoleRacingGameOutputView();
+        CarRacingService carRacingService = new CarRacingService();
+
+        RacingGameController racingGameController = new RacingGameController(carRacingInputView, carRacingOutputView, carRacingService);
+        racingGameController.start();
     }
 }
