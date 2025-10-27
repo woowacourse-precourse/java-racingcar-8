@@ -9,7 +9,7 @@ public class OutputView {
         for (Car car : cars) {
             System.out.println(car.getName() + " : " + car.getProgress());
         }
-        System.out.println("\n");
+        System.out.println();
     }
 
     public static void printWinner(String winner) {

@@ -22,32 +22,48 @@ public class Racing {
     private void runGame() {
         System.out.println("실행 결과");
         for (int i = 0; i < tryCount; i++) {
-            for (Car car : cars) {
-                int random = generateRandomNumber();
-                car.move(random);
-            }
-            // 진행 상황 출력
-            OutputView.printProgress(cars);
+            runRound();
         }
-
         printWinners();
     }
 
+    private void runRound() {
+        moveAllCars();
+        OutputView.printProgress(cars);
+    }
+
+    private void moveAllCars() {
+        for (Car car : cars) {
+            int random = generateRandomNumber();
+            car.move(random);
+        }
+    }
+
     private void printWinners() {
-        int maxDistance = cars.stream()
-                              .mapToInt(Car::getDistance)
-                              .max()
-                              .orElse(0);
-
-        List<Car> winners = cars.stream()
-                .filter(car -> car.getDistance() == maxDistance)
-                .toList();
-
-        String winnerNames = winners.stream()
-                .map(Car::getName)
-                .collect(Collectors.joining(", "));
+        int maxDistance = findMaxDistance();
+        List<Car> winners = findWinners(maxDistance);
+        String winnerNames = formatWinnerNames(winners);
 
         OutputView.printWinner(winnerNames);
+    }
+
+    private int findMaxDistance() {
+        return cars.stream()
+                .mapToInt(Car::getDistance)
+                .max()
+                .orElse(0);
+    }
+
+    private List<Car> findWinners(int maxDistance) {
+        return cars.stream()
+                .filter(car -> car.getDistance() == maxDistance)
+                .toList();
+    }
+
+    private String formatWinnerNames(List<Car> winners) {
+        return winners.stream()
+                .map(Car::getName)
+                .collect(Collectors.joining(", "));
     }
 
     // 랜덤 숫자 출력
