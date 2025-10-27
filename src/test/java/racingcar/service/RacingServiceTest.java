@@ -13,14 +13,14 @@ class RacingServiceTest {
     @Test
     void 공동_우승_처리() {
         RacingService service = RacingService.requestOf(request);
-        List<String> winnerList = service.getWinnerNames();
+        List<String> winnerList = service.getWinnerNames().getNames();
         assertThat(winnerList).isEqualTo(List.of("유어진", "오찬욱"));
     }
 
     @Test
     void turn_증감_상태_확인() {
         RacingService service = RacingService.requestOf(request);
-        service.playRacingGame();
+        service.processRacing();
 
         List<Racing> racingContainer = service.getRacingContainer();
 
@@ -29,8 +29,4 @@ class RacingServiceTest {
         assertThat(result.getNowTurn())
                 .isEqualTo(9);
     }
-
-
-
-
 }
