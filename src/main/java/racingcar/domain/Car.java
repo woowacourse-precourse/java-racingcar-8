@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.Objects;
 import java.util.Random;
 import racingcar.dto.RoundResponse;
 
@@ -28,5 +29,17 @@ public class Car {
 
     public RoundResponse generateResponse() {
         return new RoundResponse(carName,score);
+    }
+
+    public Integer getScore() {
+        return score;
+    }
+
+    public String getCarName() {
+        return carName;
+    }
+
+    public boolean isSameScore(Integer score) {
+        return Objects.equals(score, this.score);
     }
 }

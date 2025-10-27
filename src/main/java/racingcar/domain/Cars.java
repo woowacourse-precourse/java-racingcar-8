@@ -1,6 +1,7 @@
 package racingcar.domain;
 
 import java.util.List;
+import racingcar.dto.FinalResponse;
 import racingcar.dto.RoundResponse;
 import racingcar.dto.RoundResponses;
 import racingcar.parser.Parser;
@@ -34,5 +35,19 @@ public class Cars {
                 .map(Car::generateResponse)
                 .toList();
         return new RoundResponses(roundResponses);
+    }
+
+    public FinalResponse buildFinalResponse() {
+        List<String> winners = cars.stream().filter(car -> car.isSameScore(getMaxScore()))
+                .map(Car::getCarName)
+                .toList();
+        return new FinalResponse(winners);
+    }
+
+    private int getMaxScore() {
+        return cars.stream()
+                .mapToInt(Car::getScore)
+                .max()
+                .orElseThrow(() -> new IllegalArgumentException("자동차가 없습니다"));
     }
 }
