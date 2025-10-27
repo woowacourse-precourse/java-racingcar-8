@@ -16,4 +16,8 @@ public record Round(int value) {
             throw new IllegalArgumentException(String.format("시도할 횟수는 최대 %d번까지 가능해요.", MAX_ROUND));
         }
     }
+
+    public Round decrease() {
+        return new Round(value - 1);
+    }
 }

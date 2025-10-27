@@ -39,4 +39,16 @@ class RoundTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("시도할 횟수는 최대 100번까지 가능해요.");
     }
+
+    @Test
+    void 라운드_1씩_감소() {
+        // given
+        Round round = new Round(3);
+
+        // when
+        Round actual = round.decrease();
+
+        // then
+        assertThat(actual.value()).isEqualTo(2);
+    }
 }
