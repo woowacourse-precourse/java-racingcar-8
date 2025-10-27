@@ -39,4 +39,14 @@ public class CarTest {
 
         Assertions.assertThat(goCar.getPosition()).isEqualTo(2);
     }
+
+    @Test
+    @DisplayName("자동차가 전진 조건을 불만족하면 멈춘다")
+    void car_stop() {
+        Car stopCar = new Car("test", 1);
+
+        stopCar.move(() -> false);
+
+        Assertions.assertThat(stopCar.getPosition()).isEqualTo(1);
+    }
 }
