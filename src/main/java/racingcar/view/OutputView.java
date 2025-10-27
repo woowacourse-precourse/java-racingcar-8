@@ -18,15 +18,18 @@ public class OutputView {
         System.out.println(EXECUTION_RESULT_MESSAGE);
     }
 
-    public void printRoundResult(List<Car> cars, int currentRound, int roundCount) {
-        System.out.print(ROUND_RESULT);
-        System.out.println(currentRound + "/" + roundCount);
-
+    public void printRoundResult(List<Car> cars) {
         for (Car car : cars) {
             String carStatus = formatCarStatus(car);
             System.out.println(carStatus);
         }
         System.out.println();
+    }
+
+    public void printRoundResultWithRealTime(List<Car> cars, int currentRound, int roundCount) {
+        System.out.print(ROUND_RESULT);
+        System.out.println(currentRound + "/" + roundCount);
+        printRoundResult(cars);
     }
 
     public void printWinners(List<Car> winners) {
