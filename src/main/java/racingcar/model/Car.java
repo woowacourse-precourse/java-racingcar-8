@@ -3,9 +3,11 @@ package racingcar.model;
 public class Car {
 
     private final String name;
+    private int position;
 
     public Car(String name) {
         this.name = setName(name);
+        this.position = 0;
     }
 
     private String setName(String name) {
@@ -18,7 +20,17 @@ public class Car {
         return name;
     }
 
+    public void move(int number) {
+        if (number >= 4) {
+            this.position++;
+        }
+    }
+
     public String getName() {
         return name;
+    }
+
+    public int getPosition() {
+        return position;
     }
 }

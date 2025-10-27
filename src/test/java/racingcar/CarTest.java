@@ -26,4 +26,25 @@ public class CarTest {
         assertThatThrownBy(() -> new Car(""))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void 자동차는_초기_위치가_0이다() {
+        Car car = new Car("jun");
+        assertThat(car.getPosition()).isEqualTo(0);
+    }
+
+    @Test
+    void 자동차는_4_이상일_경우_전진한다() {
+        Car car = new Car("jun");
+        car.move(4);
+        assertThat(car.getPosition()).isEqualTo(1);
+    }
+
+    @Test
+    void 자동차는_3_이하일_경우_대기한다() {
+        Car car = new Car("jun");
+        car.move(3);
+        assertThat(car.getPosition()).isEqualTo(0);
+    }
+
 }
