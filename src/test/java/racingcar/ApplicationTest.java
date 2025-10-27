@@ -56,6 +56,14 @@ class ApplicationTest extends NsTest {
     }
 
     @Test
+    void 예외_테스트_시도_횟수_큰_숫자_입력() {
+        assertSimpleTest(() ->
+                assertThatThrownBy(() -> runException("pobi,woni", "10000000000"))
+                        .isInstanceOf(IllegalArgumentException.class)
+        );
+    }
+
+    @Test
     void 예외_테스트_자동차_이름이_빈_문자열() {
         assertSimpleTest(() ->
                 assertThatThrownBy(() -> runException("", "1"))
