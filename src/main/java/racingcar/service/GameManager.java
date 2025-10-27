@@ -27,4 +27,11 @@ public class GameManager {
     public Cars getCurrentCars() {
         return cars;
     }
+
+    public Cars getWinnerCars() {
+        int bestScore = cars.getBestScore();
+
+        return cars.findCarsByScore(bestScore);
+    }
+
 }

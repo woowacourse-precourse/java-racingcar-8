@@ -56,6 +56,30 @@ public class Cars {
     }
 
     public List<Car> asList() {
-        return cars;
+        return List.copyOf(cars);
+    }
+
+    public int getBestScore() {
+        int bestScore = Integer.MIN_VALUE;
+
+        for (Car car : cars) {
+            int score = car.getLocation();
+            if (score > bestScore) {
+                bestScore = score;
+            }
+        }
+
+        return bestScore;
+    }
+
+    public Cars findCarsByScore(int bestScore) {
+        List<Car> winners = new ArrayList<>();
+        for (Car car : cars) {
+            if (car.getLocation() == bestScore) {
+                winners.add(car);
+            }
+        }
+
+        return new Cars(winners);
     }
 }

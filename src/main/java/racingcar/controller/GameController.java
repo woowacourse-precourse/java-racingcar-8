@@ -15,6 +15,16 @@ public class GameController {
         this.outputView = outputView;
     }
 
+    public void run() {
+        GameManager gameManager = gameReady();
+        play(gameManager);
+        finish(gameManager);
+    }
+
+    private void finish(GameManager gameManager) {
+        Cars winnerCars = gameManager.getWinnerCars();
+    }
+
     private void play(GameManager gameManager) {
         int rounds = gameManager.getRounds();
 
@@ -27,10 +37,6 @@ public class GameController {
         }
     }
 
-    public void run() {
-        GameManager gameManager = gameReady();
-        play(gameManager);
-    }
 
     private GameManager gameReady() {
         String userInput = readCarName();
