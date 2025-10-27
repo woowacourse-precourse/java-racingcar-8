@@ -1,6 +1,8 @@
 package racingcar.domain;
 
 import static camp.nextstep.edu.missionutils.Randoms.pickNumberInRange;
+import static racingcar.constants.ErrorMessage.CAR_NAME_INVALID_CHARACTERS;
+import static racingcar.constants.ErrorMessage.CAR_NAME_TOO_LONG;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -19,12 +21,12 @@ public class Car {
 
     private static void validateName(String name) {
         if (name.length() > 5) {
-            throw new IllegalArgumentException("자동차 이름은 5자 이하만 가능합니다.");
+            throw new IllegalArgumentException(CAR_NAME_TOO_LONG.getMessage());
         }
 
         Matcher matcher = CAR_NAME_PATTERN.matcher(name);
         if (!matcher.matches()) {
-            throw new IllegalArgumentException("자동차 이름은 알파벳만 가능합니다.");
+            throw new IllegalArgumentException(CAR_NAME_INVALID_CHARACTERS.getMessage());
         }
     }
 

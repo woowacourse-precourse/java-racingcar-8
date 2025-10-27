@@ -3,6 +3,8 @@ package racingcar.domain;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static racingcar.constants.ErrorMessage.CAR_NAME_INVALID_CHARACTERS;
+import static racingcar.constants.ErrorMessage.CAR_NAME_TOO_LONG;
 
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
@@ -20,7 +22,7 @@ class CarTest {
         //when, then
         assertThatThrownBy(() -> new Car(name))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("자동차 이름은 5자 이하만 가능합니다.");
+                .hasMessage(CAR_NAME_TOO_LONG.getMessage());
     }
 
     private static Stream<Arguments> longName() {
@@ -38,7 +40,7 @@ class CarTest {
         //when, then
         assertThatThrownBy(() -> new Car(name))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("자동차 이름은 알파벳만 가능합니다.");
+                .hasMessage(CAR_NAME_INVALID_CHARACTERS.getMessage());
     }
 
     private static Stream<Arguments> notAlphabetName() {
