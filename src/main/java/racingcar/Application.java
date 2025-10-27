@@ -1,6 +1,7 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -19,8 +20,11 @@ public class Application {
             int attemptCount = parseAttemptCount(attemptCountInput);
             validateAttemptCount(attemptCount);
             
+            List<Car> cars = createCars(carNames);
+            
             System.out.println("입력된 자동차 이름들: " + carNames);
             System.out.println("시도 횟수: " + attemptCount);
+            System.out.println("생성된 자동차 수: " + cars.size());
         } catch (IllegalArgumentException e) {
             System.out.println("오류: " + e.getMessage());
         }
@@ -82,5 +86,13 @@ public class Application {
                     MIN_ATTEMPT_COUNT, attemptCount)
             );
         }
+    }
+    
+    private static List<Car> createCars(List<String> carNames) {
+        List<Car> cars = new ArrayList<>();
+        for (String carName : carNames) {
+            cars.add(new Car(carName.trim()));
+        }
+        return cars;
     }
 }
