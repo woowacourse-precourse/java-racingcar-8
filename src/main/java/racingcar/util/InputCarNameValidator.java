@@ -6,6 +6,8 @@ import java.util.Set;
 
 public class InputCarNameValidator {
 
+    private static final String NAME_PATTERN = "^[a-zA-Z0-9가-힣]+$";
+
     public static void validateCarNameInput(String input){
         if(input == null || input.isBlank()){
             throw new IllegalArgumentException("자동차 이름 입력이 비어있습니다.");
@@ -18,6 +20,9 @@ public class InputCarNameValidator {
         }
         if(token.length() > 5){
             throw new IllegalArgumentException("자동차 이름은 1~5자이어야 합니다.");
+        }
+        if (!token.matches(NAME_PATTERN)) {
+            throw new IllegalArgumentException("자동차 이름은 영문, 한글, 숫자만 사용할 수 있습니다.");
         }
     }
 

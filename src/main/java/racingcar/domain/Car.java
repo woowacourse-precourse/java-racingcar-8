@@ -2,7 +2,7 @@ package racingcar.domain;
 
 import racingcar.util.RandomGenerator;
 
-import static racingcar.util.InputCarNameValidator.validateCarNameInput;
+import static racingcar.util.InputCarNameValidator.validateCarNameToken;
 
 public class Car {
     private static final int MOVE_CONDITION = 4;
@@ -11,7 +11,7 @@ public class Car {
     private int distance = 0;
 
     public Car(String name){
-        validateCarNameInput(name);
+        validateCarNameToken(name);
         this.name = name;
     }
 
