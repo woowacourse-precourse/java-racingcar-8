@@ -23,7 +23,8 @@ public class Cars {
 
     // 입력받은 문자열을 쉼표 기준으로 분리합니다.
     private List<String> splitCarNames(String carNamesInput) {
-        String[] parts = carNamesInput.split(InputView.CAR_NAME_DELIMITER);
+        String delimiter = InputView.CAR_NAME_DELIMITER;
+        String[] parts = carNamesInput.split(delimiter);
         return Arrays.asList(parts);
     }
 

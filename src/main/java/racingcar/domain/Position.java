@@ -2,7 +2,7 @@ package racingcar.domain;
 
 public class Position {
     private static final int DEFAULT_POSITION = 0;
-
+    
     private final int value;
 
     public Position() {
@@ -23,14 +23,15 @@ public class Position {
     }
 
     public Position getGreater(Position other) {
-        if (this.value > other.value) {
-            return this;
+        boolean isOtherGreater = other.isGreaterThanValue(value);
+        if (isOtherGreater) {
+            return other;
         }
-        return other;
+        return this;
     }
 
     public boolean isSameAs(Position other) {
-        return this.value == other.value;
+        return other.isSameAsValue(value);
     }
 
     public boolean isGreaterThan(Position other) {
@@ -38,5 +39,14 @@ public class Position {
             return false;
         }
         return this.value > other.value;
+    }
+
+    boolean isGreaterThanValue(int otherValue) {
+        return value > otherValue;
+    }
+
+    // Position 내부에서만 비교를 위해 사용
+    boolean isSameAsValue(int otherValue) {
+        return value == otherValue;
     }
 }

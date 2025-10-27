@@ -25,24 +25,27 @@ public class Car {
 
     private void moveForward(int number) {
         if (number >= MOVE_THRESHOLD) {
-            this.position = this.position.move();
+            Position nextPosition = position.move();
+            position = nextPosition;
         }
     }
 
     // View에 전달할 DTO(스냅샷)를 생성합니다.
     public CarDto toDto() {
-        return new CarDto(this.name.toString(), this.position.getValue());
+        String nameValue = name.toString();
+        int positionValue = position.getValue();
+        return new CarDto(nameValue, positionValue);
     }
 
     public boolean isAtSamePosition(Position maxPosition) {
-        return this.position.isSameAs(maxPosition);
+        return position.isSameAs(maxPosition);
     }
 
     public String getNameAsString() {
-        return this.name.toString();
+        return name.toString();
     }
 
     public Position getMaxPosition(Position currentMax) {
-        return this.position.getGreater(currentMax);
+        return position.getGreater(currentMax);
     }
 }
