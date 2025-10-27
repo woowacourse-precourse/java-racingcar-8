@@ -5,12 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import racingcar.dto.RacingCars;
-import racingcar.service.dto.RoundHistory;
 
 class IOConsoleHandlerTest {
 
@@ -69,7 +65,5 @@ class IOConsoleHandlerTest {
         InputStream inputByte = new ByteArrayInputStream(input.getBytes());
         System.setIn(inputByte);
     }
-
-
 
 }
