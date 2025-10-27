@@ -1,5 +1,5 @@
 # java-racingcar-precourse
----
+---  
 
 # 요구사항 분석 및 이해
 - 자동차 경주 프로그램은 무작위 숫자를 이용해 자동차를 많이 전진 시킨 사람이 승리하는 게임이다
@@ -8,10 +8,10 @@
 - `자동차`에는 `이름`을 부여할 수 있다
     - 자동차 이름을 입력 받을 때 , 로 구분하여 입력 받는다
     - 자동차 이름은 5자 이하만 가능하다
-    - *`자동차` 이름은 중복을 허용하지 않는다*
-    - *자동차 이름은 공백을 허용하지 않는다, `trim()`*
-        - 자동차 이름 `a    `, `a  ` 중복 취급
-    - *공백인 `자동차` 이름은 허용하지 않는다*
+        - *`자동차` 이름은 중복을 허용하지 않는다*
+        - *자동차 이름은 공백을 허용하지 않는다, `trim()`*
+            - 자동차 이름 `a    `, `a  ` 중복 취급
+        - *공백인 `자동차` 이름은 허용하지 않는다*
 - `라운드` 수 를 정할 수 있다
     - *`라운드` 는 숫자 입력(문자열) 만 허용한다. `한번`, `두번` 금지*
     - *0 `라운드` 는 허용하지 않는다*
@@ -28,10 +28,11 @@
     - `String <- readCarNames()`
     - `String <- readRoundNumber()`
 - `OutputView(Implement, oneRoundFinishListener)` : 이벤트 리스너 구현 및 라운드 별 결과, 최종 결과 출력 책임
-    - `printFinalResult(CarStatusDto finalResult)`
+    - `printRoundResultHeader()`
+    - `printWinners(List<String> winnersNames)`
 
 # Application Layer
-- `GameMaster` : Presentation Layer 와 Domain Layer 간의 조율, 각 구성 요소를 생성
+- `GameMaster` : Presentation Layer 와 Domain Layer 간의 조율
     - `run()`
 - `CarNameParser` : 자동차 이름 입력을 도메인에 맞는 형식으로 변환
     - `List<String> <- extractNames(String rawUserInput)`
@@ -41,17 +42,24 @@
 # Domain Layer
 - `RacingGame` : 핵심 게임 로직을 실행 관리
     - `addOneRoundFinishListener(oneRoundFinishListener listener)`
-    - `CarStatusDto <- playGame()`
-        - `moveAll()`
-        - `이벤트 작성`
-        - `이벤트 발행`
+    - `playGame()`
+        - `playRound()`
+        - `OneRoundFinishEvent <- createEvent()`
+        - `publishEvent(OneRoundFinishEvent oneRoundFinishEvent)`
 - `RacingCars` : `Car` 객체들을 다루는 객체, 일급 컬렉션
     - `moveAll()`
+    - `List<String> <- findWinnersNames()`
+    - `List<CarStatusDto> <- getAllCarStatusDto()`
 - `RacingCar` : 자동차를 구현한 객체. 자동차 이름과 점수를 가짐
     - `VO, Position`
         - `move()`
         - `Integer <- compareTo(Position other)`
     - `VO, CarName`
+    - `move(int value)`
+    - `CarStatusDto <- getCarStatusDto()`
+    - `String <- getName()`
+    - `Position <- getPosition()`
+    - `boolean <- isSamePosition(Position winnerPosition)`
 
 - `Interface, NumberGenerator`
     - `generateNumber()`
@@ -86,8 +94,8 @@
     1. `RacingGame` 은 라운드 수 만큼 게임 로직을 수행
         1. `RacingCars` 은 전달받은 `NumberGenerator` 를 통해 모든 `RacingCar` 를 움직이는 작업을 수행
         2. `RacingCar` 는 규칙에 따라 움직이거나 움직이지 않음
-        3. 모든 차가 한번 씩 움직일 기회를 가지고나면 `OneRoundFinishEvent` 를 생성
+        2. 모든 차가 한번 씩 움직일 기회를 가지고나면 `OneRoundFinishEvent` 를 생성
         4. `이벤트 리스너(oneRoundFinishListener)` 에게 발행
             1. `이벤트 리스너(oneRoundFinishListener)` 는 한 라운드의 결과를 출력
-    2. `RacingGame` 은 모든 라운드를 마치고 `CarStatusDto` 를 반환
+    3. `RacingGame` 은 모든 라운드를 마치고 `CarStatusDto` 를 반환
 10. `GameMaster` 는 `CarStatusDto` 를 `OutputView` 에 전달해 최종 결과를 출력
