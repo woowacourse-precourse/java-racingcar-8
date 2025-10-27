@@ -35,6 +35,7 @@ public class CarController {
     }
 
     public void doCarRace(RacingCarListDTO racingCarListDTO, GameNumberDTO gameNumberDTO){
+        OutputView.outPutExecuteResultInfo();
         for(int i = 0 ; i < gameNumberDTO.getGameNumbers() ; i++) {
             carService.doCarRace(racingCarListDTO.getRacingCarListDTO());
 

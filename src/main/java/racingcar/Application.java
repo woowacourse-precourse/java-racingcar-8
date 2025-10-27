@@ -26,8 +26,7 @@ public class Application {
 
             RacingCarListDTO racingCarListDTO = new RacingCarListDTO(carService.getRacingCarList());
 
-            GameNumberDTO gameNumberDTO = new GameNumberDTO();
-            gameNumberDTO.setGameNumbers(gameNumbers);
+            GameNumberDTO gameNumberDTO = new GameNumberDTO(gameNumbers);
 
             carController.doCarRace(racingCarListDTO, gameNumberDTO);
 
