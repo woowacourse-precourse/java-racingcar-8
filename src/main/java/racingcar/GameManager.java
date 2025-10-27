@@ -29,6 +29,10 @@ public class GameManager {
     }
   }
 
+  private void decreasTryCount() {
+    tryCount--;
+  }
+
   private void proceedRound() {
     for (Player player : players) {
       if (getRandomNumber() >= 4) {
@@ -37,6 +41,7 @@ public class GameManager {
     }
 
     printScoreboard();
+    decreasTryCount();
   }
 
   private boolean isGameOver() {
