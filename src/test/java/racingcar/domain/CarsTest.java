@@ -22,7 +22,7 @@ class CarsTest {
     class ValidationTest {
 
         @ParameterizedTest
-        @MethodSource("증복된_자동차_리스트")
+        @MethodSource("중복된_자동차_리스트")
         void 똑같은_이름을_가진_자동차가_있으면_예외가_발생한다(List<Car> cars) {
             // act & assert
             assertThatThrownBy(() -> Cars.of(cars))
@@ -30,7 +30,7 @@ class CarsTest {
                     .hasMessage(INVALID_CAR_NAME_DUPLICATE.getMessage());
         }
 
-        static Stream<List<Car>> 증복된_자동차_리스트() {
+        static Stream<List<Car>> 중복된_자동차_리스트() {
             return Stream.of(
                     List.of(
                             Car.of(CarName.of("pobi")),
