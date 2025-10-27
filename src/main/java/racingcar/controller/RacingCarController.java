@@ -23,6 +23,7 @@ public class RacingCarController {
             outputView.printWinner(racing.findWinner());
         } catch (IllegalArgumentException e) {
             outputView.printError(e.getMessage());
+            throw e;
         }
     }
 
