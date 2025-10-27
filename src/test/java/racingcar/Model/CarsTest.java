@@ -37,4 +37,19 @@ public class CarsTest {
         List<Integer> actualPositions = cars.getAllPositions();
         assertEquals(expectedPositions, actualPositions);
     }
+
+    @Test
+    void Cars_getAllStatesTest() {
+        List<CarState> expectedStates = List.of(
+                new CarState("Car1", 0),
+                new CarState("Car2", 0),
+                new CarState("Car3", 0)
+        );
+        List<CarState> actualStates = cars.getAllStates();
+        assertEquals(expectedStates.size(), actualStates.size());
+        for (int i = 0; i < expectedStates.size(); i++) {
+            assertEquals(expectedStates.get(i).getName(), actualStates.get(i).getName());
+            assertEquals(expectedStates.get(i).getPosition(), actualStates.get(i).getPosition());
+        }
+    }
 }

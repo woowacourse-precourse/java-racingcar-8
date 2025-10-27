@@ -89,6 +89,7 @@
     - [X]  Cars
         - [X]  tryMoveAll
         - [X]  getAllCarsPosition
+        - [X]  getAllStates
         - [X]  getWinner
     - [X]  RandomNumberGenerator
         - [X]  generate

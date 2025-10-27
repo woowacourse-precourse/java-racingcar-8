@@ -22,6 +22,12 @@ public class Cars {
             .toList();
     }
 
+    public List<CarState> getAllStates() {
+        return cars.stream()
+                .map(car -> new CarState(car.getName(), car.getCurrentPosition()))
+                .toList();
+    }
+
     public List<String> getWinners() {
         Integer maxPosition = findMaxPosition();
 
