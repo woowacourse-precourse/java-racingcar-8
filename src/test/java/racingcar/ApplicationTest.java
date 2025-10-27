@@ -2,6 +2,8 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
+import racingcar.domain.Car;
+import racingcar.domain.MoveRule;
 
 import static camp.nextstep.edu.missionutils.test.Assertions.assertRandomNumberInRangeTest;
 import static camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest;
@@ -29,6 +31,34 @@ class ApplicationTest extends NsTest {
             assertThatThrownBy(() -> runException("pobi,javaji", "1"))
                 .isInstanceOf(IllegalArgumentException.class)
         );
+    }
+
+    private final MoveRule moveRule = new MoveRule();
+    @Test
+    void 자동차_전진_테스트() {
+        Car car = new Car("pobi");
+        car.forward(moveRule.canMove(MOVING_FORWARD));
+        assertThat(car.getDistance()).isOne();
+    }
+
+    @Test
+    void 자동차_정지_테스트() {
+        Car car = new Car("pobi");
+        car.forward(moveRule.canMove(STOP));
+        assertThat(car.getDistance()).isZero();
+    }
+
+    @Test
+    void 자동차_전진_누적_테스트() {
+        Car car = new Car("woni");
+        int[] tryCounts = {MOVING_FORWARD, STOP, STOP, MOVING_FORWARD, STOP};
+
+        for (int t : tryCounts) {
+            car.forward(moveRule.canMove(t));
+        }
+
+        assertThat(car.getDistance()).isEqualTo(2);
+
     }
 
     @Override
