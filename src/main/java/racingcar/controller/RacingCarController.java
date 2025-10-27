@@ -40,6 +40,12 @@ public class RacingCarController {
 
     private List<Car> createCarsFromInput() {
         String carNamesInput = inputView.readCarNames();
+
+        // 아무것도 입력하지 않은 경우
+        if (carNamesInput == null || carNamesInput.trim().isEmpty()) {
+            throw new IllegalArgumentException("자동차 이름을 반드시 입력해야 합니다.");
+        }
+
         String[] names = carNamesInput.split(",");
 
         // 이름 중복 검사
@@ -68,6 +74,11 @@ public class RacingCarController {
 
     private int getvalidateAttemptCountFromInput() {
         String attemptCountInput = inputView.readAttemptCount();
+
+        if (attemptCountInput == null || attemptCountInput.trim().isEmpty()) {
+            throw new IllegalArgumentException("시도 횟수를 반드시 입력해야 합니다.");
+        }
+
         try {
             int count = Integer.parseInt(attemptCountInput);
             if (count < 1) {
