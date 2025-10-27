@@ -14,11 +14,11 @@ public class Play {
         this.attemptCount = attemptCount;
     }
 
-    public void randomNum(String carName) {
+    public void randomNum(String name) {
         int num = Randoms.pickNumberInRange(0, 9);
 
         if (4 <= num) {
-            carMap.put(carName, carMap.get(carName) + 1);
+            this.carMap.put(name, this.carMap.get(name) + 1);
         }
     }
 
@@ -29,7 +29,7 @@ public class Play {
     }
 
     public void printResult() {
-        for (Map.Entry<String, Integer> data : carMap.entrySet()) {
+        for (Map.Entry<String, Integer> data : this.carMap.entrySet()) {
             System.out.print(data.getKey() + " : ");
 
             for (int k = 0; k < data.getValue(); k++) {
@@ -43,16 +43,16 @@ public class Play {
 
     public Map<String, Integer> moveForward() {
         for (int i = 0; i < this.carName.size(); i++) {
-            carMap.put(this.carName.get(i), 0);
+            this.carMap.put(this.carName.get(i), 0);
         }
 
         System.out.println("\n실행 결과");
 
-        for (int i = 0; i < attemptCount; i++) {
+        for (int i = 0; i < this.attemptCount; i++) {
             calculatePosition();
             printResult();
         }
 
-        return carMap;
+        return this.carMap;
     }
 }
