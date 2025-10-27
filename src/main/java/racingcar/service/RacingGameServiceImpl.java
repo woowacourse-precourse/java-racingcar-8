@@ -17,6 +17,10 @@ public class RacingGameServiceImpl implements RacingGameService {
     private static final String ERR_EMPTY_TOKEN = "빈 이름은 허용되지 않습니다.";
     private static final String ERR_NAME_LENGTH = "이름 길이는 1~5자만 허용됩니다: ";
 
+    private static final String ERR_EMPTY_ATTEMPTS = "시도 횟수가 비어있습니다.";
+    private static final String ERR_ATTEMPTS_NOT_NUMBER = "시도 횟수는 정수여야 합니다.";
+    private static final String ERR_ATTEMPTS_POSITIVE = "시도 횟수는 1 이상의 정수여야 합니다.";
+
     @Override
     public List<String> parseNames(final String rawNames) {
         if (rawNames == null || rawNames.trim().isEmpty()) {
@@ -44,7 +48,25 @@ public class RacingGameServiceImpl implements RacingGameService {
 
     @Override
     public int parseAttempts(final String rawAttempts) {
-        throw new UnsupportedOperationException("아직 미구현");
+        if (rawAttempts == null) {
+            throw new IllegalArgumentException(ERR_EMPTY_ATTEMPTS);
+        }
+        final String trimmed = rawAttempts.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException(ERR_EMPTY_ATTEMPTS);
+        }
+
+        final int value;
+        try {
+            value = Integer.parseInt(trimmed);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ERR_ATTEMPTS_NOT_NUMBER);
+        }
+
+        if (value <= 0) {
+            throw new IllegalArgumentException(ERR_ATTEMPTS_POSITIVE);
+        }
+        return value;
     }
 
 }
