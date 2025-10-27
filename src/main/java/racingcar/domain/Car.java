@@ -24,6 +24,10 @@ public class Car implements Comparable<Car> {
         }
     }
 
+    public String nameAsString() {
+        return name.toString();
+    }
+
     private boolean canMove(int number) {
         return number >= MOVE_THRESHOLD;
     }
