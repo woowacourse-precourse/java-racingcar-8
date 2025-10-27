@@ -1,5 +1,7 @@
 package racingcar.model;
 
+import racingcar.model.rule.MoveRule;
+
 public class Car {
 
     private static final int STEP = 1;
@@ -15,6 +17,12 @@ public class Car {
     public Car(String name, int position) {
         this.name = new Name(name);
         this.position = position;
+    }
+
+    public void tryMove(MoveRule moveRule) {
+        if (moveRule.canMove()) {
+            move();
+        }
     }
 
     public void move() {
