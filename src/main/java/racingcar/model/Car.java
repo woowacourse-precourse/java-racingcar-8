@@ -11,6 +11,7 @@ public class Car {
     public Car(String name) {
         InputValidator.checkNull(name, ExceptionMessages.CAR_NAME_NULL);
         InputValidator.checkEmpty(name, ExceptionMessages.CAR_NAME_EMPTY);
+        checkControlCharacter(name);
         checkMaximumNameLength(name);
         this.name = name;
     }
@@ -29,6 +30,15 @@ public class Car {
     private void checkMaximumNameLength(String name) {
         if (name.length() > Config.MAXIMUM_NAME_LENGTH.get()) {
             throw new IllegalArgumentException(ExceptionMessages.CAR_NAME_LONGER_THAN_MAXIMUM.get());
+        }
+    }
+
+    private void checkControlCharacter(String name) {
+        for (int i = 0; i < name.length(); i++) {
+            if (Character.isISOControl(name.charAt(i))) {
+                throw new IllegalArgumentException(
+                        ExceptionMessages.ERROR.get() + ExceptionMessages.CAR_NAME_CONTAINS_CONTROL_CHARACTER.get());
+            }
         }
     }
 

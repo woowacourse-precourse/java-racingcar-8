@@ -12,6 +12,7 @@ public enum ExceptionMessages {
     CAR_NAME_NULL("null 이름이 입력되었습니다."),
     CAR_NAME_LONGER_THAN_MAXIMUM(String.format("%d자 초과 길이의 이름이 입력되었습니다.",
             Config.MAXIMUM_NAME_LENGTH.get())),
+    CAR_NAME_CONTAINS_CONTROL_CHARACTER("제어 문자가 포함된 이름이 입력되었습니다."),
 
     ONLY_ONE_CAR("하나의 자동차만 입력되었습니다. 2개 이상의 이름을 입력해주세요."),
 

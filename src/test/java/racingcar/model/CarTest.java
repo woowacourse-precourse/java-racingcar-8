@@ -28,6 +28,15 @@ public class CarTest {
 
     }
 
+    @DisplayName("[예외] 제어 문자 포함 이름 예외 처리")
+    @Test
+    void handleControlCharacterName() {
+        assertThatThrownBy(() -> new Car("wo\ni"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ExceptionMessages.CAR_NAME_CONTAINS_CONTROL_CHARACTER.get());
+
+    }
+
     @DisplayName("[예외] 최대 길이 이상의 이름 예외 처리")
     @Test
     void handleLongName() {
