@@ -15,5 +15,8 @@ public class Application {
         for(int i=0; i<tryCount; i++){
             RacingGame.race(cars); // 시도 횟수 1번동안 경주 상황 업데이트
         }
+
+        List<Car> winnerCars = RacingGame.findWinners(cars);
+        // TODO io handler 필요
     }
 }
