@@ -13,7 +13,7 @@ public class UserInputManager {
 	}
 	
 	public String[] carInput() {
-		System.out.println("자동차의 이름을 입력해주세요, 구분은 쉼표(,)로 가능합니다.");
+		System.out.println("자동차의 이름을 입력해주세요. 구분은 쉼표(,)로 가능하며 공백은 제거됩니다.");
 		String input = Console.readLine();
 		
 		String[] nameArr = input.split(",");
@@ -22,6 +22,8 @@ public class UserInputManager {
 			if(nameArr[i].length() > 5) {
 				throw new IllegalArgumentException("하나의 자동차 이름은 5자 이하로 설정 가능합니다.");
 			}
+			
+			nameArr[i] = nameArr[i].replaceAll(" ", "");
 		}
 		
 		return nameArr;
