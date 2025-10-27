@@ -5,15 +5,14 @@ import java.util.List;
 
 public class RaceHistory {
 
-    private final List<List<Car>> raceHistory = new ArrayList<>();
+    private final List<Cars> raceHistory = new ArrayList<>();
 
-    public void add(List<Car> currentState) {
-        raceHistory.add(currentState.stream()
-                .map(car -> new Car(car.getName(), car.getPosition()))
-                .toList());
+    public void add(Cars currentState) {
+        Cars cars = Cars.fromCars(currentState.getCars());
+        raceHistory.add(cars);
     }
 
-    public List<List<Car>> getRaceHistory() {
+    public List<Cars> getRaceHistory() {
         return raceHistory;
     }
 }
