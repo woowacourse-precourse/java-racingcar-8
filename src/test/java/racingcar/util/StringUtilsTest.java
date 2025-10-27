@@ -14,4 +14,11 @@ public class StringUtilsTest {
         List<String> carNames = StringUtils.splitByComma("pobi,woni,jun");
         assertThat(carNames).containsExactly("pobi", "woni", "jun");
     }
+
+    @Test
+    @DisplayName("공백있을시 스플릿 테스트")
+    void splitByCommaTest2() {
+        List<String> carNames = StringUtils.splitByComma("pobi, woni ,jun");
+        assertThat(carNames).containsExactly("pobi", "woni", "jun");
+    }
 }
