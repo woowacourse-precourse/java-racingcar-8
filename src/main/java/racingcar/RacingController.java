@@ -1,5 +1,8 @@
 package racingcar;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class RacingController {
     private final InputView inputView;
 
@@ -13,5 +16,24 @@ public class RacingController {
     public void run() {
         String carNamesInput = inputView.readInput(INPUT_CAR_NAMES);
         String tryCountInput = inputView.readInput(INPUT_TRY_COUNT);
+
+        // 시도 횟수 파싱
+        int tryCount = Integer.parseInt(tryCountInput);
+
+        // Car 리스트 생성
+        List<Car> cars = createCarsFromInput(carNamesInput);
+
+        // Service 생성
+        RacingService racingService = new RacingService(cars);
+
+    }
+
+    private List<Car> createCarsFromInput(String carNamesInput) {
+        String[] carNames = carNamesInput.split(",");
+        List<Car> cars = new ArrayList<Car>();
+        for (String carName : carNames) {
+            cars.add(new Car(carName.trim()));
+        }
+        return cars;
     }
 }
