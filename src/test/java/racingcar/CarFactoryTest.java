@@ -1,12 +1,16 @@
 package racingcar;
 
-import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
+import java.util.stream.Stream;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class CarFactoryTest {
 
@@ -26,7 +30,22 @@ class CarFactoryTest {
             assertThat(cars).allSatisfy(car -> {
                 assertThat(car).isInstanceOf(Car.class);
             });
-            assertThat(cars).extracting(Car::getName).containsExactlyInAnyOrder("Ray","Kupe","Mini","Audi");
+            assertThat(cars).extracting(Car::getName).containsExactlyInAnyOrder("Ray", "Kupe", "Mini", "Audi");
+        }
+
+        @ParameterizedTest
+        @MethodSource("provideInvalidInput")
+        void 입력값이_null이거나_빈_문자열일_경우_예외가_발생한다(String input) {
+            //expected
+            Assertions.assertThrows(IllegalArgumentException.class, () -> CarFactory.createCars(input));
+        }
+
+        private static Stream<Arguments> provideInvalidInput() {
+            return Stream.of(
+                    Arguments.of((String) null),
+                    Arguments.of(""),
+                    Arguments.of(" ")
+            );
         }
     }
 }
