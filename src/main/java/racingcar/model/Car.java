@@ -25,6 +25,4 @@ public class Car {
             this.position = this.position.increment();
         }
     }
-
-
 }

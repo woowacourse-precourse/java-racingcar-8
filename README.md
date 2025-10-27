@@ -2,21 +2,49 @@
 
 ## CheckList
 > **기능 요구사항**
-- **Car**
-    - [x] Car 객체 생성
-    - [x] 이름 유효성 검증 로직 추가
-    - [x] 전진 기능 추가
-- **Race**
-    - [x] Race 객체 생성
-    - [ ] 한 경기 Game 구현
-    - [ ] 경기 우승자 선정 기능 구현
-- **I/O**
-    - [ ] Input 구현 (Car 이름, 시도 횟수)
-    - [ ] Output 구현 (경기별 실행, 최종 우승)
-- **Parser**
-    - [ ] 입력값 파싱
+
+- **Model**
+  - [x] docs: README.md에 기능 목록 정리 (현재 작업)
+  - [x] feat: Car 도메인 모델 구현
+    - [x] 자동차는 이름을 가진다.
+    - [x] 자동차는 위치(position)를 가진다.
+  - [x] feat: Car 전진 로직 구현
+  - [ ] feat: Cars 일급 컬렉션 구현
+    - [ ] 쉼표(,)로 구분된 이름 문자열을 받아 Car 객체 리스트를 생성한다.
+  - [ ] feat: Race (또는 Game) 모델 구현
+    - [ ] Cars 객체와 시도할 횟수를 상태로 가진다.
+    - [ ] 단일 레이스 라운드를 실행하는 로직 (playRound)을 구현한다. (모든 차에 대해 전진/정지 시도)
+    - [ ] 전체 레이스를 실행하는 로직 (run)을 구현한다. (시도 횟수만큼 playRound 반복)
+  - [ ] feat: 우승자 판별 로직 구현
+    - [ ] 가장 멀리 전진한 자동차를 찾는다.
+    - [ ] 우승자가 여러 명일 경우 모두 반환한다.
+- **View**
+  - [ ] feat: [InputView] 경주할 자동차 이름 입력받는 기능 구현
+    - [ ] "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)" 문구 출력
+  - [ ] feat: [InputView] 시도할 횟수 입력받는 기능 구현
+    - [ ] "시도할 횟수는 몇 회인가요?" 문구 출력
+  - [ ] feat: [OutputView] "실행 결과" 문구 출력
+  - [ ] feat: [OutputView] 각 라운드별 실행 결과 출력 기능 구현
+    - [ ] 형식: 자동차이름 : ---
+  - [ ] feat: [OutputView] 최종 우승자 안내 문구 출력 기능 구현
+    - [ ] 단독 우승: 최종 우승자 : pobi
+    - [ ] 공동 우승: 최종 우승자 : pobi, jun
 - **Controller**
-    - [ ] 메인 게임 루프
+  - [ ] feat: GameController 구현
+    - [ ] InputView를 통해 자동차 이름과 시도 횟수를 입력받는다.
+    - [ ] 입력값을 기반으로 Race 모델을 생성한다.
+    - [ ] Race 모델의 run 메서드를 호출하여 게임을 실행시킨다. (랜덤값 주입)
+    - [ ] OutputView를 통해 실행 결과 및 최종 우승자를 출력하도록 위임한다.
+  - [ ] feat: Application
+    - [ ] GameController를 생성하고 게임을 시작(run)한다.
+- **예외처리**
+  - [x] feat: [Validation] 자동차 이름 예외 처리
+  - [x] 이름이 5자를 초과하는 경우 IllegalArgumentException 발생
+  - [ ] feat: [Validation] 시도 횟수 예외 처리
+  - [ ] 입력값이 숫자가 아니거나 1 미만의 숫자인 경우 IllegalArgumentException 발생
+  - [ ] feat: 예외 발생 시 애플리케이션 종료
+  - [ ] IllegalArgumentException 발생 시 메시지를 출력하고 프로그램을 즉시 종료시킨다.
+
 > **코드 체크리스트**
 - **클린코드**
     - [ ] 한 메서드에 오직 한 단계의 들여쓰기만을 허용했는가?
