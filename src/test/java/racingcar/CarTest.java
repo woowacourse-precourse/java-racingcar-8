@@ -3,6 +3,8 @@ package racingcar;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 
 public class CarTest {
 
@@ -10,6 +12,14 @@ public class CarTest {
     @DisplayName("자동차의 이름은 5글자 이하이어야 한다")
     void car_name_test() {
         Assertions.assertThatThrownBy(() -> new Car("aaaaaa"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @DisplayName("자동차의 이름은 null이거나 공백일 수 없다")
+    void car_name_is_not_null_not_empty(String name) {
+        Assertions.assertThatThrownBy(() -> new Car(name))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
