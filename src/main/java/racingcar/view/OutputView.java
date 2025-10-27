@@ -5,4 +5,8 @@ public class OutputView {
         System.out.println("\n");
         System.out.println("실행 결과");
     }
+
+    public void printCarStatus(String carStatus) {
+        System.out.println(carStatus);
+    }
 }

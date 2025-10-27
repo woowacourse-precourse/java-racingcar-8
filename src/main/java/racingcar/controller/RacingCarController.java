@@ -72,6 +72,8 @@ public class RacingCarController {
     private void printCurrentRoundStatus(List<Car> cars) {
         for (Car car : cars) {
             String carStatus = formatCarStatus(car);
+            outputView.printCarStatus(carStatus);
         }
+        System.out.println("\n");
     }
 }
