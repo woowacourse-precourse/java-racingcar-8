@@ -15,7 +15,7 @@ public class Application {
         int number = app.inputNumber();
 
         List<String> race = app.start(names);
-
+        List<String> results = app.racing(race, number);
     }
 
 
@@ -43,6 +43,36 @@ public class Application {
             start.add(s + " : ");
         }
         return start;
+    }
+
+    //모든 차 1회 전진시도,
+    public List<String> tryOnce(List<String> race) {
+        for (int i = 0; i < race.size(); i++) {
+            if (Randoms.pickNumberInRange(0, 9) >= 4) {
+                race.set(i, race.get(i)+"-");
+            }
+        }
+        return race;
+    }
+
+    //입력받은 숫자만큼 전진시도 수행
+    public List<String> racing (List<String> cars, int number) {
+        for (int i = 0; i < number; i++) {
+            cars = tryOnce(cars);
+            printRoundResult(cars);
+        }
+        return cars;
+    }
+
+    //전진시도 결과 출력
+    public String printRoundResult(List<String> race) {
+        StringBuilder sb = new StringBuilder();
+        for (String s:race) {
+            sb.append(s).append("\n");
+        }
+        String result=sb.toString();
+        System.out.println(result);
+        return result;
     }
 
     public void validateCarName(String name){
