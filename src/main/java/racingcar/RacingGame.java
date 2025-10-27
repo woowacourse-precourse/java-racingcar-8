@@ -1,5 +1,6 @@
 package racingcar;
 
+import racingcar.util.AttemptsValidator;
 import racingcar.util.CarNameValidator;
 import racingcar.util.CarNamesExtractor;
 import racingcar.view.InputView;
@@ -14,9 +15,14 @@ public class RacingGame {
         List<String> carNameList = CarNamesExtractor.extractCarNames(carNames);
 
         validateCarNames(carNameList);
+        validateAttempts(attempts);
     }
 
     private void validateCarNames(List<String> carNameList) {
         carNameList.forEach(CarNameValidator::validate);
+    }
+
+    private void validateAttempts(String attempts) {
+        AttemptsValidator.validate(attempts);
     }
 }
