@@ -6,12 +6,10 @@ import java.util.*;
 
 public class InputView {
     public List<String> readCarNames() {
-        Scanner scanner = new Scanner(System.in);
-
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        String line = scanner.nextLine();
-
+        String line = Console.readLine();
         List<String> names = parseCarNames(line);
+
         validateCarNames(names);
         validateDuplicateNames(names);
 
@@ -19,11 +17,8 @@ public class InputView {
     }
 
     public int readTryCount() {
-        Scanner scanner = new Scanner(System.in);
-
         System.out.println("시도할 횟수는 몇 회인가요?");
-        String input = scanner.nextLine();
-
+        String input = Console.readLine();
         return parsePositiveInteger(input);
     }
 
