@@ -20,7 +20,12 @@ public class Racingcar {
         this.distanceEachCar = new HashMap<>();
         StringTokenizer st = new StringTokenizer(input, ",");
         while(st.hasMoreTokens()) {
-            this.distanceEachCar.put(st.nextToken(), "");
+            String name = st.nextToken();
+            if (name.length() > 5) {
+                throw new IllegalArgumentException("자동차 이름은 다섯 글자 이하이여야 합니다. 입력 값 : " + name);
+            } else {
+                this.distanceEachCar.put(name, "");
+            }
         }
 
         // set은 순서가 관리가 안된다는 점을 유의해서 list로 관리함

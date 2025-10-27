@@ -16,7 +16,7 @@ public class RacingcarController {
     public void run() {
         try {
             String names = inputView.getName();
-            int count = Integer.parseInt(inputView.getCount());
+            String count = inputView.getCount();
             resultView.printResult(racingcarService.getResult(names, count));
         } catch (IllegalArgumentException e) {
             throw e;
