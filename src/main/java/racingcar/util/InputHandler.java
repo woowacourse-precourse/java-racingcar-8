@@ -1,0 +1,15 @@
+package racingcar.util;
+
+public class InputHandler {
+    private static final int MINIMUM_ATTEMPTS_COUNT = 1;
+
+    public String[] parseCarNames(String input) {
+        return input.split(",");
+    }
+
+    public void validateAttemptsCount(int attempts) {
+        if (attempts < MINIMUM_ATTEMPTS_COUNT) {
+            ErrorCode.INVALID_ATTEMPTS_COUNT.getMessage().formatted(MINIMUM_ATTEMPTS_COUNT);
+        }
+    }
+}
