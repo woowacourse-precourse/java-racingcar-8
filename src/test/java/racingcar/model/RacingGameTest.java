@@ -1,9 +1,12 @@
-package racingcar;
+package racingcar.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import racingcar.model.strategy.MovingRule;
+import racingcar.model.vo.Name;
+import racingcar.model.vo.Round;
 
 class RacingGameTest {
     @Test

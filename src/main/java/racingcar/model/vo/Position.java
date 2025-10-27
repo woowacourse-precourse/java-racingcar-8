@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.model.vo;
 
 public record Position(int value) implements Comparable<Position> {
     public Position increase() {

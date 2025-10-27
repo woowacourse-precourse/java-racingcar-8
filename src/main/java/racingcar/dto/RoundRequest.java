@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.dto;
 
 import org.junit.platform.commons.util.StringUtils;
 

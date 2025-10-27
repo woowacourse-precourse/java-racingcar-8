@@ -1,6 +1,8 @@
-package racingcar;
+package racingcar.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import racingcar.dto.CarNamesRequest;
+import racingcar.dto.RoundRequest;
 
 public class InputView {
 

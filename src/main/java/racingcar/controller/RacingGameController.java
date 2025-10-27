@@ -1,6 +1,15 @@
-package racingcar;
+package racingcar.controller;
 
 import java.util.List;
+import racingcar.model.strategy.MovingRule;
+import racingcar.model.vo.Name;
+import racingcar.model.RacingGame;
+import racingcar.model.strategy.RandomMovingRule;
+import racingcar.model.vo.Round;
+import racingcar.model.Car;
+import racingcar.model.Cars;
+import racingcar.view.InputView;
+import racingcar.view.OutputView;
 
 public class RacingGameController {
     private final InputView inputView;

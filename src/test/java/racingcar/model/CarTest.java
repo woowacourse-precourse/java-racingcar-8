@@ -1,8 +1,10 @@
-package racingcar;
+package racingcar.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+import racingcar.model.vo.Name;
+import racingcar.model.vo.Position;
 
 class CarTest {
     @Test

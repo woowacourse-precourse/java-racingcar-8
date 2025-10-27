@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.model.vo;
 
 public class Round {
     private static final int MIN_ROUND = 1;

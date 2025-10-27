@@ -1,6 +1,9 @@
-package racingcar;
+package racingcar.model;
 
 import java.util.List;
+import racingcar.model.strategy.MovingRule;
+import racingcar.model.vo.Position;
+import racingcar.model.vo.Round;
 
 public class RacingGame {
     private final Cars cars;

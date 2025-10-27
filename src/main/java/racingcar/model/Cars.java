@@ -1,6 +1,8 @@
-package racingcar;
+package racingcar.model;
 
 import java.util.List;
+import racingcar.model.strategy.MovingRule;
+import racingcar.model.vo.Position;
 
 public class Cars {
     private static final int MIN_CAR_COUNT = 2;
