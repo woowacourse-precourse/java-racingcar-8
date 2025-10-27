@@ -18,10 +18,10 @@
   - [x] 정수 형태로 입력 받기
 
 ### 입력값 검증
-- [ ] 자동차 이름 검증
-  - [ ] 자동차 이름이 5자 이하인지 확인
-  - [ ] 5자 초과 시 `IllegalArgumentException` 발생
-  - [ ] 1자 미만일 경우 `IllegalArgumentException` 발생
+- [x] 자동차 이름 검증
+  - [x] 입력된 자동차 이름이 없는 경우 `IllegalArgumentException` 발생
+  - [x] 5자 초과 시 `IllegalArgumentException` 발생
+  - [x] 1자 미만일 경우 `IllegalArgumentException` 발생
   - [ ] 자동차 이름에 특수문자가 포함된 경우 `IllegalArgumentException` 발생
 - [x] 시도 횟수 검증
   - [x] 파싱 과정에서 숫자 형식 검증 (`NumberFormatException` 처리)
