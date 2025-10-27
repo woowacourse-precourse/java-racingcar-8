@@ -21,10 +21,12 @@ public class Application {
             validateAttemptCount(attemptCount);
             
             List<Car> cars = createCars(carNames);
+            RacingGame racingGame = new RacingGame(cars, attemptCount);
             
             System.out.println("입력된 자동차 이름들: " + carNames);
             System.out.println("시도 횟수: " + attemptCount);
             System.out.println("생성된 자동차 수: " + cars.size());
+            System.out.println("RacingGame 객체 생성 완료");
         } catch (IllegalArgumentException e) {
             System.out.println("오류: " + e.getMessage());
         }
