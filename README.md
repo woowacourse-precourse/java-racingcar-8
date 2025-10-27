@@ -54,10 +54,31 @@ racingcar
 
 
 ## 예외 처리
-- 이름이 5자 초과 : IllegalArgumentException
-- 이름이 비어 있음 : IllegalArgumentException
-- 시도 횟수가 숫자가 아님 : IllegalArgumentException
+- 자동차 이름이 5자 초과인 경우 → `IllegalArgumentException` 발생
+- 자동차 이름이 비어 있는 경우 → `IllegalArgumentException` 발생
+- 시도 횟수가 숫자가 아닌 경우 → `IllegalArgumentException` 발생
+- 입력값이 음수이거나 0인 경우 → `IllegalArgumentException` 발생
+- 잘못된 구분자나 공백 입력 → `IllegalArgumentException` 발생
 
+## 테스트 항목
+- 자동차 이동 기능 검증 → `CarTest`
+    - move() 호출 시 position 1 증가
+    - 이름이 5자 초과 시 예외 발생
+    - 이름이 비어 있을 경우 예외 발생
+    - 이동 거리 출력(`getProgress()`) 확인
+
+- 우승자 계산 로직 검증 → `WinnerCalculatorTest`
+    - 단독 우승자 계산 검증
+    - 공동 우승자 계산 검증
+    - 빈 리스트 입력 시 빈 결과 반환
+
+- 랜덤 전진 조건 검증 → `RandomNumberGeneratorTest`
+    - 0~9 범위 내 랜덤값 생성 확인
+    - 4 이상일 때 전진 여부 불리언 반환
+
+- 통합 게임 실행 검증 → `RacingGameTest`
+    - 전체 실행 시 예외 없이 정상 동작
+    - 라운드별 결과 출력 정상 여부
 
 
 
