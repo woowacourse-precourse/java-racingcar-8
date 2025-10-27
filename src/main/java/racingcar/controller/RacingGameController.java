@@ -4,6 +4,7 @@ import racingcar.domain.Cars;
 import racingcar.domain.RacingGame;
 import racingcar.domain.RoundCount;
 import racingcar.input.InputParser;
+import racingcar.input.InputValidator;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
@@ -18,16 +19,27 @@ public class RacingGameController {
     }
 
     public void run() {
-        String carNames = inputView.askCarNamesInput();
-        String roundCount = inputView.askRoundCountInput();
-        System.out.println();
+        Cars cars = readCarsFromUser();
+        RoundCount roundCount = readRoundCountFromUser();
 
         outputView.printExecutionResultMessage();
 
-        Cars cars = InputParser.parseToCars(carNames);
+        RacingGame racingGame = RacingGame.of(cars, roundCount);
 
-        RacingGame racingGame = RacingGame.of(cars, RoundCount.from(roundCount));
         outputView.printRoundResult(racingGame.play());
         outputView.printWinners(racingGame.winnerNames());
+    }
+
+    private Cars readCarsFromUser() {
+        String rawCarNames = inputView.askCarNamesInput();
+        InputValidator.validate(rawCarNames);
+        return InputParser.parseToCars(rawCarNames);
+    }
+
+    private RoundCount readRoundCountFromUser() {
+        String rawRoundCount = inputView.askRoundCountInput();
+        InputValidator.validate(rawRoundCount);
+        System.out.println();
+        return RoundCount.from(rawRoundCount);
     }
 }
