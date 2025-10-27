@@ -1,15 +1,20 @@
 package racingcar.domain;
 
 import java.util.List;
+import java.util.StringJoiner;
 
 public final class Winners {
-    public Winners(List<String> names) {}
+    public final List<String> names;
+
+    public Winners(List<String> names) {
+        this.names = List.copyOf(names);
+    }
 
     public List<String> names() {
-        throw new UnsupportedOperationException("TBD");
+        return names;
     }
 
     public String joinByComma() {
-        throw new UnsupportedOperationException("TBD");
+        return String.join(", ", names);
     }
 }

@@ -3,25 +3,38 @@ package racingcar.domain;
 import racingcar.strategy.MoveStrategy;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public final class RacingGame {
-    public RacingGame(List<Car> cars) {
+    private final List<Car> cars;
 
+    public RacingGame(List<Car> cars) {
+        this.cars = cars;
     }
 
+
     public void playOneRound(List<MoveStrategy> strategies) {
-        throw new UnsupportedOperationException("TBD");
+        for (int i = 0; i < cars.size(); i++) {
+            cars.get(i).move(strategies.get(i));
+        }
     }
 
     public void playOneRound(MoveStrategy strategy) {
-        throw new UnsupportedOperationException("TBD");
+        for (Car car : cars) {
+            car.move(strategy);
+        }
     }
 
     public Winners findWinners() {
-        throw new UnsupportedOperationException("TBD");
+        int max = cars.stream().mapToInt(Car::position).max().orElse(0);
+        List<String> winnerNames = cars.stream()
+                .filter(c -> c.position() == max)
+                .map(Car::name)
+                .collect(Collectors.toList());
+        return new Winners(winnerNames);
     }
 
     public List<Car> cars() {
-        throw new UnsupportedOperationException("TBD");
+        return List.copyOf(cars);
     }
 }
