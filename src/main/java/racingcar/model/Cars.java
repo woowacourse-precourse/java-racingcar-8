@@ -1,10 +1,13 @@
 package racingcar.model;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class Cars {
+    private static final int START_RANGE = 0;
+    private static final int END_RANGE = 9;
     private final List<Car> cars;
 
     public Cars(List<Car> cars) {
@@ -13,7 +16,7 @@ public class Cars {
 
     public void moveAllCars() {
         cars.stream()
-                .filter(Car::isMove)
+                .filter(car->Randoms.pickNumberInRange(START_RANGE, END_RANGE) >= 4)
                 .forEach(Car::moveForward);
     }
 

@@ -37,5 +37,4 @@ public class RacingGameController {
 
         outputView.printWinners(winners);
     }
-
 }

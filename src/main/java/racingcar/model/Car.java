@@ -1,10 +1,11 @@
 package racingcar.model;
 
-import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.util.ErrorCode;
 
 public class Car {
-    private static final int START_LINE = 0;
-    private static final int NAME_CHARACTER_LIMIT = 5;
+    private static final int START_LOCATION = 0;
+    private static final int MAX_NAME_LENGTH = 5;
+
     private final String name;
     private int location;
 
@@ -15,24 +16,25 @@ public class Car {
     }
 
     public static Car from(String name) {
-        return new Car(name, START_LINE);
+        return new Car(name, START_LOCATION);
     }
 
     public void moveForward() {
         location++;
     }
 
-    public CarInfo getCarInfo(){
+    public CarInfo getCarInfo() {
         return CarInfo.of(name, location);
     }
 
     private void validateName(String name) {
-        if (name.length() > NAME_CHARACTER_LIMIT) {
-            throw new IllegalArgumentException();
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException(ErrorCode.NAME_IS_BLANK.getMessage());
         }
-    }
 
-    public boolean isMove() {
-        return Randoms.pickNumberInRange(0, 9) >= 4;
+        if (name.length() > MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException(
+                    ErrorCode.NAME_EXCEEDS_MAX_LENGTH.getMessage().formatted(MAX_NAME_LENGTH));
+        }
     }
 }
