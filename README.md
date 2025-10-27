@@ -78,20 +78,6 @@
 <br><br>
 
 
-### Car클래스
-- name : 자동차 이름
-- position : 위치
-
-- move메소드 : position+1
-
-
-
-
-  
-
-
-
-
 
 </details>
 
