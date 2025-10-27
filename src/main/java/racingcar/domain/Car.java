@@ -15,4 +15,8 @@ public class Car {
     public int getTotalDistance() {
         return totalDistance;
     }
+
+    public void stop() {
+
+    }
 }
