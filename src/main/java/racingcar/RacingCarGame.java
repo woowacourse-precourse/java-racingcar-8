@@ -1,5 +1,7 @@
 package racingcar;
 
+import racingcar.domain.Attempts;
+import racingcar.domain.Cars;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
 
