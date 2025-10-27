@@ -3,6 +3,9 @@ package racingcar.view;
 import racingcar.domain.Car;
 import racingcar.domain.Cars;
 
+import java.util.List;
+import java.util.StringJoiner;
+
 public class OutputView {
 
     private OutputView() { }
@@ -16,6 +19,14 @@ public class OutputView {
         for (Car car : cars.asList()) {
             System.out.println(car.name() + " : " + "-".repeat(car.position()));
         }
-        System.out.println(); // 라운드 간 공백 라인
+        System.out.println();
+    }
+
+    public static void printWinners(List<String> names) {
+        StringJoiner joiner = new StringJoiner(", ");
+        for (String name : names) {
+            joiner.add(name);
+        }
+        System.out.println("최종 우승자 : " + joiner.toString());
     }
 }
