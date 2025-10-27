@@ -23,17 +23,17 @@ public class ValidateUtils {
             if (carName == null || carName.isBlank()) {
                 throw new IllegalArgumentException(INPUT_NAME_EMPTY_ERROR);
             }
-            if(carName.length() < MIN_NAME_LENGTH || carName.length() > MAX_NAME_LENGTH) {
+            if (carName.length() < MIN_NAME_LENGTH || carName.length() > MAX_NAME_LENGTH) {
                 throw new IllegalArgumentException(INVALID_INPUT_LENGTH_ERROR);
             }
         }
-        if(carNames.size() != new HashSet<>(carNames).size()) {
+        if (carNames.size() != new HashSet<>(carNames).size()) {
             throw new IllegalArgumentException(DUPLICATE_NAME_ERROR);
         }
     }
 
     public static void validateTryNumber(int tryNumber) {
-        if(tryNumber < MIN_NUMBER || tryNumber > MAX_NUMBER) {
+        if (tryNumber < MIN_NUMBER || tryNumber > MAX_NUMBER) {
             throw new IllegalArgumentException(INPUT_NUMBER_ERROR);
         }
     }

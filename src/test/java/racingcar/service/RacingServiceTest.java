@@ -22,8 +22,8 @@ public class RacingServiceTest {
 
     @Test
     @DisplayName("차량 저장테스트")
-    void saveCarsTest(){
-        List<String> cars = List.of("pobi","woni","jun");
+    void saveCarsTest() {
+        List<String> cars = List.of("pobi", "woni", "jun");
         racingService.saveCars(cars);
 
         assertThat(racingService.findCars())
@@ -33,8 +33,8 @@ public class RacingServiceTest {
 
     @Test
     @DisplayName("라운드 진행 테스트")
-    void raceRoundTest(){
-        List<String> cars = List.of("pobi","woni","jun");
+    void raceRoundTest() {
+        List<String> cars = List.of("pobi", "woni", "jun");
         racingService.saveCars(cars);
 
         racingService.raceRound();
@@ -47,13 +47,17 @@ public class RacingServiceTest {
 
     @Test
     @DisplayName("최종우승자 조회 테스트")
-    void findWinnersTest(){
+    void findWinnersTest() {
         Car car1 = new Car("pobi");
         Car car2 = new Car("woni");
         Car car3 = new Car("jun");
-        car1.move(); car2.move(); car3.move();
-        car1.move(); car2.move();
-        car2.move(); car3.move();
+        car1.move();
+        car2.move();
+        car3.move();
+        car1.move();
+        car2.move();
+        car2.move();
+        car3.move();
         car1.move();
 
         carRepository.saveAll(List.of(car1, car2, car3));

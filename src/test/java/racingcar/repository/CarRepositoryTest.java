@@ -19,8 +19,8 @@ public class CarRepositoryTest {
 
     @Test
     @DisplayName("차 저장 테스트")
-    void saveCarTest(){
-        List<Car> cars = List.of(new Car("pobi"),new Car("woni"), new Car("jun"));
+    void saveCarTest() {
+        List<Car> cars = List.of(new Car("pobi"), new Car("woni"), new Car("jun"));
         carRepository.saveAll(cars);
 
         assertThat(carRepository.findAll())

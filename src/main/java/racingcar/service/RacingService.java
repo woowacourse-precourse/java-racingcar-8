@@ -18,7 +18,7 @@ public class RacingService {
 
     public void saveCars(List<String> carNames) {
         List<Car> cars = new ArrayList<>();
-        for(String carName : carNames) {
+        for (String carName : carNames) {
             Car car = new Car(carName);
             cars.add(car);
         }
@@ -27,15 +27,15 @@ public class RacingService {
 
     public void raceRound() {
         List<Car> cars = carRepository.findAll();
-        for(Car car : cars) {
+        for (Car car : cars) {
             int randomNumber = Randoms.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
-            if(randomNumber >= THRESHOLD) {
+            if (randomNumber >= THRESHOLD) {
                 car.move();
             }
         }
     }
 
-    public List<Car> findCars(){
+    public List<Car> findCars() {
         return carRepository.findAll();
     }
 
@@ -46,11 +46,11 @@ public class RacingService {
                 .toList();
     }
 
-    private int getMaxPosition(){
+    private int getMaxPosition() {
         List<Car> cars = carRepository.findAll();
         int maxPosition = 0;
-        for(Car car : cars) {
-            if(car.getPosition() > maxPosition) {
+        for (Car car : cars) {
+            if (car.getPosition() > maxPosition) {
                 maxPosition = car.getPosition();
             }
         }

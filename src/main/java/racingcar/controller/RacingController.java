@@ -1,7 +1,6 @@
 package racingcar.controller;
 
 import java.util.List;
-import racingcar.repository.CarRepository;
 import racingcar.service.RacingService;
 import racingcar.view.InputView;
 import racingcar.view.OutputView;
@@ -27,7 +26,7 @@ public class RacingController {
     }
 
     private void raceStart(int tryNumber) {
-        for(int i = 0; i < tryNumber; i++) {
+        for (int i = 0; i < tryNumber; i++) {
             racingService.raceRound();
             outputView.printRound(racingService.findCars());
         }
