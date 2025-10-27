@@ -5,6 +5,7 @@ import java.util.List;
 public class RacePrinter {
     // 라운드별 실행 결과 출력
     public void printRound(List<Car> cars) {
+
         for (Car car : cars) {
             System.out.print(car.getName() + " : ");
             for (int i = 0; i < car.getPosition(); i++) {

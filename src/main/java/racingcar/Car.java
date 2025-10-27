@@ -9,17 +9,17 @@ public class Car {
         this.position = 0;
     }
 
+    public void moveIf(int number) {
+        if (number >= 4) {
+            position++;
+        }
+    }
+
     public String getName() {
         return name;
     }
 
     public int getPosition() {
         return position;
-    }
-
-    public void moveIf(int number) {
-        if (number >= 4) {
-            position++;
-        }
     }
 }
