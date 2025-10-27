@@ -1,1 +1,49 @@
 # java-racingcar-precourse
+
+---
+
+# 🏎️ 자동차 경주 - 기능 목록
+
+### 1. 입력
+- [x] `camp.nextstep.edu.missionutils.Console.readLine()`을 활용해 사용자 입력 처리
+
+---
+
+### 출력
+- print(String message) 함수, enum을 통해 메시지를 관리하고 매개변수로 message를 받는다.
+    - [x] `경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)` 출력
+    - [x] `시도할 횟수는 몇 회인가요?` 출력
+
+
+- [x] `실행 결과`를 출력하는 함수 (출력 전 줄바꿈을 한 번 한다)
+- [x] 경주할 자동차들의 전진 내용
+- [x] `최종 우승자 : `와 자동차 이름(들) 출력 -> 공동 우승 가능 (쉼표`(,)`를 이용하여 구분)
+
+---
+
+### 자동차
+- [x] `이름, 점수` 필드, 반환 함수 생성 -> `Car` 객체
+  - [x] 자동차 `move()` 기능에서 무작위값 판별 후 4 이상일 경우 전진(진행 척도 증가)
+  
+
+- [x] `Cars` 객체에서 `List<Car>`로 관리
+  - [x] 무작위 값을 구함 -> `Randoms.pickNumberInRange(0, 9);`
+    - `camp.nextstep.edu.missionutils.Randoms`의 `pickNumberInRange()`를 활용
+  - [x] `우승자 구하기`: 자동차들의 최댓값을 구함 -> 최댓값과 같은 값은 우승자
+  - [x] 자동차 이름을 반환하는 함수 -> 전진하는 자동차 출력 시 자동차 이름도 출력
+
+---
+
+### 파싱
+- [x] 자동차 이름을 쉼표(,)를 기준으로 구분
+
+---
+
+### 예외 처리
+- [x] 입력 값이 비어있으면(`null or blank()`) -> X `IllegalArgumentException` 
+- [x] 예외 메시지는 `enum`을 통해 관리, 예외 클래스를 역할에 따라 분리하기
+- [x] 파싱된 자동차 이름이 5자 이하이고, `(영어, 숫자)`로만 구성되어 있는지 -> X `IllegalArgumentException`
+- [x] 자동차 경주이므로 자동차는 2대 이상이어야 한다.
+- [x] 이동 횟수 입력 값이 숫자인지, 숫자라면 0보다 크고 최댓값(`Integer.MAX_VALUE`)을 넘지 않는지 -> X `IllegalArgumentException`
+
+---
