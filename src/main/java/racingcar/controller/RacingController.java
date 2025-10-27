@@ -10,16 +10,12 @@ import java.util.List;
 public class RacingController {
 
     public void run() {
-        try {
-            List<String> carNames = readAndValidateCarNames();
-            int roundCount = readAndValidateRoundCount();
+        List<String> carNames = readAndValidateCarNames();
+        int roundCount = readAndValidateRoundCount();
 
-            RacingGame game = new RacingGame(carNames);
-            playGame(game, roundCount);
-            printWinners(game);
-        } catch (IllegalArgumentException e) {
-            System.out.println("[ERROR] " + e.getMessage());
-        }
+        RacingGame game = new RacingGame(carNames);
+        playGame(game, roundCount);
+        printWinners(game);
     }
 
     private List<String> readAndValidateCarNames() {
