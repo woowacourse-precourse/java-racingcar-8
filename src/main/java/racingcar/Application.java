@@ -4,29 +4,49 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Application {
+    private static final InputValidator validator = new InputValidator();
+    private static final View view = new View();
+    private static final RandomNumberGenerator randomNumberGenerator = new RandomNumberGeneratorImpl();
+    private static final OutputView outputView = new OutputView();
+
     public static void main(String[] args) {
-        View view = new View();
-        InputValidator validator = new InputValidator();
+        String carNames = readCarNames();
+        int tryCount = readTryCount();
+        List<Player> players = createPlayers(carNames);
+        GameManager gameManager = new GameManager(players, tryCount,
+                randomNumberGenerator, outputView);
 
-        String carNames = "";
-        String tryCount = "";
+        gameManager.startGame();
+    }
 
+    private static String readCarNames() {
         try {
-            carNames = view.readCarNames();
-            validator.carNames(carNames);
-
-            tryCount = view.readTryCount();
-            validator.tryCount(tryCount);
-        } catch (CarNamesException | TryCountException e) {
+            String input = view.readCarNames();
+            validator.carNames(input);
+            return input;
+        } catch (CarNamesException e) {
             throw new IllegalArgumentException(e.getMessage());
         }
+    }
 
+    private static int readTryCount() {
+        try {
+            String input = view.readTryCount();
+            validator.tryCount(input);
+            return Integer.parseInt(input);
+        } catch (TryCountException e) {
+            throw new IllegalArgumentException(e.getMessage());
+        }
+    }
+
+    private static List<Player> createPlayers(String carNames) {
         List<Player> players = new ArrayList<>();
+
         for (String carName : carNames.split(",")) {
             players.add(new Player(carName));
         }
 
-        GameManager gameManager = new GameManager(players, Integer.parseInt(tryCount));
-        gameManager.startGame();
+        return players;
     }
+
 }

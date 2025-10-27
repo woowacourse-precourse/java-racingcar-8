@@ -2,21 +2,23 @@ package racingcar;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
-
-import camp.nextstep.edu.missionutils.Randoms;
 
 public class GameManager {
-  private List<Player> players;
+  private final List<Player> players;
   private int tryCount;
+  private final RandomNumberGenerator randomNumberGenerator;
+  private final OutputView outputView;
 
-  public GameManager(List<Player> players, int tryCount) {
+  public GameManager(List<Player> players, int tryCount,
+      RandomNumberGenerator randomNumberGenerator, OutputView outputView) {
     this.players = players;
     this.tryCount = tryCount;
+    this.randomNumberGenerator = randomNumberGenerator;
+    this.outputView = outputView;
   }
 
   public void startGame() {
-    printStartMessage();
+    outputView.printStartMessage();
 
     while (!isGameOver()) {
       proceedRound();
@@ -25,19 +27,13 @@ public class GameManager {
     printWinners();
   }
 
-  private void printStartMessage() {
-    System.out.println("");
-    System.out.println("실행 결과");
-  }
-
   private void printWinners() {
     int maxPosition = getMaxPosition();
     List<Player> winners = getWinners(maxPosition);
-
-    System.out.println("최종 우승자 : " + winners.stream().map(Player::getName).collect(Collectors.joining(", ")));
+    outputView.printWinners(winners);
   }
 
-  private List<Player> getWinners(int maxPosition) {
+  List<Player> getWinners(int maxPosition) {
     List<Player> winners = new ArrayList<>();
 
     for (Player player : players) {
@@ -49,7 +45,7 @@ public class GameManager {
     return winners;
   }
 
-  private int getMaxPosition() {
+  int getMaxPosition() {
     int maxPosition = 0;
 
     for (Player player : players) {
@@ -61,16 +57,8 @@ public class GameManager {
     return maxPosition;
   }
 
-  private int getRandomNumber() {
-    return Randoms.pickNumberInRange(0, 9);
-  }
-
-  private void printScoreboard() {
-    for (Player player : players) {
-      System.out.println(player.getName() + " : " + "-".repeat(player.getPosition()));
-    }
-
-    System.out.println("");
+  boolean shouldMove(int randomNumber) {
+    return randomNumber >= 4;
   }
 
   private void decreasTryCount() {
@@ -79,12 +67,12 @@ public class GameManager {
 
   private void proceedRound() {
     for (Player player : players) {
-      if (getRandomNumber() >= 4) {
+      if (shouldMove(randomNumberGenerator.generate())) {
         player.move();
       }
     }
 
-    printScoreboard();
+    outputView.printScoreboard(players);
     decreasTryCount();
   }
 
