@@ -29,6 +29,7 @@ public class Application {
     }
 
     private void startGame(RacingGameService game, Cars cars, int attemptCount, OutputView outputView) {
+        game.play(attemptCount, cars, outputView);
     }
 
     private void handleException(IllegalArgumentException e) {
