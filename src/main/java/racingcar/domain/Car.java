@@ -6,8 +6,8 @@ import java.util.Objects;
 
 public class Car {
 
-    private final String name;
-    private int position;
+    private final String name;   // 불변
+    private int position;        // 게임 진행에 따라 변함
 
     public Car(String name) {
         validate(name);
@@ -26,7 +26,9 @@ public class Car {
     }
 
     public void move(MoveStrategy strategy, int number) {
-        if (strategy.movable(number)) this.position += 1;
+        if (strategy.movable(number)) {
+            this.position += 1;
+        }
     }
 
     public String name() {
@@ -37,17 +39,16 @@ public class Car {
         return position;
     }
 
-    // equals/hashCode: 우승자 비교/테스트 편의
+    // 동등성은 '불변 식별자(name)'만 사용하여 해시 컬렉션 안전성 확보
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Car)) return false;
-        Car car = (Car) o;
-        return position == car.position && Objects.equals(name, car.name);
+        if (!(o instanceof Car car)) return false;
+        return Objects.equals(name, car.name);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, position);
+        return Objects.hash(name);
     }
 }
