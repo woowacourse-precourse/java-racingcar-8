@@ -30,6 +30,18 @@ public class Cars {
         return max;
     }
 
+    public List<String> getCarNames() {
+        return cars.stream()
+                .map(Car::getName)
+                .collect(Collectors.toList());
+    }
+
+    public List<Integer> getCarScores() {
+        return cars.stream()
+                .map(Car::getScore)
+                .collect(Collectors.toList());
+    }
+
     public List<String> getWinners() {
         int maxScore = getMaxScore();
         return cars.stream()
