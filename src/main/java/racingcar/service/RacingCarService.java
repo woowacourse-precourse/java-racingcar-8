@@ -1,5 +1,6 @@
 package racingcar.service;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import racingcar.domain.Car;
 
 import java.util.*;
@@ -27,9 +28,8 @@ public class RacingCarService {
     }
 
     public void moveCars(List<Car> cars){
-        Random random = new Random();
         for(Car car : cars){
-            int number = random.nextInt(10);
+            int number = Randoms.pickNumberInRange(0,9);
             if(number >= 4){
                 car.increasePosition();
             }
