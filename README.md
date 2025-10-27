@@ -39,8 +39,8 @@
     - OutputHandler.java (출력하는 책임)
   - domain
     - entity
-      - Cars.java (cars에 대한 비즈니스 로직 포함)
-      - Car.java (car에 대한 비즈니스 로직 포함)
+      - Cars.java (cars에 대한 상태 & 행위 포함)
+      - Car.java (car에 대한 상태 & 행위 포함)
     - vo
       - Name.java (name에 대한 검증)
       - Position.java (position에 대한 검증)
@@ -49,5 +49,5 @@
     - Race.java (attemptCount만큼의 경주 실행)
     - Referee.java (최종 우승자 판별)
   - policy
-    - MoveStrategy.java
+    - MoveStrategy.java (이동 전략 interface)
     - RandomMoveStrategy.java
