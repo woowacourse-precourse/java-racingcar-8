@@ -22,6 +22,7 @@ public class InputParser {
         Set<String> uniqueNames = new HashSet<>();
         for (String name : names) {
             validateName(name);
+            name = name.toLowerCase();
             if (!uniqueNames.add(name)) {
                 throw new IllegalArgumentException("자동차 이름이 중복되었습니다");
             }
