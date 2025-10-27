@@ -31,7 +31,7 @@ class OutputTest {
         moveForwardCar.moveForward();
 
         output.printRoundResult(printList);
-        Assertions.assertThat(out.toString()).isEqualTo("pobi : -\njiho : \njava : \n");
+        Assertions.assertThat(out.toString()).isEqualTo("pobi : -\njiho : \njava : \n\n");
     }
 
     @Test
