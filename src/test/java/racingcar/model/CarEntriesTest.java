@@ -3,6 +3,7 @@ package racingcar.model;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -16,6 +17,21 @@ class CarEntries{
     public boolean addCar(Car car){
         return cars.add(car);
     }
+
+    public List<Car> getMaxMovingCars(){
+        int maxMoving = getMaxMoving();
+
+        return cars.stream()
+                .filter(car -> car.getMoving() == maxMoving)
+                .toList();
+    }
+
+    private int getMaxMoving() {
+        return cars.stream()
+                .mapToInt(Car::getMoving)
+                .max()
+                .orElseThrow(() -> new IllegalArgumentException("저장된 차들이 없습니다."));
+    }
 }
 
 public class CarEntriesTest {
@@ -27,4 +43,37 @@ public class CarEntriesTest {
         assertThat(carEntries.addCar(new Car("mlre")))
                 .isTrue();
     }
+
+    @Test
+    void 자동차_목록에서_가장_큰_이동거리_값_찾기_성공_테스트(){
+        CarEntries carEntries = new CarEntries();
+        Car pobi = new Car("pobi");  //3
+        Car woni = new Car("woni"); //5
+        Car jun = new Car("jun");   // 5
+        Car jason = new Car("jason"); // 1
+
+
+        jason.addMoving();
+        for(int i = 0; i < 5; i++){
+            if(i < 3){
+                pobi.addMoving();
+            }
+            woni.addMoving();
+            jun.addMoving();
+        }
+
+        carEntries.addCar(pobi);
+        carEntries.addCar(woni);
+        carEntries.addCar(jun);
+        carEntries.addCar(jason);
+
+        List<Car> winners = carEntries.getMaxMovingCars();
+
+        assertThat(winners)
+                .isNotNull()
+                .hasSize(2)
+                .containsExactlyInAnyOrder(woni, jun);
+    }
+
+
 }
