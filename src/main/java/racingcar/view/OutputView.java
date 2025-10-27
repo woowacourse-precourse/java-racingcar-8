@@ -6,6 +6,7 @@ import java.util.List;
 
 public class OutputView {
     public static void printResultTitle() {
+        System.out.println();
         System.out.println(ViewMessages.RESULT_TITLE);
     }
 
