@@ -2,8 +2,13 @@ package racingcar;
 
 import static camp.nextstep.edu.missionutils.Console.readLine;
 
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Application {
     static final int MAX_ATTEMPT_COUNT = 100;
@@ -15,6 +20,9 @@ public class Application {
         List<String> carNames = parseAndValidateCarName(carNamesInput);
         String attemptCountInput = readAttemptCount();
         int attemptCount = parseAndValidateAttemptCount(attemptCountInput);
+        Map<String, Integer> carPositions = initializeGame(carNames);
+        startGame(attemptCount, carPositions, carNames);
+        printWinners(carPositions, carNames);
     }
 
     private static String readCarNames() {
@@ -68,6 +76,40 @@ public class Application {
 
     private static int toInt(String input) {
         return Integer.parseInt(input);
+    }
+
+    private static Map<String, Integer> initializeGame(List<String> carNames) {
+        Map<String, Integer> carPositions = new LinkedHashMap<>();
+        for (String carName : carNames) {
+            carPositions.put(carName, 0);
+        }
+        System.out.println("실행 결과");
+        return carPositions;
+    }
+
+    private static void startGame(int attemptCount, Map<String, Integer> carPositions, List<String> carNames) {
+        for (int i = 0; i < attemptCount; i++) {
+            for (String carName : carNames) {
+                int position = carPositions.get(carName);
+                int num = Randoms.pickNumberInRange(0, 9);
+                if (num > 4) {
+                    carPositions.put(carName, position + 1);
+                }
+                // 해쉬맵에 따른 실행결과 출력
+                System.out.println(carName + " : " + "-".repeat(carPositions.get(carName)));
+            }
+        }
+    }
+
+    private static void printWinners(Map<String, Integer> carPositions, List<String> carNames) {
+        int maxScore = Collections.max(carPositions.values());
+        List<String> winners = new ArrayList<>();
+        for (String carName : carNames) {
+            if (carPositions.get(carName) == maxScore) {
+                winners.add(carName);
+            }
+        }
+        System.out.println("최종 우승자 : " + String.join(", ", winners));
     }
 
 }
