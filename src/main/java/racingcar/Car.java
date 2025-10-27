@@ -47,6 +47,9 @@ public class Car {
         return position;
     }
 
+    public String getPositionBar() {
+        return "-".repeat(this.position);
+    }
     /*
     * 현재 자동차가 주어진 위치(position)에 있는지 확인하는 함수
     * position : 비교할 위치

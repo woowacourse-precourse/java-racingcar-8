@@ -62,7 +62,7 @@ public class RacingRoundController {
 
     public static void printRoundResult(List<Car> cars) {
         for (Car car : cars) {
-            System.out.println(car.getName() + " : " + car.getPositions());
+            System.out.println(car.getName() + " : " + car.getPositionBar());
         }
         System.out.println();
     }
