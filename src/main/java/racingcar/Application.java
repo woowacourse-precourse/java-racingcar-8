@@ -15,6 +15,10 @@ public class Application {
         String tryCount = Console.readLine();
         int tryNum = Integer.parseInt(tryCount);
 
+        if (tryNum <= 0) {
+            throw new IllegalArgumentException("음수는 입력할 수 없습니다.");
+        }
+
         System.out.println("실행 결과");
 
         String[] carNamesArray = carNames.split(",");
