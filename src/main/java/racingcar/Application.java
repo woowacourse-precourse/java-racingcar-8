@@ -86,25 +86,29 @@ public class Application {
 
     // 최종 승자 찾기 함수
     private static void printWinners(String[] carNames, int[] positions) {
-        int max = findMax(positions);
-        String result = "";
-
-        for (int i = 0; i < carNames.length; i++) {
-            if (positions[i] == max) {
-                if (!result.isEmpty()) result += ", ";
-                result += carNames[i];
-            }
-        }
-
-        System.out.println("최종 우승자 : " + result);  // 여기만 출력
+        int max = findMax(positions);                     // 최대값 찾기
+        String winners = getWinnersString(carNames, positions, max); // 우승자 문자열 생성
+        System.out.println("최종 우승자 : " + winners);  // 출력
     }
 
+    // 최대값 계산 함수
     private static int findMax(int[] arr) {
         int max = arr[0];
         for (int i = 1; i < arr.length; i++) {
             if (arr[i] > max) max = arr[i];
         }
         return max;
+    }
+
+    // 우승자 문자열 생성 함수 (쉼표 구분)
+    private static String getWinnersString(String[] carNames, int[] positions, int max) {
+        String result = "";
+        for (int i = 0; i < carNames.length; i++) {
+            if (positions[i] == max) {
+                result += (result.isEmpty() ? "" : ", ") + carNames[i]; // depth 2
+            }
+        }
+        return result;
     }
 
 }
