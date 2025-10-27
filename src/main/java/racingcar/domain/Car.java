@@ -1,11 +1,10 @@
 package racingcar.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import racingcar.util.RandomUtil;
 
 public class Car {
     private static final int MOVE_THRESHOLD = 4;
-    private static final int MIN_RANDOM = 0;
-    private static final int MAX_RANDOM = 9;
 
     private final String name;
     private int position = 0;
@@ -31,7 +30,7 @@ public class Car {
     }
 
     private boolean canMove() {
-        int randomValue = Randoms.pickNumberInRange(MIN_RANDOM, MAX_RANDOM);
+        int randomValue = RandomUtil.getRandomNumber();
         return randomValue >= MOVE_THRESHOLD;
     }
 
