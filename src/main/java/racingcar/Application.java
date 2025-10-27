@@ -1,7 +1,15 @@
 package racingcar;
 
+import racingcar.app.RacingApplication;
+import racingcar.app.RacingGameConfig;
+
 public class Application {
+
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+        RacingGameConfig racingGameConfig = new RacingGameConfig();
+        RacingApplication racingApplication = racingGameConfig.racingApplication();
+
+        racingApplication.run();
     }
+
 }
