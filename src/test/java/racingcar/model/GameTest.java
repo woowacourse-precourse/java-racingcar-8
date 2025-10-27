@@ -48,10 +48,10 @@ public class GameTest {
         List<Car> cars = List.of(car1, car2, car3);
 
         // when
-        List<String> winners = game.findWinners(cars);
+        List<String> winnerNames = game.findWinners(cars);
 
         // then
-        assertThat(winners).containsExactly("b");
+        assertThat(winnerNames).containsExactly("b");
     }
 
     @Test
@@ -71,9 +71,9 @@ public class GameTest {
         List<Car> cars = List.of(car1, car2, car3);
 
         // when
-        List<String> winners = game.findWinners(cars);
+        List<String> winnerNames = game.findWinners(cars);
 
         // then
-        assertThat(winners).containsExactly("b","c");
+        assertThat(winnerNames).containsExactly("b","c");
     }
 }
