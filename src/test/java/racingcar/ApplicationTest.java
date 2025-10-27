@@ -42,6 +42,19 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 자동차_이름_공백_예외_테스트() {
+        assertSimpleTest(() -> {
+            // 이름이 쉼표(,) 사이에서 비어있는 경우 (e.g., ",,pobi")
+            assertThatThrownBy(() -> runException(",,pobi", "1"))
+                    .isInstanceOf(IllegalArgumentException.class);
+
+            // 이름이 아예 비어있는 경우
+            assertThatThrownBy(() -> runException("", "1"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
