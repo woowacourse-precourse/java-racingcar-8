@@ -6,7 +6,7 @@ public class InputValidator {
 
     private InputValidator() {}
 
-    public static void validateNames(String input) {
+    public static void validateCarNames(String input) {
         String[] names = input.split(Constant.NAME_DELIMITER);
 
         for (String name : names) {
