@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import racingcar.model.rule.MoveRule;
 
 public class Cars {
 
@@ -11,10 +12,33 @@ public class Cars {
 
     private final List<Car> cars;
 
-    public Cars(List<String> names) {
-        List<Car> cars = generateCars(names);
+    private Cars(List<Car> cars) {
         validateDuplicateCar(cars);
         this.cars = cars;
+    }
+
+    public static Cars fromNames(List<String> names) {
+        return new Cars(
+                names.stream()
+                        .map(Car::new)
+                        .toList()
+        );
+    }
+
+    public static Cars fromCars(List<Car> cars) {
+        return new Cars(
+                cars.stream()
+                        .map(car -> new Car(car.getName(), car.getPosition()))
+                        .toList()
+        );
+    }
+
+    public void moveAll(MoveRule moveRule) {
+        cars.forEach(car -> car.tryMove(moveRule));
+    }
+
+    public List<Car> getCars() {
+        return cars;
     }
 
     public List<String> getNames() {
@@ -27,12 +51,6 @@ public class Cars {
         return cars.stream()
                 .map(Car::getPosition)
                 .collect(Collectors.toList());
-    }
-
-    private List<Car> generateCars(List<String> names) {
-        return names.stream()
-                .map(Car::new)
-                .toList();
     }
 
     private void validateDuplicateCar(List<Car> cars) {
