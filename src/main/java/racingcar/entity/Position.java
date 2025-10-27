@@ -3,7 +3,7 @@ package racingcar.entity;
 import java.util.Objects;
 
 public class Position implements Comparable<Position> {
-    public static Position ZERO = new Position(0);
+    public static final Position ZERO = new Position(0);
     private final Integer value;
 
     public Position(Integer value) {
