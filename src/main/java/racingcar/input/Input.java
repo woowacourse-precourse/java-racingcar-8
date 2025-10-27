@@ -3,6 +3,7 @@ package racingcar.input;
 import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
+import racingcar.exception.ErrorMessage;
 
 public class Input {
 
@@ -17,7 +18,11 @@ public class Input {
 
     public static int readAttemptCount() {
         System.out.println(PROMPT_ATTEMPT_COUNT);
-        return Integer.parseInt(Console.readLine());
+        try {
+            return Integer.parseInt(Console.readLine());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_NUMBER_FORMAT.getMessage());
+        }
     }
 
     private static List<String> extractCarNames(String input) {
