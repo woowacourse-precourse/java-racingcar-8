@@ -42,12 +42,13 @@ public class Application {
             throw new IllegalArgumentException("[ERROR] 이동 횟수는 숫자만 입력 가능합니다.");
         }
 
-
-        for (Car car: carList) {
-            car.LetsGoForward();
-            car.printMyPosition();
+        System.out.println("실행 결과");
+        for (int i = 0; i < times; i++) {
+            for (Car car : carList) {
+                car.LetsGoForward();
+                car.printMyPosition();
+            }
+            System.out.println();
         }
-        System.out.println();
-
     }
 }
