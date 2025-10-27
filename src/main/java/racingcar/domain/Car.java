@@ -1,10 +1,13 @@
 package racingcar.domain;
 
+import racingcar.util.CarNameValidator;
+
 public class Car {
     private final String carName;
     private int position;
 
     public Car(String carName) {
+        CarNameValidator.validate(carName);
         this.carName = carName;
         this.position = 0;
     }
