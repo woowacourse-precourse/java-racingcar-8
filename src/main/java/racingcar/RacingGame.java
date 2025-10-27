@@ -13,6 +13,10 @@ public class RacingGame {
 
         List<String> carNameList = CarNamesExtractor.extractCarNames(carNames);
 
+        validateCarNames(carNameList);
+    }
+
+    private void validateCarNames(List<String> carNameList) {
         carNameList.forEach(CarNameValidator::validate);
     }
 }
