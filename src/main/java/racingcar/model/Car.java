@@ -1,11 +1,9 @@
 package racingcar.model;
 
-import racingcar.constants.GameConstants;
-
 public class Car {
 
-    private static final int INITIAL_DISTANCE = 0;   // 이전 GameConstants.INITIAL_DISTANCE
-    private static final int MOVE_STEP = 1;          // Car 이동 단위
+    private static final int INITIAL_DISTANCE = 0;
+    private static final int MOVE_STEP = 1;
     private static final int MOVE_THRESHOLD = 4;
 
     private final String name;

@@ -1,4 +1,4 @@
-package racingcar.constants;
+package racingcar.model;
 
 public final class GameConstants {
 
