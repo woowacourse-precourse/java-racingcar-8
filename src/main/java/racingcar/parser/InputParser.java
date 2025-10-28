@@ -11,7 +11,7 @@ import static racingcar.validator.InputValidate.validateSeparatorSpacing;
 public class InputParser {
 
     public static List<String> parseInput(String input) {
-       // validateNotBlank(input, "자동차 이름 입력");
+        validateNotBlank(input, "자동차 이름 입력");
         validateSeparatorSpacing(input);
 
         return Arrays.stream(input
