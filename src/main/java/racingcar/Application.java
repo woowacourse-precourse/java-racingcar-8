@@ -1,7 +1,20 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Console;
+import racingcar.config.AppConfig;
+
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+
+        try{
+            new AppConfig()
+                    .raceController()
+                    .raceStart();
+        } catch (Exception e){
+            System.out.println("[ERROR] : " + e.getMessage());
+        } finally {
+            Console.close();
+        }
+
     }
 }
