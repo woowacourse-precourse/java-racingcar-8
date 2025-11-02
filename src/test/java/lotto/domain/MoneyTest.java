@@ -19,13 +19,21 @@ class MoneyTest {
         assertThat(money.amount()).isEqualTo(amount);
     }
 
-    @DisplayName("0원 이하의 금액으로 생성하면 예외가 발생한다")
+    @DisplayName("음수 금액으로 생성하면 예외가 발생한다")
     @ParameterizedTest
-    @ValueSource(ints = {0, -1000, -5000})
-    void 영_또는_음수로_생성시_예외_발생(int amount) {
+    @ValueSource(ints = {-1, -1000, -5000})
+    void 음수로_생성시_예외_발생(int amount) {
         assertThatThrownBy(() -> Money.from(amount))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR]");
+    }
+
+    @DisplayName("0원으로 Money 객체를 생성한다")
+    @Test
+    void 영원으로_생성() {
+        var money = Money.from(0);
+
+        assertThat(money.amount()).isEqualTo(0);
     }
 
     @DisplayName("특정 단위로 나누어떨어지는지 확인한다")

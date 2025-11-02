@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public record Money(int amount) {
-    private static final int MIN_AMOUNT = 1;
+    private static final int MIN_AMOUNT = 0;
     private static final int PROFIT_RATE_SCALE = 1;
 
     public Money {
@@ -17,7 +17,7 @@ public record Money(int amount) {
 
     private void validate(int amount) {
         if (amount < MIN_AMOUNT) {
-            throw new IllegalArgumentException("[ERROR] 금액은 0보다 커야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 금액은 0 이상이어야 합니다.");
         }
     }
 
