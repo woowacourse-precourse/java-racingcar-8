@@ -9,22 +9,45 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ApplicationTest extends NsTest {
+
     private static final int MOVING_FORWARD = 4;
-    private static final int STOP = 3;
+    private static final int STAY = 3;
 
     @Test
-    void 기능_테스트() {
+    void 우승자_1명_전진() {
         assertRandomNumberInRangeTest(
             () -> {
                 run("pobi,woni", "1");
                 assertThat(output()).contains("pobi : -", "woni : ", "최종 우승자 : pobi");
             },
-            MOVING_FORWARD, STOP
+            MOVING_FORWARD, STAY
         );
     }
 
     @Test
-    void 예외_테스트() {
+    void 우승자_2명_전진() {
+        assertRandomNumberInRangeTest(
+            () -> {
+                run("pobi,woni", "1");
+                assertThat(output()).contains("pobi : -", "woni : -", "최종 우승자 : pobi, woni");
+            },
+            MOVING_FORWARD, MOVING_FORWARD
+        );
+    }
+
+    @Test
+    void 우승자_2명_전진안함() {
+        assertRandomNumberInRangeTest(
+            () -> {
+                run("pobi,woni", "1");
+                assertThat(output()).contains("pobi : ", "woni : ", "최종 우승자 : pobi, woni");
+            },
+            STAY, STAY
+        );
+    }
+
+    @Test
+    void 입력_예외() {
         assertSimpleTest(() ->
             assertThatThrownBy(() -> runException("pobi,javaji", "1"))
                 .isInstanceOf(IllegalArgumentException.class)
